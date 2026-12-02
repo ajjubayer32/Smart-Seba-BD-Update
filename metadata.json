@@ -1,0 +1,6 @@
+{
+  "name": "Smart Seba BD",
+  "description": "Free independent public directory for Bangladesh government portals, national services, 8 divisions, 64 districts, and emergency helplines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,395 @@
+এই গুলো হলো মন্ত্রণালয় / বিভাগ
+
+
+
+
+[
+  {
+    "name_bn": "রাষ্ট্রপতির কার্যালয়",
+    "name_en": "President's Office",
+    "url": "https://bangabhaban.gov.bd"
+  },
+  {
+    "name_bn": "প্রধানমন্ত্রীর কার্যালয়",
+    "name_en": "Prime Minister's Office",
+    "url": "https://cao.gov.bd"
+  },
+  {
+    "name_bn": "সশস্ত্র বাহিনী বিভাগ",
+    "name_en": "Armed Forces Division",
+    "url": "https://afd.portal.gov.bd"
+  },
+  {
+    "name_bn": "মন্ত্রিপরিষদ বিভাগ",
+    "name_en": "Cabinet Division",
+    "url": "https://cabinet.gov.bd"
+  },
+  {
+    "name_bn": "পার্বত্য চট্টগ্রাম বিষয়ক মন্ত্রণালয়",
+    "name_en": "Ministry of Chittagong Hill Tracts Affairs",
+    "url": "https://mochta.gov.bd"
+  },
+  {
+    "name_bn": "প্রাথমিক ও গণশিক্ষা মন্ত্রণালয়",
+    "name_en": "Ministry of Primary and Mass Education",
+    "url": "https://mopme.gov.bd"
+  },
+  {
+    "name_bn": "কৃষি মন্ত্রণালয়",
+    "name_en": "Ministry of Agriculture",
+    "url": "https://moa.gov.bd"
+  },
+  {
+    "name_bn": "বেসামরিক বিমান পরিবহন ও পর্যটন মন্ত্রণালয়",
+    "name_en": "Ministry of Civil Aviation and Tourism",
+    "url": "https://mocat.gov.bd"
+  },
+  {
+    "name_bn": "বাণিজ্য মন্ত্রণালয়",
+    "name_en": "Ministry of Commerce",
+    "url": "https://mincom.gov.bd"
+  },
+  {
+    "name_bn": "সড়ক পরিবহন ও সেতু মন্ত্রণালয়",
+    "name_en": "Ministry of Road Transport and Bridges",
+    "url": "https://rthd.gov.bd"
+  },
+  {
+    "name_bn": "সংস্কৃতি বিষয়ক মন্ত্রণালয়",
+    "name_en": "Ministry of Cultural Affairs",
+    "url": "https://moca.gov.bd"
+  },
+  {
+    "name_bn": "প্রতিরক্ষা মন্ত্রণালয়",
+    "name_en": "Ministry of Defence",
+    "url": "https://mod.gov.bd"
+  },
+  {
+    "name_bn": "খাদ্য মন্ত্রণালয়",
+    "name_en": "Ministry of Food",
+    "url": "https://mofood.gov.bd"
+  },
+  {
+    "name_bn": "শিক্ষা মন্ত্রণালয়",
+    "name_en": "Ministry of Education",
+    "url": "https://moedu.gov.bd"
+  },
+  {
+    "name_bn": "বিদ্যুৎ, জ্বালানি ও খনিজ সম্পদ মন্ত্রণালয়",
+    "name_en": "Ministry of Power, Energy and Mineral Resources",
+    "url": "https://powerdivision.gov.bd"
+  },
+  {
+    "name_bn": "পরিবেশ, বন ও জলবায়ু পরিবর্তন মন্ত্রণালয়",
+    "name_en": "Ministry of Environment, Forest and Climate Change",
+    "url": "https://moef.gov.bd"
+  },
+  {
+    "name_bn": "জনপ্রশাসন মন্ত্রণালয়",
+    "name_en": "Ministry of Public Administration",
+    "url": "https://mopa.gov.bd"
+  },
+  {
+    "name_bn": "মৎস্য ও প্রাণিসম্পদ মন্ত্রণালয়",
+    "name_en": "Ministry of Fisheries and Livestock",
+    "url": "https://mofl.gov.bd"
+  },
+  {
+    "name_bn": "অর্থ মন্ত্রণালয়",
+    "name_en": "Ministry of Finance",
+    "url": "https://mof.gov.bd"
+  },
+  {
+    "name_bn": "পররাষ্ট্র মন্ত্রণালয়",
+    "name_en": "Ministry of Foreign Affairs",
+    "url": "https://mofa.gov.bd"
+  },
+  {
+    "name_bn": "স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়",
+    "name_en": "Ministry of Health and Family Welfare",
+    "url": "https://mohfw.gov.bd"
+  },
+  {
+    "name_bn": "স্বরাষ্ট্র মন্ত্রণালয়",
+    "name_en": "Ministry of Home Affairs",
+    "url": "https://moha.gov.bd"
+  },
+  {
+    "name_bn": "গৃহায়ন ও গণপূর্ত মন্ত্রণালয়",
+    "name_en": "Ministry of Housing and Public Works",
+    "url": "https://mohpw.gov.bd"
+  },
+  {
+    "name_bn": "শিল্প মন্ত্রণালয়",
+    "name_en": "Ministry of Industries",
+    "url": "https://moind.gov.bd"
+  },
+  {
+    "name_bn": "তথ্য ও সম্প্রচার মন্ত্রণালয়",
+    "name_en": "Ministry of Information and Broadcasting",
+    "url": "https://moi.gov.bd"
+  },
+  {
+    "name_bn": "বস্ত্র ও পাট মন্ত্রণালয়",
+    "name_en": "Ministry of Textiles and Jute",
+    "url": "https://motj.gov.bd"
+  },
+  {
+    "name_bn": "শ্রম ও কর্মসংস্থান মন্ত্রণালয়",
+    "name_en": "Ministry of Labour and Employment",
+    "url": "https://mole.gov.bd"
+  },
+  {
+    "name_bn": "আইন, বিচার ও সংসদ বিষয়ক মন্ত্রণালয়",
+    "name_en": "Ministry of Law, Justice and Parliamentary Affairs",
+    "url": "https://minlaw.gov.bd"
+  },
+  {
+    "name_bn": "ভূমি মন্ত্রণালয়",
+    "name_en": "Ministry of Land",
+    "url": "https://minland.gov.bd"
+  },
+  {
+    "name_bn": "স্থানীয় সরকার, পল্লী উন্নয়ন ও সমবায় মন্ত্রণালয়",
+    "name_en": "Ministry of Local Government, Rural Development and Co-operatives",
+    "url": "https://lgd.gov.bd"
+  },
+  {
+    "name_bn": "পরিকল্পনা মন্ত্রণালয়",
+    "name_en": "Ministry of Planning",
+    "url": "https://mop.gov.bd"
+  },
+  {
+    "name_bn": "ডাক, টেলিযোগাযোগ ও তথ্যপ্রযুক্তি মন্ত্রণালয়",
+    "name_en": "Ministry of Posts, Telecommunications and Information Technology",
+    "url": "https://ptd.gov.bd"
+  },
+  {
+    "name_bn": "ধর্ম বিষয়ক মন্ত্রণালয়",
+    "name_en": "Ministry of Religious Affairs",
+    "url": "https://mora.gov.bd"
+  },
+  {
+    "name_bn": "দুর্যোগ ব্যবস্থাপনা ও ত্রাণ মন্ত্রণালয়",
+    "name_en": "Ministry of Disaster Management and Relief",
+    "url": "https://modmr.gov.bd"
+  },
+  {
+    "name_bn": "নৌপরিবহন মন্ত্রণালয়",
+    "name_en": "Ministry of Shipping",
+    "url": "https://mos.gov.bd"
+  },
+  {
+    "name_bn": "সমাজকল্যাণ মন্ত্রণালয়",
+    "name_en": "Ministry of Social Welfare",
+    "url": "https://msw.gov.bd"
+  },
+  {
+    "name_bn": "মহিলা ও শিশু বিষয়ক মন্ত্রণালয়",
+    "name_en": "Ministry of Women and Children Affairs",
+    "url": "https://mowca.gov.bd"
+  },
+  {
+    "name_bn": "পানি সম্পদ মন্ত্রণালয়",
+    "name_en": "Ministry of Water Resources",
+    "url": "https://mowr.gov.bd"
+  },
+  {
+    "name_bn": "যুব ও ক্রীড়া মন্ত্রণালয়",
+    "name_en": "Ministry of Youth and Sports",
+    "url": "https://moysports.gov.bd"
+  },
+  {
+    "name_bn": "মুক্তিযুদ্ধ বিষয়ক মন্ত্রণালয়",
+    "name_en": "Ministry of Liberation War Affairs",
+    "url": "https://molwa.gov.bd"
+  },
+  {
+    "name_bn": "প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান মন্ত্রণালয়",
+    "name_en": "Ministry of Expatriates' Welfare and Overseas Employment",
+    "url": "https://probashi.gov.bd"
+  },
+  {
+    "name_bn": "রেলপথ মন্ত্রণালয়",
+    "name_en": "Ministry of Railways",
+    "url": "https://mor.gov.bd"
+  },
+  {
+    "name_bn": "বিজ্ঞান ও প্রযুক্তি মন্ত্রণালয়",
+    "name_en": "Ministry of Science and Technology",
+    "url": "https://most.gov.bd"
+  }
+]
+
+
+
+
+
+
+
+আর এই গুলা হলো  দপ্তর
+
+[
+  {
+    "ministry_bn": "সড়ক পরিবহন ও সেতু মন্ত্রণালয়",
+    "ministry_en": "Ministry of Road Transport and Bridges",
+    "url": "https://mortb.gov.bd/",
+    "departments": [
+      {
+        "name_bn": "সেতু বিভাগ",
+        "name_en": "Bridges Division",
+        "url": "https://bridgesdivision.gov.bd/"
+      },
+      {
+        "name_bn": "সড়ক পরিবহন ও মহাসড়ক বিভাগ",
+        "name_en": "Road Transport and Highways Division",
+        "url": "https://rthd.gov.bd/"
+      }
+    ]
+  },
+  {
+    "ministry_bn": "শিক্ষা মন্ত্রণালয়",
+    "ministry_en": "Ministry of Education",
+    "url": "https://moedu.gov.bd/",
+    "departments": [
+      {
+        "name_bn": "মাধ্যমিক ও উচ্চ শিক্ষা বিভাগ",
+        "name_en": "Secondary and Higher Education Division",
+        "url": "https://shed.gov.bd/"
+      },
+      {
+        "name_bn": "কারিগরি ও মাদ্রাসা শিক্ষা বিভাগ",
+        "name_en": "Technical and Madrasah Education Division",
+        "url": "https://tmed.gov.bd/"
+      }
+    ]
+  },
+  {
+    "ministry_bn": "বিদ্যুৎ, জ্বালানি ও খনিজ সম্পদ মন্ত্রণালয়",
+    "ministry_en": "Ministry of Power, Energy and Mineral Resources",
+    "url": "https://poweren.portal.gov.bd/",
+    "departments": [
+      {
+        "name_bn": "জ্বালানি ও খনিজ সম্পদ বিভাগ",
+        "name_en": "Energy and Mineral Resources Division",
+        "url": "https://emrd.gov.bd/"
+      },
+      {
+        "name_bn": "বিদ্যুৎ বিভাগ",
+        "name_en": "Power Division",
+        "url": "https://powerdivision.gov.bd/"
+      }
+    ]
+  },
+  {
+    "ministry_bn": "অর্থ মন্ত্রণালয়",
+    "ministry_en": "Ministry of Finance",
+    "url": "https://mof.gov.bd/",
+    "departments": [
+      {
+        "name_bn": "আর্থিক প্রতিষ্ঠান বিভাগ",
+        "name_en": "Financial Institutions Division",
+        "url": "https://fid.gov.bd/"
+      },
+      {
+        "name_bn": "অভ্যন্তরীণ সম্পদ বিভাগ",
+        "name_en": "Internal Resources Division",
+        "url": "https://ird.gov.bd/"
+      }
+    ]
+  },
+  {
+    "ministry_bn": "স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়",
+    "ministry_en": "Ministry of Health and Family Welfare",
+    "url": "https://mohfw.gov.bd/",
+    "departments": [
+      {
+        "name_bn": "স্বাস্থ্য সেবা বিভাগ",
+        "name_en": "Health Services Division",
+        "url": "https://hsd.gov.bd/"
+      },
+      {
+        "name_bn": "স্বাস্থ্য শিক্ষা ও পরিবার কল্যাণ বিভাগ",
+        "name_en": "Medical Education and Family Welfare Division",
+        "url": "https://mefwd.gov.bd/"
+      }
+    ]
+  },
+  {
+    "ministry_bn": "আইন, বিচার ও সংসদ বিষয়ক মন্ত্রণালয়",
+    "ministry_en": "Ministry of Law, Justice and Parliamentary Affairs",
+    "url": "https://minlaw.gov.bd/",
+    "departments": [
+      {
+        "name_bn": "আইন ও বিচার বিভাগ",
+        "name_en": "Law and Justice Division",
+        "url": "https://lawjusticediv.gov.bd/"
+      },
+      {
+        "name_bn": "লেজিসলেটিভ ও সংসদ বিষয়ক বিভাগ",
+        "name_en": "Legislative and Parliamentary Affairs Division",
+        "url": "https://legislativediv.gov.bd/"
+      }
+    ]
+  },
+  {
+    "ministry_bn": "স্থানীয় সরকার, পল্লী উন্নয়ন ও সমবায় মন্ত্রণালয়",
+    "ministry_en": "Ministry of Local Government, Rural Development and Co-operatives",
+    "url": "https://molgrdc.gov.bd/",
+    "departments": [
+      {
+        "name_bn": "স্থানীয় সরকার বিভাগ",
+        "name_en": "Local Government Division",
+        "url": "https://lgd.gov.bd/"
+      },
+      {
+        "name_bn": "পল্লী উন্নয়ন ও সমবায় বিভাগ",
+        "name_en": "Rural Development and Co-operatives Division",
+        "url": "https://rdcd.gov.bd/"
+      }
+    ]
+  },
+  {
+    "ministry_bn": "পরিকল্পনা মন্ত্রণালয়",
+    "ministry_en": "Ministry of Planning",
+    "url": "https://mop.gov.bd/",
+    "departments": [
+      {
+        "name_bn": "বাস্তবায়ন পরিবীক্ষণ ও মূল্যায়ন বিভাগ",
+        "name_en": "Implementation Monitoring and Evaluation Division",
+        "url": "https://imed.gov.bd/"
+      },
+      {
+        "name_bn": "পরিকল্পনা বিভাগ",
+        "name_en": "Planning Division",
+        "url": "https://plandiv.gov.bd/"
+      },
+      {
+        "name_bn": "পরিসংখ্যান ও তথ্য ব্যবস্থাপনা বিভাগ",
+        "name_en": "Statistics and Informatics Division",
+        "url": "https://sid.gov.bd/"
+      }
+    ]
+  },
+  {
+    "ministry_bn": "ডাক, টেলিযোগাযোগ ও তথ্যপ্রযুক্তি মন্ত্রণালয়",
+    "ministry_en": "Ministry of Posts, Telecommunications and Information Technology",
+    "url": "https://moptit.gov.bd/",
+    "departments": [
+      {
+        "name_bn": "তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ",
+        "name_en": "Information and Communication Technology Division",
+        "url": "https://ictd.gov.bd/"
+      },
+      {
+        "name_bn": "ডাক ও টেলিযোগাযোগ বিভাগ",
+        "name_en": "Posts and Telecommunications Division",
+        "url": "https://ptd.gov.bd/"
+      }
+    ]
+  }
+]
+
+
+
+

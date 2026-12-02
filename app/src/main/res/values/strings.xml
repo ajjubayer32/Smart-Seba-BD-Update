@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Smart Seba BD</string>
+    <string name="app_tagline_en">Bangladesh Citizen Portal Directory</string>
+    <string name="app_tagline_bn">বাংলাদেশ নাগরিক সেবা ডিরেক্টরি</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_offices">Offices</string>
+    <string name="nav_bangladesh">Bangladesh</string>
+    <string name="nav_saved">Saved</string>
+    <string name="nav_helplines">Helplines</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_home_bn">হোম</string>
+    <string name="nav_offices_bn">দপ্তরসমূহ</string>
+    <string name="nav_bangladesh_bn">বাংলাদেশ</string>
+    <string name="nav_saved_bn">সংরক্ষিত</string>
+    <string name="nav_helplines_bn">হেল্পলাইন</string>
+    <string name="nav_settings_bn">সেটিংস</string>
+    <string name="disclaimer_banner_short">Independent free public directory • Not an official government app</string>
+    <string name="disclaimer_banner_short_bn">স্বাধীন ও ফ্রি নাগরিক ডিরেক্টরি • এটি কোনো সরকারি অ্যাপ নয়</string>
+</resources>

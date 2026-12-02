@@ -1,0 +1,79 @@
+[
+  {
+    "division_bn": "সিলেট",
+    "division_en": "Sylhet",
+    "district_bn": "সিলেট",
+    "district_en": "Sylhet",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "ওসমানীনগর", "name_en": "Osmaninagar", "url": "https://osmaninagar.sylhet.gov.bd" },
+      { "name_bn": "কানাইঘাট", "name_en": "Kanaighat", "url": "https://kanaighat.sylhet.gov.bd" },
+      { "name_bn": "কোম্পানীগঞ্জ", "name_en": "Companiganj", "url": "https://companiganj.sylhet.gov.bd" },
+      { "name_bn": "গোয়াইনঘাট", "name_en": "Gowainghat", "url": "https://gowainghat.sylhet.gov.bd" },
+      { "name_bn": "গোলাপগঞ্জ", "name_en": "Golapganj", "url": "https://golapganj.sylhet.gov.bd" },
+      { "name_bn": "জকিগঞ্জ", "name_en": "Zakiganj", "url": "https://zakiganj.sylhet.gov.bd" },
+      { "name_bn": "জৈন্তাপুর", "name_en": "Jaintiapur", "url": "https://jaintiapur.sylhet.gov.bd" },
+      { "name_bn": "দক্ষিণ সুরমা", "name_en": "Dakshin Surma", "url": "https://dakshinsurma.sylhet.gov.bd" },
+      { "name_bn": "ফেঞ্চুগঞ্জ", "name_en": "Fenchuganj", "url": "https://fenchuganj.sylhet.gov.bd" },
+      { "name_bn": "বালাগঞ্জ", "name_en": "Balaganj", "url": "https://balaganj.sylhet.gov.bd" },
+      { "name_bn": "বিশ্বনাথ", "name_en": "Bishwanath", "url": "https://bishwanath.sylhet.gov.bd" },
+      { "name_bn": "বিয়ানীবাজার", "name_en": "Beanibazar", "url": "https://beanibazar.sylhet.gov.bd" },
+      { "name_bn": "সিলেট সদর", "name_en": "Sylhet Sadar", "url": "https://sadar.sylhet.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "সিলেট",
+    "division_en": "Sylhet",
+    "district_bn": "মৌলভীবাজার",
+    "district_en": "Moulvibazar",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "কমলগঞ্জ", "name_en": "Kamalganj", "url": "https://kamalganj.moulvibazar.gov.bd" },
+      { "name_bn": "কুলাউড়া", "name_en": "Kulaura", "url": "https://kulaura.moulvibazar.gov.bd" },
+      { "name_bn": "জুড়ী", "name_en": "Juri", "url": "https://juri.moulvibazar.gov.bd" },
+      { "name_bn": "বড়লেখা", "name_en": "Barlekha", "url": "https://barlekha.moulvibazar.gov.bd" },
+      { "name_bn": "মৌলভীবাজার সদর", "name_en": "Moulvibazar Sadar", "url": "https://sadar.moulvibazar.gov.bd" },
+      { "name_bn": "রাজনগর", "name_en": "Rajnagar", "url": "https://rajnagar.moulvibazar.gov.bd" },
+      { "name_bn": "শ্রীমঙ্গল", "name_en": "Sreemangal", "url": "https://sreemangal.moulvibazar.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "সিলেট",
+    "division_en": "Sylhet",
+    "district_bn": "হবিগঞ্জ",
+    "district_en": "Habiganj",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "আজমিরীগঞ্জ", "name_en": "Ajmiriganj", "url": "https://ajmiriganj.habiganj.gov.bd" },
+      { "name_bn": "চুনারুঘাট", "name_en": "Chunarughat", "url": "https://chunarughat.habiganj.gov.bd" },
+      { "name_bn": "নবীগঞ্জ", "name_en": "Nabiganj", "url": "https://nabiganj.habiganj.gov.bd" },
+      { "name_bn": "বানিয়াচং", "name_en": "Baniachong", "url": "https://baniachong.habiganj.gov.bd" },
+      { "name_bn": "বাহুবল", "name_en": "Bahubal", "url": "https://bahubal.habiganj.gov.bd" },
+      { "name_bn": "মাধবপুর", "name_en": "Madhabpur", "url": "https://madhabpur.habiganj.gov.bd" },
+      { "name_bn": "লাখাই", "name_en": "Lakhai", "url": "https://lakhai.habiganj.gov.bd" },
+      { "name_bn": "শায়েস্তাগঞ্জ", "name_en": "Shayestaganj", "url": "https://shayestaganj.habiganj.gov.bd" },
+      { "name_bn": "হবিগঞ্জ সদর", "name_en": "Habiganj Sadar", "url": "https://sadar.habiganj.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "সিলেট",
+    "division_en": "Sylhet",
+    "district_bn": "সুনামগঞ্জ",
+    "district_en": "Sunamganj",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "ছাতক", "name_en": "Chhatak", "url": "https://chhatak.sunamganj.gov.bd" },
+      { "name_bn": "জগন্নাথপুর", "name_en": "Jagannathpur", "url": "https://jagannathpur.sunamganj.gov.bd" },
+      { "name_bn": "জামালগঞ্জ", "name_en": "Jamalganj", "url": "https://jamalganj.sunamganj.gov.bd" },
+      { "name_bn": "তাহিরপুর", "name_en": "Tahirpur", "url": "https://tahirpur.sunamganj.gov.bd" },
+      { "name_bn": "দক্ষিণ সুনামগঞ্জ (শান্তিগঞ্জ)", "name_en": "Shantiganj", "url": "https://shantiganj.sunamganj.gov.bd" },
+      { "name_bn": "দিরাই", "name_en": "Derai", "url": "https://derai.sunamganj.gov.bd" },
+      { "name_bn": "দোয়ারাবাজার", "name_en": "Dowarabazar", "url": "https://dowarabazar.sunamganj.gov.bd" },
+      { "name_bn": "ধর্মপাশা", "name_en": "Dharmapasha", "url": "https://dharmapasha.sunamganj.gov.bd" },
+      { "name_bn": "বিশ্বম্ভরপুর", "name_en": "Bishwamvarpur", "url": "https://bishwamvarpur.sunamganj.gov.bd" },
+      { "name_bn": "মধ্যনগর", "name_en": "Madhyanagar", "url": "https://madhyanagar.sunamganj.gov.bd" },
+      { "name_bn": "শাল্লা", "name_en": "Sullah", "url": "https://sullah.sunamganj.gov.bd" },
+      { "name_bn": "সুনামগঞ্জ সদর", "name_en": "Sunamganj Sadar", "url": "https://sadar.sunamganj.gov.bd" }
+    ]
+  }
+]

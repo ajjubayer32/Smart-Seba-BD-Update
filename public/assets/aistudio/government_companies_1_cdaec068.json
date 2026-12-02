@@ -1,0 +1,809 @@
+{
+  "name_bn": "সরকারি কোম্পানি ও সংস্থা",
+  "name_en": "Government Companies & Organizations",
+  "total": 100,
+  "source": "User supplied list",
+  "note": "প্রদত্ত ১০০টি নাম ও website URL অপরিবর্তিত রাখা হয়েছে।",
+  "items": [
+    {
+      "id": 1,
+      "name_bn": "আশুগঞ্জ পাওয়ার স্টেশন কোম্পানী লিঃ",
+      "website": "https://apscl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=apscl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 2,
+      "name_bn": "আশুগঞ্জ ফার্টিলাইজার এন্ড কেমিক্যাল কোম্পানী লিঃ (এএফসিসিএল)",
+      "website": "https://afccl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=afccl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 3,
+      "name_bn": "এটলাস বাংলাদেশ লিঃ",
+      "website": "https://atlas.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=atlas.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 4,
+      "name_bn": "বি-আর পাওয়ারজেন লিঃ (বিআরপিএল)",
+      "website": "https://brpowergen.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=brpowergen.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 5,
+      "name_bn": "বাখরাবাদ গ্যাস ডিস্ট্রিবিউশন কোম্পানী লিমিটেড",
+      "website": "https://bgdcl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=bgdcl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 6,
+      "name_bn": "বাংলাদেশ ব্লেড ফ্যাক্টরী লিঃ",
+      "website": "https://bbfl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=bbfl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 7,
+      "name_bn": "বাংলাদেশ ক্যাবল শিল্প লিমিটেড",
+      "website": "https://bcsl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=bcsl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 8,
+      "name_bn": "বাংলাদেশ ডাটা সেন্টার কোম্পানি লিমিটেড (বিডিসিসিএল)",
+      "website": "https://bdccl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=bdccl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 9,
+      "name_bn": "বাংলাদেশ ডাটা সেন্টার এন্ড ডিজাস্টার রিকভারি সাইট লিঃ",
+      "website": "https://bdcdrsl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=bdcdrsl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 10,
+      "name_bn": "বাংলাদেশ গ্যাস ফিল্ডস্ কোম্পানী লিমিটেড",
+      "website": "https://bgfcl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=bgfcl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 11,
+      "name_bn": "বাংলাদেশ ইনসুলেটর এন্ড স্যানিটারীওয়্যার ফ্যাক্টরী লিঃ",
+      "website": "https://bisfl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=bisfl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 12,
+      "name_bn": "বাংলাদেশ দুগ্ধ উৎপাদনকারী সমবায় ইউনিয়ন লিমিটেড",
+      "website": "https://milkvita.org.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=milkvita.org.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 13,
+      "name_bn": "বাংলাদেশ মিউনিসিপাল ডেভেলপমেন্ট ফান্ড (বিএমডিএফ)",
+      "website": "https://bmdf.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=bmdf.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 14,
+      "name_bn": "বাংলাদেশ ওভারসিজ এমপ্লয়মেন্ট অ্যান্ড সার্ভিসেস লিঃ (বোয়েসেল)",
+      "website": "https://boesl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=boesl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 15,
+      "name_bn": "বাংলাদেশ পেট্রোলিয়াম এক্সপ্লোরেশন এন্ড প্রোডাকশন কোম্পানী লিঃ",
+      "website": "https://bapex.com.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=bapex.com.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 16,
+      "name_bn": "বাংলাদেশ পাওয়ার ইকুইপমেন্ট ম্যানুফেকচারিং কোম্পানী লিঃ",
+      "website": "https://bpemc.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=bpemc.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 17,
+      "name_bn": "বাংলাদেশ সমবায় ব্যাংক লিমিটেড",
+      "website": "https://bsbl.org.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=bsbl.org.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 18,
+      "name_bn": "বাংলাদেশ স্যাটেলাইট কোম্পানি লিমিটেড",
+      "website": "https://bscl.portal.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=bscl.portal.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 19,
+      "name_bn": "বাংলাদেশ সার্ভিসেস লিমিটেড",
+      "website": "https://bsl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=bsl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 20,
+      "name_bn": "বাংলাদেশ স্মার্ট ইলেকট্রিক্যাল কোম্পানি লিমিটেড",
+      "website": "https://bseco.portal.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=bseco.portal.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 21,
+      "name_bn": "বাংলাদেশ সাবমেরিন ক্যাবলস পিএলসি",
+      "website": "https://bscplc.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=bscplc.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 22,
+      "name_bn": "বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড",
+      "website": "https://btcl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=btcl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 23,
+      "name_bn": "বড়পুকুরিয়া কোল মাইনিং কোম্পানী লিমিটেড (বিসিএমসিএল)",
+      "website": "https://bcmcl.org.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=bcmcl.org.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 24,
+      "name_bn": "বিমান বাংলাদেশ এয়ারলাইন্স",
+      "website": "https://biman.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=biman.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 25,
+      "name_bn": "কেরু এন্ড কোম্পানী (বাংলাদেশ) লিমিটেড",
+      "website": "https://carewco.bsfic.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=carewco.bsfic.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 26,
+      "name_bn": "ছাতক সিমেন্ট কোম্পানী লিমিটেড",
+      "website": "https://cccl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=cccl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 27,
+      "name_bn": "চিটাগাং ইউরিয়া ফার্টিলাইজার লিঃ",
+      "website": "https://cufl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=cufl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 28,
+      "name_bn": "কোল পাওয়ার জেনারেশন কোম্পানী বাংলাদেশ লিমিটেড (সিপিজিসিবিএল)",
+      "website": "https://cpgcbl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=cpgcbl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 29,
+      "name_bn": "কনটেইনার কোম্পানি অব বাংলাদেশ লিমিটেড (সিসিবিএল)",
+      "website": "https://ccbl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=ccbl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 30,
+      "name_bn": "ডিএপি ফার্টিলাইজার কোম্পানী লিমিটেড (ডিএপিএফসিএল)",
+      "website": "https://dapfcl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=dapfcl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 31,
+      "name_bn": "ঢাকা ম্যাস ট্রানজিট কোম্পানি লিমিটেড (ডিএমটিসিএল)",
+      "website": "https://dmtcl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=dmtcl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 32,
+      "name_bn": "ডকইয়ার্ড এন্ড ইঞ্জিনিয়ারিং ওয়ার্কস লিঃ",
+      "website": "https://dewbn.portal.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=dewbn.portal.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 33,
+      "name_bn": "ঢাকা বাস র‌্যাপিড ট্রানজিট পিএলসি",
+      "website": "https://dhakabrt.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=dhakabrt.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 34,
+      "name_bn": "ঢাকা ইলেকট্রিসিটি সাপ্লাই পিএলসি (ডেসকো)",
+      "website": "https://desco.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=desco.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 35,
+      "name_bn": "ঢাকা পাওয়ার ডিস্ট্রিবিউশন কোম্পানি লিমিটেড (ডিপিডিসি)",
+      "website": "https://dpdc.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=dpdc.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 36,
+      "name_bn": "ইস্টার্ন লুব্রিকেন্টস ব্লেন্ডার্স পিএলসি",
+      "website": "https://elbl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=elbl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 37,
+      "name_bn": "এসেনসিয়াল ড্রাগস্ কোম্পানী লিমিটেড",
+      "website": "https://edcl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=edcl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 38,
+      "name_bn": "ইস্টার্ন কেবলস লিঃ",
+      "website": "https://easterncables.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=easterncables.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 39,
+      "name_bn": "ইস্টার্ণ রিফাইনারী পিএলসি",
+      "website": "https://erl.com.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=erl.com.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 40,
+      "name_bn": "ইস্টার্ন টিউবস লিঃ",
+      "website": "https://etl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=etl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 41,
+      "name_bn": "ইলেক্ট্রিসিটি জেনারেশন বাংলাদেশ পিএলসি",
+      "website": "https://egcb.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=egcb.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 42,
+      "name_bn": "ফরিদপুর সুগার মিলস্ লিমিটেড",
+      "website": "https://fsm.bsfic.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=fsm.bsfic.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 43,
+      "name_bn": "গ্যাস ট্রান্সমিশন কোম্পানী লিমিটেড (জিটিসিএল)",
+      "website": "https://gtcl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=gtcl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 44,
+      "name_bn": "গাজী ওয়্যারস লিঃ",
+      "website": "https://gaziwires.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=gaziwires.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 45,
+      "name_bn": "জেনারেল ইলেকট্রিক ম্যানুফ্যাকচারিং কোং লিঃ",
+      "website": "https://gemco.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=gemco.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 46,
+      "name_bn": "ঘোড়াশাল পলাশ ফার্টিলাইজার পিএলসি",
+      "website": "https://gpfplc.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=gpfplc.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 47,
+      "name_bn": "হোটেলস্‌ ইন্টারন্যাশনাল লিমিটেড",
+      "website": "https://hil.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=hil.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 48,
+      "name_bn": "আইসিবি অ্যাসেট ম্যানেজমেন্ট পিএলসি (আইসিবি এএমসিএল)",
+      "website": "https://icbamcl.portal.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=icbamcl.portal.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 49,
+      "name_bn": "আইসিবি ক্যাপিটাল ম্যানেজমেন্ট লিমিটেড",
+      "website": "https://icml.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=icml.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 50,
+      "name_bn": "আইসিবি সিকিউরিটিজ ট্রেডিং কোং লিমিটেড",
+      "website": "https://istcl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=istcl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 51,
+      "name_bn": "ইনস্টিটিউট অব এনার্জি রিসার্চ্ এন্ড ডেভেলপমেন্ট, বিসিএসআইআর",
+      "website": "https://ierd.bcsir.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=ierd.bcsir.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 52,
+      "name_bn": "যমুনা ফার্টিলাইজার কোম্পানী লিমিটেড",
+      "website": "https://jfcl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=jfcl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 53,
+      "name_bn": "যমুনা অয়েল পিএলসি",
+      "website": "https://jamunaoil.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=jamunaoil.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 54,
+      "name_bn": "জালালাবাদ গ্যাস ট্রান্সমিসন এ্যান্ড ডিস্ট্রিবিউশন সিস্টেম লিমিটেড",
+      "website": "https://jalalabadgas.portal.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=jalalabadgas.portal.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 55,
+      "name_bn": "জয়পুরহাট সুগার মিলস্ লিমিটেড",
+      "website": "https://jsm.bsfic.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=jsm.bsfic.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 56,
+      "name_bn": "জুট ডাইভারসিফিকেশন প্রমোশন সেন্টার (জেডিপিসি), পিএলসি",
+      "website": "https://jdpc.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=jdpc.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 57,
+      "name_bn": "কর্ণফুলী গ্যাস ডিস্ট্রিবিউশন কোম্পানী লিমিটেড",
+      "website": "https://kgdcl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=kgdcl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 58,
+      "name_bn": "কর্ণফুলী পেপার মিলস্ লিমিটেড, চন্দ্রঘোনা, কাপ্তাই, রাঙ্গামাটি",
+      "website": "https://kpml.portal.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=kpml.portal.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 59,
+      "name_bn": "কুষ্টিয়া সুগার মিলস্ লিমিটেড",
+      "website": "https://ksm.bsfic.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=ksm.bsfic.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 60,
+      "name_bn": "এল পি গ্যাস পিএলসি",
+      "website": "https://lpgl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=lpgl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 61,
+      "name_bn": "লতিফ বাওয়ানী জুট মিলস্‌ লিঃ",
+      "website": "https://lbjm.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=lbjm.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 62,
+      "name_bn": "মধ্যপাড়া গ্রানাইট মাইনিং কোম্পানী লিমিটেড",
+      "website": "https://mgmcl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=mgmcl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 63,
+      "name_bn": "মেঘনা পেট্রোলিয়াম পিএলসি",
+      "website": "https://mpl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=mpl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 64,
+      "name_bn": "মোবারকগঞ্জ সুগার মিলস্ লিমিটেড",
+      "website": "https://mksm.bsfic.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=mksm.bsfic.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 65,
+      "name_bn": "জাতীয় মানব সম্পদ উন্নয়ন তহবিল (NHRDF)",
+      "website": "https://nhrdf.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=nhrdf.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 66,
+      "name_bn": "ন্যাশনাল টিউবস লিঃ",
+      "website": "https://ntl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=ntl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 67,
+      "name_bn": "নাটোর সুগার মিলস্ লিমিটেড",
+      "website": "https://ntsm.bsfic.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=ntsm.bsfic.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 68,
+      "name_bn": "নর্থ বেঙ্গল সুগার মিলস্ লিমিটেড",
+      "website": "https://nbsm.bsfic.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=nbsm.bsfic.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 69,
+      "name_bn": "নর্থ-ওয়েস্ট পাওয়ার জেনারেশন কোম্পানি লিমিটেড",
+      "website": "https://nwpgcl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=nwpgcl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 70,
+      "name_bn": "নর্দান ইলেকট্রিসিটি সাপ্লাই পিএলসি",
+      "website": "https://nesco.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=nesco.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 71,
+      "name_bn": "নিউক্লিয়ার পাওয়ার প্ল্যান্ট কোম্পানী বাংলাদেশ লিমিটেড (এনপিসিবিএল)",
+      "website": "https://npcbl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=npcbl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 72,
+      "name_bn": "পাবনা সুগার মিলস্ লিমিটেড",
+      "website": "https://pbsm.bsfic.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=pbsm.bsfic.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 73,
+      "name_bn": "পদ্মা অয়েল পিএলসি",
+      "website": "https://pocl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=pocl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 74,
+      "name_bn": "পঞ্চগড় সুগার মিলস্ লিমিটেড",
+      "website": "https://psm.bsfic.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=psm.bsfic.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 75,
+      "name_bn": "পশ্চিমাঞ্চল গ্যাস কোম্পানী লিমিটেড (পিজিসিএল)",
+      "website": "https://pgcl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=pgcl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 76,
+      "name_bn": "পেট্রোলিয়াম ট্রান্সমিশন কোম্পানি পিএলসি",
+      "website": "https://ptcplc.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=ptcplc.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 77,
+      "name_bn": "পাওয়ার গ্রিড বাংলাদেশ পিএলসি",
+      "website": "https://pgcb.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=pgcb.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 78,
+      "name_bn": "প্রগতি ইন্ডাষ্ট্রিজ লিঃ",
+      "website": "https://pragotiindustries.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=pragotiindustries.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 79,
+      "name_bn": "আরপিজিসিএল",
+      "website": "https://rpgcl.org.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=rpgcl.org.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 80,
+      "name_bn": "রাজশাহী সুগার মিলস্ লিমিটেড",
+      "website": "https://rjsm.bsfic.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=rjsm.bsfic.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 81,
+      "name_bn": "রংপুর সুগার মিলস্ লিমিটেড",
+      "website": "https://rsm.bsfic.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=rsm.bsfic.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 82,
+      "name_bn": "রেণউইক, যজ্ঞেশ্বর এন্ড কোং (বিডি) লিঃ",
+      "website": "https://rjc.bsfic.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=rjc.bsfic.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 83,
+      "name_bn": "রুরাল পাওয়ার কোম্পানী লিমিটেড",
+      "website": "https://rpcl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=rpcl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 84,
+      "name_bn": "সুন্দরবন গ্যাস কোম্পানী লিমিটেড",
+      "website": "https://sgcl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=sgcl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 85,
+      "name_bn": "সৌদি-বাংলাদেশ ইন্ডাস্ট্রিয়াল এন্ড এগ্রিকালচার ইনভেস্টমেন্ট কোম্পানী (সাবিনকো)",
+      "website": "https://sabinco.com.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=sabinco.com.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 86,
+      "name_bn": "সেতাবগঞ্জ সুগার মিলস্ লিমিটেড",
+      "website": "https://stsm.bsfic.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=stsm.bsfic.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 87,
+      "name_bn": "শাহজালাল ফার্টিলাইজার কোম্পানী লিঃ (এসএফসিএল)",
+      "website": "https://sfcl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=sfcl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 88,
+      "name_bn": "শ্যামপুর সুগার মিলস্ লিমিটেড",
+      "website": "https://shsm.bsfic.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=shsm.bsfic.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 89,
+      "name_bn": "স্ট্যান্ডার্ড এশিয়াটিক অয়েল কোম্পানি লিমিটেড",
+      "website": "https://saocl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=saocl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 90,
+      "name_bn": "স্টার্ট আপ বাংলাদেশ লিমিটেড",
+      "website": "https://startupbangladesh.vc",
+      "logo_url": "https://www.google.com/s2/favicons?domain=startupbangladesh.vc&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 91,
+      "name_bn": "সিলেট গ্যাস ফিল্ডস লিমিটেড",
+      "website": "https://sgfl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=sgfl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 92,
+      "name_bn": "টিএসপি কমপ্লেক্স লিমিটেড",
+      "website": "https://tspcl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=tspcl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 93,
+      "name_bn": "টেলিফোন শিল্প সংস্থা লিমিটেড",
+      "website": "https://tss.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=tss.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 94,
+      "name_bn": "টেলিটক বাংলাদেশ লি",
+      "website": "https://teletalk.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=teletalk.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 95,
+      "name_bn": "ঠাকুরগাঁও সুগার মিলস্ লিমিটেড",
+      "website": "https://tsm.bsfic.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=tsm.bsfic.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 96,
+      "name_bn": "দি সিকিউরিটি প্রিন্টিং করপোরেশন (বাংলাদেশ) লিঃ",
+      "website": "https://spcbl.org.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=spcbl.org.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 97,
+      "name_bn": "দি ইউনাইটেড আরব আমিরাত-বাংলাদেশ ইনভেস্টমেন্ট কোম্পানি (ইউবিকো)",
+      "website": "https://ubinco.com",
+      "logo_url": "https://www.google.com/s2/favicons?domain=ubinco.com&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 98,
+      "name_bn": "তিতাস গ্যাস ট্রান্সমিসন এন্ড ডিস্ট্রিবিউশন পিএলসি",
+      "website": "https://titasgas.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=titasgas.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 99,
+      "name_bn": "ওয়েস্ট জোন পাওয়ার ডিস্ট্রিবিউশন কোম্পানি লি.",
+      "website": "https://wzpdcl.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=wzpdcl.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    },
+    {
+      "id": 100,
+      "name_bn": "জিল বাংলা সুগার মিলস্ লিমিটেড",
+      "website": "https://zbsm.bsfic.gov.bd",
+      "logo_url": "https://www.google.com/s2/favicons?domain=zbsm.bsfic.gov.bd&sz=128",
+      "logo_type": "website_favicon",
+      "logo_note": "এটি ওয়েবসাইটের favicon; Original official logo নয়।"
+    }
+  ]
+}

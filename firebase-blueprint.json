@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "PortalConfig": {
+      "title": "PortalConfig",
+      "description": "Global live branding, typography, and ordering configuration for Smart Seba BD published by verified admins.",
+      "type": "object",
+      "properties": {
+        "updatedByUid": { "type": "string", "description": "Firebase Auth UID of the publishing admin." },
+        "version": { "type": "integer", "description": "Monotonically increasing configuration version." },
+        "appNameBn": { "type": "string", "description": "Localized Bangla app title." },
+        "appNameEn": { "type": "string", "description": "Localized English app title." },
+        "taglineBn": { "type": "string", "description": "Localized Bangla tagline." },
+        "taglineEn": { "type": "string", "description": "Localized English tagline." },
+        "disclaimerBn": { "type": "string", "description": "Localized Bangla non-government disclaimer." },
+        "disclaimerEn": { "type": "string", "description": "Localized English non-government disclaimer." },
+        "primarySourceUrl": { "type": "string", "description": "Primary Bangladesh National Portal reference URL." },
+        "sourceDataDescBn": { "type": "string", "description": "Bangla data source overview." },
+        "sourceDataDescEn": { "type": "string", "description": "English data source overview." },
+        "sourceDataRefBn": { "type": "string", "description": "Bangla data source reference." },
+        "sourceDataRefEn": { "type": "string", "description": "English data source reference." },
+        "banglaFontKey": {
+          "type": "string",
+          "enum": ["noto_sans_bengali", "hind_siliguri", "baloo_da_2", "tiro_bangla"],
+          "description": "Active Bangla typography preset key."
+        },
+        "englishFontKey": {
+          "type": "string",
+          "enum": ["plus_jakarta_sans", "roboto", "inter", "poppins"],
+          "description": "Active English typography preset key."
+        },
+        "customAppLogoUrl": { "type": "string", "description": "Optional custom app logo URL or compact data URI." },
+        "customGovtSealUrl": { "type": "string", "description": "Optional custom government seal URL or compact data URI." },
+        "deletedKeys": { "type": "array", "description": "Deleted entity keys suppressed from directory display." },
+        "categoryOrder": { "type": "array", "description": "Ordered directory category IDs." },
+        "websiteOrder": { "type": "array", "description": "Ordered directory website IDs." },
+        "citizenCategoryOrder": { "type": "array", "description": "Ordered citizen service category IDs." },
+        "citizenServiceOrder": { "type": "array", "description": "Ordered citizen service item IDs." },
+        "forceOrder": { "type": "array", "description": "Ordered forces/agencies integer IDs." },
+        "ministryOrder": { "type": "array", "description": "Ordered ministry IDs." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of creation via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update via FieldValue.serverTimestamp()." }
+      },
+      "required": ["updatedByUid", "version", "banglaFontKey", "englishFontKey", "createdAt", "updatedAt"]
+    },
+    "PortalEntry": {
+      "title": "PortalEntry",
+      "description": "Individual custom or overridden directory item published via Cloud Admin Portal.",
+      "type": "object",
+      "properties": {
+        "entryType": {
+          "type": "string",
+          "enum": [
+            "citizen_category", "citizen_service", "category", "website",
+            "force", "ministry", "ministry_group", "upazila_override",
+            "division_add", "district_add", "upazila_add", "union_add",
+            "helpline", "suggestion"
+          ]
+        },
+        "entityId": { "type": "string" },
+        "parentId": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "subtitleBn": { "type": "string" },
+        "subtitleEn": { "type": "string" },
+        "url": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "cardImageUrl": { "type": "string" },
+        "hotline": { "type": "string" },
+        "buttonLabelBn": { "type": "string" },
+        "buttonLabelEn": { "type": "string" },
+        "categoryBn": { "type": "string" },
+        "categoryEn": { "type": "string" },
+        "filterGroup": { "type": "string" },
+        "keywords": { "type": "array" },
+        "urgent": { "type": "boolean" },
+        "popular": { "type": "boolean" },
+        "officeDirectory": { "type": "boolean" },
+        "orderIndex": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "updatedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["entryType", "entityId", "active", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized admin UID registry managed by bootstrapped owner admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin"] },
+        "grantedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "grantedByUid", "createdAt", "updatedAt"]
+    },
+    "UserSyncProfile": {
+      "title": "UserSyncProfile",
+      "description": "Per-user private cloud sync preferences and saved shortcuts.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "banglaFontKey": { "type": "string" },
+        "englishFontKey": { "type": "string" },
+        "pinnedIds": { "type": "array" },
+        "bookmarkedIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/public_portal_config/{configId}": {
+      "schema": { "$ref": "#/entities/PortalConfig" },
+      "description": "Single live_directory configuration document readable by app clients and writable only by verified admins."
+    },
+    "/public_portal_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/PortalEntry" },
+      "description": "Published custom and overridden portal entries synced live to all devices."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized administrator UIDs."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserSyncProfile" },
+      "description": "Private user sync profile isolated per authenticated Google user."
+    }
+  }
+}

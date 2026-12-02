@@ -1,0 +1,192 @@
+[
+  {
+    "category_bn": "পরিচয় ও নিবন্ধন",
+    "category_en": "Identity & Registration",
+    "services": [
+      {
+        "name_bn": "জাতীয় পরিচয়পত্র (NID Services)",
+        "name_en": "National Identity Card (NID) Services",
+        "department_bn": "বাংলাদেশ নির্বাচন কমিশন",
+        "department_en": "Bangladesh Election Commission",
+        "url": "https://services.nidw.gov.bd"
+      },
+      {
+        "name_bn": "জন্ম ও মৃত্যু নিবন্ধন (BDRIS)",
+        "name_en": "Birth & Death Registration (BDRIS)",
+        "department_bn": "রেজিস্ট্রার জেনারেলের কার্যালয়, স্থানীয় সরকার বিভাগ",
+        "department_en": "Office of the Registrar General, Local Government Division",
+        "url": "https://bdris.gov.bd"
+      },
+      {
+        "name_bn": "ই-পাসপোর্ট সেবা",
+        "name_en": "e-Passport Portal",
+        "department_bn": "ইমিগ্রেশন ও পাসপোর্ট অধিদপ্তর (DIP), স্বরাষ্ট্র মন্ত্রণালয়",
+        "department_en": "Department of Immigration & Passports (DIP), Ministry of Home Affairs",
+        "url": "https://www.epassport.gov.bd"
+      },
+      {
+        "name_bn": "পুলিশ ক্লিয়ারেন্স সার্টিফিকেট",
+        "name_en": "Police Clearance Certificate",
+        "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
+        "department_en": "Bangladesh Police, Ministry of Home Affairs",
+        "url": "https://pcc.police.gov.bd"
+      },
+      {
+        "name_bn": "উত্তরাধিকার ও নাগরিক সনদ (প্রত্যয়ন)",
+        "name_en": "Inheritance & Citizen Certificate (Prottoyon)",
+        "department_bn": "স্থানীয় সরকার বিভাগ",
+        "department_en": "Local Government Division",
+        "url": "https://prottoyon.gov.bd"
+      }
+    ]
+  },
+  {
+    "category_bn": "স্বাস্থ্য ও পরিবার পরিকল্পনা",
+    "category_en": "Health Services",
+    "services": [
+      {
+        "name_bn": "স্বাস্থ্য বাতায়ন (১৬২৬৩)",
+        "name_en": "Shastho Batayon (16263)",
+        "department_bn": "স্বাস্থ্য অধিদপ্তর (DGHS), স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়",
+        "department_en": "Directorate General of Health Services (DGHS), Ministry of Health and Family Welfare",
+        "url": "https://16263.dghs.gov.bd"
+      },
+      {
+        "name_bn": "সুরক্ষা ভ্যাকসিন পোর্টাল",
+        "name_en": "Surokkha Vaccine Portal",
+        "department_bn": "স্বাস্থ্য অধিদপ্তর ও আইসিটি বিভাগ",
+        "department_en": "DGHS & ICT Division",
+        "url": "https://surokkha.gov.bd"
+      },
+      {
+        "name_bn": "স্বাস্থ্য অধিদপ্তর পোর্টাল",
+        "name_en": "DGHS Portal",
+        "department_bn": "স্বাস্থ্য সেবা বিভাগ, স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়",
+        "department_en": "Health Services Division, Ministry of Health and Family Welfare",
+        "url": "https://dghs.gov.bd"
+      },
+      {
+        "name_bn": "পরিবার পরিকল্পনা অধিদপ্তর",
+        "name_en": "Directorate General of Family Planning (DGFP)",
+        "department_bn": "স্বাস্থ্য শিক্ষা ও পরিবার কল্যাণ বিভাগ",
+        "department_en": "Medical Education and Family Welfare Division",
+        "url": "https://dgfp.gov.bd"
+      }
+    ]
+  },
+  {
+    "category_bn": "ভূমি ও সম্পত্তি সেবা",
+    "category_en": "Land Services",
+    "services": [
+      {
+        "name_bn": "অনলাইন ভূমি সেবা (ই-নামজারি ও খাজনা)",
+        "name_en": "Smart Land Portal (e-Mutation & Tax)",
+        "department_bn": "ভূমি মন্ত্রণালয়",
+        "department_en": "Ministry of Land",
+        "url": "https://land.gov.bd"
+      },
+      {
+        "name_bn": "ই-পর্চা ও খতিয়ান সেবা",
+        "name_en": "e-Porcha & Khatian Service",
+        "department_bn": "ভূমি রেকর্ড ও জরিপ অধিদপ্তর (DLRS), ভূমি মন্ত্রণালয়",
+        "department_en": "Department of Land Records and Surveys (DLRS), Ministry of Land",
+        "url": "https://www.eporcha.gov.bd"
+      },
+      {
+        "name_bn": "ভূমি উন্নয়ন কর পরিশোধ",
+        "name_en": "Land Development Tax (LD Tax)",
+        "department_bn": "ভূমি সংস্কার বোর্ড",
+        "department_en": "Land Reform Board",
+        "url": "https://ldtax.gov.bd"
+      }
+    ]
+  },
+  {
+    "category_bn": "যানবাহন ও যোগাযোগ",
+    "category_en": "Transport & BRTA",
+    "services": [
+      {
+        "name_bn": "বিআরটিএ সার্ভিস পোর্টাল (ড্রাইভিং লাইসেন্স ও নিবন্ধন)",
+        "name_en": "BRTA Service Portal (BSP)",
+        "department_bn": "বাংলাদেশ সড়ক পরিবহন কর্তৃপক্ষ (BRTA), সড়ক পরিবহন ও সেতু মন্ত্রণালয়",
+        "department_en": "Bangladesh Road Transport Authority (BRTA), Ministry of Road Transport and Bridges",
+        "url": "https://bsp.brta.gov.bd"
+      },
+      {
+        "name_bn": "বাংলাদেশ রেলওয়ে ই-টিকিট",
+        "name_en": "Bangladesh Railway e-Ticket",
+        "department_bn": "বাংলাদেশ রেলওয়ে, রেলপথ মন্ত্রণালয়",
+        "department_en": "Bangladesh Railway, Ministry of Railways",
+        "url": "https://eticket.railway.gov.bd"
+      },
+      {
+        "name_bn": "বিআইডব্লিউটিসি অনলাইন টিকিট",
+        "name_en": "BIWTC Online Ticket",
+        "department_bn": "বাংলাদেশ অভ্যন্তরীণ নৌ-পরিবহন কর্পোরেশন, নৌপরিবহন মন্ত্রণালয়",
+        "department_en": "Bangladesh Inland Water Transport Corporation, Ministry of Shipping",
+        "url": "https://biwtc.gov.bd"
+      }
+    ]
+  },
+  {
+    "category_bn": "কর, আর্থিক ও সামাজিক নিরাপত্তা",
+    "category_en": "Tax, Utility & Social Safety",
+    "services": [
+      {
+        "name_bn": "ই-টিআইএন নিবন্ধন",
+        "name_en": "e-TIN Certificate Registration",
+        "department_bn": "জাতীয় রাজস্ব বোর্ড (NBR), অর্থ মন্ত্রণালয়",
+        "department_en": "National Board of Revenue (NBR), Ministry of Finance",
+        "url": "https://secure.incometax.gov.bd"
+      },
+      {
+        "name_bn": "অনলাইন আয়কর রিটার্ন (e-Return)",
+        "name_en": "Online Income Tax Return (e-Return)",
+        "department_bn": "জাতীয় রাজস্ব বোর্ড (NBR), অর্থ মন্ত্রণালয়",
+        "department_en": "National Board of Revenue (NBR), Ministry of Finance",
+        "url": "https://etaxnbr.gov.bd"
+      },
+      {
+        "name_bn": "সামাজিক নিরাপত্তা ভাতা (বয়স্ক, বিধবা ও প্রতিবন্ধী ভাতা)",
+        "name_en": "MIS Social Safety Allowance",
+        "department_bn": "সমাজসেবা অধিদপ্তর (DSS), সমাজকল্যাণ মন্ত্রণালয়",
+        "department_en": "Department of Social Services (DSS), Ministry of Social Welfare",
+        "url": "https://mis.bhata.gov.bd"
+      },
+      {
+        "name_bn": "মাইগভ এক ঠিকানায় সব সেবা",
+        "name_en": "myGov Portal",
+        "department_bn": "এটুআই (a2i), তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ",
+        "department_en": "a2i, Information and Communication Technology Division",
+        "url": "https://www.mygov.bd"
+      }
+    ]
+  },
+  {
+    "category_bn": "প্রবাসী ও বৈদেশিক কর্মসংস্থান",
+    "category_en": "Expatriate Services",
+    "services": [
+      {
+        "name_bn": "বিএমইটি প্রবাসী নিবন্ধন ও ক্লিয়ারেন্স",
+        "name_en": "BMET Registration & Clearance",
+        "department_bn": "জনশক্তি কর্মসংস্থান ও প্রশিক্ষণ ব্যুরো (BMET), প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান মন্ত্রণালয়",
+        "department_en": "Bureau of Manpower, Employment and Training (BMET), Ministry of Expatriates' Welfare and Overseas Employment",
+        "url": "http://www.bmet.gov.bd"
+      },
+      {
+        "name_bn": "ওয়েজ আর্নার্স কল্যাণ বোর্ড (প্রবাসী কল্যাণ কার্ড)",
+        "name_en": "Wage Earners' Welfare Board (WEWB)",
+        "department_bn": "ওয়েজ আর্নার্স কল্যাণ বোর্ড, প্রবাসী কল্যাণ মন্ত্রণালয়",
+        "department_en": "Wage Earners' Welfare Board, Ministry of Expatriates' Welfare",
+        "url": "https://www.wewb.gov.bd"
+      },
+      {
+        "name_bn": "আমি প্রবাসী পোর্টাল",
+        "name_en": "Ami Probashi Portal",
+        "department_bn": "প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান মন্ত্রণালয় অনুমোদিত ডিজিটাল সেবা",
+        "department_en": "Digital Service Approved by Ministry of Expatriates' Welfare and Overseas Employment",
+        "url": "https://www.amiprobashi.com"
+      }
+    ]
+  }
+]

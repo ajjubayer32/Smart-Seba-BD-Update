@@ -1,0 +1,151 @@
+[
+  {
+    "division_bn": "খুলনা",
+    "division_en": "Khulna",
+    "district_bn": "খুলনা",
+    "district_en": "Khulna",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "কয়রা", "name_en": "Koyra", "url": "https://koyra.khulna.gov.bd" },
+      { "name_bn": "ডুমুরিয়া", "name_en": "Dumuria", "url": "https://dumuria.khulna.gov.bd" },
+      { "name_bn": "তেরখাদা", "name_en": "Terokhada", "url": "https://terokhada.khulna.gov.bd" },
+      { "name_bn": "দাকোপ", "name_en": "Dacope", "url": "https://dacope.khulna.gov.bd" },
+      { "name_bn": "দিঘলিয়া", "name_en": "Dighalia", "url": "https://dighalia.khulna.gov.bd" },
+      { "name_bn": "পাইকগাছা", "name_en": "Paikgacha", "url": "https://paikgacha.khulna.gov.bd" },
+      { "name_bn": "ফুলতলা", "name_en": "Phultala", "url": "https://phultala.khulna.gov.bd" },
+      { "name_bn": "বটিয়াঘাটা", "name_en": "Batiaghata", "url": "https://batiaghata.khulna.gov.bd" },
+      { "name_bn": "রূপসা", "name_en": "Rupsha", "url": "https://rupsha.khulna.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "খুলনা",
+    "division_en": "Khulna",
+    "district_bn": "বাগেরহাট",
+    "district_en": "Bagerhat",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "কচুয়া", "name_en": "Kachua", "url": "https://kachua.bagerhat.gov.bd" },
+      { "name_bn": "চিতলমারী", "name_en": "Chitalmari", "url": "https://chitalmari.bagerhat.gov.bd" },
+      { "name_bn": "ফকিরহাট", "name_en": "Fakirhat", "url": "https://fakirhat.bagerhat.gov.bd" },
+      { "name_bn": "বাগেরহাট সদর", "name_en": "Bagerhat Sadar", "url": "https://sadar.bagerhat.gov.bd" },
+      { "name_bn": "মোংলা", "name_en": "Mongla", "url": "https://mongla.bagerhat.gov.bd" },
+      { "name_bn": "মোড়েলগঞ্জ", "name_en": "Morrelganj", "url": "https://morrelganj.bagerhat.gov.bd" },
+      { "name_bn": "মোল্লাহাট", "name_en": "Mollahat", "url": "https://mollahat.bagerhat.gov.bd" },
+      { "name_bn": "রামপাল", "name_en": "Rampal", "url": "https://rampal.bagerhat.gov.bd" },
+      { "name_bn": "শরণখোলা", "name_en": "Sarankhola", "url": "https://sarankhola.bagerhat.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "খুলনা",
+    "division_en": "Khulna",
+    "district_bn": "যশোর",
+    "district_en": "Jashore",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "অভয়নগর", "name_en": "Abhaynagar", "url": "https://abhaynagar.jessore.gov.bd" },
+      { "name_bn": "কেশবপুর", "name_en": "Keshabpur", "url": "https://keshabpur.jessore.gov.bd" },
+      { "name_bn": "চৌগাছা", "name_en": "Chaugachha", "url": "https://chaugachha.jessore.gov.bd" },
+      { "name_bn": "ঝিকরগাছা", "name_en": "Jhikargachha", "url": "https://jhikargachha.jessore.gov.bd" },
+      { "name_bn": "বাঘারপাড়া", "name_en": "Bagherpara", "url": "https://bagherpara.jessore.gov.bd" },
+      { "name_bn": "মনিরামপুর", "name_en": "Manirampur", "url": "https://manirampur.jessore.gov.bd" },
+      { "name_bn": "যশোর সদর", "name_en": "Jashore Sadar", "url": "https://sadar.jessore.gov.bd" },
+      { "name_bn": "শার্শা", "name_en": "Sharsha", "url": "https://sharsha.jessore.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "খুলনা",
+    "division_en": "Khulna",
+    "district_bn": "সাতক্ষীরা",
+    "district_en": "Satkhira",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "আশাশুনি", "name_en": "Assasuni", "url": "https://assasuni.satkhira.gov.bd" },
+      { "name_bn": "কলারোয়া", "name_en": "Kalaroa", "url": "https://kalaroa.satkhira.gov.bd" },
+      { "name_bn": "কালীগঞ্জ", "name_en": "Kaliganj", "url": "https://kaliganj.satkhira.gov.bd" },
+      { "name_bn": "তালা", "name_en": "Tala", "url": "https://tala.satkhira.gov.bd" },
+      { "name_bn": "দেবহাটা", "name_en": "Debhata", "url": "https://debhata.satkhira.gov.bd" },
+      { "name_bn": "শ্যামনগর", "name_en": "Shyamnagar", "url": "https://shyamnagar.satkhira.gov.bd" },
+      { "name_bn": "সাতক্ষীরা সদর", "name_en": "Satkhira Sadar", "url": "https://sadar.satkhira.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "খুলনা",
+    "division_en": "Khulna",
+    "district_bn": "কুষ্টিয়া",
+    "district_en": "Kushtia",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "কুমারখালী", "name_en": "Kumarkhali", "url": "https://kumarkhali.kushtia.gov.bd" },
+      { "name_bn": "কুষ্টিয়া সদর", "name_en": "Kushtia Sadar", "url": "https://sadar.kushtia.gov.bd" },
+      { "name_bn": "খোকসা", "name_en": "Khoksa", "url": "https://khoksa.kushtia.gov.bd" },
+      { "name_bn": "দৌলতপুর", "name_en": "Daulatpur", "url": "https://daulatpur.kushtia.gov.bd" },
+      { "name_bn": "ভেড়ামারা", "name_en": "Bheramara", "url": "https://bheramara.kushtia.gov.bd" },
+      { "name_bn": "মিরপুর", "name_en": "Mirpur", "url": "https://mirpur.kushtia.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "খুলনা",
+    "division_en": "Khulna",
+    "district_bn": "ঝিনাইদহ",
+    "district_en": "Jhenaidah",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "কালীগঞ্জ", "name_en": "Kaliganj", "url": "https://kaliganj.jhenaidah.gov.bd" },
+      { "name_bn": "কোটচাঁদপুর", "name_en": "Kotchandpur", "url": "https://kotchandpur.jhenaidah.gov.bd" },
+      { "name_bn": "ঝিনাইদহ সদর", "name_en": "Jhenaidah Sadar", "url": "https://sadar.jhenaidah.gov.bd" },
+      { "name_bn": "মহেশপুর", "name_en": "Maheshpur", "url": "https://maheshpur.jhenaidah.gov.bd" },
+      { "name_bn": "শৈলকুপা", "name_en": "Shailkupa", "url": "https://shailkupa.jhenaidah.gov.bd" },
+      { "name_bn": "হরিণাকুণ্ডু", "name_en": "Harinakunda", "url": "https://harinakunda.jhenaidah.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "খুলনা",
+    "division_en": "Khulna",
+    "district_bn": "মাগুরা",
+    "district_en": "Magura",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "মাগুরা সদর", "name_en": "Magura Sadar", "url": "https://sadar.magura.gov.bd" },
+      { "name_bn": "মহম্মদপুর", "name_en": "Mohammadpur", "url": "https://mohammadpur.magura.gov.bd" },
+      { "name_bn": "শালিখা", "name_en": "Shalikha", "url": "https://shalikha.magura.gov.bd" },
+      { "name_bn": "শ্রীপুর", "name_en": "Sreepur", "url": "https://sreepur.magura.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "খুলনা",
+    "division_en": "Khulna",
+    "district_bn": "চুয়াডাঙ্গা",
+    "district_en": "Chuadanga",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "আলমডাঙ্গা", "name_en": "Alamdanga", "url": "https://alamdanga.chuadanga.gov.bd" },
+      { "name_bn": "চুয়াডাঙ্গা সদর", "name_en": "Chuadanga Sadar", "url": "https://sadar.chuadanga.gov.bd" },
+      { "name_bn": "জীবননগর", "name_en": "Jibannagar", "url": "https://jibannagar.chuadanga.gov.bd" },
+      { "name_bn": "দামুড়হুদা", "name_en": "Damurhuda", "url": "https://damurhuda.chuadanga.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "খুলনা",
+    "division_en": "Khulna",
+    "district_bn": "নড়াইল",
+    "district_en": "Narail",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "কালিয়া", "name_en": "Kalia", "url": "https://kalia.narail.gov.bd" },
+      { "name_bn": "নড়াইল সদর", "name_en": "Narail Sadar", "url": "https://sadar.narail.gov.bd" },
+      { "name_bn": "লোহাগড়া", "name_en": "Lohagara", "url": "https://lohagara.narail.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "খুলনা",
+    "division_en": "Khulna",
+    "district_bn": "মেহেরপুর",
+    "district_en": "Meherpur",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "গাংনী", "name_en": "Gangni", "url": "https://gangni.meherpur.gov.bd" },
+      { "name_bn": "মুজিবনগর", "name_en": "Mujibnagar", "url": "https://mujibnagar.meherpur.gov.bd" },
+      { "name_bn": "মেহেরপুর সদর", "name_en": "Meherpur Sadar", "url": "https://sadar.meherpur.gov.bd" }
+    ]
+  }
+]

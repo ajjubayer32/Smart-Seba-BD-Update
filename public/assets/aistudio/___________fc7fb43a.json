@@ -1,0 +1,208 @@
+[
+  {
+    "division_bn": "ঢাকা",
+    "division_en": "Dhaka",
+    "district_bn": "ঢাকা",
+    "district_en": "Dhaka",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "কেরাণীগঞ্জ", "name_en": "Keraniganj", "url": "https://keraniganj.dhaka.gov.bd" },
+      { "name_bn": "দোহার", "name_en": "Dohar", "url": "https://dohar.dhaka.gov.bd" },
+      { "name_bn": "ধামরাই", "name_en": "Dhamrai", "url": "https://dhamrai.dhaka.gov.bd" },
+      { "name_bn": "নবাবগঞ্জ", "name_en": "Nawabganj", "url": "https://nawabganj.dhaka.gov.bd" },
+      { "name_bn": "সাভার", "name_en": "Savar", "url": "https://savar.dhaka.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "ঢাকা",
+    "division_en": "Dhaka",
+    "district_bn": "গাজীপুর",
+    "district_en": "Gazipur",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "কাপাসিয়া", "name_en": "Kapasia", "url": "https://kapasia.gazipur.gov.bd" },
+      { "name_bn": "কালিয়াকৈর", "name_en": "Kaliakair", "url": "https://kaliakair.gazipur.gov.bd" },
+      { "name_bn": "কালীগঞ্জ", "name_en": "Kaliganj", "url": "https://kaliganj.gazipur.gov.bd" },
+      { "name_bn": "গাজীপুর সদর", "name_en": "Gazipur Sadar", "url": "https://sadar.gazipur.gov.bd" },
+      { "name_bn": "শ্রীপুর", "name_en": "Sreepur", "url": "https://sreepur.gazipur.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "ঢাকা",
+    "division_en": "Dhaka",
+    "district_bn": "নারায়ণগঞ্জ",
+    "district_en": "Narayanganj",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "আড়াইহাজার", "name_en": "Araihazar", "url": "https://araihazar.narayanganj.gov.bd" },
+      { "name_bn": "নারায়ণগঞ্জ সদর", "name_en": "Narayanganj Sadar", "url": "https://sadar.narayanganj.gov.bd" },
+      { "name_bn": "বন্দর", "name_en": "Bandar", "url": "https://bandar.narayanganj.gov.bd" },
+      { "name_bn": "রূপগঞ্জ", "name_en": "Rupganj", "url": "https://rupganj.narayanganj.gov.bd" },
+      { "name_bn": "সোনারগাঁ", "name_en": "Sonargaon", "url": "https://sonargaon.narayanganj.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "ঢাকা",
+    "division_en": "Dhaka",
+    "district_bn": "নরসিংদী",
+    "district_en": "Narsingdi",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "নরসিংদী সদর", "name_en": "Narsingdi Sadar", "url": "https://sadar.narsingdi.gov.bd" },
+      { "name_bn": "পলাশ", "name_en": "Palash", "url": "https://palash.narsingdi.gov.bd" },
+      { "name_bn": "বেলাবো", "name_en": "Belabo", "url": "https://belabo.narsingdi.gov.bd" },
+      { "name_bn": "মনোহরদী", "name_en": "Monohardi", "url": "https://monohardi.narsingdi.gov.bd" },
+      { "name_bn": "রায়পুরা", "name_en": "Raipura", "url": "https://raipura.narsingdi.gov.bd" },
+      { "name_bn": "শিবপুর", "name_en": "Shibpur", "url": "https://shibpur.narsingdi.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "ঢাকা",
+    "division_en": "Dhaka",
+    "district_bn": "মুন্সীগঞ্জ",
+    "district_en": "Munshiganj",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "গজারিয়া", "name_en": "Gazaria", "url": "https://gazaria.munshiganj.gov.bd" },
+      { "name_bn": "টংগিবাড়ী", "name_en": "Tongibari", "url": "https://tongibari.munshiganj.gov.bd" },
+      { "name_bn": "মুন্সীগঞ্জ সদর", "name_en": "Munshiganj Sadar", "url": "https://sadar.munshiganj.gov.bd" },
+      { "name_bn": "লৌহজং", "name_en": "Louhajang", "url": "https://louhajang.munshiganj.gov.bd" },
+      { "name_bn": "শ্রীনগর", "name_en": "Sreenagar", "url": "https://sreenagar.munshiganj.gov.bd" },
+      { "name_bn": "সিরাজদিখান", "name_en": "Sirajdikhan", "url": "https://sirajdikhan.munshiganj.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "ঢাকা",
+    "division_en": "Dhaka",
+    "district_bn": "মানিকগঞ্জ",
+    "district_en": "Manikganj",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "ঘিওর", "name_en": "Ghior", "url": "https://ghior.manikganj.gov.bd" },
+      { "name_bn": "দৌলতপুর", "name_en": "Daulatpur", "url": "https://daulatpur.manikganj.gov.bd" },
+      { "name_bn": "মানিকগঞ্জ সদর", "name_en": "Manikganj Sadar", "url": "https://sadar.manikganj.gov.bd" },
+      { "name_bn": "শিবালয়", "name_en": "Shibalaya", "url": "https://shibalaya.manikganj.gov.bd" },
+      { "name_bn": "সাটুরিয়া", "name_en": "Saturia", "url": "https://saturia.manikganj.gov.bd" },
+      { "name_bn": "সিংগাইর", "name_en": "Singair", "url": "https://singair.manikganj.gov.bd" },
+      { "name_bn": "হরিরামপুর", "name_en": "Harirampur", "url": "https://harirampur.manikganj.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "ঢাকা",
+    "division_en": "Dhaka",
+    "district_bn": "টাঙ্গাইল",
+    "district_en": "Tangail",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "কালিহাতী", "name_en": "Kalihati", "url": "https://kalihati.tangail.gov.bd" },
+      { "name_bn": "ঘাটাইল", "name_en": "Ghatail", "url": "https://ghatail.tangail.gov.bd" },
+      { "name_bn": "গোপালপুর", "name_en": "Gopalpur", "url": "https://gopalpur.tangail.gov.bd" },
+      { "name_bn": "টাঙ্গাইল সদর", "name_en": "Tangail Sadar", "url": "https://sadar.tangail.gov.bd" },
+      { "name_bn": "দেলদুয়ার", "name_en": "Delduar", "url": "https://delduar.tangail.gov.bd" },
+      { "name_bn": "ধনবাড়ী", "name_en": "Dhanbari", "url": "https://dhanbari.tangail.gov.bd" },
+      { "name_bn": "নাগরপুর", "name_en": "Nagarpur", "url": "https://nagarpur.tangail.gov.bd" },
+      { "name_bn": "বাসাইল", "name_en": "Basail", "url": "https://basail.tangail.gov.bd" },
+      { "name_bn": "ভূঞাপুর", "name_en": "Bhuapur", "url": "https://bhuapur.tangail.gov.bd" },
+      { "name_bn": "মধুপুর", "name_en": "Madhupur", "url": "https://madhupur.tangail.gov.bd" },
+      { "name_bn": "মির্জাপুর", "name_en": "Mirzapur", "url": "https://mirzapur.tangail.gov.bd" },
+      { "name_bn": "সখিপুর", "name_en": "Sakhipur", "url": "https://sakhipur.tangail.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "ঢাকা",
+    "division_en": "Dhaka",
+    "district_bn": "কিশোরগঞ্জ",
+    "district_en": "Kishoreganj",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "অষ্টগ্রাম", "name_en": "Austagram", "url": "https://austagram.kishoreganj.gov.bd" },
+      { "name_bn": "ইটনা", "name_en": "Itna", "url": "https://itna.kishoreganj.gov.bd" },
+      { "name_bn": "করিমগঞ্জ", "name_en": "Karimganj", "url": "https://karimganj.kishoreganj.gov.bd" },
+      { "name_bn": "কটিয়াদী", "name_en": "Katiadi", "url": "https://katiadi.kishoreganj.gov.bd" },
+      { "name_bn": "কিশোরগঞ্জ সদর", "name_en": "Kishoreganj Sadar", "url": "https://sadar.kishoreganj.gov.bd" },
+      { "name_bn": "কুলিয়ারচর", "name_en": "Kuliarchar", "url": "https://kuliarchar.kishoreganj.gov.bd" },
+      { "name_bn": "তাড়াইল", "name_en": "Tarail", "url": "https://tarail.kishoreganj.gov.bd" },
+      { "name_bn": "নিকলী", "name_en": "Nikli", "url": "https://nikli.kishoreganj.gov.bd" },
+      { "name_bn": "পাকুন্দিয়া", "name_en": "Pakundia", "url": "https://pakundia.kishoreganj.gov.bd" },
+      { "name_bn": "বাজিতপুর", "name_en": "Bajitpur", "url": "https://bajitpur.kishoreganj.gov.bd" },
+      { "name_bn": "ভৈরব", "name_en": "Bhairab", "url": "https://bhairab.kishoreganj.gov.bd" },
+      { "name_bn": "মিঠামইন", "name_en": "Mithamain", "url": "https://mithamain.kishoreganj.gov.bd" },
+      { "name_bn": "হোসেনপুর", "name_en": "Hossainpur", "url": "https://hossainpur.kishoreganj.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "ঢাকা",
+    "division_en": "Dhaka",
+    "district_bn": "ফরিদপুর",
+    "district_en": "Faridpur",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "আলফাডাঙ্গা", "name_en": "Alfadanga", "url": "https://alfadanga.faridpur.gov.bd" },
+      { "name_bn": "চরভদ্রাসন", "name_en": "Charbhadrasan", "url": "https://charbhadrasan.faridpur.gov.bd" },
+      { "name_bn": "নগরকান্দা", "name_en": "Nagarkanda", "url": "https://nagarkanda.faridpur.gov.bd" },
+      { "name_bn": "ফরিদপুর সদর", "name_en": "Faridpur Sadar", "url": "https://sadar.faridpur.gov.bd" },
+      { "name_bn": "বোয়ালমারী", "name_en": "Boalmari", "url": "https://boalmari.faridpur.gov.bd" },
+      { "name_bn": "ভাঙ্গা", "name_en": "Bhanga", "url": "https://bhanga.faridpur.gov.bd" },
+      { "name_bn": "মধুখালী", "name_en": "Madhukhali", "url": "https://madhukhali.faridpur.gov.bd" },
+      { "name_bn": "সদরপুর", "name_en": "Sadarpur", "url": "https://sadarpur.faridpur.gov.bd" },
+      { "name_bn": "সালথা", "name_en": "Saltha", "url": "https://saltha.faridpur.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "ঢাকা",
+    "division_en": "Dhaka",
+    "district_bn": "গোপালগঞ্জ",
+    "district_en": "Gopalganj",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "কাশিয়ানী", "name_en": "Kashiani", "url": "https://kashiani.gopalganj.gov.bd" },
+      { "name_bn": "কোটালীপাড়া", "name_en": "Kotalipara", "url": "https://kotalipara.gopalganj.gov.bd" },
+      { "name_bn": "গোপালগঞ্জ সদর", "name_en": "Gopalganj Sadar", "url": "https://sadar.gopalganj.gov.bd" },
+      { "name_bn": "টুঙ্গিপাড়া", "name_en": "Tungipara", "url": "https://tungipara.gopalganj.gov.bd" },
+      { "name_bn": "মুকসুদপুর", "name_en": "Muksudpur", "url": "https://muksudpur.gopalganj.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "ঢাকা",
+    "division_en": "Dhaka",
+    "district_bn": "মাদারীপুর",
+    "district_en": "Madaripur",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "কালকিনি", "name_en": "Kalkini", "url": "https://kalkini.madaripur.gov.bd" },
+      { "name_bn": "ডাসার", "name_en": "Dasar", "url": "https://dasar.madaripur.gov.bd" },
+      { "name_bn": "মাদারীপুর সদর", "name_en": "Madaripur Sadar", "url": "https://sadar.madaripur.gov.bd" },
+      { "name_bn": "রাজৈর", "name_en": "Rajoir", "url": "https://rajoir.madaripur.gov.bd" },
+      { "name_bn": "শিবচর", "name_en": "Shibchar", "url": "https://shibchar.madaripur.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "ঢাকা",
+    "division_en": "Dhaka",
+    "district_bn": "রাজবাড়ী",
+    "district_en": "Rajbari",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "কালুখালী", "name_en": "Kalukhali", "url": "https://kalukhali.rajbari.gov.bd" },
+      { "name_bn": "গোয়ালন্দ", "name_en": "Goalanda", "url": "https://goalanda.rajbari.gov.bd" },
+      { "name_bn": "পাংশা", "name_en": "Pangsha", "url": "https://pangsha.rajbari.gov.bd" },
+      { "name_bn": "বালিয়াকান্দি", "name_en": "Baliakandi", "url": "https://baliakandi.rajbari.gov.bd" },
+      { "name_bn": "রাজবাড়ী সদর", "name_en": "Rajbari Sadar", "url": "https://sadar.rajbari.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "ঢাকা",
+    "division_en": "Dhaka",
+    "district_bn": "শরীয়তপুর",
+    "district_en": "Shariatpur",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "গোসাইরহাট", "name_en": "Gosairhat", "url": "https://gosairhat.shariatpur.gov.bd" },
+      { "name_bn": "জাজিরা", "name_en": "Zajira", "url": "https://zajira.shariatpur.gov.bd" },
+      { "name_bn": "ডামুড্যা", "name_en": "Damudya", "url": "https://damudya.shariatpur.gov.bd" },
+      { "name_bn": "নড়িয়া", "name_en": "Naria", "url": "https://naria.shariatpur.gov.bd" },
+      { "name_bn": "ভেদরগঞ্জ", "name_en": "Bhedarganj", "url": "https://bhedarganj.shariatpur.gov.bd" },
+      { "name_bn": "শরীয়তপুর সদর", "name_en": "Shariatpur Sadar", "url": "https://sadar.shariatpur.gov.bd" }
+    ]
+  }
+]

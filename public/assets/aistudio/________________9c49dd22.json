@@ -1,0 +1,202 @@
+[
+  {
+    "id": 1,
+    "category": "প্রতিরক্ষা ও সীমান্ত রক্ষা বাহিনী",
+    "name_bn": "বাংলাদেশ সেনাবাহিনী",
+    "name_en": "Bangladesh Army",
+    "website": "https://www.army.mil.bd",
+    "logo": "https://wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Bangladesh_Army.svg&w=300&output=png"
+  },
+  {
+    "id": 2,
+    "category": "প্রতিরক্ষা ও সীমান্ত রক্ষা বাহিনী",
+    "name_bn": "বাংলাদেশ নৌবাহিনী",
+    "name_en": "Bangladesh Navy",
+    "website": "https://www.navy.mil.bd",
+    "logo": "https://wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/Crest_of_the_Bangladesh_Navy.svg&w=300&output=png"
+  },
+  {
+    "id": 3,
+    "category": "প্রতিরক্ষা ও সীমান্ত রক্ষা বাহিনী",
+    "name_bn": "বাংলাদেশ বিমান বাহিনী",
+    "name_en": "Bangladesh Air Force",
+    "website": "https://www.baf.mil.bd",
+    "logo": "https://wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/Seal_of_the_Bangladesh_Air_Force.svg&w=300&output=png"
+  },
+  {
+    "id": 4,
+    "category": "প্রতিরক্ষা ও সীমান্ত রক্ষা বাহিনী",
+    "name_bn": "বর্ডার গার্ড বাংলাদেশ (বিজিবি)",
+    "name_en": "Border Guard Bangladesh (BGB)",
+    "website": "https://www.bgb.gov.bd",
+    "logo": "https://wsrv.nl/?url=en.wikipedia.org/wiki/Special:FilePath/Border_Guard_Bangladesh_logo.png&w=300&output=png"
+  },
+  {
+    "id": 5,
+    "category": "প্রতিরক্ষা ও সীমান্ত রক্ষা বাহিনী",
+    "name_bn": "বাংলাদেশ কোস্ট গার্ড",
+    "name_en": "Bangladesh Coast Guard",
+    "website": "https://coastguard.gov.bd",
+    "logo": "https://wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_the_Bangladesh_Coast_Guard.svg&w=300&output=png"
+  },
+  {
+    "id": 6,
+    "category": "প্রতিরক্ষা ও সীমান্ত রক্ষা বাহিনী",
+    "name_bn": "বাংলাদেশ আনসার ও গ্রাম প্রতিরক্ষা বাহিনী",
+    "name_en": "Bangladesh Ansar & VDP",
+    "website": "https://ansarvdp.gov.bd",
+    "logo": "https://wsrv.nl/?url=en.wikipedia.org/wiki/Special:FilePath/Bangladesh_Ansar_and_VDP_logo.png&w=300&output=png"
+  },
+  {
+    "id": 7,
+    "category": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "name_bn": "বাংলাদেশ পুলিশ",
+    "name_en": "Bangladesh Police",
+    "website": "https://www.police.gov.bd",
+    "logo": "https://wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_Bangladesh_Police.svg&w=300&output=png"
+  },
+  {
+    "id": 8,
+    "category": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "name_bn": "র‍্যাপিড অ্যাকশন ব্যাটালিয়ন (র‍্যাব)",
+    "name_en": "Rapid Action Battalion (RAB)",
+    "website": "https://www.rab.gov.bd",
+    "logo": "https://wsrv.nl/?url=en.wikipedia.org/wiki/Special:FilePath/Rapid_Action_Battalion_logo.png&w=300&output=png"
+  },
+  {
+    "id": 9,
+    "category": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "name_bn": "অপরাধ তদন্ত বিভাগ (সিআইডি)",
+    "name_en": "Criminal Investigation Department (CID)",
+    "website": "https://www.cid.gov.bd",
+    "logo": "https://wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_the_Criminal_Investigation_Department_(Bangladesh).png&w=300&output=png"
+  },
+  {
+    "id": 10,
+    "category": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "name_bn": "পুলিশ ব্যুরো অব ইনভেস্টিগেশন (পিবিআই)",
+    "name_en": "Police Bureau of Investigation (PBI)",
+    "website": "https://pbi.gov.bd",
+    "logo": "https://wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_Police_Bureau_of_Investigation_(Bangladesh).svg&w=300&output=png"
+  },
+  {
+    "id": 11,
+    "category": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "name_bn": "আর্মড পুলিশ ব্যাটালিয়ন (এপিবিএন)",
+    "name_en": "Armed Police Battalion (APBn)",
+    "website": "https://apbn.gov.bd",
+    "logo": "https://wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_Armed_Police_Battalion_(Bangladesh).svg&w=300&output=png"
+  },
+  {
+    "id": 12,
+    "category": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "name_bn": "কাউন্টার টেরোরিজম অ্যান্ড ট্রান্সন্যাশনাল ক্রাইম (সিটিটিসি)",
+    "name_en": "Counter Terrorism and Transnational Crime (CTTC)",
+    "website": "https://cttcdmp.gov.bd",
+    "logo": "https://wsrv.nl/?url=en.wikipedia.org/wiki/Special:FilePath/Counter_Terrorism_and_Transnational_Crime_logo.png&w=300&output=png"
+  },
+  {
+    "id": 13,
+    "category": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "name_bn": "হাইওয়ে পুলিশ",
+    "name_en": "Highway Police",
+    "website": "https://www.highwaypolice.gov.bd",
+    "logo": "https://wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_Bangladesh_Police.svg&w=300&output=png"
+  },
+  {
+    "id": 14,
+    "category": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "name_bn": "নৌ পুলিশ",
+    "name_en": "River Police",
+    "website": "https://riverpolice.portal.gov.bd",
+    "logo": "https://wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_River_Police_(Bangladesh).svg&w=300&output=png"
+  },
+  {
+    "id": 15,
+    "category": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "name_bn": "রেলওয়ে পুলিশ",
+    "name_en": "Railway Police",
+    "website": "https://railwaypolice.gov.bd",
+    "logo": "https://wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_Bangladesh_Police.svg&w=300&output=png"
+  },
+  {
+    "id": 16,
+    "category": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "name_bn": "ট্যুরিস্ট পুলিশ",
+    "name_en": "Tourist Police",
+    "website": "https://touristpolice.gov.bd",
+    "logo": "https://wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_Bangladesh_Police.svg&w=300&output=png"
+  },
+  {
+    "id": 17,
+    "category": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "name_bn": "ইন্ডাস্ট্রিয়াল পুলিশ",
+    "name_en": "Industrial Police",
+    "website": "https://industrialpolice.gov.bd",
+    "logo": "https://wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_Bangladesh_Police.svg&w=300&output=png"
+  },
+  {
+    "id": 18,
+    "category": "তদন্ত, দুর্নীতি দমন ও বিশেষ নিরাপত্তা",
+    "name_bn": "স্পেশাল ব্রাঞ্চ (এসবি)",
+    "name_en": "Special Branch (SB)",
+    "website": "https://specialbranch.gov.bd",
+    "logo": "https://wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_Bangladesh_Police.svg&w=300&output=png"
+  },
+  {
+    "id": 19,
+    "category": "তদন্ত, দুর্নীতি দমন ও বিশেষ নিরাপত্তা",
+    "name_bn": "স্পেশাল সিকিউরিটি ফোর্স (এসএসএফ)",
+    "name_en": "Special Security Force (SSF)",
+    "website": "https://ssf.gov.bd",
+    "logo": "https://wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/Seal_of_the_Special_Security_Force.svg&w=300&output=png"
+  },
+  {
+    "id": 20,
+    "category": "তদন্ত, দুর্নীতি দমন ও বিশেষ নিরাপত্তা",
+    "name_bn": "জাতীয় নিরাপত্তা গোয়েন্দা সংস্থা (এনএসআই)",
+    "name_en": "National Security Intelligence (NSI)",
+    "website": "https://nsi.portal.gov.bd",
+    "logo": "https://wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/Logo_of_National_Security_Intelligence.svg&w=300&output=png"
+  },
+  {
+    "id": 21,
+    "category": "তদন্ত, দুর্নীতি দমন ও বিশেষ নিরাপত্তা",
+    "name_bn": "দুর্নীতি দমন কমিশন (দুদক)",
+    "name_en": "Anti-Corruption Commission (ACC)",
+    "website": "https://acc.org.bd",
+    "logo": "https://wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/Logo_of_Anti-Corruption_Commission_(Bangladesh).svg&w=300&output=png"
+  },
+  {
+    "id": 22,
+    "category": "তদন্ত, দুর্নীতি দমন ও বিশেষ নিরাপত্তা",
+    "name_bn": "মাদকদ্রব্য নিয়ন্ত্রণ অধিদপ্তর",
+    "name_en": "Department of Narcotics Control (DNC)",
+    "website": "https://dnc.gov.bd",
+    "logo": "https://wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/Government_Seal_of_Bangladesh.svg&w=300&output=png"
+  },
+  {
+    "id": 23,
+    "category": "জরুরি উদ্ধার, কারা ও পরিবেশ সেবা",
+    "name_bn": "বাংলাদেশ ফায়ার সার্ভিস ও সিভিল ডিফেন্স",
+    "name_en": "Bangladesh Fire Service & Civil Defence",
+    "website": "https://fireservice.gov.bd",
+    "logo": "https://wsrv.nl/?url=en.wikipedia.org/wiki/Special:FilePath/Bangladesh_Fire_Service_and_Civil_Defence_logo.png&w=300&output=png"
+  },
+  {
+    "id": 24,
+    "category": "জরুরি উদ্ধার, কারা ও পরিবেশ সেবা",
+    "name_bn": "বাংলাদেশ জেল (কারা অধিদপ্তর)",
+    "name_en": "Bangladesh Jail (Department of Prisons)",
+    "website": "https://prison.gov.bd",
+    "logo": "https://wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/Government_Seal_of_Bangladesh.svg&w=300&output=png"
+  },
+  {
+    "id": 25,
+    "category": "জরুরি উদ্ধার, কারা ও পরিবেশ সেবা",
+    "name_bn": "বন বিভাগ",
+    "name_en": "Bangladesh Forest Department",
+    "website": "https://bforest.gov.bd",
+    "logo": "https://wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/Government_Seal_of_Bangladesh.svg&w=300&output=png"
+  }
+]

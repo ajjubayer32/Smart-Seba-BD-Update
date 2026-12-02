@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Seba BD — Cloud Web Admin Portal</title>
+<link rel="icon" type="image/png" href="/assets/app-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;600;700&family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Poppins:wght@400;600;700&family=Roboto:wght@400;500;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef4ff;--card:#ffffff;--ink:#0f172a;--muted:#52637a;
+  --brand:#0b4a9f;--brand2:#006A4E;--red:#dc2626;--border:#d7e2f1;--soft:#eef5ff;
+  --shadow:0 12px 32px rgba(9,44,107,.09)
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Plus Jakarta Sans","Noto Sans Bengali",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(circle at top right,#dbeafe 0%,var(--bg) 45%,#e7f6f0 100%);
+  color:var(--ink);
+  min-height:100vh
+}
+header{
+  background:linear-gradient(125deg,#072760 0%,#0b4a9f 55%,#006A4E 100%);
+  color:#fff;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:14px;box-shadow:0 6px 24px rgba(9,44,107,.22)
+}
+.brandWrap{display:flex;align-items:center;gap:12px}
+.logoFrame{
+  width:48px;height:48px;border-radius:14px;overflow:hidden;
+  background:#fff;border:2px solid rgba(255,255,255,.45);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0
+}
+.logoFrame img{width:100%;height:100%;object-fit:cover}
+header h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.2px}
+header small{display:block;font-size:12px;opacity:.9;margin-top:2px}
+.pill{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);
+  font-size:12px;font-weight:600;color:#fff;text-decoration:none
+}
+.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.28)}
+.wrap{max-width:1160px;margin:24px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}
+.authCard{max-width:480px;margin:38px auto;padding:0;overflow:hidden}
+.authHero{
+  background:linear-gradient(135deg,#092c6b,#006A4E);color:#fff;padding:26px 24px;text-align:center
+}
+.authHero img{width:68px;height:68px;border-radius:18px;background:#fff;padding:3px;border:2px solid rgba(255,255,255,.4);margin-bottom:10px}
+.authBody{padding:22px 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--border);border-top:3px solid var(--brand);border-radius:14px;padding:14px;font-size:12.5px;color:var(--muted)}
+.stat b{font-size:24px;color:var(--brand);display:block}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 5px}
+input,select,textarea{
+  width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:11px;
+  font-size:13.5px;background:#fafcff;color:var(--ink);font-family:inherit;outline:none
+}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(11,74,159,.12)}
+button{
+  background:linear-gradient(135deg,#0b4a9f,#0d5cc7);color:#fff;border:none;border-radius:11px;
+  padding:10px 16px;font-weight:700;cursor:pointer;font-size:13px;font-family:inherit
+}
+button.sec{background:#eef4ff;color:var(--brand);border:1px solid #d5e3f8}
+button.danger{background:#fef2f2;color:var(--red);border:1px solid #fecaca}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fontPreview{
+  margin-top:8px;padding:12px;border-radius:12px;background:var(--soft);border:1px solid var(--border)
+}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--border);vertical-align:middle}
+th{color:var(--muted);font-size:11.5px;text-transform:uppercase;background:#f8fafd}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;background:var(--soft);color:var(--brand);font-weight:700}
+.toast{
+  position:fixed;right:18px;bottom:18px;background:#0b2447;color:#fff;padding:12px 18px;
+  border-radius:12px;display:none;z-index:99;box-shadow:0 12px 28px rgba(0,0,0,.22);font-size:13px;font-weight:600
+}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="brandWrap">
+    <div class="logoFrame">
+      <img id="hdrLogoImg" src="/assets/app-logo.png" onerror="this.style.display='none';document.getElementById('hdrFallback').style.display='flex'">
+      <span id="hdrFallback" style="display:none;color:#0b4a9f;font-weight:800;font-size:18px">SB</span>
+    </div>
+    <div>
+      <h1>Smart Seba BD — Cloud Web Admin Portal</h1>
+      <small>লাইভ Firebase Firestore সিঙ্ক • যেকোনো ওয়েবসাইট বা ব্রাউজার থেকে অ্যাপ আপডেট করুন</small>
+    </div>
+  </div>
+  <div class="row">
+    <span class="pill"><span class="dot"></span><span id="syncStatusText">Firestore Connected</span></span>
+    <a class="pill" href="/" id="localPortalLink">লোকাল IP পোর্টাল</a>
+    <button class="sec hidden" id="signOutBtn" onclick="doSignOut()">Sign Out</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="authSection" class="card authCard">
+    <div class="authHero">
+      <img src="/assets/app-logo.png" onerror="this.style.display='none'">
+      <h2 style="margin:0;font-size:20px">স্মার্ট সেবা বিডি • ক্লাউড অ্যাডমিন</h2>
+      <p style="margin:6px 0 0;font-size:12.5px;opacity:.9">এই HTML ফাইলটি আপনার যেকোনো ওয়েবসাইট বা হোস্টিংয়ে আপলোড করে সরাসরি অ্যাপ নিয়ন্ত্রণ করতে পারবেন</p>
+    </div>
+    <div class="authBody">
+      <p style="font-size:13px;color:var(--muted);margin-top:0">
+        লাইভ Firestore ডাটাবেসে পরিবর্তন সেভ করতে অনুমোদিত অ্যাডমিন Google অ্যাকাউন্ট দিয়ে সাইন-ইন করুন।
+      </p>
+      <button style="width:100%;padding:13px" onclick="doGoogleSignIn()">Google দিয়ে অ্যাডমিন সাইন-ইন করুন</button>
+      <div id="authNotice" style="margin-top:10px;font-size:12px;color:var(--muted)"></div>
+    </div>
+  </div>
+
+  <div id="dashSection" class="hidden">
+    <div class="stats">
+      <div class="stat"><b id="stVersion">1</b>Cloud Config Version</div>
+      <div class="stat"><b id="stEntries">0</b>Published Cloud Entries</div>
+      <div class="stat"><b id="stBnFont" style="font-size:16px">Noto Sans Bengali</b>বাংলা ফন্ট</div>
+      <div class="stat"><b id="stEnFont" style="font-size:16px">Plus Jakarta Sans</b>English Font</div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <h3 style="margin:0">ব্র্যান্ডিং, অ্যাপ লোগো এবং বাংলা / ইংরেজি ফন্ট কন্ট্রোল</h3>
+          <small style="color:var(--muted)">এখানে সেভ করলে AI Studio বা যেকোনো ডিভাইসের অ্যাপে সাথে সাথে আপডেট হবে</small>
+        </div>
+        <span class="badge" id="adminEmailBadge">Admin</span>
+      </div>
+
+      <div class="grid" style="margin-top:10px">
+        <div><label>অ্যাপের নাম (বাংলা)</label><input id="c_appNameBn" placeholder="স্মার্ট সেবা বিডি"></div>
+        <div><label>App Name (English)</label><input id="c_appNameEn" placeholder="Smart Seba BD"></div>
+        <div><label>ট্যাগলাইন (বাংলা)</label><input id="c_taglineBn" placeholder="সকল সরকারি সেবা হাতের মুঠোয়"></div>
+        <div><label>Tagline (English)</label><input id="c_taglineEn" placeholder="All Govt Services at Your Fingertips"></div>
+        <div><label>মূল সরকারি সোর্স URL</label><input id="c_sourceUrl" placeholder="https://bangladesh.gov.bd"></div>
+      </div>
+
+      <div class="grid" style="margin-top:8px">
+        <div>
+          <label>অ্যাপের বাংলা ফন্ট (Bangla Font)</label>
+          <select id="c_bnFont" onchange="updateFontPreview()">
+            <option value="noto_sans_bengali">Noto Sans Bengali (ডিফল্ট পরিচ্ছন্ন)</option>
+            <option value="hind_siliguri">Hind Siliguri (আধুনিক পঠনযোগ্য)</option>
+            <option value="baloo_da_2">Baloo Da 2 (গোল ও প্রাণবন্ত)</option>
+            <option value="tiro_bangla">Tiro Bangla (ক্লাসিক বাংলা)</option>
+          </select>
+          <div class="fontPreview" id="bnFontPreview">স্মার্ট সেবা বিডি — সকল সরকারি ও নাগরিক সেবা এখন এক ঠিকানায়।</div>
+        </div>
+        <div>
+          <label>App English Font</label>
+          <select id="c_enFont" onchange="updateFontPreview()">
+            <option value="plus_jakarta_sans">Plus Jakarta Sans (Modern UI)</option>
+            <option value="roboto">Roboto (Classic Android)</option>
+            <option value="inter">Inter (Crisp Directory)</option>
+            <option value="poppins">Poppins (Geometric Friendly)</option>
+          </select>
+          <div class="fontPreview" id="enFontPreview">Smart Seba BD — All Bangladesh Government Portals & Services.</div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:8px">
+        <div>
+          <label>কাস্টম অ্যাপ লোগো URL বা ছবি আপলোড</label>
+          <input id="c_logoUrl" placeholder="https://... অথবা নিচে ছবি বাছুন">
+          <input type="file" accept="image/*" style="margin-top:6px" onchange="compressImageToInput(this,'c_logoUrl')">
+        </div>
+        <div>
+          <label>কাস্টম বাংলাদেশ সরকার সিল URL বা ছবি আপলোড</label>
+          <input id="c_sealUrl" placeholder="https://... অথবা নিচে ছবি বাছুন">
+          <input type="file" accept="image/*" style="margin-top:6px" onchange="compressImageToInput(this,'c_sealUrl')">
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:8px">
+        <div><label>Disclaimer (বাংলা)</label><textarea id="c_discBn" rows="2"></textarea></div>
+        <div><label>Disclaimer (English)</label><textarea id="c_discEn" rows="2"></textarea></div>
+      </div>
+
+      <div class="row" style="margin-top:14px">
+        <button onclick="saveCloudConfig()">ক্লাউডে সেভ ও লাইভ সিঙ্ক করুন</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">লাইভ পোর্টাল এন্ট্রি (নাগরিক সেবা / দপ্তর / বাহিনী / মন্ত্রণালয় / উপজেলা)</h3>
+      <div class="grid">
+        <div>
+          <label>এন্ট্রি টাইপ</label>
+          <select id="e_type">
+            <option value="citizen_service">Citizen Service (নাগরিক সেবা)</option>
+            <option value="website">Gov Portal / Office (দপ্তর ও পোর্টাল)</option>
+            <option value="force">Force / Agency (বাহিনী ও সংস্থা)</option>
+            <option value="ministry">Ministry (মন্ত্রণালয়)</option>
+            <option value="upazila_override">Upazila Override (উপজেলা লিংক)</option>
+            <option value="helpline">Helpline (হেল্পলাইন)</option>
+            <option value="suggestion">Search Suggestion (সার্চ সাজেশন)</option>
+          </select>
+        </div>
+        <div><label>Entity ID (ইংরেজি অক্ষর/সংখ্যা, যেমন: site_nid_new)</label><input id="e_entityId" placeholder="custom_portal_1"></div>
+        <div><label>Parent Category / District ID (ঐচ্ছিক)</label><input id="e_parentId" placeholder="identity_registration বা dept_portals"></div>
+        <div><label>শিরোনাম (বাংলা)</label><input id="e_titleBn" placeholder="বাংলা শিরোনাম"></div>
+        <div><label>Title (English)</label><input id="e_titleEn" placeholder="English Title"></div>
+        <div><label>Website URL</label><input id="e_url" placeholder="https://..."></div>
+        <div><label>বিবরণ / দপ্তর (বাংলা)</label><input id="e_subBn" placeholder="সংক্ষিপ্ত বিবরণ"></div>
+        <div><label>Logo URL (ঐচ্ছিক)</label><input id="e_logoUrl" placeholder="https://..."></div>
+        <div><label>Hotline / Keywords (ঐচ্ছিক)</label><input id="e_hotline" placeholder="333 বা keywords"></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button onclick="saveCloudEntry()">ক্লাউডে এন্ট্রি যোগ / আপডেট করুন</button>
+        <button class="sec" onclick="clearEntryForm()">ক্লিয়ার</button>
+      </div>
+
+      <div style="overflow:auto;margin-top:16px">
+        <table>
+          <thead><tr><th>টাইপ</th><th>ID</th><th>শিরোনাম</th><th>URL / হটলাইন</th><th>অ্যাকশন</th></tr></thead>
+          <tbody id="entriesTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, collection, query, where, onSnapshot, setDoc, deleteDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAHRRFAj_tdaRrnOqi1kaIdBS8kDD_dhyw",
+  authDomain: "gen-lang-client-0555033743.firebaseapp.com",
+  projectId: "gen-lang-client-0555033743",
+  storageBucket: "gen-lang-client-0555033743.firebasestorage.app",
+  messagingSenderId: "647878201530",
+  appId: "1:647878201530:android:2af5c028ab97c7e6feb283"
+};
+const DATABASE_ID = "ai-studio-android-smartseb-8894d67c-6610-45f1-bc53-4741a92b29a6";
+
+const app = initializeApp(FIREBASE_CONFIG);
+const auth = getAuth(app);
+const db = getFirestore(app, DATABASE_ID);
+
+let currentUser = null;
+let currentConfig = null;
+let unsubConfig = null;
+let unsubEntries = null;
+
+if (location.protocol === 'file:') {
+  document.getElementById('localPortalLink').classList.add('hidden');
+}
+
+const BN_FONTS = {
+  noto_sans_bengali: '"Noto Sans Bengali", sans-serif',
+  hind_siliguri: '"Hind Siliguri", sans-serif',
+  baloo_da_2: '"Baloo Da 2", sans-serif',
+  tiro_bangla: '"Tiro Bangla", serif'
+};
+const EN_FONTS = {
+  plus_jakarta_sans: '"Plus Jakarta Sans", sans-serif',
+  roboto: '"Roboto", sans-serif',
+  inter: '"Inter", sans-serif',
+  poppins: '"Poppins", sans-serif'
+};
+
+window.toast = function(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 2800);
+};
+
+window.updateFontPreview = function() {
+  const bn = document.getElementById('c_bnFont').value;
+  const en = document.getElementById('c_enFont').value;
+  document.getElementById('bnFontPreview').style.fontFamily = BN_FONTS[bn] || BN_FONTS.noto_sans_bengali;
+  document.getElementById('enFontPreview').style.fontFamily = EN_FONTS[en] || EN_FONTS.plus_jakarta_sans;
+};
+
+window.compressImageToInput = function(input, targetId) {
+  const file = input.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = 256;
+      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUri = canvas.toDataURL('image/png');
+      if (dataUri.length > 235000) {
+        toast('ছবিটি আরও ছোট করে আপলোড করুন বা URL দিন');
+        return;
+      }
+      document.getElementById(targetId).value = dataUri;
+      toast('লোগো প্রস্তুত হয়েছে — এখন "ক্লাউডে সেভ" বাটনে ক্লিক করুন');
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+};
+
+window.doGoogleSignIn = async function() {
+  try {
+    const provider = new GoogleAuthProvider();
+    await signInWithPopup(auth, provider);
+  } catch (err) {
+    document.getElementById('authNotice').textContent = 'Sign-in error: ' + err.message;
+  }
+};
+
+window.doSignOut = async function() {
+  await signOut(auth);
+};
+
+onAuthStateChanged(auth, (user) => {
+  currentUser = user;
+  if (user) {
+    document.getElementById('authSection').classList.add('hidden');
+    document.getElementById('dashSection').classList.remove('hidden');
+    document.getElementById('signOutBtn').classList.remove('hidden');
+    document.getElementById('adminEmailBadge').textContent = user.email || user.uid;
+    startListeners();
+  } else {
+    document.getElementById('authSection').classList.remove('hidden');
+    document.getElementById('dashSection').classList.add('hidden');
+    document.getElementById('signOutBtn').classList.add('hidden');
+    if (unsubConfig) unsubConfig();
+    if (unsubEntries) unsubEntries();
+  }
+});
+
+function startListeners() {
+  if (unsubConfig) unsubConfig();
+  if (unsubEntries) unsubEntries();
+
+  unsubConfig = onSnapshot(doc(db, 'public_portal_config', 'live_directory'), (snap) => {
+    if (!snap.exists()) return;
+    const d = snap.data();
+    currentConfig = d;
+    document.getElementById('stVersion').textContent = String(d.version || 1);
+    document.getElementById('stBnFont').textContent = d.banglaFontKey || 'noto_sans_bengali';
+    document.getElementById('stEnFont').textContent = d.englishFontKey || 'plus_jakarta_sans';
+    document.getElementById('c_appNameBn').value = d.appNameBn || '';
+    document.getElementById('c_appNameEn').value = d.appNameEn || '';
+    document.getElementById('c_taglineBn').value = d.taglineBn || '';
+    document.getElementById('c_taglineEn').value = d.taglineEn || '';
+    document.getElementById('c_sourceUrl').value = d.primarySourceUrl || '';
+    document.getElementById('c_bnFont').value = d.banglaFontKey || 'noto_sans_bengali';
+    document.getElementById('c_enFont').value = d.englishFontKey || 'plus_jakarta_sans';
+    document.getElementById('c_logoUrl').value = d.customAppLogoUrl || '';
+    document.getElementById('c_sealUrl').value = d.customGovtSealUrl || '';
+    document.getElementById('c_discBn').value = d.disclaimerBn || '';
+    document.getElementById('c_discEn').value = d.disclaimerEn || '';
+    if (d.customAppLogoUrl) {
+      document.getElementById('hdrLogoImg').src = d.customAppLogoUrl;
+      document.getElementById('hdrLogoImg').style.display = 'block';
+    }
+    updateFontPreview();
+  }, (err) => {
+    document.getElementById('syncStatusText').textContent = 'Permission check failed: ' + err.code;
+  });
+
+  const qEntries = query(collection(db, 'public_portal_entries'), where('active', '==', true));
+  unsubEntries = onSnapshot(qEntries, (snap) => {
+    document.getElementById('stEntries').textContent = String(snap.size);
+    const tbody = document.getElementById('entriesTbody');
+    const rows = [];
+    snap.forEach((docSnap) => {
+      const e = docSnap.data();
+      rows.push({ docId: docSnap.id, ...e });
+    });
+    window.__CLOUD_ENTRIES__ = rows;
+    tbody.innerHTML = rows.map((e) =>
+      '<tr>' +
+      '<td><span class="badge">' + escHtml(e.entryType) + '</span></td>' +
+      '<td><small>' + escHtml(e.entityId) + '</small></td>' +
+      '<td><b>' + escHtml(e.titleBn || '') + '</b><br><small>' + escHtml(e.titleEn || '') + '</small></td>' +
+      '<td><small>' + escHtml(e.url || e.hotline || '-') + '</small></td>' +
+      '<td><button class="sec" onclick="editCloudEntry(\'' + escAttr(e.docId) + '\')">Edit</button> ' +
+      '<button class="danger" onclick="deleteCloudEntry(\'' + escAttr(e.docId) + '\')">Del</button></td>' +
+      '</tr>'
+    ).join('');
+  });
+}
+
+window.saveCloudConfig = async function() {
+  if (!currentUser) return toast('প্রথমে Google Sign-In করুন');
+  try {
+    const ref = doc(db, 'public_portal_config', 'live_directory');
+    const existing = await getDoc(ref);
+    const prevCreated = existing.exists() ? existing.data().createdAt : null;
+    const nextVersion = existing.exists() ? ((existing.data().version || 0) + 1) : 1;
+
+    const payload = {
+      updatedByUid: currentUser.uid,
+      version: nextVersion,
+      banglaFontKey: document.getElementById('c_bnFont').value,
+      englishFontKey: document.getElementById('c_enFont').value,
+      createdAt: prevCreated || serverTimestamp(),
+      updatedAt: serverTimestamp()
+    };
+    const optFields = {
+      appNameBn: document.getElementById('c_appNameBn').value.trim(),
+      appNameEn: document.getElementById('c_appNameEn').value.trim(),
+      taglineBn: document.getElementById('c_taglineBn').value.trim(),
+      taglineEn: document.getElementById('c_taglineEn').value.trim(),
+      primarySourceUrl: document.getElementById('c_sourceUrl').value.trim(),
+      customAppLogoUrl: document.getElementById('c_logoUrl').value.trim(),
+      customGovtSealUrl: document.getElementById('c_sealUrl').value.trim(),
+      disclaimerBn: document.getElementById('c_discBn').value.trim(),
+      disclaimerEn: document.getElementById('c_discEn').value.trim()
+    };
+    Object.entries(optFields).forEach(([k, v]) => { if (v) payload[k] = v; });
+
+    await setDoc(ref, payload);
+    toast('ক্লাউডে সেভ হয়েছে — অ্যাপে লাইভ আপডেট হবে!');
+  } catch (err) {
+    toast('ত্রুটি: ' + err.message);
+  }
+};
+
+window.saveCloudEntry = async function() {
+  if (!currentUser) return toast('প্রথমে Google Sign-In করুন');
+  const entryType = document.getElementById('e_type').value;
+  const rawEntityId = document.getElementById('e_entityId').value.trim() || ('custom_' + Date.now());
+  const entityId = rawEntityId.replace(/[^a-zA-Z0-9_-]/g, '_');
+  const docId = (entryType + '_' + entityId).slice(0, 128);
+
+  try {
+    const ref = doc(db, 'public_portal_entries', docId);
+    const existing = await getDoc(ref);
+    const prevCreated = existing.exists() ? existing.data().createdAt : null;
+
+    const payload = {
+      entryType,
+      entityId,
+      active: true,
+      updatedByUid: currentUser.uid,
+      createdAt: prevCreated || serverTimestamp(),
+      updatedAt: serverTimestamp()
+    };
+    const pId = document.getElementById('e_parentId').value.trim();
+    const tBn = document.getElementById('e_titleBn').value.trim();
+    const tEn = document.getElementById('e_titleEn').value.trim();
+    const url = document.getElementById('e_url').value.trim();
+    const sBn = document.getElementById('e_subBn').value.trim();
+    const logo = document.getElementById('e_logoUrl').value.trim();
+    const hot = document.getElementById('e_hotline').value.trim();
+    if (pId) payload.parentId = pId;
+    if (tBn) payload.titleBn = tBn;
+    if (tEn) payload.titleEn = tEn;
+    if (url) payload.url = url.startsWith('http') ? url : ('https://' + url);
+    if (sBn) payload.subtitleBn = sBn;
+    if (logo) payload.logoUrl = logo;
+    if (hot) payload.hotline = hot;
+
+    await setDoc(ref, payload);
+    clearEntryForm();
+    toast('এন্ট্রি ক্লাউডে সেভ হয়েছে!');
+  } catch (err) {
+    toast('ত্রুটি: ' + err.message);
+  }
+};
+
+window.editCloudEntry = function(docId) {
+  const e = (window.__CLOUD_ENTRIES__ || []).find(x => x.docId === docId);
+  if (!e) return;
+  document.getElementById('e_type').value = e.entryType || 'website';
+  document.getElementById('e_entityId').value = e.entityId || '';
+  document.getElementById('e_parentId').value = e.parentId || '';
+  document.getElementById('e_titleBn').value = e.titleBn || '';
+  document.getElementById('e_titleEn').value = e.titleEn || '';
+  document.getElementById('e_url').value = e.url || '';
+  document.getElementById('e_subBn').value = e.subtitleBn || '';
+  document.getElementById('e_logoUrl').value = e.logoUrl || '';
+  document.getElementById('e_hotline').value = e.hotline || '';
+};
+
+window.deleteCloudEntry = async function(docId) {
+  if (!currentUser) return;
+  await deleteDoc(doc(db, 'public_portal_entries', docId));
+  toast('এন্ট্রি মুছে ফেলা হয়েছে');
+};
+
+window.clearEntryForm = function() {
+  ['e_entityId','e_parentId','e_titleBn','e_titleEn','e_url','e_subBn','e_logoUrl','e_hotline'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+};
+
+function escHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function escAttr(s){return String(s||'').replace(/'/g,"\\'").replace(/"/g,'&quot;');}
+updateFontPreview();
+</script>
+</body>
+</html>

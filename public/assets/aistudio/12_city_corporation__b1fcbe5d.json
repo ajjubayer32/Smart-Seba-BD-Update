@@ -1,0 +1,62 @@
+[
+  {
+    "name_bn": "ঢাকা উত্তর সিটি কর্পোরেশন",
+    "name_en": "Dhaka North City Corporation",
+    "url": "https://dncc.gov.bd"
+  },
+  {
+    "name_bn": "ঢাকা দক্ষিণ সিটি কর্পোরেশন",
+    "name_en": "Dhaka South City Corporation",
+    "url": "https://dscc.gov.bd"
+  },
+  {
+    "name_bn": "চট্টগ্রাম সিটি কর্পোরেশন",
+    "name_en": "Chattogram City Corporation",
+    "url": "https://ccc.gov.bd"
+  },
+  {
+    "name_bn": "খুলনা সিটি কর্পোরেশন",
+    "name_en": "Khulna City Corporation",
+    "url": "https://khulnacity.gov.bd"
+  },
+  {
+    "name_bn": "রাজশাহী সিটি কর্পোরেশন",
+    "name_en": "Rajshahi City Corporation",
+    "url": "https://rcc.gov.bd"
+  },
+  {
+    "name_bn": "সিলেট সিটি কর্পোরেশন",
+    "name_en": "Sylhet City Corporation",
+    "url": "https://scc.gov.bd"
+  },
+  {
+    "name_bn": "রংপুর সিটি কর্পোরেশন",
+    "name_en": "Rangpur City Corporation",
+    "url": "https://rpcc.gov.bd"
+  },
+  {
+    "name_bn": "নারায়ণগঞ্জ সিটি কর্পোরেশন",
+    "name_en": "Narayanganj City Corporation",
+    "url": "https://ncc.gov.bd"
+  },
+  {
+    "name_bn": "গাজীপুর সিটি কর্পোরেশন",
+    "name_en": "Gazipur City Corporation",
+    "url": "https://gcc.gov.bd"
+  },
+  {
+    "name_bn": "কুমিল্লা সিটি কর্পোরেশন",
+    "name_en": "Cumilla City Corporation",
+    "url": "https://cocc.portal.gov.bd"
+  },
+  {
+    "name_bn": "ময়মনসিংহ সিটি কর্পোরেশন",
+    "name_en": "Mymensingh City Corporation",
+    "url": "https://mcc.gov.bd"
+  },
+  {
+    "name_bn": "বরিশাল সিটি কর্পোরেশন",
+    "name_en": "Barishal City Corporation",
+    "url": "https://bcc.gov.bd"
+  }
+]

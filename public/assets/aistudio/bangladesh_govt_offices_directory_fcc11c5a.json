@@ -1,0 +1,559 @@
+{
+  "directory_name": "Bangladesh Government Websites Directory",
+  "directory_name_bn": "বাংলাদেশ সরকারি ওয়েবসাইট ডিরেক্টরি",
+  "categories": [
+    {
+      "id": "cat_1",
+      "category": "Top Offices & Constitutional Bodies",
+      "category_bn": "শীর্ষ দপ্তর ও সাংবিধানিক প্রতিষ্ঠান",
+      "items": [
+        {
+          "name": "Bangladesh Government Official Portal",
+          "name_bn": "বাংলাদেশ জাতীয় তথ্য বাতায়ন",
+          "url": "https://bangladesh.gov.bd"
+        },
+        {
+          "name": "Office of the President",
+          "name_bn": "রাষ্ট্রপতির কার্যালয়",
+          "url": "https://bangabhaban.gov.bd"
+        },
+        {
+          "name": "Prime Minister's Office / Chief Adviser's Office",
+          "name_bn": "প্রধানমন্ত্রীর / প্রধান উপদেষ্টার কার্যালয়",
+          "url": "https://pmo.gov.bd"
+        },
+        {
+          "name": "Cabinet Division",
+          "name_bn": "মন্ত্রিপরিষদ বিভাগ",
+          "url": "https://cabinet.gov.bd"
+        },
+        {
+          "name": "Bangladesh Parliament Secretariat",
+          "name_bn": "বাংলাদেশ জাতীয় সংসদ সচিবালয়",
+          "url": "https://parliament.gov.bd"
+        },
+        {
+          "name": "Bangladesh Election Commission",
+          "name_bn": "বাংলাদেশ নির্বাচন কমিশন",
+          "url": "https://ecs.gov.bd"
+        },
+        {
+          "name": "Bangladesh Public Service Commission (BPSC)",
+          "name_bn": "বাংলাদেশ সরকারি কর্ম কমিশন (বিপিএসসি)",
+          "url": "https://bpsc.gov.bd"
+        },
+        {
+          "name": "Anti-Corruption Commission (ACC)",
+          "name_bn": "দুর্নীতি দমন কমিশন (দুদক)",
+          "url": "https://acc.org.bd"
+        }
+      ]
+    },
+    {
+      "id": "cat_2",
+      "category": "Finance, Banking & Planning",
+      "category_bn": "অর্থ, ব্যাংকিং ও পরিকল্পনা",
+      "items": [
+        {
+          "name": "Ministry of Finance",
+          "name_bn": "অর্থ মন্ত্রণালয়",
+          "url": "https://mof.gov.bd"
+        },
+        {
+          "name": "Finance Division",
+          "name_bn": "অর্থ বিভাগ",
+          "url": "https://mof.portal.gov.bd"
+        },
+        {
+          "name": "Bangladesh Bank",
+          "name_bn": "বাংলাদেশ ব্যাংক",
+          "url": "https://www.bb.org.bd"
+        },
+        {
+          "name": "National Board of Revenue (NBR)",
+          "name_bn": "জাতীয় রাজস্ব বোর্ড (এনবিআর)",
+          "url": "https://nbr.gov.bd"
+        },
+        {
+          "name": "Economic Relations Division (ERD)",
+          "name_bn": "অর্থনৈতিক সম্পর্ক বিভাগ (ইআরডি)",
+          "url": "https://erd.gov.bd"
+        },
+        {
+          "name": "Ministry of Planning",
+          "name_bn": "পরিকল্পনা মন্ত্রণালয়",
+          "url": "https://plancomm.gov.bd"
+        },
+        {
+          "name": "Bangladesh Bureau of Statistics (BBS)",
+          "name_bn": "বাংলাদেশ পরিসংখ্যান ব্যুরো (বিবিএস)",
+          "url": "https://bbs.gov.bd"
+        },
+        {
+          "name": "Implementation Monitoring and Evaluation Division (IMED)",
+          "name_bn": "বাস্তবায়ন পরিবীক্ষণ ও মূল্যায়ন বিভাগ (আইএমইডি)",
+          "url": "https://imed.gov.bd"
+        }
+      ]
+    },
+    {
+      "id": "cat_3",
+      "category": "Local Government, Land & Infrastructure",
+      "category_bn": "স্থানীয় সরকার, ভূমি ও অবকাঠামো",
+      "items": [
+        {
+          "name": "Local Government Division (LGD)",
+          "name_bn": "স্থানীয় সরকার বিভাগ",
+          "url": "https://lgd.gov.bd"
+        },
+        {
+          "name": "Local Government Engineering Department (LGED)",
+          "name_bn": "স্থানীয় সরকার প্রকৌশল অধিদপ্তর (এলজিইডি)",
+          "url": "https://lged.gov.bd"
+        },
+        {
+          "name": "Department of Public Health Engineering (DPHE)",
+          "name_bn": "জনস্বাস্থ্য প্রকৌশল অধিদপ্তর",
+          "url": "https://dphe.gov.bd"
+        },
+        {
+          "name": "Dhaka North City Corporation (DNCC)",
+          "name_bn": "ঢাকা উত্তর সিটি কর্পোরেশন",
+          "url": "https://dncc.gov.bd"
+        },
+        {
+          "name": "Dhaka South City Corporation (DSCC)",
+          "name_bn": "ঢাকা দক্ষিণ সিটি কর্পোরেশন",
+          "url": "https://dscc.gov.bd"
+        },
+        {
+          "name": "Dhaka WASA",
+          "name_bn": "ঢাকা ওয়াসা",
+          "url": "https://dwasa.org.bd"
+        },
+        {
+          "name": "Ministry of Land",
+          "name_bn": "ভূমি মন্ত্রণালয়",
+          "url": "https://minland.gov.bd"
+        },
+        {
+          "name": "Ministry of Housing and Public Works",
+          "name_bn": "গৃহায়ন ও গণপূর্ত মন্ত্রণালয়",
+          "url": "https://mohpw.gov.bd"
+        },
+        {
+          "name": "RAJUK",
+          "name_bn": "রাজধানী উন্নয়ন কর্তৃপক্ষ (রাজউক)",
+          "url": "https://rajuk.gov.bd"
+        },
+        {
+          "name": "National Housing Authority (NHA)",
+          "name_bn": "জাতীয় গৃহায়ন কর্তৃপক্ষ",
+          "url": "https://nha.gov.bd"
+        },
+        {
+          "name": "Roads and Highways Department (RHD)",
+          "name_bn": "সড়ক ও জনপথ অধিদপ্তর",
+          "url": "https://rhd.gov.bd"
+        },
+        {
+          "name": "Bangladesh Railway",
+          "name_bn": "বাংলাদেশ রেলওয়ে",
+          "url": "https://railway.gov.bd"
+        },
+        {
+          "name": "Bangladesh Road Transport Authority (BRTA)",
+          "name_bn": "বাংলাদেশ সড়ক পরিবহন কর্তৃপক্ষ (বিআরটিএ)",
+          "url": "https://brta.gov.bd"
+        },
+        {
+          "name": "Bangladesh Road Transport Corporation (BRTC)",
+          "name_bn": "বাংলাদেশ সড়ক পরিবহন কর্পোরেশন (বিআরটিসি)",
+          "url": "https://brtc.gov.bd"
+        }
+      ]
+    },
+    {
+      "id": "cat_4",
+      "category": "Education, Science & ICT",
+      "category_bn": "শিক্ষা, বিজ্ঞান ও তথ্যপ্রযুক্তি",
+      "items": [
+        {
+          "name": "Ministry of Education",
+          "name_bn": "শিক্ষা মন্ত্রণালয়",
+          "url": "https://moedu.gov.bd"
+        },
+        {
+          "name": "Directorate of Secondary and Higher Education (DSHE)",
+          "name_bn": "মাধ্যমিক ও উচ্চশিক্ষা অধিদপ্তর",
+          "url": "https://dshe.gov.bd"
+        },
+        {
+          "name": "BANBEIS",
+          "name_bn": "বাংলাদেশ শিক্ষাতথ্য ও পরিসংখ্যান ব্যুরো (ব্যানবেইস)",
+          "url": "https://banbeis.gov.bd"
+        },
+        {
+          "name": "University Grants Commission (UGC)",
+          "name_bn": "বাংলাদেশ বিশ্ববিদ্যালয় মঞ্জুরী কমিশন (ইউজিসি)",
+          "url": "https://ugc.gov.bd"
+        },
+        {
+          "name": "University of Dhaka",
+          "name_bn": "ঢাকা বিশ্ববিদ্যালয়",
+          "url": "https://www.du.ac.bd"
+        },
+        {
+          "name": "BUET",
+          "name_bn": "বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয় (বুয়েট)",
+          "url": "https://www.buet.ac.bd"
+        },
+        {
+          "name": "National University",
+          "name_bn": "জাতীয় বিশ্ববিদ্যালয়",
+          "url": "https://www.nu.ac.bd"
+        },
+        {
+          "name": "Ministry of Primary and Mass Education",
+          "name_bn": "প্রাথমিক ও গণশিক্ষা মন্ত্রণালয়",
+          "url": "https://mopme.gov.bd"
+        },
+        {
+          "name": "Directorate of Primary Education (DPE)",
+          "name_bn": "প্রাথমিক শিক্ষা অধিদপ্তর",
+          "url": "https://dpe.gov.bd"
+        },
+        {
+          "name": "ICT Division",
+          "name_bn": "তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ",
+          "url": "https://ictd.gov.bd"
+        },
+        {
+          "name": "Ministry of Science and Technology",
+          "name_bn": "বিজ্ঞান ও প্রযুক্তি মন্ত্রণালয়",
+          "url": "https://most.gov.bd"
+        },
+        {
+          "name": "Bangladesh Computer Council (BCC)",
+          "name_bn": "বাংলাদেশ কম্পিউটার কাউন্সিল (বিসিসি)",
+          "url": "https://bcc.gov.bd"
+        },
+        {
+          "name": "a2i (Aspire to Innovate)",
+          "name_bn": "এটুআই (এস্পায়ার টু ইনোভেট)",
+          "url": "https://a2i.gov.bd"
+        }
+      ]
+    },
+    {
+      "id": "cat_5",
+      "category": "Agriculture, Fisheries & Environment",
+      "category_bn": "কৃষি, মৎস্য ও পরিবেশ",
+      "items": [
+        {
+          "name": "Ministry of Agriculture",
+          "name_bn": "কৃষি মন্ত্রণালয়",
+          "url": "https://moa.gov.bd"
+        },
+        {
+          "name": "Department of Agricultural Extension (DAE)",
+          "name_bn": "কৃষি সম্প্রসারণ অধিদপ্তর",
+          "url": "https://dae.gov.bd"
+        },
+        {
+          "name": "Bangladesh Agricultural Research Council (BARC)",
+          "name_bn": "বাংলাদেশ কৃষি গবেষণা কাউন্সিল (বিএআরসি)",
+          "url": "https://barc.gov.bd"
+        },
+        {
+          "name": "Bangladesh Agricultural Development Corporation (BADC)",
+          "name_bn": "বাংলাদেশ কৃষি উন্নয়ন কর্পোরেশন (বিএডিসি)",
+          "url": "https://badc.gov.bd"
+        },
+        {
+          "name": "Ministry of Fisheries and Livestock",
+          "name_bn": "মৎস্য ও প্রাণিসম্পদ মন্ত্রণালয়",
+          "url": "https://mofl.gov.bd"
+        },
+        {
+          "name": "Department of Fisheries",
+          "name_bn": "মৎস্য অধিদপ্তর",
+          "url": "https://fisheries.gov.bd"
+        },
+        {
+          "name": "Ministry of Environment, Forest and Climate Change",
+          "name_bn": "পরিবেশ, বন ও জলবায়ু পরিবর্তন মন্ত্রণালয়",
+          "url": "https://moef.gov.bd"
+        },
+        {
+          "name": "Department of Environment (DOE)",
+          "name_bn": "পরিবেশ অধিদপ্তর",
+          "url": "https://doe.gov.bd"
+        },
+        {
+          "name": "Bangladesh Forest Department",
+          "name_bn": "বন অধিদপ্তর",
+          "url": "https://bforest.gov.bd"
+        }
+      ]
+    },
+    {
+      "id": "cat_6",
+      "category": "Security, Law, Defense & Foreign Affairs",
+      "category_bn": "নিরাপত্তা, আইন, প্রতিরক্ষা ও পররাষ্ট্র",
+      "items": [
+        {
+          "name": "Ministry of Home Affairs",
+          "name_bn": "স্বরাষ্ট্র মন্ত্রণালয়",
+          "url": "https://mha.gov.bd"
+        },
+        {
+          "name": "Bangladesh Police",
+          "name_bn": "বাংলাদেশ পুলিশ",
+          "url": "https://www.police.gov.bd"
+        },
+        {
+          "name": "Rapid Action Battalion (RAB)",
+          "name_bn": "র‍্যাপিড অ্যাকশন ব্যাটালিয়ন (র‍্যাব)",
+          "url": "https://www.rab.gov.bd"
+        },
+        {
+          "name": "Department of Immigration & Passports",
+          "name_bn": "ইমিগ্রেশন ও পাসপোর্ট অধিদপ্তর",
+          "url": "https://dip.gov.bd"
+        },
+        {
+          "name": "Ministry of Defense",
+          "name_bn": "প্রতিরক্ষা মন্ত্রণালয়",
+          "url": "https://mod.gov.bd"
+        },
+        {
+          "name": "Bangladesh Army",
+          "name_bn": "বাংলাদেশ সেনাবাহিনী",
+          "url": "https://www.army.mil.bd"
+        },
+        {
+          "name": "Bangladesh Navy",
+          "name_bn": "বাংলাদেশ নৌবাহিনী",
+          "url": "https://www.navy.mil.bd"
+        },
+        {
+          "name": "Bangladesh Air Force",
+          "name_bn": "বাংলাদেশ বিমান বাহিনী",
+          "url": "https://www.baf.mil.bd"
+        },
+        {
+          "name": "SPARRSO",
+          "name_bn": "বাংলাদেশ মহাকাশ গবেষণা ও দূর অনুধাবন প্রতিষ্ঠান (স্পারসো)",
+          "url": "https://sparrso.gov.bd"
+        },
+        {
+          "name": "Military Institute of Science and Technology (MIST)",
+          "name_bn": "মিলিটারি ইনস্টিটিউট অব সায়েন্স অ্যান্ড টেকনোলজি (এমআইএসটি)",
+          "url": "https://mist.ac.bd"
+        },
+        {
+          "name": "Survey of Bangladesh",
+          "name_bn": "বাংলাদেশ জরিপ অধিদপ্তর",
+          "url": "https://sob.gov.bd"
+        },
+        {
+          "name": "Bangladesh Meteorological Department (BMD)",
+          "name_bn": "বাংলাদেশ আবহাওয়া অধিদপ্তর",
+          "url": "https://bmd.gov.bd"
+        },
+        {
+          "name": "Ministry of Law, Justice and Parliamentary Affairs",
+          "name_bn": "আইন, বিচার ও সংসদ বিষয়ক মন্ত্রণালয়",
+          "url": "https://minlaw.gov.bd"
+        },
+        {
+          "name": "Supreme Court of Bangladesh",
+          "name_bn": "বাংলাদেশ সুপ্রিম কোর্ট",
+          "url": "https://www.supremecourt.gov.bd"
+        },
+        {
+          "name": "Ministry of Foreign Affairs (MOFA)",
+          "name_bn": "পররাষ্ট্র মন্ত্রণালয়",
+          "url": "https://mofa.gov.bd"
+        },
+        {
+          "name": "Embassy of Bangladesh, Washington, USA",
+          "name_bn": "বাংলাদেশ দূতাবাস, ওয়াশিংটন, যুক্তরাষ্ট্র",
+          "url": "https://washington.mofa.gov.bd"
+        },
+        {
+          "name": "Consulate General of Bangladesh, Los Angeles, USA",
+          "name_bn": "বাংলাদেশ কনস্যুলেট জেনারেল, লস অ্যাঞ্জেলেস",
+          "url": "https://losangeles.mofa.gov.bd"
+        },
+        {
+          "name": "Bangladesh High Commission, London, UK",
+          "name_bn": "বাংলাদেশ হাইকমিশন, লন্ডন, যুক্তরাজ্য",
+          "url": "https://london.mofa.gov.bd"
+        },
+        {
+          "name": "Embassy of Bangladesh, Tokyo, Japan",
+          "name_bn": "বাংলাদেশ দূতাবাস, টোকিও, জাপান",
+          "url": "https://tokyo.mofa.gov.bd"
+        },
+        {
+          "name": "Bangladesh High Commission, Singapore",
+          "name_bn": "বাংলাদেশ হাইকমিশন, সিঙ্গাপুর",
+          "url": "https://singapore.mofa.gov.bd"
+        },
+        {
+          "name": "Bangladesh High Commission, Ottawa, Canada",
+          "name_bn": "বাংলাদেশ হাইকমিশন, অটোয়া, কানাডা",
+          "url": "https://ottawa.mofa.gov.bd"
+        },
+        {
+          "name": "Bangladesh High Commission, Canberra, Australia",
+          "name_bn": "বাংলাদেশ হাইকমিশন, ক্যানবেরা, অস্ট্রেলিয়া",
+          "url": "https://canberra.mofa.gov.bd"
+        },
+        {
+          "name": "Embassy of Bangladesh, Rome, Italy",
+          "name_bn": "বাংলাদেশ দূতাবাস, রোম, ইতালি",
+          "url": "https://rome.mofa.gov.bd"
+        }
+      ]
+    },
+    {
+      "id": "cat_7",
+      "category": "Health & Family Welfare",
+      "category_bn": "স্বাস্থ্য ও পরিবার কল্যাণ",
+      "items": [
+        {
+          "name": "Ministry of Health and Family Welfare",
+          "name_bn": "স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়",
+          "url": "https://mohfw.gov.bd"
+        },
+        {
+          "name": "Directorate General of Health Services (DGHS)",
+          "name_bn": "স্বাস্থ্য অধিদপ্তর",
+          "url": "https://dghs.gov.bd"
+        },
+        {
+          "name": "Directorate General of Family Planning (DGFP)",
+          "name_bn": "পরিবার পরিকল্পনা অধিদপ্তর",
+          "url": "https://dgfp.gov.bd"
+        },
+        {
+          "name": "Directorate General of Drug Administration (DGDA)",
+          "name_bn": "ঔষধ প্রশাসন অধিদপ্তর",
+          "url": "https://dgda.gov.bd"
+        }
+      ]
+    },
+    {
+      "id": "cat_8",
+      "category": "Commerce, Power, Tourism, Culture & Others",
+      "category_bn": "বাণিজ্য, বিদ্যুৎ, পর্যটন, সংস্কৃতি ও অন্যান্য",
+      "items": [
+        {
+          "name": "BEPZA",
+          "name_bn": "বাংলাদেশ রপ্তানি প্রক্রিয়াকরণ এলাকা কর্তৃপক্ষ (বেপজা)",
+          "url": "https://bepza.gov.bd"
+        },
+        {
+          "name": "BIDA (Bangladesh Investment Development Authority)",
+          "name_bn": "বাংলাদেশ বিনিয়োগ উন্নয়ন কর্তৃপক্ষ (বিডা)",
+          "url": "https://bida.gov.bd"
+        },
+        {
+          "name": "NGO Affairs Bureau",
+          "name_bn": "এনজিও বিষয়ক ব্যুরো",
+          "url": "https://ngoab.gov.bd"
+        },
+        {
+          "name": "Ministry of Commerce",
+          "name_bn": "বাণিজ্য মন্ত্রণালয়",
+          "url": "https://mincom.gov.bd"
+        },
+        {
+          "name": "Export Promotion Bureau (EPB)",
+          "name_bn": "রপ্তানি উন্নয়ন ব্যুরো (ইপিবি)",
+          "url": "https://epb.gov.bd"
+        },
+        {
+          "name": "Dhaka Chamber of Commerce & Industry (DCCI)",
+          "name_bn": "ঢাকা চেম্বার অব কমার্স অ্যান্ড ইন্ডাস্ট্রি (ডিসিসিআই)",
+          "url": "https://www.dhakachamber.com"
+        },
+        {
+          "name": "Ministry of Power, Energy and Mineral Resources",
+          "name_bn": "বিদ্যুৎ, জ্বালানি ও খনিজ সম্পদ মন্ত্রণালয়",
+          "url": "https://mpemr.gov.bd"
+        },
+        {
+          "name": "Bangladesh Power Development Board (BPDB)",
+          "name_bn": "বাংলাদেশ বিদ্যুৎ উন্নয়ন বোর্ড (পিডিবি)",
+          "url": "https://bpdb.gov.bd"
+        },
+        {
+          "name": "Bangladesh Rural Electrification Board (BREB)",
+          "name_bn": "বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (আরইবি)",
+          "url": "https://reb.gov.bd"
+        },
+        {
+          "name": "Petrobangla",
+          "name_bn": "পেট্রোবাংলা",
+          "url": "https://petrobangla.org.bd"
+        },
+        {
+          "name": "Ministry of Civil Aviation and Tourism",
+          "name_bn": "বেসামরিক বিমান পরিবহন ও পর্যটন মন্ত্রণালয়",
+          "url": "https://mocat.gov.bd"
+        },
+        {
+          "name": "Biman Bangladesh Airlines",
+          "name_bn": "বিমান বাংলাদেশ এয়ারলাইন্স",
+          "url": "https://www.biman-airlines.com"
+        },
+        {
+          "name": "Bangladesh Parjatan Corporation",
+          "name_bn": "বাংলাদেশ পর্যটন করপোরেশন",
+          "url": "https://parjatan.gov.bd"
+        },
+        {
+          "name": "Ministry of Religious Affairs",
+          "name_bn": "ধর্ম বিষয়ক মন্ত্রণালয়",
+          "url": "https://mora.gov.bd"
+        },
+        {
+          "name": "Islamic Foundation Bangladesh",
+          "name_bn": "ইসলামিক ফাউন্ডেশন বাংলাদেশ",
+          "url": "https://islamicfoundation.gov.bd"
+        },
+        {
+          "name": "Ministry of Cultural Affairs",
+          "name_bn": "সংস্কৃতি বিষয়ক মন্ত্রণালয়",
+          "url": "https://moca.gov.bd"
+        },
+        {
+          "name": "Bangladesh National Museum",
+          "name_bn": "বাংলাদেশ জাতীয় জাদুঘর",
+          "url": "https://bangladeshmuseum.gov.bd"
+        },
+        {
+          "name": "Posts and Telecommunications Division",
+          "name_bn": "ডাক ও টেলিযোগাযোগ বিভাগ",
+          "url": "https://ptd.gov.bd"
+        },
+        {
+          "name": "Bangladesh Post Office",
+          "name_bn": "বাংলাদেশ ডাক বিভাগ",
+          "url": "https://bdpost.gov.bd"
+        },
+        {
+          "name": "BTRC",
+          "name_bn": "বাংলাদেশ টেলিযোগাযোগ নিয়ন্ত্রণ কমিশন (বিটিআরসি)",
+          "url": "https://btrc.gov.bd"
+        }
+      ]
+    }
+  ],
+  "total_categories": 8,
+  "total_offices": 99
+}

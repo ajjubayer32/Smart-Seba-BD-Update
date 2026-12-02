@@ -1,0 +1,799 @@
+{
+  "categories": [
+    {
+      "id": "identity_registration",
+      "category_bn": "পরিচয় ও নিবন্ধন (এনআইডি, জন্ম নিবন্ধন, পাসপোর্ট)",
+      "category_en": "Identity & Registration (NID, BDRIS, Passport)",
+      "urgent": true,
+      "services": [
+        {
+          "name_bn": "জাতীয় পরিচয়পত্র সেবা (NID Services)",
+          "name_en": "National Identity Card (NID) Services",
+          "department_bn": "বাংলাদেশ নির্বাচন কমিশন",
+          "department_en": "Bangladesh Election Commission",
+          "url": "https://services.nidw.gov.bd"
+        },
+        {
+          "name_bn": "জন্ম ও মৃত্যু নিবন্ধন (BDRIS)",
+          "name_en": "Birth & Death Registration (BDRIS)",
+          "department_bn": "রেজিস্ট্রার জেনারেলের কার্যালয়, স্থানীয় সরকার বিভাগ",
+          "department_en": "Office of the Registrar General, Local Government Division",
+          "url": "https://bdris.gov.bd"
+        },
+        {
+          "name_bn": "ই-পাসপোর্ট সেবা (e-Passport)",
+          "name_en": "e-Passport Portal",
+          "department_bn": "ইমিগ্রেশন ও পাসপোর্ট অধিদপ্তর (DIP), স্বরাষ্ট্র মন্ত্রণালয়",
+          "department_en": "Department of Immigration & Passports (DIP), Ministry of Home Affairs",
+          "url": "https://www.epassport.gov.bd"
+        },
+        {
+          "name_bn": "পুলিশ ক্লিয়ারেন্স সার্টিফিকেট",
+          "name_en": "Police Clearance Certificate",
+          "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
+          "department_en": "Bangladesh Police, Ministry of Home Affairs",
+          "url": "https://pcc.police.gov.bd"
+        },
+        {
+          "name_bn": "উত্তরাধিকার ও নাগরিক সনদ (প্রত্যয়ন)",
+          "name_en": "Inheritance & Citizen Certificate (Prottoyon)",
+          "department_bn": "স্থানীয় সরকার বিভাগ",
+          "department_en": "Local Government Division",
+          "url": "https://prottoyon.gov.bd"
+        }
+      ]
+    },
+    {
+      "id": "education_boards_results",
+      "category_bn": "শিক্ষা বোর্ড ও পরীক্ষার ফলাফল",
+      "category_en": "Education Boards & Exam Results",
+      "urgent": true,
+      "services": [
+        {
+          "name_bn": "শিক্ষা বোর্ড ফলাফল (SSC/HSC রেজাল্ট)",
+          "name_en": "Education Board Results",
+          "department_bn": "মাধ্যমিক ও উচ্চমাধ্যমিক শিক্ষা বোর্ড, শিক্ষা মন্ত্রণালয়",
+          "department_en": "Board of Intermediate and Secondary Education, Ministry of Education",
+          "url": "http://www.educationboardresults.gov.bd"
+        },
+        {
+          "name_bn": "ই-বোর্ড রেজাল্ট (মার্কশিটসহ ফলাফল)",
+          "name_en": "e-Board Results (With Marksheet)",
+          "department_bn": "শিক্ষা মন্ত্রণালয় ও আইসিটি বিভাগ",
+          "department_en": "Ministry of Education & ICT Division",
+          "url": "https://eboardresults.com/v2/home"
+        },
+        {
+          "name_bn": "একাদশ শ্রেণিতে ভর্তি (XI Class Admission)",
+          "name_en": "XI Class College Admission",
+          "department_bn": "মাধ্যমিক ও উচ্চশিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
+          "department_en": "Secondary and Higher Education Division, Ministry of Education",
+          "url": "http://xiclassadmission.gov.bd"
+        },
+        {
+          "name_bn": "মাধ্যমিক ও উচ্চশিক্ষা অধিদপ্তর (DSHE)",
+          "name_en": "Directorate of Secondary and Higher Education (DSHE)",
+          "department_bn": "মাধ্যমিক ও উচ্চশিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
+          "department_en": "Secondary and Higher Education Division, Ministry of Education",
+          "url": "https://dshe.gov.bd"
+        },
+        {
+          "name_bn": "প্রাথমিক শিক্ষা অধিদপ্তর (DPE)",
+          "name_en": "Directorate of Primary Education (DPE)",
+          "department_bn": "প্রাথমিক ও গণশিক্ষা মন্ত্রণালয়",
+          "department_en": "Ministry of Primary and Mass Education",
+          "url": "https://dpe.gov.bd"
+        },
+        {
+          "name_bn": "বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড (BMEB)",
+          "name_en": "Bangladesh Madrasah Education Board (BMEB)",
+          "department_bn": "কারিগরি ও মাদ্রাসা শিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
+          "department_en": "Technical and Madrasah Education Division, Ministry of Education",
+          "url": "https://bmeb.gov.bd"
+        },
+        {
+          "name_bn": "বাংলাদেশ কারিগরি শিক্ষা বোর্ড (BTEB)",
+          "name_en": "Bangladesh Technical Education Board (BTEB)",
+          "department_bn": "কারিগরি ও মাদ্রাসা শিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
+          "department_en": "Technical and Madrasah Education Division, Ministry of Education",
+          "url": "https://bteb.gov.bd"
+        }
+      ]
+    },
+    {
+      "id": "land_services",
+      "category_bn": "ভূমি ও সম্পত্তি সেবা",
+      "category_en": "Land & Property Services",
+      "urgent": true,
+      "services": [
+        {
+          "name_bn": "অনলাইন ভূমি সেবা (ই-নামজারি ও খাজনা)",
+          "name_en": "Smart Land Portal (e-Mutation & Tax)",
+          "department_bn": "ভূমি মন্ত্রণালয়",
+          "department_en": "Ministry of Land",
+          "hotline": "16122",
+          "url": "https://land.gov.bd"
+        },
+        {
+          "name_bn": "ই-পর্চা ও খতিয়ান সেবা (RS/SA/CS/BS ও মৌজা ম্যাপ)",
+          "name_en": "e-Porcha & Khatian Service",
+          "department_bn": "ভূমি রেকর্ড ও জরিপ অধিদপ্তর (DLRS), ভূমি মন্ত্রণালয়",
+          "department_en": "Department of Land Records and Surveys (DLRS), Ministry of Land",
+          "url": "https://dlrms.land.gov.bd/"
+        },
+        {
+          "name_bn": "ভূমি উন্নয়ন কর পরিশোধ (অনলাইন খাজনা ও দাখিলা)",
+          "name_en": "Land Development Tax (e-Khajna)",
+          "department_bn": "ভূমি সংস্কার বোর্ড, ভূমি মন্ত্রণালয়",
+          "department_en": "Land Reform Board, Ministry of Land",
+          "url": "https://ldtax.gov.bd"
+        },
+        {
+          "name_bn": "ভূমি সংস্কার বোর্ড (LRB)",
+          "name_en": "Land Reform Board (LRB)",
+          "department_bn": "ভূমি মন্ত্রণালয়",
+          "department_en": "Ministry of Land",
+          "url": "https://lrb.gov.bd"
+        },
+        {
+          "name_bn": "ভূমি মন্ত্রণালয় অফিসিয়াল পোর্টাল",
+          "name_en": "Ministry of Land Portal",
+          "department_bn": "গণপ্রজাতন্ত্রী বাংলাদেশ সরকার",
+          "department_en": "Government of Bangladesh",
+          "hotline": "16122",
+          "url": "https://minland.gov.bd"
+        }
+      ]
+    },
+    {
+      "id": "tax_social_safety",
+      "category_bn": "কর, আর্থিক ও সামাজিক নিরাপত্তা",
+      "category_en": "Tax, Financial & Social Safety",
+      "urgent": true,
+      "services": [
+        {
+          "name_bn": "জাতীয় রাজস্ব বোর্ড (NBR - কর, ভ্যাট ও কাস্টমস)",
+          "name_en": "National Board of Revenue (NBR)",
+          "department_bn": "অভ্যন্তরীণ সম্পদ বিভাগ, অর্থ মন্ত্রণালয়",
+          "department_en": "Internal Resources Division, Ministry of Finance",
+          "url": "https://nbr.gov.bd/"
+        },
+        {
+          "name_bn": "ই-টিআইএন নিবন্ধন (e-TIN Registration)",
+          "name_en": "e-TIN Certificate Registration",
+          "department_bn": "জাতীয় রাজস্ব বোর্ড (NBR), অর্থ মন্ত্রণালয়",
+          "department_en": "National Board of Revenue (NBR), Ministry of Finance",
+          "url": "https://secure.incometax.gov.bd"
+        },
+        {
+          "name_bn": "অনলাইন আয়কর রিটার্ন (e-Return)",
+          "name_en": "Online Income Tax Return (e-Return)",
+          "department_bn": "জাতীয় রাজস্ব বোর্ড (NBR), অর্থ মন্ত্রণালয়",
+          "department_en": "National Board of Revenue (NBR), Ministry of Finance",
+          "url": "https://etaxnbr.gov.bd"
+        },
+        {
+          "name_bn": "এ-চালান (Automated Challan - সরকারি ফি জমা)",
+          "name_en": "Automated Challan System (A-Challan)",
+          "department_bn": "অর্থ বিভাগ, অর্থ মন্ত্রণালয়",
+          "department_en": "Finance Division, Ministry of Finance",
+          "url": "https://ibas.finance.gov.bd/"
+        },
+        {
+          "name_bn": "বাংলাদেশ ব্যাংক (কেন্দ্রীয় ব্যাংক ও বৈদেশিক মুদ্রা)",
+          "name_en": "Bangladesh Bank",
+          "department_bn": "আর্থিক প্রতিষ্ঠান বিভাগ, অর্থ মন্ত্রণালয়",
+          "department_en": "Financial Institutions Division, Ministry of Finance",
+          "url": "https://www.bb.org.bd"
+        },
+        {
+          "name_bn": "সামাজিক নিরাপত্তা ভাতা (বয়স্ক, বিধবা ও প্রতিবন্ধী ভাতা)",
+          "name_en": "MIS Social Safety Allowance",
+          "department_bn": "সমাজসেবা অধিদপ্তর (DSS), সমাজকল্যাণ মন্ত্রণালয়",
+          "department_en": "Department of Social Services (DSS), Ministry of Social Welfare",
+          "url": "https://dss.bhata.gov.bd/"
+        },
+        {
+          "name_bn": "মাইগভ এক ঠিকানায় সব সেবা (myGov)",
+          "name_en": "myGov Portal",
+          "department_bn": "এটুআই (a2i), তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ",
+          "department_en": "a2i, Information and Communication Technology Division",
+          "url": "https://www.mygov.bd"
+        }
+      ]
+    },
+    {
+      "id": "police_security_services",
+      "category_bn": "পুলিশ ও আইন-শৃঙ্খলা সেবা",
+      "category_en": "Police & Law Enforcement Services",
+      "urgent": true,
+      "services": [
+        {
+          "name_bn": "বাংলাদেশ পুলিশ সদর দপ্তর (Police HQ)",
+          "name_en": "Bangladesh Police Headquarters",
+          "department_bn": "স্বরাষ্ট্র মন্ত্রণালয়",
+          "department_en": "Ministry of Home Affairs",
+          "hotline": "999",
+          "url": "https://www.police.gov.bd/"
+        },
+        {
+          "name_bn": "অনলাইন জিডি (Online GD)",
+          "name_en": "Bangladesh Police Online GD",
+          "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
+          "department_en": "Bangladesh Police, Ministry of Home Affairs",
+          "url": "https://gd.police.gov.bd"
+        },
+        {
+          "name_bn": "পুলিশ ক্লিয়ারেন্স সার্টিফিকেট (PCC)",
+          "name_en": "Police Clearance Certificate",
+          "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
+          "department_en": "Bangladesh Police, Ministry of Home Affairs",
+          "url": "https://pcc.police.gov.bd"
+        },
+        {
+          "name_bn": "র‍্যাপিড অ্যাকশন ব্যাটালিয়ন (RAB)",
+          "name_en": "Rapid Action Battalion (RAB)",
+          "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
+          "department_en": "Bangladesh Police, Ministry of Home Affairs",
+          "url": "https://rab.portal.gov.bd/"
+        },
+        {
+          "name_bn": "সিআইডি (Criminal Investigation Dept - CID)",
+          "name_en": "Criminal Investigation Department (CID)",
+          "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
+          "department_en": "Bangladesh Police, Ministry of Home Affairs",
+          "url": "https://www.cid.gov.bd/"
+        },
+        {
+          "name_bn": "পুলিশ ব্যুরো অব ইনভেস্টিগেশন (PBI)",
+          "name_en": "Police Bureau of Investigation (PBI)",
+          "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
+          "department_en": "Bangladesh Police, Ministry of Home Affairs",
+          "url": "https://pbi.gov.bd/"
+        },
+        {
+          "name_bn": "ইন্ডাস্ট্রিয়াল পুলিশ (Industrial Police)",
+          "name_en": "Industrial Police Bangladesh",
+          "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
+          "department_en": "Bangladesh Police, Ministry of Home Affairs",
+          "url": "https://iphq.police.gov.bd/"
+        },
+        {
+          "name_bn": "ট্যুরিস্ট পুলিশ বাংলাদেশ (Tourist Police)",
+          "name_en": "Tourist Police Bangladesh",
+          "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
+          "department_en": "Bangladesh Police, Ministry of Home Affairs",
+          "url": "https://touristpolice.gov.bd"
+        },
+        {
+          "name_bn": "হাইওয়ে পুলিশ বাংলাদেশ (Highway Police)",
+          "name_en": "Highway Police Bangladesh",
+          "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
+          "department_en": "Bangladesh Police, Ministry of Home Affairs",
+          "url": "https://www.highwaypolice.gov.bd"
+        },
+        {
+          "name_bn": "বাংলাদেশ পুলিশ নিয়োগ পোর্টাল",
+          "name_en": "Bangladesh Police Recruitment Portal",
+          "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
+          "department_en": "Bangladesh Police, Ministry of Home Affairs",
+          "url": "http://police.teletalk.com.bd"
+        }
+      ]
+    },
+    {
+      "id": "expatriate_services",
+      "category_bn": "প্রবাসী ও বৈদেশিক কর্মসংস্থান",
+      "category_en": "Expatriate & Overseas Employment",
+      "urgent": true,
+      "services": [
+        {
+          "name_bn": "বিএমইটি প্রবাসী নিবন্ধন ও ক্লিয়ারেন্স (BMET)",
+          "name_en": "BMET Registration & Clearance",
+          "department_bn": "জনশক্তি কর্মসংস্থান ও প্রশিক্ষণ ব্যুরো (BMET), প্রবাসী কল্যাণ মন্ত্রণালয়",
+          "department_en": "Bureau of Manpower, Employment and Training (BMET), Ministry of Expatriates' Welfare",
+          "url": "http://www.bmet.gov.bd"
+        },
+        {
+          "name_bn": "ওয়েজ আর্নার্স কল্যাণ বোর্ড (WEWB - প্রবাসী কল্যাণ কার্ড)",
+          "name_en": "Wage Earners' Welfare Board (WEWB)",
+          "department_bn": "ওয়েজ আর্নার্স কল্যাণ বোর্ড, প্রবাসী কল্যাণ মন্ত্রণালয়",
+          "department_en": "Wage Earners' Welfare Board, Ministry of Expatriates' Welfare",
+          "url": "https://www.wewb.gov.bd"
+        },
+        {
+          "name_bn": "আমি প্রবাসী পোর্টাল (Ami Probashi)",
+          "name_en": "Ami Probashi Portal",
+          "department_bn": "প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান মন্ত্রণালয় অনুমোদিত ডিজিটাল সেবা",
+          "department_en": "Digital Service Approved by Ministry of Expatriates' Welfare",
+          "url": "https://www.amiprobashi.com"
+        },
+        {
+          "name_bn": "প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান মন্ত্রণালয়",
+          "name_en": "Ministry of Expatriates' Welfare & Overseas Employment",
+          "department_bn": "গণপ্রজাতন্ত্রী বাংলাদেশ সরকার",
+          "department_en": "Government of Bangladesh",
+          "url": "https://probashi.gov.bd"
+        },
+        {
+          "name_bn": "বোয়েসেল (BOESL - সরকারিভাবে বিদেশে চাকরি)",
+          "name_en": "Bangladesh Overseas Employment & Services Ltd (BOESL)",
+          "department_bn": "প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান মন্ত্রণালয়",
+          "department_en": "Ministry of Expatriates' Welfare and Overseas Employment",
+          "url": "https://boesl.gov.bd"
+        },
+        {
+          "name_bn": "প্রবাসী কল্যাণ ব্যাংক (PKB - অভিবাসন ঋণ ও রেমিট্যান্স)",
+          "name_en": "Probashi Kallyan Bank (PKB)",
+          "department_bn": "আর্থিক প্রতিষ্ঠান বিভাগ ও প্রবাসী কল্যাণ মন্ত্রণালয়",
+          "department_en": "Financial Institutions Division & Ministry of Expatriates' Welfare",
+          "url": "https://www.pkb.gov.bd"
+        }
+      ]
+    },
+    {
+      "id": "emergency_hotlines",
+      "category_bn": "জরুরি হেল্পলাইন ডিরেক্টরি",
+      "category_en": "Emergency Hotlines",
+      "urgent": true,
+      "services": [
+        {
+          "name_bn": "জাতীয় জরুরি সেবা (পুলিশ, ফায়ার সার্ভিস, অ্যাম্বুলেন্স)",
+          "name_en": "National Emergency Service",
+          "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
+          "department_en": "Bangladesh Police, Ministry of Home Affairs",
+          "hotline": "999",
+          "url": "https://bangladesh.gov.bd/site/page/aaebba14-f52a-4a3d-98fd-a3f8b911d3d9"
+        },
+        {
+          "name_bn": "সরকারি তথ্য ও সেবা (নাগরিক তথ্য ও অভিযোগ)",
+          "name_en": "National Information & Service Helpline",
+          "department_bn": "এটুআই (a2i), তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ",
+          "department_en": "a2i, ICT Division",
+          "hotline": "333",
+          "url": "https://333.gov.bd"
+        },
+        {
+          "name_bn": "নারী ও শিশু নির্যাতন প্রতিরোধ হেল্পলাইন",
+          "name_en": "Prevention of Violence Against Women & Children",
+          "department_bn": "মহিলা ও শিশু বিষয়ক মন্ত্রণালয়",
+          "department_en": "Ministry of Women and Children Affairs",
+          "hotline": "109",
+          "url": "https://mowca.gov.bd"
+        },
+        {
+          "name_bn": "দুদক হটলাইন (দুর্নীতি দমন কমিশন)",
+          "name_en": "Anti-Corruption Commission (ACC) Hotline",
+          "department_bn": "দুর্নীতি দমন কমিশন (দুদক)",
+          "department_en": "Anti-Corruption Commission (ACC)",
+          "hotline": "106",
+          "url": "https://acc.org.bd"
+        },
+        {
+          "name_bn": "স্বাস্থ্য বাতায়ন (২৪ ঘণ্টা ডাক্তার পরামর্শ)",
+          "name_en": "Shastho Batayon Health Helpline",
+          "department_bn": "স্বাস্থ্য অধিদপ্তর (DGHS)",
+          "department_en": "Directorate General of Health Services",
+          "hotline": "16263",
+          "url": "https://16263.dghs.gov.bd"
+        },
+        {
+          "name_bn": "ভূমি সেবা হটলাইন",
+          "name_en": "Land Service Hotline",
+          "department_bn": "ভূমি মন্ত্রণালয়",
+          "department_en": "Ministry of Land",
+          "hotline": "16122",
+          "url": "https://land.gov.bd"
+        },
+        {
+          "name_bn": "ভোক্তা অধিকার অভিযোগ হটলাইন",
+          "name_en": "Consumer Rights Complaint Hotline",
+          "department_bn": "জাতীয় ভোক্তা-অধিকার সংরক্ষণ অধিদপ্তর",
+          "department_en": "DNCRP, Ministry of Commerce",
+          "hotline": "16121",
+          "url": "https://dncrp.gov.bd"
+        }
+      ]
+    },
+    {
+      "id": "health_services",
+      "category_bn": "স্বাস্থ্য ও পরিবার পরিকল্পনা",
+      "category_en": "Health Services",
+      "urgent": true,
+      "services": [
+        {
+          "name_bn": "স্বাস্থ্য বাতায়ন (১৬২৬৩)",
+          "name_en": "Shastho Batayon (16263)",
+          "department_bn": "স্বাস্থ্য অধিদপ্তর (DGHS), স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়",
+          "department_en": "Directorate General of Health Services (DGHS), Ministry of Health and Family Welfare",
+          "url": "https://16263.dghs.gov.bd"
+        },
+        {
+          "name_bn": "সুরক্ষা ভ্যাকসিন পোর্টাল",
+          "name_en": "Surokkha Vaccine Portal",
+          "department_bn": "স্বাস্থ্য অধিদপ্তর ও আইসিটি বিভাগ",
+          "department_en": "DGHS & ICT Division",
+          "url": "https://surokkha.gov.bd"
+        },
+        {
+          "name_bn": "স্বাস্থ্য অধিদপ্তর পোর্টাল",
+          "name_en": "DGHS Portal",
+          "department_bn": "স্বাস্থ্য সেবা বিভাগ, স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়",
+          "department_en": "Health Services Division, Ministry of Health and Family Welfare",
+          "url": "https://dghs.gov.bd"
+        },
+        {
+          "name_bn": "পরিবার পরিকল্পনা অধিদপ্তর",
+          "name_en": "Directorate General of Family Planning (DGFP)",
+          "department_bn": "স্বাস্থ্য শিক্ষা ও পরিবার কল্যাণ বিভাগ",
+          "department_en": "Medical Education and Family Welfare Division",
+          "url": "https://dgfp.gov.bd"
+        }
+      ]
+    },
+    {
+      "id": "law_judiciary_grs",
+      "category_bn": "আইন, আদালত ও অভিযোগ প্রতিকার",
+      "category_en": "Law, Judiciary & GRS",
+      "urgent": true,
+      "services": [
+        {
+          "name_bn": "বাংলাদেশ সুপ্রিম কোর্ট ও কজলিস্ট",
+          "name_en": "Bangladesh Judiciary Cause List",
+          "department_bn": "বাংলাদেশ সুপ্রিম কোর্ট, আইন ও বিচার বিভাগ",
+          "department_en": "Supreme Court of Bangladesh, Law and Justice Division",
+          "url": "https://causelist.judiciary.gov.bd/"
+        },
+        {
+          "name_bn": "অভিযোগ প্রতিকার ব্যবস্থা (GRS)",
+          "name_en": "Grievance Redress System (GRS)",
+          "department_bn": "মন্ত্রিপরিষদ বিভাগ (Cabinet Division)",
+          "department_en": "Cabinet Division, Government of Bangladesh",
+          "url": "https://www.grs.gov.bd"
+        },
+        {
+          "name_bn": "জাতীয় আইনগত সহায়তা প্রদান সংস্থা (NLASO)",
+          "name_en": "National Legal Aid Services Organization (NLASO)",
+          "department_bn": "আইন, বিচার ও সংসদ বিষয়ক মন্ত্রণালয়",
+          "department_en": "Ministry of Law, Justice and Parliamentary Affairs",
+          "url": "https://nlaso.gov.bd"
+        }
+      ]
+    },
+    {
+      "id": "city_corporations",
+      "category_bn": "স্থানীয় সরকার ও সিটি কর্পোরেশন",
+      "category_en": "Local Govt & City Corporations",
+      "urgent": false,
+      "services": [
+        {
+          "name_bn": "ঢাকা উত্তর সিটি কর্পোরেশন",
+          "name_en": "Dhaka North City Corporation",
+          "department_bn": "স্থানীয় সরকার বিভাগ (সিটি কর্পোরেশন)",
+          "department_en": "Local Government Division (City Corporation)",
+          "url": "https://dncc.gov.bd"
+        },
+        {
+          "name_bn": "ঢাকা দক্ষিণ সিটি কর্পোরেশন",
+          "name_en": "Dhaka South City Corporation",
+          "department_bn": "স্থানীয় সরকার বিভাগ (সিটি কর্পোরেশন)",
+          "department_en": "Local Government Division (City Corporation)",
+          "url": "https://dscc.gov.bd"
+        },
+        {
+          "name_bn": "চট্টগ্রাম সিটি কর্পোরেশন",
+          "name_en": "Chattogram City Corporation",
+          "department_bn": "স্থানীয় সরকার বিভাগ (সিটি কর্পোরেশন)",
+          "department_en": "Local Government Division (City Corporation)",
+          "url": "https://ccc.gov.bd"
+        },
+        {
+          "name_bn": "খুলনা সিটি কর্পোরেশন",
+          "name_en": "Khulna City Corporation",
+          "department_bn": "স্থানীয় সরকার বিভাগ (সিটি কর্পোরেশন)",
+          "department_en": "Local Government Division (City Corporation)",
+          "url": "https://khulnacity.gov.bd"
+        },
+        {
+          "name_bn": "রাজশাহী সিটি কর্পোরেশন",
+          "name_en": "Rajshahi City Corporation",
+          "department_bn": "স্থানীয় সরকার বিভাগ (সিটি কর্পোরেশন)",
+          "department_en": "Local Government Division (City Corporation)",
+          "url": "https://erajshahi.portal.gov.bd/"
+        },
+        {
+          "name_bn": "সিলেট সিটি কর্পোরেশন",
+          "name_en": "Sylhet City Corporation",
+          "department_bn": "স্থানীয় সরকার বিভাগ (সিটি কর্পোরেশন)",
+          "department_en": "Local Government Division (City Corporation)",
+          "url": "https://scc.gov.bd"
+        },
+        {
+          "name_bn": "রংপুর সিটি কর্পোরেশন",
+          "name_en": "Rangpur City Corporation",
+          "department_bn": "স্থানীয় সরকার বিভাগ (সিটি কর্পোরেশন)",
+          "department_en": "Local Government Division (City Corporation)",
+          "url": "https://rpcc.gov.bd"
+        },
+        {
+          "name_bn": "নারায়ণগঞ্জ সিটি কর্পোরেশন",
+          "name_en": "Narayanganj City Corporation",
+          "department_bn": "স্থানীয় সরকার বিভাগ (সিটি কর্পোরেশন)",
+          "department_en": "Local Government Division (City Corporation)",
+          "url": "https://ncc.gov.bd"
+        },
+        {
+          "name_bn": "গাজীপুর সিটি কর্পোরেশন",
+          "name_en": "Gazipur City Corporation",
+          "department_bn": "স্থানীয় সরকার বিভাগ (সিটি কর্পোরেশন)",
+          "department_en": "Local Government Division (City Corporation)",
+          "url": "https://gcc.gov.bd"
+        },
+        {
+          "name_bn": "কুমিল্লা সিটি কর্পোরেশন",
+          "name_en": "Cumilla City Corporation",
+          "department_bn": "স্থানীয় সরকার বিভাগ (সিটি কর্পোরেশন)",
+          "department_en": "Local Government Division (City Corporation)",
+          "url": "https://cocc.portal.gov.bd"
+        },
+        {
+          "name_bn": "ময়মনসিংহ সিটি কর্পোরেশন",
+          "name_en": "Mymensingh City Corporation",
+          "department_bn": "স্থানীয় সরকার বিভাগ (সিটি কর্পোরেশন)",
+          "department_en": "Local Government Division (City Corporation)",
+          "url": "https://mcc.gov.bd"
+        },
+        {
+          "name_bn": "বরিশাল সিটি কর্পোরেশন",
+          "name_en": "Barishal City Corporation",
+          "department_bn": "স্থানীয় সরকার বিভাগ (সিটি কর্পোরেশন)",
+          "department_en": "Local Government Division (City Corporation)",
+          "url": "https://barishalcity.gov.bd"
+        }
+      ]
+    },
+    {
+      "id": "transport_brta",
+      "category_bn": "যানবাহন ও যোগাযোগ",
+      "category_en": "Transport & BRTA",
+      "urgent": false,
+      "services": [
+        {
+          "name_bn": "বিআরটিএ সার্ভিস পোর্টাল (ড্রাইভিং লাইসেন্স ও নিবন্ধন)",
+          "name_en": "BRTA Service Portal (BSP)",
+          "department_bn": "বাংলাদেশ সড়ক পরিবহন কর্তৃপক্ষ (BRTA), সড়ক পরিবহন ও সেতু মন্ত্রণালয়",
+          "department_en": "Bangladesh Road Transport Authority (BRTA), Ministry of Road Transport and Bridges",
+          "url": "https://bsp.brta.gov.bd"
+        },
+        {
+          "name_bn": "বাংলাদেশ রেলওয়ে ই-টিকিট",
+          "name_en": "Bangladesh Railway e-Ticket",
+          "department_bn": "বাংলাদেশ রেলওয়ে, রেলপথ মন্ত্রণালয়",
+          "department_en": "Bangladesh Railway, Ministry of Railways",
+          "url": "https://eticket.railway.gov.bd"
+        },
+        {
+          "name_bn": "বিআইডব্লিউটিসি অনলাইন টিকিট",
+          "name_en": "BIWTC Online Ticket",
+          "department_bn": "বাংলাদেশ অভ্যন্তরীণ নৌ-পরিবহন কর্পোরেশন, নৌপরিবহন মন্ত্রণালয়",
+          "department_en": "Bangladesh Inland Water Transport Corporation, Ministry of Shipping",
+          "url": "https://biwtc.gov.bd"
+        }
+      ]
+    },
+    {
+      "id": "utility_bills",
+      "category_bn": "ইউটিলিটি ও বিল পেমেন্ট",
+      "category_en": "Utility & Bills",
+      "urgent": false,
+      "services": [
+        {
+          "name_bn": "বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB)",
+          "name_en": "Bangladesh Rural Electrification Board (BREB)",
+          "department_bn": "বিদ্যুৎ বিভাগ, বিদ্যুৎ, জ্বালানি ও খনিজ সম্পদ মন্ত্রণালয়",
+          "department_en": "Power Division, Ministry of Power, Energy and Mineral Resources",
+          "url": "https://reb.gov.bd"
+        },
+        {
+          "name_bn": "ডেসকো (DESCO - ঢাকা ইলেকট্রিক সাপ্লাই)",
+          "name_en": "Dhaka Electric Supply Company (DESCO)",
+          "department_bn": "বিদ্যুৎ বিভাগ, বিদ্যুৎ, জ্বালানি ও খনিজ সম্পদ মন্ত্রণালয়",
+          "department_en": "Power Division, Ministry of Power, Energy and Mineral Resources",
+          "url": "https://desco.gov.bd/"
+        },
+        {
+          "name_bn": "নেসকো (NESCO - নর্দান ইলেকট্রিসিটি সাপ্লাই)",
+          "name_en": "Northern Electricity Supply Company (NESCO)",
+          "department_bn": "বিদ্যুৎ বিভাগ, বিদ্যুৎ, জ্বালানি ও খনিজ সম্পদ মন্ত্রণালয়",
+          "department_en": "Power Division, Ministry of Power, Energy and Mineral Resources",
+          "url": "https://nesco.gov.bd"
+        },
+        {
+          "name_bn": "তিতাস গ্যাস ট্রান্সমিসন এন্ড ডিস্ট্রিবিউশন",
+          "name_en": "Titas Gas Transmission & Distribution",
+          "department_bn": "জ্বালানি ও খনিজ সম্পদ বিভাগ",
+          "department_en": "Energy and Mineral Resources Division",
+          "url": "https://titasgas.gov.bd/"
+        },
+        {
+          "name_bn": "ঢাকা ওয়াসা (Dhaka WASA)",
+          "name_en": "Dhaka Water Supply and Sewerage Authority",
+          "department_bn": "স্থানীয় সরকার বিভাগ",
+          "department_en": "Local Government Division",
+          "url": "https://dwasa.org.bd"
+        }
+      ]
+    },
+    {
+      "id": "higher_education_scholarships",
+      "category_bn": "উচ্চশিক্ষা ও বৃত্তি সেবা",
+      "category_en": "Higher Education & Scholarships",
+      "urgent": false,
+      "services": [
+        {
+          "name_bn": "জাতীয় বিশ্ববিদ্যালয় (National University - NU)",
+          "name_en": "National University (NU)",
+          "department_bn": "মাধ্যমিক ও উচ্চশিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
+          "department_en": "Secondary and Higher Education Division, Ministry of Education",
+          "url": "https://www.nu.ac.bd"
+        },
+        {
+          "name_bn": "জাতীয় বিশ্ববিদ্যালয় ভর্তি পোর্টাল (NU Admission)",
+          "name_en": "National University Admission Portal",
+          "department_bn": "জাতীয় বিশ্ববিদ্যালয়, শিক্ষা মন্ত্রণালয়",
+          "department_en": "National University, Ministry of Education",
+          "url": "https://app11.nu.edu.bd/"
+        },
+        {
+          "name_bn": "বাংলাদেশ উন্মুক্ত বিশ্ববিদ্যালয় (BOU)",
+          "name_en": "Bangladesh Open University (BOU)",
+          "department_bn": "মাধ্যমিক ও উচ্চশিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
+          "department_en": "Secondary and Higher Education Division, Ministry of Education",
+          "url": "https://www.bou.ac.bd"
+        },
+        {
+          "name_bn": "বিশ্ববিদ্যালয় মঞ্জুরী কমিশন (UGC)",
+          "name_en": "University Grants Commission (UGC)",
+          "department_bn": "মাধ্যমিক ও উচ্চশিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
+          "department_en": "Secondary and Higher Education Division, Ministry of Education",
+          "url": "https://ugc.gov.bd"
+        },
+        {
+          "name_bn": "প্রধানমন্ত্রীর শিক্ষা সহায়তা ট্রাস্ট (PMEAT - উপবৃত্তি)",
+          "name_en": "Prime Minister's Education Assistance Trust (PMEAT)",
+          "department_bn": "মাধ্যমিক ও উচ্চশিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
+          "department_en": "Secondary and Higher Education Division, Ministry of Education",
+          "url": "https://pmeat.gov.bd"
+        },
+        {
+          "name_bn": "জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB)",
+          "name_en": "National Curriculum and Textbook Board (NCTB)",
+          "department_bn": "শিক্ষা মন্ত্রণালয়",
+          "department_en": "Ministry of Education",
+          "url": "https://nctb.gov.bd"
+        },
+        {
+          "name_bn": "মুক্তপাঠ (সরকারি ই-লার্নিং প্ল্যাটফর্ম)",
+          "name_en": "Muktopaath e-Learning Platform",
+          "department_bn": "এটুআই (a2i), তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ",
+          "department_en": "a2i, Information and Communication Technology Division",
+          "url": "https://muktopaath.gov.bd"
+        }
+      ]
+    },
+    {
+      "id": "government_jobs_recruitment",
+      "category_bn": "সরকারি চাকরি ও নিয়োগ পোর্টাল",
+      "category_en": "Government Jobs & Recruitment",
+      "urgent": false,
+      "services": [
+        {
+          "name_bn": "টেলিটক অল জবস পোর্টাল (All Jobs by Teletalk)",
+          "name_en": "All Jobs by Teletalk",
+          "department_bn": "টেলিটক বাংলাদেশ লিমিটেড, ডাক ও টেলিযোগাযোগ বিভাগ",
+          "department_en": "Teletalk Bangladesh Ltd., Posts and Telecommunications Division",
+          "url": "https://alljobs.teletalk.com.bd"
+        },
+        {
+          "name_bn": "বাংলাদেশ সরকারি কর্ম কমিশন (BPSC)",
+          "name_en": "Bangladesh Public Service Commission (BPSC)",
+          "department_bn": "বাংলাদেশ সরকারি কর্ম কমিশন সচিবালয়",
+          "department_en": "Bangladesh Public Service Commission Secretariat",
+          "url": "https://bpsc.gov.bd"
+        },
+        {
+          "name_bn": "বিপিএসসি টেলিটক আবেদন পোর্টাল (BCS & Non-Cadre)",
+          "name_en": "BPSC Teletalk Application Portal",
+          "department_bn": "বাংলাদেশ সরকারি কর্ম কমিশন (BPSC)",
+          "department_en": "Bangladesh Public Service Commission (BPSC)",
+          "url": "http://bpsc.teletalk.com.bd"
+        },
+        {
+          "name_bn": "প্রাথমিক শিক্ষক নিয়োগ পোর্টাল (DPE Recruitment)",
+          "name_en": "Primary Teacher Recruitment Portal (DPE)",
+          "department_bn": "প্রাথমিক শিক্ষা অধিদপ্তর, প্রাথমিক ও গণশিক্ষা মন্ত্রণালয়",
+          "department_en": "Directorate of Primary Education, Ministry of Primary and Mass Education",
+          "url": "http://dpe.teletalk.com.bd"
+        },
+        {
+          "name_bn": "বেসরকারি শিক্ষক নিবন্ধন ও প্রত্যয়ন কর্তৃপক্ষ (NTRCA)",
+          "name_en": "Non-Government Teachers' Registration and Certification Authority (NTRCA)",
+          "department_bn": "মাধ্যমিক ও উচ্চশিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
+          "department_en": "Secondary and Higher Education Division, Ministry of Education",
+          "url": "https://ntrca.gov.bd"
+        },
+        {
+          "name_bn": "এনটিআরসিএ টেলিটক আবেদন পোর্টাল",
+          "name_en": "NTRCA Teletalk Application Portal",
+          "department_bn": "এনটিআরসিএ (NTRCA)",
+          "department_en": "NTRCA",
+          "url": "http://ntrca.teletalk.com.bd"
+        },
+        {
+          "name_bn": "বাংলাদেশ ব্যাংক নিয়োগ পোর্টাল (e-Recruitment)",
+          "name_en": "Bangladesh Bank e-Recruitment Portal",
+          "department_bn": "ব্যাংকার্স সিলেকশন কমিটি, বাংলাদেশ ব্যাংক",
+          "department_en": "Bankers Selection Committee, Bangladesh Bank",
+          "url": "https://erecruitment.bb.org.bd"
+        },
+        {
+          "name_bn": "বাংলাদেশ পুলিশ নিয়োগ পোর্টাল",
+          "name_en": "Bangladesh Police Recruitment Portal",
+          "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
+          "department_en": "Bangladesh Police, Ministry of Home Affairs",
+          "url": "http://police.teletalk.com.bd"
+        },
+        {
+          "name_bn": "বাংলাদেশ সেনাবাহিনী নিয়োগ পোর্টাল (Join Bangladesh Army)",
+          "name_en": "Join Bangladesh Army Portal",
+          "department_bn": "বাংলাদেশ সেনাবাহিনী, প্রতিরক্ষা মন্ত্রণালয়",
+          "department_en": "Bangladesh Army, Ministry of Defence",
+          "url": "https://join.army.mil.bd/"
+        },
+        {
+          "name_bn": "জনপ্রশাসন মন্ত্রণালয় (MoPA - নিয়োগ ও প্রজ্ঞাপন)",
+          "name_en": "Ministry of Public Administration (MoPA)",
+          "department_bn": "জনপ্রশাসন মন্ত্রণালয়",
+          "department_en": "Ministry of Public Administration",
+          "url": "https://mopa.gov.bd"
+        }
+      ]
+    },
+    {
+      "id": "business_trade_agriculture",
+      "category_bn": "ব্যবসা, ট্রেড ও কৃষি সেবা",
+      "category_en": "Business, Trade & Agriculture",
+      "urgent": false,
+      "services": [
+        {
+          "name_bn": "আরজেএসসি (কোম্পানি ও ফার্ম নিবন্ধন)",
+          "name_en": "Registrar of Joint Stock Companies and Firms (RJSC)",
+          "department_bn": "বাণিজ্য মন্ত্রণালয়",
+          "department_en": "Ministry of Commerce",
+          "url": "https://roc.gov.bd"
+        },
+        {
+          "name_bn": "বিডা ওয়ান স্টপ সার্ভিস (BIDA OSS)",
+          "name_en": "BIDA One Stop Service",
+          "department_bn": "বাংলাদেশ বিনিয়োগ উন্নয়ন কর্তৃপক্ষ, প্রধান উপদেষ্টার কার্যালয়",
+          "department_en": "Bangladesh Investment Development Authority (BIDA)",
+          "url": "https://bidaquickserv.org"
+        },
+        {
+          "name_bn": "কৃষি বাতায়ন ও কৃষকের জানালা",
+          "name_en": "Krishi Batayon (Agriculture Portal)",
+          "department_bn": "কৃষি সম্প্রসারণ অধিদপ্তর, কৃষি মন্ত্রণালয়",
+          "department_en": "Department of Agricultural Extension, Ministry of Agriculture",
+          "url": "https://ais.gov.bd/"
+        },
+        {
+          "name_bn": "জাতীয় ভোক্তা-অধিকার সংরক্ষণ অধিদপ্তর (DNCRP)",
+          "name_en": "Directorate of National Consumer Rights Protection",
+          "department_bn": "বাণিজ্য মন্ত্রণালয়",
+          "department_en": "Ministry of Commerce",
+          "url": "https://dncrp.gov.bd"
+        }
+      ]
+    }
+  ]
+}

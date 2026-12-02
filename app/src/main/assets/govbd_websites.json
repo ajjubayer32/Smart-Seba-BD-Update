@@ -1,0 +1,1265 @@
+{
+  "app_info": {
+    "app_name": "Smart Seba BD",
+    "is_official_government_app": false,
+    "disclaimer_en": "Smart Seba BD is an independent, privately developed mobile application and is not affiliated with, endorsed by, authorized by, or officially connected to the Government of Bangladesh or any of its ministries, divisions, directorates, or government agencies. All government website links, logos, and public service information provided in this app are publicly available on the official Bangladesh National Portal (bangladesh.gov.bd) and respective .gov.bd domains. This app simply organizes these publicly accessible links in one place for the convenience of users. We do not claim ownership of any government content or data, nor do we represent any government entity.",
+    "disclaimer_bn": "Smart Seba BD একটি স্বাধীন ও বেসরকারিভাবে তৈরি মোবাইল অ্যাপ্লিকেশন। এই অ্যাপটির সাথে বাংলাদেশ সরকার কিংবা সরকারের কোনো মন্ত্রণালয়, বিভাগ, অধিদপ্তর বা সরকারি সংস্থার কোনো ধরনের প্রাতিষ্ঠানিক সম্পর্ক, অনুমোদন বা সংযুক্তি নেই। অ্যাপটিতে প্রদত্ত সকল সরকারি ওয়েবসাইটের লিংক, লোগো এবং জনসেবামূলক তথ্য বাংলাদেশ সরকারের অফিসিয়াল জাতীয় তথ্য বাতায়ন (bangladesh.gov.bd) এবং সংশ্লিষ্ট .gov.bd ডোমেইনগুলোতে সর্বসাধারণের জন্য উন্মুক্তভাবে উপলব্ধ। আমরা কেবল ব্যবহারকারীদের সুবিধার্থে এই উন্মুক্ত সরকারি লিংকগুলো এক জায়গায় সাজিয়ে উপস্থাপন করেছি। আমরা কোনো সরকারি তথ্য বা কনটেন্টের মালিকানা দাবি করি না এবং কোনো সরকারি সংস্থার প্রতিনিধিত্বও করি না।",
+    "primary_source": "https://bangladesh.gov.bd",
+    "logo_policy": {
+      "own_logo_value": "own_logo",
+      "fallback_logo_value": "bd_govt_logo",
+      "rule": "Use the portal's own logo when has_own_logo is true; use the general Bangladesh government logo when has_own_logo is false."
+    }
+  },
+  "categories": [
+    {
+      "id": "cat_essential",
+      "name_en": "Essential Citizen Services",
+      "name_bn": "জরুরি নাগরিক সেবা",
+      "websites": [
+        {
+          "id": "bangladesh_portal",
+          "title_en": "Bangladesh National Portal",
+          "title_bn": "বাংলাদেশ জাতীয় তথ্য বাতায়ন",
+          "description": "Official central gateway to all Bangladesh government ministries, divisions, and districts.",
+          "url": "https://bangladesh.gov.bd",
+          "keywords": [
+            "national portal",
+            "all govt",
+            "bangladesh",
+            "তথ্য বাতায়ন",
+            "সরকারি ওয়েবসাইট"
+          ],
+          "popular": true,
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "id": "mygov",
+          "title_en": "myGov Bangladesh",
+          "title_bn": "মাইগভ (সকল সরকারি সেবা)",
+          "description": "Single window platform for online government applications and citizen services.",
+          "url": "https://www.mygov.bd",
+          "keywords": [
+            "mygov",
+            "online application",
+            "service",
+            "মাইগভ",
+            "আবেদন"
+          ],
+          "popular": true,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "nid_service",
+          "title_en": "NID Service (Election Commission)",
+          "title_bn": "জাতীয় পরিচয়পত্র সেবা (NID)",
+          "description": "Apply for new NID, correction, reissue, and download NID card online.",
+          "url": "https://services.nidw.gov.bd",
+          "keywords": [
+            "nid",
+            "national id",
+            "voter id",
+            "স্মার্ট কার্ড",
+            "ভোটার আইডি",
+            "এনআইডি"
+          ],
+          "popular": true,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "epassport",
+          "title_en": "e-Passport Portal",
+          "title_bn": "ই-পাসপোর্ট পোর্টাল",
+          "description": "Online e-Passport application, status check, and appointment scheduling.",
+          "url": "https://www.epassport.gov.bd",
+          "keywords": [
+            "passport",
+            "epassport",
+            "visa",
+            "পাসপোর্ট",
+            "ই-পাসপোর্ট"
+          ],
+          "popular": true,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "bdris",
+          "title_en": "Birth & Death Registration (BDRIS)",
+          "title_bn": "জন্ম ও মৃত্যু নিবন্ধন",
+          "description": "Apply for online birth/death certificate, correction, and verification.",
+          "url": "https://bdris.gov.bd",
+          "keywords": [
+            "birth certificate",
+            "death certificate",
+            "bdris",
+            "জন্ম নিবন্ধন",
+            "মৃত্যু নিবন্ধন"
+          ],
+          "popular": true,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "police_clearance",
+          "title_en": "Online Police Clearance",
+          "title_bn": "অনলাইন পুলিশ ক্লিয়ারেন্স",
+          "description": "Apply and track police clearance certificates for abroad or official use.",
+          "url": "https://pcc.police.gov.bd",
+          "keywords": [
+            "police clearance",
+            "pcc",
+            "police",
+            "পুলিশ ক্লিয়ারেন্স"
+          ],
+          "popular": true,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        }
+      ]
+    },
+    {
+      "id": "cat_land",
+      "name_en": "Land & Property Services",
+      "name_bn": "ভূমি ও নামজারি সেবা",
+      "websites": [
+        {
+          "id": "land_portal",
+          "title_en": "Smart Land Service Portal",
+          "title_bn": "স্মার্ট ভূমি সেবা পোর্টাল",
+          "description": "Central portal for mutation (Namjari), land development tax, and e-Porcha.",
+          "url": "https://land.gov.bd",
+          "keywords": [
+            "land",
+            "namjari",
+            "mutation",
+            "khatian",
+            "ভূমি",
+            "নামজারি",
+            "জমি"
+          ],
+          "popular": true,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "eporcha",
+          "title_en": "e-Porcha & Khatian",
+          "title_bn": "ই-পর্চা ও খতিয়ান সেবা",
+          "description": "Search and apply for certified copies of RS, SA, CS, and BS Khatian.",
+          "url": "https://dlrms.land.gov.bd/",
+          "keywords": [
+            "eporcha",
+            "khatian",
+            "mouza map",
+            "পর্চা",
+            "খতিয়ান",
+            "মৌজা ম্যাপ"
+          ],
+          "popular": true,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "ldtax",
+          "title_en": "Land Development Tax (e-Khajna)",
+          "title_bn": "ভূমি উন্নয়ন কর (অনলাইন খাজনা)",
+          "description": "Pay land development tax online and download Dakhila receipt.",
+          "url": "https://ldtax.gov.bd",
+          "keywords": [
+            "khajna",
+            "land tax",
+            "dakhila",
+            "খাজনা",
+            "দাখিলা",
+            "ভূমি কর"
+          ],
+          "popular": false,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        }
+      ]
+    },
+    {
+      "id": "cat_education",
+      "name_en": "Education & Exam Results",
+      "name_bn": "শিক্ষা ও পরীক্ষার ফলাফল",
+      "websites": [
+        {
+          "id": "edu_board_results",
+          "title_en": "Education Board Results",
+          "title_bn": "শিক্ষা বোর্ড ফলাফল (SSC/HSC)",
+          "description": "Official portal for JSC, SSC, HSC, Dakhil, and Alim exam results.",
+          "url": "http://www.educationboardresults.gov.bd",
+          "keywords": [
+            "result",
+            "ssc",
+            "hsc",
+            "board result",
+            "রেজাল্ট",
+            "ফলাফল"
+          ],
+          "popular": true,
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "id": "eboard_web_result",
+          "title_en": "Web Based Result Publication",
+          "title_bn": "বোর্ড ও প্রতিষ্ঠানভিত্তিক ফলাফল",
+          "description": "Detailed marksheet and institution-wise board exam results.",
+          "url": "https://eboardresults.com/v2/home",
+          "keywords": [
+            "marksheet",
+            "eboardresults",
+            "gpa",
+            "মার্কশিট",
+            "ফলাফল"
+          ],
+          "popular": true,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "nu_portal",
+          "title_en": "National University Bangladesh",
+          "title_bn": "জাতীয় বিশ্ববিদ্যালয়",
+          "description": "Official website for NU notices, admissions, and exam results.",
+          "url": "https://www.nu.ac.bd",
+          "keywords": [
+            "national university",
+            "nu",
+            "honours",
+            "degree",
+            "জাতীয় বিশ্ববিদ্যালয়"
+          ],
+          "popular": false,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "xi_admission",
+          "title_en": "XI Class College Admission",
+          "title_bn": "একাদশ শ্রেণিতে ভর্তি",
+          "description": "Central online admission system for higher secondary colleges.",
+          "url": "http://xiclassadmission.gov.bd",
+          "keywords": [
+            "college admission",
+            "xi",
+            "কলেজ ভর্তি",
+            "একাদশ"
+          ],
+          "popular": false,
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "id": "dshe",
+          "title_en": "Directorate of Secondary & Higher Education",
+          "title_bn": "মাধ্যমিক ও উচ্চশিক্ষা অধিদপ্তর",
+          "description": "Official notices, MPO, and secondary/higher education administration.",
+          "url": "https://dshe.gov.bd",
+          "keywords": [
+            "dshe",
+            "education",
+            "mpo",
+            "মাউশি",
+            "শিক্ষা অধিদপ্তর"
+          ],
+          "popular": false,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "dpe",
+          "title_en": "Directorate of Primary Education",
+          "title_bn": "প্রাথমিক শিক্ষা অধিদপ্তর",
+          "description": "Primary education notices, teacher recruitment, and school info.",
+          "url": "https://dpe.gov.bd",
+          "keywords": [
+            "primary",
+            "dpe",
+            "প্রাথমিক শিক্ষা"
+          ],
+          "popular": false,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        }
+      ]
+    },
+    {
+      "id": "cat_finance_tax",
+      "name_en": "Tax, VAT & Banking",
+      "name_bn": "আয়কর, ভ্যাট ও ব্যাংকিং",
+      "websites": [
+        {
+          "id": "nbr",
+          "title_en": "National Board of Revenue (NBR)",
+          "title_bn": "জাতীয় রাজস্ব বোর্ড (NBR)",
+          "description": "Official tax, VAT, and customs regulations and notices.",
+          "url": "https://nbr.gov.bd/",
+          "keywords": [
+            "nbr",
+            "tax",
+            "vat",
+            "customs",
+            "রাজস্ব",
+            "ট্যাক্স",
+            "ভ্যাট"
+          ],
+          "popular": false,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "etin",
+          "title_en": "e-TIN Registration",
+          "title_bn": "ই-টিআইএন (e-TIN) নিবন্ধন",
+          "description": "Register and download Taxpayer Identification Number (TIN) certificate.",
+          "url": "https://secure.incometax.gov.bd/TINHome",
+          "keywords": [
+            "etin",
+            "tin",
+            "income tax",
+            "টিআইএন",
+            "আয়কর"
+          ],
+          "popular": true,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "ereturn",
+          "title_en": "e-Return (Online Tax Return)",
+          "title_bn": "অনলাইন আয়কর রিটার্ন",
+          "description": "Submit annual income tax return online and download acknowledgment.",
+          "url": "https://etaxnbr.gov.bd",
+          "keywords": [
+            "ereturn",
+            "tax return",
+            "আয়কর রিটার্ন"
+          ],
+          "popular": false,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "bangladesh_bank",
+          "title_en": "Bangladesh Bank",
+          "title_bn": "বাংলাদেশ ব্যাংক",
+          "description": "Central bank of Bangladesh: exchange rates, circulars, and banking policies.",
+          "url": "https://www.bb.org.bd",
+          "keywords": [
+            "bangladesh bank",
+            "central bank",
+            "dollar rate",
+            "বাংলাদেশ ব্যাংক"
+          ],
+          "popular": false,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "achallan",
+          "title_en": "Automated Challan System (A-Challan)",
+          "title_bn": "এ-চালান (সরকারি ফি জমা)",
+          "description": "Pay government fees, passport fees, and taxes online via A-Challan.",
+          "url": "https://ibas.finance.gov.bd/",
+          "keywords": [
+            "achallan",
+            "challan",
+            "govt fee",
+            "চালান",
+            "সরকারি ফি"
+          ],
+          "popular": true,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        }
+      ]
+    },
+    {
+      "id": "cat_health",
+      "name_en": "Health & Medical Services",
+      "name_bn": "স্বাস্থ্য ও চিকিৎসা সেবা",
+      "websites": [
+        {
+          "id": "dghs",
+          "title_en": "Directorate General of Health Services (DGHS)",
+          "title_bn": "স্বাস্থ্য অধিদপ্তর",
+          "description": "Public health services, hospital directories, and health circulars.",
+          "url": "https://dghs.gov.bd",
+          "keywords": [
+            "dghs",
+            "health",
+            "hospital",
+            "স্বাস্থ্য অধিদপ্তর",
+            "হাসপাতাল"
+          ],
+          "popular": false,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "surokkha",
+          "title_en": "Surokkha Vaccine Portal",
+          "title_bn": "সুরক্ষা টিকা পোর্টাল",
+          "description": "Vaccine registration and vaccine certificate verification.",
+          "url": "https://surokkha.gov.bd",
+          "keywords": [
+            "surokkha",
+            "vaccine",
+            "টিকা",
+            "সুরক্ষা"
+          ],
+          "popular": false,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "dgda",
+          "title_en": "Directorate General of Drug Administration",
+          "title_bn": "ঔষধ প্রশাসন অধিদপ্তর",
+          "description": "Approved medicine prices, drug licensing, and pharmaceutical regulations.",
+          "url": "https://dgda.gov.bd",
+          "keywords": [
+            "dgda",
+            "medicine",
+            "drug",
+            "ঔষধ প্রশাসন"
+          ],
+          "popular": false,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        }
+      ]
+    },
+    {
+      "id": "cat_transport_jobs",
+      "name_en": "Transport, Jobs & Utilities",
+      "name_bn": "পরিবহন, চাকরি ও অন্যান্য সেবা",
+      "websites": [
+        {
+          "id": "brta",
+          "title_en": "BRTA Service Portal (BSP)",
+          "title_bn": "বিআরটিএ (ড্রাইভিং লাইসেন্স ও গাড়ি)",
+          "description": "Apply for driving license, learner card, and vehicle registration.",
+          "url": "https://bsp.brta.gov.bd",
+          "keywords": [
+            "brta",
+            "driving license",
+            "vehicle",
+            "ড্রাইভিং লাইসেন্স",
+            "বিআরটিএ"
+          ],
+          "popular": true,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "eticket_railway",
+          "title_en": "Bangladesh Railway e-Ticket",
+          "title_bn": "বাংলাদেশ রেলওয়ে ই-টিকিট",
+          "description": "Book and verify Bangladesh Railway train tickets online.",
+          "url": "https://eticket.railway.gov.bd",
+          "keywords": [
+            "train",
+            "railway",
+            "ticket",
+            "রেলওয়ে",
+            "ট্রেন টিকিট"
+          ],
+          "popular": true,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "bpsc",
+          "title_en": "Bangladesh Public Service Commission (BPSC)",
+          "title_bn": "বাংলাদেশ সরকারি কর্ম কমিশন (BCS)",
+          "description": "BCS exam circulars, non-cadre jobs, and recruitment results.",
+          "url": "https://bpsc.gov.bd",
+          "keywords": [
+            "bpsc",
+            "bcs",
+            "govt job",
+            "বিসিএস",
+            "সরকারি চাকরি"
+          ],
+          "popular": false,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "alljobs",
+          "title_en": "All Jobs (Teletalk Govt Job Portal)",
+          "title_bn": "অল জবস (সরকারি চাকরির পোর্টাল)",
+          "description": "Central portal for applying to government job circulars.",
+          "url": "https://alljobs.teletalk.com.bd",
+          "keywords": [
+            "alljobs",
+            "teletalk",
+            "govt job",
+            "চাকরি",
+            "টেলিটক"
+          ],
+          "popular": false,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "bmd",
+          "title_en": "Bangladesh Meteorological Department",
+          "title_bn": "বাংলাদেশ আবহাওয়া অধিদপ্তর",
+          "description": "Official weather forecasts, cyclone warnings, and climate updates.",
+          "url": "https://live8.bmd.gov.bd",
+          "keywords": [
+            "weather",
+            "bmd",
+            "cyclone",
+            "আবহাওয়া",
+            "ঘূর্ণিঝড়"
+          ],
+          "popular": false,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "bd_police",
+          "title_en": "Bangladesh Police",
+          "title_bn": "বাংলাদেশ পুলিশ",
+          "description": "Official police directory, GD info, and emergency contact numbers.",
+          "url": "https://www.police.gov.bd/",
+          "keywords": [
+            "police",
+            "999",
+            "gd",
+            "পুলিশ",
+            "জরুরি সেবা"
+          ],
+          "popular": false,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "bd_post",
+          "title_en": "Bangladesh Post Office",
+          "title_bn": "বাংলাদেশ ডাক বিভাগ",
+          "description": "Postal tracking, EMS, postal savings, and parcel services.",
+          "url": "https://bdpost.gov.bd",
+          "keywords": [
+            "post office",
+            "parcel",
+            "tracking",
+            "ডাক বিভাগ"
+          ],
+          "popular": false,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        },
+        {
+          "id": "consumer_rights",
+          "title_en": "Directorate of National Consumer Rights Protection",
+          "title_bn": "জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তর",
+          "description": "File consumer complaints and check market monitoring updates.",
+          "url": "https://dncrp.gov.bd",
+          "keywords": [
+            "consumer",
+            "complaint",
+            "dncrp",
+            "ভোক্তা অধিকার"
+          ],
+          "popular": false,
+          "has_own_logo": true,
+          "logo_type": "own_logo"
+        }
+      ]
+    },
+    {
+      "id": "cat_ministries",
+      "name_en": "Major Ministries",
+      "name_bn": "গুরুত্বপূর্ণ মন্ত্রণালয়সমূহ",
+      "websites": [
+        {
+          "id": "pmo",
+          "title_en": "Chief Adviser's Office / PMO",
+          "title_bn": "প্রধান উপদেষ্টার কার্যালয়",
+          "description": "Official portal of the Head of Government of Bangladesh.",
+          "url": "https://pmo.gov.bd/",
+          "keywords": [
+            "cao",
+            "pmo",
+            "chief adviser",
+            "প্রধান উপদেষ্টা"
+          ],
+          "popular": false,
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "id": "cabinet",
+          "title_en": "Cabinet Division",
+          "title_bn": "মন্ত্রিপরিষদ বিভাগ",
+          "description": "Cabinet decisions, administrative circulars, and governance rules.",
+          "url": "https://cabinet.gov.bd",
+          "keywords": [
+            "cabinet",
+            "মন্ত্রিপরিষদ"
+          ],
+          "popular": false,
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "id": "mopa",
+          "title_en": "Ministry of Public Administration",
+          "title_bn": "জনপ্রশাসন মন্ত্রণালয়",
+          "description": "Public administration postings, govt holidays, and service rules.",
+          "url": "https://mopa.gov.bd",
+          "keywords": [
+            "mopa",
+            "holiday",
+            "administration",
+            "জনপ্রশাসন",
+            "সরকারি ছুটি"
+          ],
+          "popular": false,
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "id": "mof",
+          "title_en": "Ministry of Finance",
+          "title_bn": "অর্থ মন্ত্রণালয়",
+          "description": "National budget, finance division circulars, and pay scales.",
+          "url": "https://mof.gov.bd",
+          "keywords": [
+            "finance",
+            "budget",
+            "অর্থ মন্ত্রণালয়",
+            "বাজেট"
+          ],
+          "popular": false,
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "id": "mha",
+          "title_en": "Ministry of Home Affairs",
+          "title_bn": "স্বরাষ্ট্র মন্ত্রণালয়",
+          "description": "Public security, immigration, and law enforcement administration.",
+          "url": "https://moha.gov.bd/",
+          "keywords": [
+            "home affairs",
+            "security",
+            "স্বরাষ্ট্র মন্ত্রণালয়"
+          ],
+          "popular": false,
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "id": "mofa",
+          "title_en": "Ministry of Foreign Affairs",
+          "title_bn": "পররাষ্ট্র মন্ত্রণালয়",
+          "description": "Diplomatic missions, consular attestation, and foreign policy.",
+          "url": "https://mofa.gov.bd",
+          "keywords": [
+            "foreign affairs",
+            "attestation",
+            "embassy",
+            "পররাষ্ট্র মন্ত্রণালয়"
+          ],
+          "popular": false,
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "id": "moedu",
+          "title_en": "Ministry of Education",
+          "title_bn": "শিক্ষা মন্ত্রণালয়",
+          "description": "National education policies, secondary and higher education.",
+          "url": "https://moedu.gov.bd",
+          "keywords": [
+            "ministry of education",
+            "শিক্ষা মন্ত্রণালয়"
+          ],
+          "popular": false,
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "id": "moa",
+          "title_en": "Ministry of Agriculture",
+          "title_bn": "কৃষি মন্ত্রণালয়",
+          "description": "Agricultural subsidies, crop advisories, and farming policies.",
+          "url": "https://moa.gov.bd",
+          "keywords": [
+            "agriculture",
+            "farmer",
+            "কৃষি মন্ত্রণালয়"
+          ],
+          "popular": false,
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "id": "ictd",
+          "title_en": "ICT Division",
+          "title_bn": "তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ",
+          "description": "Digital services, IT initiatives, and tech programs.",
+          "url": "https://ictd.portal.gov.bd/",
+          "keywords": [
+            "ict",
+            "digital",
+            "তথ্য প্রযুক্তি"
+          ],
+          "popular": false,
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "id": "lawjusticediv",
+          "title_en": "Law and Justice Division",
+          "title_bn": "আইন ও বিচার বিভাগ",
+          "description": "Laws of Bangladesh, judicial notices, and legal administration.",
+          "url": "https://lawjusticediv.gov.bd",
+          "keywords": [
+            "law",
+            "justice",
+            "court",
+            "আইন ও বিচার"
+          ],
+          "popular": false,
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        }
+      ]
+    }
+  ],
+  "divisions_and_districts": [
+    {
+      "division_en": "Dhaka Division",
+      "division_bn": "ঢাকা বিভাগ",
+      "division_url": "https://dhakadiv.gov.bd",
+      "has_own_logo": false,
+      "logo_type": "bd_govt_logo",
+      "districts": [
+        {
+          "name_en": "Dhaka",
+          "name_bn": "ঢাকা",
+          "url": "https://dhaka.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Faridpur",
+          "name_bn": "ফরিদপুর",
+          "url": "https://faridpur.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Gazipur",
+          "name_bn": "গাজীপুর",
+          "url": "https://gazipur.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Gopalganj",
+          "name_bn": "গোপালগঞ্জ",
+          "url": "https://gopalganj.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Kishoreganj",
+          "name_bn": "কিশোরগঞ্জ",
+          "url": "https://kishoreganj.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Madaripur",
+          "name_bn": "মাদারীপুর",
+          "url": "https://madaripur.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Manikganj",
+          "name_bn": "মানিকগঞ্জ",
+          "url": "https://manikganj.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Munshiganj",
+          "name_bn": "মুন্সীগঞ্জ",
+          "url": "https://munshiganj.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Narayanganj",
+          "name_bn": "নারায়ণগঞ্জ",
+          "url": "https://narayanganj.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Narsingdi",
+          "name_bn": "নরসিংদী",
+          "url": "https://narsingdi.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Rajbari",
+          "name_bn": "রাজবাড়ী",
+          "url": "https://rajbari.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Shariatpur",
+          "name_bn": "শরীয়তপুর",
+          "url": "https://shariatpur.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Tangail",
+          "name_bn": "টাঙ্গাইল",
+          "url": "https://tangail.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        }
+      ]
+    },
+    {
+      "division_en": "Chattogram Division",
+      "division_bn": "চট্টগ্রাম বিভাগ",
+      "division_url": "https://chittagongdiv.gov.bd",
+      "has_own_logo": false,
+      "logo_type": "bd_govt_logo",
+      "districts": [
+        {
+          "name_en": "Bandarban",
+          "name_bn": "বান্দরবান",
+          "url": "https://bandarban.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Brahmanbaria",
+          "name_bn": "ব্রাহ্মণবাড়িয়া",
+          "url": "https://brahmanbaria.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Chandpur",
+          "name_bn": "চাঁদপুর",
+          "url": "https://chandpur.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Chattogram",
+          "name_bn": "চট্টগ্রাম",
+          "url": "https://chittagong.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Cumilla",
+          "name_bn": "কুমিল্লা",
+          "url": "https://comilla.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Cox's Bazar",
+          "name_bn": "কক্সবাজার",
+          "url": "https://coxsbazar.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Feni",
+          "name_bn": "ফেনী",
+          "url": "https://feni.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Khagrachhari",
+          "name_bn": "খাগড়াছড়ি",
+          "url": "https://khagrachhari.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Lakshmipur",
+          "name_bn": "লক্ষ্মীপুর",
+          "url": "https://lakshmipur.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Noakhali",
+          "name_bn": "নোয়াখালী",
+          "url": "https://noakhali.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Rangamati",
+          "name_bn": "রাঙ্গামাটি",
+          "url": "https://rangamati.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        }
+      ]
+    },
+    {
+      "division_en": "Rajshahi Division",
+      "division_bn": "রাজশাহী বিভাগ",
+      "division_url": "https://rajshahidiv.gov.bd",
+      "has_own_logo": false,
+      "logo_type": "bd_govt_logo",
+      "districts": [
+        {
+          "name_en": "Bogura",
+          "name_bn": "বগুড়া",
+          "url": "https://bogra.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Chapainawabganj",
+          "name_bn": "চাঁপাইনবাবগঞ্জ",
+          "url": "https://chapainawabganj.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Joypurhat",
+          "name_bn": "জয়পুরহাট",
+          "url": "https://joypurhat.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Naogaon",
+          "name_bn": "নওগাঁ",
+          "url": "https://naogaon.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Natore",
+          "name_bn": "নাটোর",
+          "url": "https://natore.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Pabna",
+          "name_bn": "পাবনা",
+          "url": "https://pabna.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Rajshahi",
+          "name_bn": "রাজশাহী",
+          "url": "https://rajshahi.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Sirajganj",
+          "name_bn": "সিরাজগঞ্জ",
+          "url": "https://sirajganj.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        }
+      ]
+    },
+    {
+      "division_en": "Khulna Division",
+      "division_bn": "খুলনা বিভাগ",
+      "division_url": "https://khulnadiv.gov.bd",
+      "has_own_logo": false,
+      "logo_type": "bd_govt_logo",
+      "districts": [
+        {
+          "name_en": "Bagerhat",
+          "name_bn": "বাগেরহাট",
+          "url": "https://bagerhat.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Chuadanga",
+          "name_bn": "চুয়াডাঙ্গা",
+          "url": "https://chuadanga.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Jashore",
+          "name_bn": "যশোর",
+          "url": "https://jessore.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Jhenaidah",
+          "name_bn": "ঝিনাইদহ",
+          "url": "https://jhenaidah.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Khulna",
+          "name_bn": "খুলনা",
+          "url": "https://khulna.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Kushtia",
+          "name_bn": "কুষ্টিয়া",
+          "url": "https://kushtia.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Magura",
+          "name_bn": "মাগুরা",
+          "url": "https://magura.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Meherpur",
+          "name_bn": "মেহেরপুর",
+          "url": "https://meherpur.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Narail",
+          "name_bn": "নড়াইল",
+          "url": "https://narail.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Satkhira",
+          "name_bn": "সাতক্ষীরা",
+          "url": "https://satkhira.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        }
+      ]
+    },
+    {
+      "division_en": "Barishal Division",
+      "division_bn": "বরিশাল বিভাগ",
+      "division_url": "https://barisaldiv.gov.bd",
+      "has_own_logo": false,
+      "logo_type": "bd_govt_logo",
+      "districts": [
+        {
+          "name_en": "Barguna",
+          "name_bn": "বরগুনা",
+          "url": "https://barguna.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Barishal",
+          "name_bn": "বরিশাল",
+          "url": "https://barisal.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Bhola",
+          "name_bn": "ভোলা",
+          "url": "https://bhola.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Jhalokati",
+          "name_bn": "ঝালকাঠি",
+          "url": "https://jhalakathi.gov.bd/",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Patuakhali",
+          "name_bn": "পটুয়াখালী",
+          "url": "https://patuakhali.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Pirojpur",
+          "name_bn": "পিরোজপুর",
+          "url": "https://pirojpur.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        }
+      ]
+    },
+    {
+      "division_en": "Sylhet Division",
+      "division_bn": "সিলেট বিভাগ",
+      "division_url": "https://sylhetdiv.gov.bd",
+      "has_own_logo": false,
+      "logo_type": "bd_govt_logo",
+      "districts": [
+        {
+          "name_en": "Habiganj",
+          "name_bn": "হবিগঞ্জ",
+          "url": "https://habiganj.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Moulvibazar",
+          "name_bn": "মৌলভীবাজার",
+          "url": "https://moulvibazar.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Sunamganj",
+          "name_bn": "সুনামগঞ্জ",
+          "url": "https://sunamganj.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Sylhet",
+          "name_bn": "সিলেট",
+          "url": "https://sylhet.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        }
+      ]
+    },
+    {
+      "division_en": "Rangpur Division",
+      "division_bn": "রংপুর বিভাগ",
+      "division_url": "https://rangpurdiv.gov.bd",
+      "has_own_logo": false,
+      "logo_type": "bd_govt_logo",
+      "districts": [
+        {
+          "name_en": "Dinajpur",
+          "name_bn": "দিনাজপুর",
+          "url": "https://dinajpur.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Gaibandha",
+          "name_bn": "গাইবান্ধা",
+          "url": "https://gaibandha.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Kurigram",
+          "name_bn": "কুড়িগ্রাম",
+          "url": "https://kurigram.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Lalmonirhat",
+          "name_bn": "লালমনিরহাট",
+          "url": "https://lalmonirhat.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Nilphamari",
+          "name_bn": "নীলফামারী",
+          "url": "https://nilphamari.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Panchagarh",
+          "name_bn": "পঞ্চগড়",
+          "url": "https://panchagarh.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Rangpur",
+          "name_bn": "রংপুর",
+          "url": "https://rangpur.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Thakurgaon",
+          "name_bn": "ঠাকুরগাঁও",
+          "url": "https://thakurgaon.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        }
+      ]
+    },
+    {
+      "division_en": "Mymensingh Division",
+      "division_bn": "ময়মনসিংহ বিভাগ",
+      "division_url": "https://mymensinghdiv.gov.bd",
+      "has_own_logo": false,
+      "logo_type": "bd_govt_logo",
+      "districts": [
+        {
+          "name_en": "Jamalpur",
+          "name_bn": "জামালপুর",
+          "url": "https://jamalpur.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Mymensingh",
+          "name_bn": "ময়মনসিংহ",
+          "url": "https://mymensingh.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Netrokona",
+          "name_bn": "নেত্রকোণা",
+          "url": "https://netrokona.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        },
+        {
+          "name_en": "Sherpur",
+          "name_bn": "শেরপুর",
+          "url": "https://sherpur.gov.bd",
+          "has_own_logo": false,
+          "logo_type": "bd_govt_logo"
+        }
+      ]
+    }
+  ]
+}

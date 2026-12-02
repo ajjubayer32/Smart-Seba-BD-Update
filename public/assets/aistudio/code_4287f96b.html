@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="bn"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Bangladesh Gov Directory - Splash Screen</title>
+<!-- Google Fonts: Hind Siliguri (Bengali) & Inter (English) -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#006A4E',
+              dark: '#004d38',
+              surface: '#F5FBF6',
+              mint: '#E8F5EE',
+              textPrimary: '#14201A',
+              textSecondary: '#546A5E',
+              crimson: '#C02626'
+            }
+          },
+          fontFamily: {
+            bengali: ['"Hind Siliguri"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="custom-layout">
+    body {
+      background-color: #F5FBF6;
+      color: #14201A;
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    /* Device frame simulation for desktop previews */
+    .mobile-frame {
+      min-height: 100dvh;
+      max-width: 430px;
+    }
+
+    /* Ambient radial glow effect */
+    .ambient-glow {
+      background: radial-gradient(circle at 50% 42%, rgba(0, 106, 78, 0.08) 0%, rgba(232, 245, 238, 0.5) 45%, rgba(245, 251, 246, 0) 70%);
+    }
+
+    /* Material 3 squircle elevation shadow */
+    .squircle-shadow {
+      box-shadow: 0 16px 36px -12px rgba(0, 106, 78, 0.22),
+                  0 4px 14px -3px rgba(0, 0, 0, 0.06);
+    }
+  </style>
+<style data-purpose="animations">
+    @keyframes spin-slow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .animate-spin-material {
+      animation: spin-slow 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="min-h-screen bg-[#F5FBF6] flex flex-col justify-center items-center m-0 p-0 selection:bg-emerald-100">
+<!-- BEGIN: MobileDeviceContainer -->
+<!-- Container replicating modern Android device viewport -->
+<div class="w-full max-w-md min-h-screen bg-[#F5FBF6] relative flex flex-col justify-between overflow-hidden mx-auto shadow-2xl md:rounded-[44px] md:border-[7px] md:border-neutral-800" data-purpose="mobile-viewport">
+<!-- Ambient Backdrop Gradient -->
+<div aria-hidden="true" class="ambient-glow absolute inset-0 pointer-events-none"></div>
+<!-- BEGIN: AndroidStatusBar -->
+<!-- Android Material 3 Status Bar -->
+<header class="relative z-10 w-full pt-3 px-6 pb-2 flex items-center justify-between text-neutral-800 text-xs font-semibold tracking-tight" data-purpose="system-status-bar">
+<!-- Time -->
+<span class="font-sans text-[13px] font-medium tracking-normal text-neutral-800">12:00</span>
+<!-- System Icons: Network, Wi-Fi & Battery -->
+<div class="flex items-center space-x-2 text-neutral-800">
+<!-- Cellular Signal Icon -->
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L12 22l7.03-4.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9zm0 2c3.87 0 7 3.13 7 7 0 1.5-.47 2.89-1.28 4.03L12 19.33l-5.72-3.3C5.47 14.89 5 13.5 5 12c0-3.87 3.13-7 7-7z"></path>
+<path d="M2 22h20L12 2 2 22z" fill="none"></path>
+<path d="M17 19h4v-3h-4v3zm-5 0h3v-6h-3v6zm-5 0h3v-9H7v9z"></path>
+</svg>
+<!-- Wi-Fi Icon -->
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0012 4zm0 3.2c3.4 0 6.55 1.25 9.01 3.32L12 19.37 2.99 10.52C5.45 8.45 8.6 7.2 12 7.2z"></path>
+</svg>
+<!-- Battery Icon -->
+<div class="flex items-center">
+<div class="w-5 h-2.5 border-[1.5px] border-neutral-800 rounded-sm p-0.5 flex items-center">
+<div class="h-full w-3.5 bg-neutral-800 rounded-xs"></div>
+</div>
+<div class="w-0.5 h-1 bg-neutral-800 rounded-r-xs"></div>
+</div>
+</div>
+</header>
+<!-- END: AndroidStatusBar -->
+<!-- BEGIN: BrandCenterIdentity -->
+<!-- Core Brand Icon & Titles -->
+<main class="relative z-10 flex-1 flex flex-col items-center justify-center px-6 text-center select-none" data-purpose="app-branding">
+<!-- Logo Squircle Container -->
+<div class="w-24 h-24 rounded-2xl overflow-hidden shadow-lg mb-6 mx-auto relative flex items-center justify-center bg-[#006A4E]" data-purpose="app-icon-wrapper"><img alt="BD Gov Directory App Icon" class="w-full h-full object-cover block" loading="eager" src="https://lh3.googleusercontent.com/aida/ALJJyrDchLxSpyx_dSFB6xKPOY2rh6KVgoX1zsWEkUvMA5gNHq2v-5Oz7MRDyTC8QX-wceM8Xg2gt3U4gOg2wYYimZ_GzkT2_NGAk0oHD_7M455DR_AUlsdg_IZTwIAYNPFR-ShYTW_a4c6IYxZ71agO0Aux7xy0LCNPeZpMXRo-WTid7ryPYjsQ0DjG3AEUvFUk08HODqT6727iFWznC-fHMRI58awGmy2LTy1uiq9foKEQVw"></div>
+<!-- App Headings & Typography -->
+<div class="space-y-1.5 max-w-xs mx-auto" data-purpose="text-identity"><h1 class="text-xl sm:text-2xl font-bold font-bengali text-[#006A4E] tracking-tight leading-snug">বাংলাদেশ সরকারি সেবা ডিরেক্টরি</h1><p class="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-700 mt-1">Bangladesh Gov Directory</p><p class="pt-1.5 text-xs sm:text-[13px] font-bengali text-[#546A5E] font-medium leading-relaxed">সকল সরকারি ও জরুরি নাগরিক সেবা এক ঠিকানায়</p></div>
+<!-- Material 3 Loading Spinner -->
+<div class="mt-8 flex flex-col items-center" data-purpose="loading-indicator">
+<svg class="w-6 h-6 animate-spin-material text-[#006A4E]" fill="none" viewBox="0 0 24 24">
+<circle class="opacity-20" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+<path class="opacity-90" d="M4 12a8 8 0 018-8V1.5C6.2 1.5 1.5 6.2 1.5 12H4z" fill="currentColor"></path>
+</svg>
+</div>
+</main>
+<!-- END: BrandCenterIdentity -->
+<!-- BEGIN: SplashFooter -->
+<!-- Official Trust Badge, Source Citation, and App Meta -->
+<footer class="relative z-10 pb-5 px-6 flex flex-col items-center text-center space-y-2.5" data-purpose="trust-footer">
+<!-- Initiative Tag with Verified Badge -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8F5EE] border border-[#006A4E]/10">
+<!-- Verified Shield Icon -->
+<svg aria-hidden="true" class="w-3.5 h-3.5 text-[#006A4E]" fill="currentColor" viewBox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM14.707 7.707a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l5-5z" fill-rule="evenodd"></path>
+</svg>
+<span class="text-[11px] font-bengali font-medium text-[#006A4E]">
+          একটি উন্মুক্ত ও অরাজনৈতিক নাগরিক উদ্যোগ
+        </span>
+</div>
+<!-- Attribution & Version Info -->
+<div class="flex items-center justify-center space-x-2 text-[10px] sm:text-[11px] text-[#546A5E] font-medium tracking-wide">
+<span>তথ্যসূত্র: <span class="font-sans font-semibold text-neutral-800">bangladesh.gov.bd</span></span>
+<span class="text-neutral-300">•</span>
+<span class="font-sans">Version 1.0.0</span>
+</div>
+<!-- Android Bottom Gesture Pill Indicator -->
+<div aria-hidden="true" class="pt-2">
+<div class="w-32 h-1 bg-neutral-400/40 rounded-full mx-auto"></div>
+</div>
+</footer>
+<!-- END: SplashFooter -->
+</div>
+<!-- END: MobileDeviceContainer -->
+
+
+</body></html>

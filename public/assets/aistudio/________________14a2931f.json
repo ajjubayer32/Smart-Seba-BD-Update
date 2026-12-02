@@ -1,0 +1,205 @@
+[
+  {
+    "division_bn": "চট্টগ্রাম",
+    "division_en": "Chattogram",
+    "district_bn": "চট্টগ্রাম",
+    "district_en": "Chattogram",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "আনোয়ারা", "name_en": "Anwara", "url": "https://anwara.chittagong.gov.bd" },
+      { "name_bn": "কর্ণফুলী", "name_en": "Karnaphuli", "url": "https://karnaphuli.chittagong.gov.bd" },
+      { "name_bn": "চন্দনাইশ", "name_en": "Chandanaish", "url": "https://chandanaish.chittagong.gov.bd" },
+      { "name_bn": "পটিয়া", "name_en": "Patiya", "url": "https://patiya.chittagong.gov.bd" },
+      { "name_bn": "ফটিকছড়ি", "name_en": "Fatikchhari", "url": "https://fatikchhari.chittagong.gov.bd" },
+      { "name_bn": "বাঁশখালী", "name_en": "Banshkhali", "url": "https://banshkhali.chittagong.gov.bd" },
+      { "name_bn": "বোয়ালখালী", "name_en": "Boalkhali", "url": "https://boalkhali.chittagong.gov.bd" },
+      { "name_bn": "মীরসরাই", "name_en": "Mirsharai", "url": "https://mirsharai.chittagong.gov.bd" },
+      { "name_bn": "রাউজান", "name_en": "Raozan", "url": "https://raozan.chittagong.gov.bd" },
+      { "name_bn": "রাঙ্গুনিয়া", "name_en": "Rangunia", "url": "https://rangunia.chittagong.gov.bd" },
+      { "name_bn": "লোহাগাড়া", "name_en": "Lohagara", "url": "https://lohagara.chittagong.gov.bd" },
+      { "name_bn": "সন্দ্বীপ", "name_en": "Sandwip", "url": "https://sandwip.chittagong.gov.bd" },
+      { "name_bn": "সাতকানিয়া", "name_en": "Satkania", "url": "https://satkania.chittagong.gov.bd" },
+      { "name_bn": "সীতাকুণ্ড", "name_en": "Sitakunda", "url": "https://sitakunda.chittagong.gov.bd" },
+      { "name_bn": "হাটহাজারী", "name_en": "Hathazari", "url": "https://hathazari.chittagong.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "চট্টগ্রাম",
+    "division_en": "Chattogram",
+    "district_bn": "কক্সবাজার",
+    "district_en": "Cox's Bazar",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "ঈদগাঁও", "name_en": "Eidgaon", "url": "https://eidgaon.coxsbazar.gov.bd" },
+      { "name_bn": "উখিয়া", "name_en": "Ukhia", "url": "https://ukhia.coxsbazar.gov.bd" },
+      { "name_bn": "কক্সবাজার সদর", "name_en": "Cox's Bazar Sadar", "url": "https://sadar.coxsbazar.gov.bd" },
+      { "name_bn": "কুতুবদিয়া", "name_en": "Kutubdia", "url": "https://kutubdia.coxsbazar.gov.bd" },
+      { "name_bn": "চকরিয়া", "name_en": "Chakaria", "url": "https://chakaria.coxsbazar.gov.bd" },
+      { "name_bn": "টেকনাফ", "name_en": "Teknaf", "url": "https://teknaf.coxsbazar.gov.bd" },
+      { "name_bn": "পেকুয়া", "name_en": "Pekua", "url": "https://pekua.coxsbazar.gov.bd" },
+      { "name_bn": "মহেশখালী", "name_en": "Maheshkhali", "url": "https://maheshkhali.coxsbazar.gov.bd" },
+      { "name_bn": "রামু", "name_en": "Ramu", "url": "https://ramu.coxsbazar.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "চট্টগ্রাম",
+    "division_en": "Chattogram",
+    "district_bn": "কুমিল্লা",
+    "district_en": "Cumilla",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "কুমিল্লা আদর্শ সদর", "name_en": "Cumilla Adarsha Sadar", "url": "https://adarshasadar.comilla.gov.bd" },
+      { "name_bn": "কুমিল্লা সদর দক্ষিণ", "name_en": "Cumilla Sadar Dakshin", "url": "https://sadardakshin.comilla.gov.bd" },
+      { "name_bn": "চান্দিনা", "name_en": "Chandina", "url": "https://chandina.comilla.gov.bd" },
+      { "name_bn": "চৌদ্দগ্রাম", "name_en": "Chauddagram", "url": "https://chauddagram.comilla.gov.bd" },
+      { "name_bn": "তিতাস", "name_en": "Titas", "url": "https://titas.comilla.gov.bd" },
+      { "name_bn": "দাউদকান্দি", "name_en": "Daudkandi", "url": "https://daudkandi.comilla.gov.bd" },
+      { "name_bn": "দেবিদ্বার", "name_en": "Debidwar", "url": "https://debidwar.comilla.gov.bd" },
+      { "name_bn": "নাঙ্গলকোট", "name_en": "Nangalkot", "url": "https://nangalkot.comilla.gov.bd" },
+      { "name_bn": "বরুড়া", "name_en": "Barura", "url": "https://barura.comilla.gov.bd" },
+      { "name_bn": "বুড়িচং", "name_en": "Burichang", "url": "https://burichang.comilla.gov.bd" },
+      { "name_bn": "ব্রাহ্মণপাড়া", "name_en": "Brahmanpara", "url": "https://brahmanpara.comilla.gov.bd" },
+      { "name_bn": "মনোহরগঞ্জ", "name_en": "Monohargonj", "url": "https://monohargonj.comilla.gov.bd" },
+      { "name_bn": "মুরাদনগর", "name_en": "Muradnagar", "url": "https://muradnagar.comilla.gov.bd" },
+      { "name_bn": "মেঘনা", "name_en": "Meghna", "url": "https://meghna.comilla.gov.bd" },
+      { "name_bn": "লাকসাম", "name_en": "Laksam", "url": "https://laksam.comilla.gov.bd" },
+      { "name_bn": "লালমাই", "name_en": "Lalmai", "url": "https://lalmai.comilla.gov.bd" },
+      { "name_bn": "হোমনা", "name_en": "Homna", "url": "https://homna.comilla.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "চট্টগ্রাম",
+    "division_en": "Chattogram",
+    "district_bn": "ব্রাহ্মণবাড়িয়া",
+    "district_en": "Brahmanbaria",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "আখাউড়া", "name_en": "Akhaura", "url": "https://akhaura.brahmanbaria.gov.bd" },
+      { "name_bn": "আশুগঞ্জ", "name_en": "Ashuganj", "url": "https://ashuganj.brahmanbaria.gov.bd" },
+      { "name_bn": "কসবা", "name_en": "Kasba", "url": "https://kasba.brahmanbaria.gov.bd" },
+      { "name_bn": "নবীনগর", "name_en": "Nabinagar", "url": "https://nabinagar.brahmanbaria.gov.bd" },
+      { "name_bn": "নাসিরনগর", "name_en": "Nasirnagar", "url": "https://nasirnagar.brahmanbaria.gov.bd" },
+      { "name_bn": "বাঞ্ছারামপুর", "name_en": "Bancharampur", "url": "https://bancharampur.brahmanbaria.gov.bd" },
+      { "name_bn": "বিজয়নগর", "name_en": "Bijoynagar", "url": "https://bijoynagar.brahmanbaria.gov.bd" },
+      { "name_bn": "ব্রাহ্মণবাড়িয়া সদর", "name_en": "Brahmanbaria Sadar", "url": "https://sadar.brahmanbaria.gov.bd" },
+      { "name_bn": "সরাইল", "name_en": "Sarail", "url": "https://sarail.brahmanbaria.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "চট্টগ্রাম",
+    "division_en": "Chattogram",
+    "district_bn": "চাঁদপুর",
+    "district_en": "Chandpur",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "কচুয়া", "name_en": "Kachua", "url": "https://kachua.chandpur.gov.bd" },
+      { "name_bn": "চাঁদপুর সদর", "name_en": "Chandpur Sadar", "url": "https://sadar.chandpur.gov.bd" },
+      { "name_bn": "ফরিদগঞ্জ", "name_en": "Faridganj", "url": "https://faridganj.chandpur.gov.bd" },
+      { "name_bn": "মতলব উত্তর", "name_en": "Matlab Uttar", "url": "https://matlabuttar.chandpur.gov.bd" },
+      { "name_bn": "মতলব দক্ষিণ", "name_en": "Matlab Dakshin", "url": "https://matlabdakshin.chandpur.gov.bd" },
+      { "name_bn": "শাহরাস্তি", "name_en": "Shahrasti", "url": "https://shahrasti.chandpur.gov.bd" },
+      { "name_bn": "হাজীগঞ্জ", "name_en": "Hajiganj", "url": "https://hajiganj.chandpur.gov.bd" },
+      { "name_bn": "হাইমচর", "name_en": "Haimchar", "url": "https://haimchar.chandpur.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "চট্টগ্রাম",
+    "division_en": "Chattogram",
+    "district_bn": "নোয়াখালী",
+    "district_en": "Noakhali",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "কবিরহাট", "name_en": "Kabirhat", "url": "https://kabirhat.noakhali.gov.bd" },
+      { "name_bn": "কোম্পানীগঞ্জ", "name_en": "Companiganj", "url": "https://companiganj.noakhali.gov.bd" },
+      { "name_bn": "চাটখিল", "name_en": "Chatkhil", "url": "https://chatkhil.noakhali.gov.bd" },
+      { "name_bn": "নোয়াখালী সদর", "name_en": "Noakhali Sadar", "url": "https://sadar.noakhali.gov.bd" },
+      { "name_bn": "বেগমগঞ্জ", "name_en": "Begumganj", "url": "https://begumganj.noakhali.gov.bd" },
+      { "name_bn": "সুবর্ণচর", "name_en": "Subarnachar", "url": "https://subarnachar.noakhali.gov.bd" },
+      { "name_bn": "সেনবাগ", "name_en": "Senbagh", "url": "https://senbag.noakhali.gov.bd" },
+      { "name_bn": "সোনাইমুড়ী", "name_en": "Sonaimuri", "url": "https://sonaimuri.noakhali.gov.bd" },
+      { "name_bn": "হাতিয়া", "name_en": "Hatiya", "url": "https://hatiya.noakhali.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "চট্টগ্রাম",
+    "division_en": "Chattogram",
+    "district_bn": "ফেনী",
+    "district_en": "Feni",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "ছাগলনাইয়া", "name_en": "Chhagalnaiya", "url": "https://chhagalnaiya.feni.gov.bd" },
+      { "name_bn": "দাগনভূঞা", "name_en": "Daganbhuiyan", "url": "https://daganbhuiyan.feni.gov.bd" },
+      { "name_bn": "পরশুরাম", "name_en": "Parshuram", "url": "https://parshuram.feni.gov.bd" },
+      { "name_bn": "ফুলগাজী", "name_en": "Fulgazi", "url": "https://fulgazi.feni.gov.bd" },
+      { "name_bn": "ফেনী সদর", "name_en": "Feni Sadar", "url": "https://sadar.feni.gov.bd" },
+      { "name_bn": "সোনাগাজী", "name_en": "Sonagazi", "url": "https://sonagazi.feni.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "চট্টগ্রাম",
+    "division_en": "Chattogram",
+    "district_bn": "লক্ষ্মীপুর",
+    "district_en": "Lakshmipur",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "কমলনগর", "name_en": "Kamalnagar", "url": "https://kamalnagar.lakshmipur.gov.bd" },
+      { "name_bn": "রামগঞ্জ", "name_en": "Ramganj", "url": "https://ramganj.lakshmipur.gov.bd" },
+      { "name_bn": "রামগতি", "name_en": "Ramgati", "url": "https://ramgati.lakshmipur.gov.bd" },
+      { "name_bn": "রায়পুর", "name_en": "Raipur", "url": "https://raipur.lakshmipur.gov.bd" },
+      { "name_bn": "লক্ষ্মীপুর সদর", "name_en": "Lakshmipur Sadar", "url": "https://sadar.lakshmipur.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "চট্টগ্রাম",
+    "division_en": "Chattogram",
+    "district_bn": "রাঙ্গামাটি",
+    "district_en": "Rangamati",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "কাউখালী", "name_en": "Kawkhali", "url": "https://kawkhali.rangamati.gov.bd" },
+      { "name_bn": "কাপ্তাই", "name_en": "Kaptai", "url": "https://kaptai.rangamati.gov.bd" },
+      { "name_bn": "জুরাছড়ি", "name_en": "Juraichhari", "url": "https://juraichhari.rangamati.gov.bd" },
+      { "name_bn": "নানিয়ারচর", "name_en": "Naniarchar", "url": "https://naniarchar.rangamati.gov.bd" },
+      { "name_bn": "বরকল", "name_en": "Barkal", "url": "https://barkal.rangamati.gov.bd" },
+      { "name_bn": "বাঘাইছড়ি", "name_en": "Bagaichhari", "url": "https://bagaichhari.rangamati.gov.bd" },
+      { "name_bn": "বিলাইছড়ি", "name_en": "Belaichhari", "url": "https://belaichhari.rangamati.gov.bd" },
+      { "name_bn": "রাঙ্গামাটি সদর", "name_en": "Rangamati Sadar", "url": "https://sadar.rangamati.gov.bd" },
+      { "name_bn": "রাজস্থলী", "name_en": "Rajasthali", "url": "https://rajasthali.rangamati.gov.bd" },
+      { "name_bn": "লংগদু", "name_en": "Langadu", "url": "https://langadu.rangamati.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "চট্টগ্রাম",
+    "division_en": "Chattogram",
+    "district_bn": "খাগড়াছড়ি",
+    "district_en": "Khagrachhari",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "খাগড়াছড়ি সদর", "name_en": "Khagrachhari Sadar", "url": "https://sadar.khagrachhari.gov.bd" },
+      { "name_bn": "গুইমারা", "name_en": "Guimara", "url": "https://guimara.khagrachhari.gov.bd" },
+      { "name_bn": "দীঘিনালা", "name_en": "Dighinala", "url": "https://dighinala.khagrachhari.gov.bd" },
+      { "name_bn": "পানছড়ি", "name_en": "Panchhari", "url": "https://panchhari.khagrachhari.gov.bd" },
+      { "name_bn": "মহালছড়ি", "name_en": "Mahalchhari", "url": "https://mahalchhari.khagrachhari.gov.bd" },
+      { "name_bn": "মাটিরাঙ্গা", "name_en": "Matiranga", "url": "https://matiranga.khagrachhari.gov.bd" },
+      { "name_bn": "মানিকছড়ি", "name_en": "Manikchhari", "url": "https://manikchhari.khagrachhari.gov.bd" },
+      { "name_bn": "রামগড়", "name_en": "Ramgarh", "url": "https://ramgarh.khagrachhari.gov.bd" },
+      { "name_bn": "লক্ষ্মীছড়ি", "name_en": "Lakshmichhari", "url": "https://lakshmichhari.khagrachhari.gov.bd" }
+    ]
+  },
+  {
+    "division_bn": "চট্টগ্রাম",
+    "division_en": "Chattogram",
+    "district_bn": "বান্দরবান",
+    "district_en": "Bandarban",
+    "gov_logo": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/files/logo.png",
+    "upazilas": [
+      { "name_bn": "আলীকদম", "name_en": "Alikadam", "url": "https://alikadam.bandarban.gov.bd" },
+      { "name_bn": "থানচি", "name_en": "Thanchi", "url": "https://thanchi.bandarban.gov.bd" },
+      { "name_bn": "নাইক্ষ্যংছড়ি", "name_en": "Naikhongchhari", "url": "https://naikhongchhari.bandarban.gov.bd" },
+      { "name_bn": "বান্দরবান সদর", "name_en": "Bandarban Sadar", "url": "https://sadar.bandarban.gov.bd" },
+      { "name_bn": "রুমা", "name_en": "Ruma", "url": "https://ruma.bandarban.gov.bd" },
+      { "name_bn": "রোয়াংছড়ি", "name_en": "Rowangchhari", "url": "https://rowangchhari.bandarban.gov.bd" },
+      { "name_bn": "লামা", "name_en": "Lama", "url": "https://lama.bandarban.gov.bd" }
+    ]
+  }
+]

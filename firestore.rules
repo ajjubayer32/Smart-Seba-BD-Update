@@ -1,0 +1,275 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isBootstrappedAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        (request.auth.token.email == 'heyiamjubayer@gmail.com' ||
+         request.auth.token.email == 'iamjubayer@gmail.com');
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() ||
+        (isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidStringList(lst, maxSize) {
+      return lst is list && lst.size() <= maxSize && (lst.size() == 0 || lst[0] is string);
+    }
+
+    function isValidIntList(lst, maxSize) {
+      return lst is list && lst.size() <= maxSize && (lst.size() == 0 || lst[0] is int);
+    }
+
+    function isValidBanglaFont(k) {
+      return k in ['noto_sans_bengali', 'hind_siliguri', 'baloo_da_2', 'tiro_bangla'];
+    }
+
+    function isValidEnglishFont(k) {
+      return k in ['plus_jakarta_sans', 'roboto', 'inter', 'poppins'];
+    }
+
+    function isValidPortalConfig(data) {
+      return data.updatedByUid is string &&
+        data.updatedByUid == request.auth.uid &&
+        data.updatedByUid.size() <= 128 &&
+        data.version is int &&
+        data.version >= 1 &&
+        data.version <= 10000000 &&
+        data.banglaFontKey is string &&
+        isValidBanglaFont(data.banglaFontKey) &&
+        data.englishFontKey is string &&
+        isValidEnglishFont(data.englishFontKey) &&
+        isOptionalString(data, 'appNameBn', 120) &&
+        isOptionalString(data, 'appNameEn', 120) &&
+        isOptionalString(data, 'taglineBn', 200) &&
+        isOptionalString(data, 'taglineEn', 200) &&
+        isOptionalString(data, 'disclaimerBn', 2500) &&
+        isOptionalString(data, 'disclaimerEn', 2500) &&
+        isOptionalString(data, 'primarySourceUrl', 300) &&
+        isOptionalString(data, 'sourceDataDescBn', 1500) &&
+        isOptionalString(data, 'sourceDataDescEn', 1500) &&
+        isOptionalString(data, 'sourceDataRefBn', 1500) &&
+        isOptionalString(data, 'sourceDataRefEn', 1500) &&
+        isOptionalString(data, 'customAppLogoUrl', 250000) &&
+        isOptionalString(data, 'customGovtSealUrl', 250000) &&
+        (!('deletedKeys' in data) || isValidStringList(data.deletedKeys, 500)) &&
+        (!('categoryOrder' in data) || isValidStringList(data.categoryOrder, 100)) &&
+        (!('websiteOrder' in data) || isValidStringList(data.websiteOrder, 500)) &&
+        (!('citizenCategoryOrder' in data) || isValidStringList(data.citizenCategoryOrder, 100)) &&
+        (!('citizenServiceOrder' in data) || isValidStringList(data.citizenServiceOrder, 300)) &&
+        (!('forceOrder' in data) || isValidIntList(data.forceOrder, 100)) &&
+        (!('ministryOrder' in data) || isValidStringList(data.ministryOrder, 150)) &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    function isValidPortalEntry(data) {
+      return data.entryType is string &&
+        data.entryType in [
+          'citizen_category', 'citizen_service', 'category', 'website',
+          'force', 'ministry', 'ministry_group', 'upazila_override',
+          'division_add', 'district_add', 'upazila_add', 'union_add',
+          'helpline', 'suggestion'
+        ] &&
+        data.entityId is string &&
+        data.entityId.size() >= 1 &&
+        data.entityId.size() <= 128 &&
+        data.active is bool &&
+        data.updatedByUid is string &&
+        data.updatedByUid == request.auth.uid &&
+        data.updatedByUid.size() <= 128 &&
+        isOptionalString(data, 'parentId', 128) &&
+        isOptionalString(data, 'titleBn', 250) &&
+        isOptionalString(data, 'titleEn', 250) &&
+        isOptionalString(data, 'subtitleBn', 500) &&
+        isOptionalString(data, 'subtitleEn', 500) &&
+        isOptionalString(data, 'url', 500) &&
+        isOptionalString(data, 'logoUrl', 250000) &&
+        isOptionalString(data, 'cardImageUrl', 250000) &&
+        isOptionalString(data, 'hotline', 60) &&
+        isOptionalString(data, 'buttonLabelBn', 60) &&
+        isOptionalString(data, 'buttonLabelEn', 60) &&
+        isOptionalString(data, 'categoryBn', 120) &&
+        isOptionalString(data, 'categoryEn', 120) &&
+        isOptionalString(data, 'filterGroup', 40) &&
+        (!('keywords' in data) || isValidStringList(data.keywords, 30)) &&
+        (!('urgent' in data) || data.urgent is bool) &&
+        (!('popular' in data) || data.popular is bool) &&
+        (!('officeDirectory' in data) || data.officeDirectory is bool) &&
+        (!('orderIndex' in data) || (data.orderIndex is int && data.orderIndex >= 0 && data.orderIndex <= 100000)) &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    function isValidAdminRecord(data) {
+      return data.uid is string &&
+        data.uid.size() >= 1 &&
+        data.uid.size() <= 128 &&
+        data.role == 'admin' &&
+        data.grantedByUid is string &&
+        data.grantedByUid == request.auth.uid &&
+        data.grantedByUid.size() <= 128 &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    function isValidUserSyncProfile(data, userId) {
+      return data.userId is string &&
+        data.userId == request.auth.uid &&
+        data.userId == userId &&
+        data.userId.size() <= 128 &&
+        isOptionalString(data, 'email', 256) &&
+        isOptionalString(data, 'displayName', 120) &&
+        (!('banglaFontKey' in data) || (data.banglaFontKey is string && isValidBanglaFont(data.banglaFontKey))) &&
+        (!('englishFontKey' in data) || (data.englishFontKey is string && isValidEnglishFont(data.englishFontKey))) &&
+        (!('pinnedIds' in data) || isValidStringList(data.pinnedIds, 100)) &&
+        (!('bookmarkedIds' in data) || isValidStringList(data.bookmarkedIds, 300)) &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    // 3. Admin Role Registry
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && isSignedIn() && (request.auth.uid == adminUid || isBootstrappedAdmin());
+      allow list: if isBootstrappedAdmin();
+      allow create: if isBootstrappedAdmin() &&
+        isValidId(adminUid) &&
+        isValidAdminRecord(incoming()) &&
+        incoming().uid == adminUid &&
+        incoming().keys().hasAll(['uid', 'role', 'grantedByUid', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['uid', 'role', 'grantedByUid', 'createdAt', 'updatedAt']);
+      allow update: if isBootstrappedAdmin() &&
+        isValidId(adminUid) &&
+        isValidAdminRecord(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['role', 'grantedByUid', 'updatedAt']);
+      allow delete: if isBootstrappedAdmin() && isValidId(adminUid);
+    }
+
+    // 4. Live Public Directory Config (Non-PII single config doc)
+    match /public_portal_config/{configId} {
+      allow get: if isValidId(configId) && configId == 'live_directory';
+      allow list: if isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(configId) &&
+        configId == 'live_directory' &&
+        isValidPortalConfig(incoming()) &&
+        incoming().keys().hasAll(['updatedByUid', 'version', 'banglaFontKey', 'englishFontKey', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly([
+          'updatedByUid', 'version', 'appNameBn', 'appNameEn', 'taglineBn', 'taglineEn',
+          'disclaimerBn', 'disclaimerEn', 'primarySourceUrl', 'sourceDataDescBn', 'sourceDataDescEn',
+          'sourceDataRefBn', 'sourceDataRefEn', 'banglaFontKey', 'englishFontKey',
+          'customAppLogoUrl', 'customGovtSealUrl', 'deletedKeys', 'categoryOrder', 'websiteOrder',
+          'citizenCategoryOrder', 'citizenServiceOrder', 'forceOrder', 'ministryOrder',
+          'createdAt', 'updatedAt'
+        ]);
+      allow update: if isAdmin() &&
+        isValidId(configId) &&
+        configId == 'live_directory' &&
+        isValidPortalConfig(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'updatedByUid', 'version', 'appNameBn', 'appNameEn', 'taglineBn', 'taglineEn',
+          'disclaimerBn', 'disclaimerEn', 'primarySourceUrl', 'sourceDataDescBn', 'sourceDataDescEn',
+          'sourceDataRefBn', 'sourceDataRefEn', 'banglaFontKey', 'englishFontKey',
+          'customAppLogoUrl', 'customGovtSealUrl', 'deletedKeys', 'categoryOrder', 'websiteOrder',
+          'citizenCategoryOrder', 'citizenServiceOrder', 'forceOrder', 'ministryOrder',
+          'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(configId);
+    }
+
+    // 5. Published Portal Entries (Native typed overrides/custom items)
+    match /public_portal_entries/{entryId} {
+      allow get: if isValidId(entryId) && (existing().active == true || isAdmin());
+      allow list: if existing().active == true || isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(entryId) &&
+        isValidPortalEntry(incoming()) &&
+        incoming().active == true &&
+        incoming().keys().hasAll(['entryType', 'entityId', 'active', 'updatedByUid', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly([
+          'entryType', 'entityId', 'parentId', 'titleBn', 'titleEn', 'subtitleBn', 'subtitleEn',
+          'url', 'logoUrl', 'cardImageUrl', 'hotline', 'buttonLabelBn', 'buttonLabelEn',
+          'categoryBn', 'categoryEn', 'filterGroup', 'keywords', 'urgent', 'popular',
+          'officeDirectory', 'orderIndex', 'active', 'updatedByUid', 'createdAt', 'updatedAt'
+        ]);
+      allow update: if isAdmin() &&
+        isValidId(entryId) &&
+        isValidPortalEntry(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().entityId == existing().entityId &&
+        incoming().entryType == existing().entryType &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'parentId', 'titleBn', 'titleEn', 'subtitleBn', 'subtitleEn',
+          'url', 'logoUrl', 'cardImageUrl', 'hotline', 'buttonLabelBn', 'buttonLabelEn',
+          'categoryBn', 'categoryEn', 'filterGroup', 'keywords', 'urgent', 'popular',
+          'officeDirectory', 'orderIndex', 'active', 'updatedByUid', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(entryId);
+    }
+
+    // 6. Private User Sync Profile (Strictly owner-only PII & personal preferences)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isSignedIn() && request.auth.uid == userId;
+      allow list: if false;
+      allow create: if isValidId(userId) &&
+        isSignedIn() &&
+        request.auth.uid == userId &&
+        isValidUserSyncProfile(incoming(), userId) &&
+        incoming().keys().hasAll(['userId', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly([
+          'userId', 'email', 'displayName', 'banglaFontKey', 'englishFontKey',
+          'pinnedIds', 'bookmarkedIds', 'createdAt', 'updatedAt'
+        ]);
+      allow update: if isValidId(userId) &&
+        isSignedIn() &&
+        request.auth.uid == userId &&
+        isValidUserSyncProfile(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'email', 'displayName', 'banglaFontKey', 'englishFontKey',
+          'pinnedIds', 'bookmarkedIds', 'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isSignedIn() && request.auth.uid == userId;
+    }
+  }
+}

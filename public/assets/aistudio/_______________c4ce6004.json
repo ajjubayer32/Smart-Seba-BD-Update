@@ -1,0 +1,188 @@
+[
+  {
+    "category_bn": "শিক্ষা বোর্ড ও পরীক্ষার ফলাফল",
+    "category_en": "Education Boards & Results",
+    "services": [
+      {
+        "name_bn": "শিক্ষা বোর্ড ফলাফল (SSC/HSC রেজাল্ট)",
+        "name_en": "Education Board Results",
+        "department_bn": "মাধ্যমিক ও উচ্চমাধ্যমিক শিক্ষা বোর্ড, শিক্ষা মন্ত্রণালয়",
+        "department_en": "Board of Intermediate and Secondary Education, Ministry of Education",
+        "url": "http://www.educationboardresults.gov.bd"
+      },
+      {
+        "name_bn": "ই-বোর্ড রেজাল্ট (মার্কশিটসহ ফলাফল)",
+        "name_en": "e-Board Results (With Marksheet)",
+        "department_bn": "শিক্ষা মন্ত্রণালয় ও আইসিটি বিভাগ",
+        "department_en": "Ministry of Education & ICT Division",
+        "url": "https://eboardresults.com/v2/home"
+      },
+      {
+        "name_bn": "একাদশ শ্রেণিতে ভর্তি (XI Class Admission)",
+        "name_en": "XI Class College Admission",
+        "department_bn": "মাধ্যমিক ও উচ্চশিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
+        "department_en": "Secondary and Higher Education Division, Ministry of Education",
+        "url": "http://xiclassadmission.gov.bd"
+      },
+      {
+        "name_bn": "মাধ্যমিক ও উচ্চশিক্ষা অধিদপ্তর (DSHE)",
+        "name_en": "Directorate of Secondary and Higher Education (DSHE)",
+        "department_bn": "মাধ্যমিক ও উচ্চশিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
+        "department_en": "Secondary and Higher Education Division, Ministry of Education",
+        "url": "https://dshe.gov.bd"
+      },
+      {
+        "name_bn": "প্রাথমিক শিক্ষা অধিদপ্তর (DPE)",
+        "name_en": "Directorate of Primary Education (DPE)",
+        "department_bn": "প্রাথমিক ও গণশিক্ষা মন্ত্রণালয়",
+        "department_en": "Ministry of Primary and Mass Education",
+        "url": "https://dpe.gov.bd"
+      },
+      {
+        "name_bn": "বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড (BMEB)",
+        "name_en": "Bangladesh Madrasah Education Board (BMEB)",
+        "department_bn": "কারিগরি ও মাদ্রাসা শিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
+        "department_en": "Technical and Madrasah Education Division, Ministry of Education",
+        "url": "https://bmeb.gov.bd"
+      },
+      {
+        "name_bn": "বাংলাদেশ কারিগরি শিক্ষা বোর্ড (BTEB)",
+        "name_en": "Bangladesh Technical Education Board (BTEB)",
+        "department_bn": "কারিগরি ও মাদ্রাসা শিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
+        "department_en": "Technical and Madrasah Education Division, Ministry of Education",
+        "url": "https://bteb.gov.bd"
+      }
+    ]
+  },
+  {
+    "category_bn": "উচ্চশিক্ষা ও বৃত্তি সেবা",
+    "category_en": "Higher Education & Scholarships",
+    "services": [
+      {
+        "name_bn": "জাতীয় বিশ্ববিদ্যালয় (National University - NU)",
+        "name_en": "National University (NU)",
+        "department_bn": "মাধ্যমিক ও উচ্চশিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
+        "department_en": "Secondary and Higher Education Division, Ministry of Education",
+        "url": "https://www.nu.ac.bd"
+      },
+      {
+        "name_bn": "জাতীয় বিশ্ববিদ্যালয় ভর্তি পোর্টাল (NU Admission)",
+        "name_en": "National University Admission Portal",
+        "department_bn": "জাতীয় বিশ্ববিদ্যালয়, শিক্ষা মন্ত্রণালয়",
+        "department_en": "National University, Ministry of Education",
+        "url": "http://app1.nu.edu.bd"
+      },
+      {
+        "name_bn": "বাংলাদেশ উন্মুক্ত বিশ্ববিদ্যালয় (BOU)",
+        "name_en": "Bangladesh Open University (BOU)",
+        "department_bn": "মাধ্যমিক ও উচ্চশিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
+        "department_en": "Secondary and Higher Education Division, Ministry of Education",
+        "url": "https://www.bou.ac.bd"
+      },
+      {
+        "name_bn": "বিশ্ববিদ্যালয় মঞ্জুরী কমিশন (UGC)",
+        "name_en": "University Grants Commission (UGC)",
+        "department_bn": "মাধ্যমিক ও উচ্চশিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
+        "department_en": "Secondary and Higher Education Division, Ministry of Education",
+        "url": "https://ugc.gov.bd"
+      },
+      {
+        "name_bn": "প্রধানমন্ত্রীর শিক্ষা সহায়তা ট্রাস্ট (PMEAT - উপবৃত্তি)",
+        "name_en": "Prime Minister's Education Assistance Trust (PMEAT)",
+        "department_bn": "মাধ্যমিক ও উচ্চশিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
+        "department_en": "Secondary and Higher Education Division, Ministry of Education",
+        "url": "https://pmeat.gov.bd"
+      },
+      {
+        "name_bn": "জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB)",
+        "name_en": "National Curriculum and Textbook Board (NCTB)",
+        "department_bn": "শিক্ষা মন্ত্রণালয়",
+        "department_en": "Ministry of Education",
+        "url": "https://nctb.gov.bd"
+      },
+      {
+        "name_bn": "মুক্তপাঠ (সরকারি ই-লার্নিং প্ল্যাটফর্ম)",
+        "name_en": "Muktopaath e-Learning Platform",
+        "department_bn": "এটুআই (a2i), তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ",
+        "department_en": "a2i, Information and Communication Technology Division",
+        "url": "https://muktopaath.gov.bd"
+      }
+    ]
+  },
+  {
+    "category_bn": "সরকারি চাকরি ও নিয়োগ পোর্টাল",
+    "category_en": "Government Jobs & Recruitment",
+    "services": [
+      {
+        "name_bn": "টেলিটক অল জবস পোর্টাল (All Jobs by Teletalk)",
+        "name_en": "All Jobs by Teletalk",
+        "department_bn": "টেলিটক বাংলাদেশ লিমিটেড, ডাক ও টেলিযোগাযোগ বিভাগ",
+        "department_en": "Teletalk Bangladesh Ltd., Posts and Telecommunications Division",
+        "url": "https://alljobs.teletalk.com.bd"
+      },
+      {
+        "name_bn": "বাংলাদেশ সরকারি কর্ম কমিশন (BPSC)",
+        "name_en": "Bangladesh Public Service Commission (BPSC)",
+        "department_bn": "বাংলাদেশ সরকারি কর্ম কমিশন সচিবালয়",
+        "department_en": "Bangladesh Public Service Commission Secretariat",
+        "url": "https://bpsc.gov.bd"
+      },
+      {
+        "name_bn": "বিপিএসসি টেলিটক আবেদন পোর্টাল (BCS & Non-Cadre)",
+        "name_en": "BPSC Teletalk Application Portal",
+        "department_bn": "বাংলাদেশ সরকারি কর্ম কমিশন (BPSC)",
+        "department_en": "Bangladesh Public Service Commission (BPSC)",
+        "url": "http://bpsc.teletalk.com.bd"
+      },
+      {
+        "name_bn": "প্রাথমিক শিক্ষক নিয়োগ পোর্টাল (DPE Recruitment)",
+        "name_en": "Primary Teacher Recruitment Portal (DPE)",
+        "department_bn": "প্রাথমিক শিক্ষা অধিদপ্তর, প্রাথমিক ও গণশিক্ষা মন্ত্রণালয়",
+        "department_en": "Directorate of Primary Education, Ministry of Primary and Mass Education",
+        "url": "http://dpe.teletalk.com.bd"
+      },
+      {
+        "name_bn": "বেসরকারি শিক্ষক নিবন্ধন ও প্রত্যয়ন কর্তৃপক্ষ (NTRCA)",
+        "name_en": "Non-Government Teachers' Registration and Certification Authority (NTRCA)",
+        "department_bn": "মাধ্যমিক ও উচ্চশিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
+        "department_en": "Secondary and Higher Education Division, Ministry of Education",
+        "url": "https://ntrca.gov.bd"
+      },
+      {
+        "name_bn": "এনটিআরসিএ টেলিটক আবেদন পোর্টাল",
+        "name_en": "NTRCA Teletalk Application Portal",
+        "department_bn": "এনটিআরসিএ (NTRCA)",
+        "department_en": "NTRCA",
+        "url": "http://ntrca.teletalk.com.bd"
+      },
+      {
+        "name_bn": "বাংলাদেশ ব্যাংক নিয়োগ পোর্টাল (e-Recruitment)",
+        "name_en": "Bangladesh Bank e-Recruitment Portal",
+        "department_bn": "ব্যাংকার্স সিলেকশন কমিটি, বাংলাদেশ ব্যাংক",
+        "department_en": "Bankers Selection Committee, Bangladesh Bank",
+        "url": "https://erecruitment.bb.org.bd"
+      },
+      {
+        "name_bn": "বাংলাদেশ পুলিশ নিয়োগ পোর্টাল",
+        "name_en": "Bangladesh Police Recruitment Portal",
+        "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
+        "department_en": "Bangladesh Police, Ministry of Home Affairs",
+        "url": "http://police.teletalk.com.bd"
+      },
+      {
+        "name_bn": "বাংলাদেশ সেনাবাহিনী নিয়োগ পোর্টাল (Join Bangladesh Army)",
+        "name_en": "Join Bangladesh Army Portal",
+        "department_bn": "বাংলাদেশ সেনাবাহিনী, প্রতিরক্ষা মন্ত্রণালয়",
+        "department_en": "Bangladesh Army, Ministry of Defence",
+        "url": "https://joinbangladesharmy.army.mil.bd"
+      },
+      {
+        "name_bn": "জনপ্রশাসন মন্ত্রণালয় (MoPA - নিয়োগ ও প্রজ্ঞাপন)",
+        "name_en": "Ministry of Public Administration (MoPA)",
+        "department_bn": "জনপ্রশাসন মন্ত্রণালয়",
+        "department_en": "Ministry of Public Administration",
+        "url": "https://mopa.gov.bd"
+      }
+    ]
+  }
+]

@@ -1,0 +1,435 @@
+[
+  {
+    "id": 1,
+    "category_bn": "প্রতিরক্ষা ও সীমান্ত রক্ষা বাহিনী",
+    "category_en": "Defence & Border Forces",
+    "name_bn": "বাংলাদেশ সেনাবাহিনী",
+    "name_en": "Bangladesh Army",
+    "summary_bn": "দেশের সার্বভৌমত্ব রক্ষা, দুর্যোগ মোকাবেলা ও জাতিসংঘ শান্তিরক্ষা কার্যক্রম।",
+    "summary_en": "National defence, disaster response, nation-building & UN peacekeeping.",
+    "website": "https://www.army.mil.bd",
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Roundel_of_Bangladesh_%E2%80%93_Army_Aviation.svg/330px-Roundel_of_Bangladesh_%E2%80%93_Army_Aviation.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "links": [
+      {
+        "title_bn": "বাংলাদেশ সেনাবাহিনী মূল ওয়েবসাইট",
+        "title_en": "Bangladesh Army Main Website",
+        "url": "https://www.army.mil.bd",
+        "type": "official_website"
+      },
+      {
+        "title_bn": "সেনাবাহিনী সরকারি পোর্টাল",
+        "title_en": "Bangladesh Army Government Portal",
+        "url": "https://army.portal.gov.bd",
+        "type": "government_portal"
+      },
+      {
+        "title_bn": "সেনাবাহিনীতে যোগদান (Join Army)",
+        "title_en": "Join Bangladesh Army (Recruitment)",
+        "url": "https://join.army.mil.bd",
+        "type": "recruitment_join"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "category_bn": "প্রতিরক্ষা ও সীমান্ত রক্ষা বাহিনী",
+    "category_en": "Defence & Border Forces",
+    "name_bn": "বাংলাদেশ নৌবাহিনী",
+    "name_en": "Bangladesh Navy",
+    "summary_bn": "সমুদ্রসীমা ও ব্লু-ইকোনমি সুরক্ষা এবং সামুদ্রিক নিরাপত্তা রক্ষা।",
+    "summary_en": "Maritime border protection, naval defence & blue-economy security.",
+    "website": "https://www.navy.mil.bd",
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%A8%E0%A7%8C%E0%A6%AC%E0%A6%BE%E0%A6%B9%E0%A6%BF%E0%A6%A8%E0%A7%80%E0%A6%B0_%E0%A6%AE%E0%A6%A8%E0%A7%8B%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE.svg/330px-%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%A8%E0%A7%8C%E0%A6%AC%E0%A6%BE%E0%A6%B9%E0%A6%BF%E0%A6%A8%E0%A7%80%E0%A6%B0_%E0%A6%AE%E0%A6%A8%E0%A7%8B%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "links": [
+      {
+        "title_bn": "বাংলাদেশ নৌবাহিনী মূল ওয়েবসাইট",
+        "title_en": "Bangladesh Navy Official Website",
+        "url": "https://www.navy.mil.bd",
+        "type": "official_website"
+      },
+      {
+        "title_bn": "নৌবাহিনী নাবিক নিয়োগ (Join Navy)",
+        "title_en": "Join Bangladesh Navy (Sailor Recruitment)",
+        "url": "https://joinnavysailor.org",
+        "type": "recruitment_join"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "category_bn": "প্রতিরক্ষা ও সীমান্ত রক্ষা বাহিনী",
+    "category_en": "Defence & Border Forces",
+    "name_bn": "বাংলাদেশ বিমান বাহিনী",
+    "name_en": "Bangladesh Air Force",
+    "summary_bn": "আকাশসীমা প্রতিরক্ষা, আকাশপথে জরুরি সহায়তা ও এয়ারলিফট সেবা।",
+    "summary_en": "Airspace defence, tactical air support & emergency airlift operations.",
+    "website": "https://baf.mil.bd/index.php",
+    "logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e5/Seal_of_the_Bangladesh_Air_Force_%28BAF%29.svg/330px-Seal_of_the_Bangladesh_Air_Force_%28BAF%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "links": [
+      {
+        "title_bn": "বাংলাদেশ বিমান বাহিনী মূল ওয়েবসাইট",
+        "title_en": "Bangladesh Air Force Official Website",
+        "url": "https://baf.mil.bd/index.php",
+        "type": "official_website"
+      },
+      {
+        "title_bn": "বিমান বাহিনী সরকারি পোর্টাল",
+        "title_en": "Bangladesh Air Force Government Portal",
+        "url": "https://baf.portal.gov.bd/",
+        "type": "government_portal"
+      },
+      {
+        "title_bn": "বিমান বাহিনীতে যোগদান (Join Air Force)",
+        "title_en": "Join Bangladesh Air Force (Recruitment)",
+        "url": "https://joinairforce.baf.mil.bd",
+        "type": "recruitment_join"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "category_bn": "প্রতিরক্ষা ও সীমান্ত রক্ষা বাহিনী",
+    "category_en": "Defence & Border Forces",
+    "name_bn": "বর্ডার গার্ড বাংলাদেশ (বিজিবি)",
+    "name_en": "Border Guard Bangladesh (BGB)",
+    "summary_bn": "আন্তর্জাতিক স্থলসীমান্ত সুরক্ষা ও সীমান্ত চোরাচালান প্রতিরোধ।",
+    "summary_en": "International border security, patrolling & anti-smuggling operations.",
+    "website": "https://bgb.gov.bd",
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Roundel_of_Bangladesh_%E2%80%93_Border_Guard.svg/330px-Roundel_of_Bangladesh_%E2%80%93_Border_Guard.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "links": [
+      {
+        "title_bn": "বিজিবি মূল ওয়েবসাইট",
+        "title_en": "BGB Official Website",
+        "url": "https://bgb.gov.bd",
+        "type": "official_website"
+      },
+      {
+        "title_bn": "বিজিবি নিয়োগ পোর্টাল (Join Border Guard)",
+        "title_en": "Join Border Guard Bangladesh (Recruitment)",
+        "url": "https://joinborderguard.bgb.gov.bd",
+        "type": "recruitment_join"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "category_bn": "প্রতিরক্ষা ও সীমান্ত রক্ষা বাহিনী",
+    "category_en": "Defence & Border Forces",
+    "name_bn": "বাংলাদেশ কোস্ট গার্ড",
+    "name_en": "Bangladesh Coast Guard",
+    "summary_bn": "উপকূলীয় জলসীমা, নদীপথ নিরাপত্তা ও সামুদ্রিক উদ্ধার অভিযান।",
+    "summary_en": "Coastal maritime law enforcement, port security & sea rescue.",
+    "website": "https://coastguard.gov.bd/",
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%95%E0%A7%8B%E0%A6%B8%E0%A7%8D%E0%A6%9F_%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%B0_%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A7%80%E0%A6%95.svg/330px-%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%95%E0%A7%8B%E0%A6%B8%E0%A7%8D%E0%A6%9F_%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%B0_%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A7%80%E0%A6%95.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "links": [
+      {
+        "title_bn": "বাংলাদেশ কোস্ট গার্ড মূল ওয়েবসাইট",
+        "title_en": "Bangladesh Coast Guard Official Website",
+        "url": "https://coastguard.gov.bd/",
+        "type": "official_website"
+      },
+      {
+        "title_bn": "কোস্ট গার্ড নিয়োগ (Join Coast Guard)",
+        "title_en": "Join Bangladesh Coast Guard (Jobs)",
+        "url": "https://jobs.coastguard.gov.bd",
+        "type": "recruitment_join"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "category_bn": "প্রতিরক্ষা ও সীমান্ত রক্ষা বাহিনী",
+    "category_en": "Defence & Border Forces",
+    "name_bn": "বাংলাদেশ আনসার ও গ্রাম প্রতিরক্ষা বাহিনী",
+    "name_en": "Bangladesh Ansar & VDP",
+    "summary_bn": "তৃণমূল নিরাপত্তা, গুরুত্বপূর্ণ স্থাপনা পাহারা ও ভোটকেন্দ্র সুরক্ষা।",
+    "summary_en": "Grassroots security, key installation guard & community safety.",
+    "website": "https://ansarvdp.gov.bd/",
+    "logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/51/Bangladesh_Ansar_Emblem.svg/330px-Bangladesh_Ansar_Emblem.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "links": [
+      {
+        "title_bn": "আনসার ও ভিডিপি মূল ওয়েবসাইট",
+        "title_en": "Bangladesh Ansar & VDP Official Website",
+        "url": "https://ansarvdp.gov.bd/",
+        "type": "official_website"
+      },
+      {
+        "title_bn": "আনসার ও ভিডিপি নিয়োগ বিজ্ঞপ্তি",
+        "title_en": "Ansar & VDP Recruitment Circulars",
+        "url": "https://recruitment.bdansarerp.gov.bd/application-circulars",
+        "type": "recruitment_join"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "category_bn": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "category_en": "Law Enforcement Forces",
+    "name_bn": "বাংলাদেশ পুলিশ",
+    "name_en": "Bangladesh Police",
+    "summary_bn": "অভ্যন্তরীণ আইনশৃঙ্খলা রক্ষা, অপরাধ দমন, অনলাইন জিডি ও পুলিশ ক্লিয়ারেন্স সেবা।",
+    "summary_en": "Internal law and order, crime prevention, Online GD & Police Clearance.",
+    "website": "https://www.police.gov.bd/",
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Bangladesh_Police_Insignia_Patch.svg/330px-Bangladesh_Police_Insignia_Patch.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "related_unit_ids": [13, 16, 9, 10, 12, 8, 11, 14, 15, 17, 18],
+    "links": [
+      {
+        "title_bn": "বাংলাদেশ পুলিশ মূল ওয়েবসাইট",
+        "title_en": "Bangladesh Police Main Website",
+        "url": "https://www.police.gov.bd/",
+        "type": "official_website"
+      },
+      {
+        "title_bn": "বাংলাদেশ পুলিশ সরকারি পোর্টাল",
+        "title_en": "Bangladesh Police Government Portal",
+        "url": "http://police.portal.gov.bd/",
+        "type": "government_portal"
+      },
+      {
+        "title_bn": "অনলাইন জিডি (Online GD)",
+        "title_en": "Bangladesh Police Online GD",
+        "url": "https://gd.police.gov.bd",
+        "type": "e_service"
+      },
+      {
+        "title_bn": "পুলিশ ক্লিয়ারেন্স সার্টিফিকেট (PCC)",
+        "title_en": "Police Clearance Certificate (PCC)",
+        "url": "https://pcc.police.gov.bd",
+        "type": "service_portal"
+      },
+      {
+        "title_bn": "বাংলাদেশ পুলিশ নিয়োগ পোর্টাল",
+        "title_en": "Bangladesh Police Recruitment Portal",
+        "url": "http://police.teletalk.com.bd",
+        "type": "recruitment_join"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "category_bn": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "category_en": "Law Enforcement Forces",
+    "name_bn": "র‍্যাপিড অ্যাকশন ব্যাটালিয়ন (র‍্যাব)",
+    "name_en": "Rapid Action Battalion (RAB)",
+    "summary_bn": "সন্ত্রাস ও সংঘবদ্ধ অপরাধ দমন এবং বিশেষ যৌথ অভিযান পরিচালনা।",
+    "summary_en": "Elite anti-crime, counter-terrorism & rapid joint operations unit.",
+    "website": "https://rab.portal.gov.bd/",
+    "logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d0/Rapid_Action_Battalion_%28RAB%29_Emblem.svg/330px-Rapid_Action_Battalion_%28RAB%29_Emblem.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "id": 9,
+    "category_bn": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "category_en": "Law Enforcement Forces",
+    "name_bn": "অপরাধ তদন্ত বিভাগ (সিআইডি)",
+    "name_en": "Criminal Investigation Department (CID)",
+    "summary_bn": "ফরেনসিক পরীক্ষা, সাইবার ক্রাইম ও জটিল মামলার বিজ্ঞানসম্মত তদন্ত।",
+    "summary_en": "Forensic analysis, cybercrime investigation & specialized case probe.",
+    "website": "https://www.cid.gov.bd/",
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Emblem_of_the_Criminal_Investigation_Department_%28Bangladesh%29.png/330px-Emblem_of_the_Criminal_Investigation_Department_%28Bangladesh%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "links": [
+      {
+        "title_bn": "সিআইডি মূল ওয়েবসাইট",
+        "title_en": "CID Official Website",
+        "url": "https://www.cid.gov.bd/",
+        "type": "department_website"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "category_bn": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "category_en": "Law Enforcement Forces",
+    "name_bn": "পুলিশ ব্যুরো অব ইনভেস্টিগেশন (পিবিআই)",
+    "name_en": "Police Bureau of Investigation (PBI)",
+    "summary_bn": "চাঞ্চল্যকর ও অমীমাংসিত ফৌজদারি মামলার নিবিড় তদন্ত সংস্থা।",
+    "summary_en": "Specialized investigation of complex and sensational criminal cases.",
+    "website": "https://pbi.gov.bd/",
+    "logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f3/Police_Bureau_of_Investigation_%28PBI%29_BD_Emblem.svg/330px-Police_Bureau_of_Investigation_%28PBI%29_BD_Emblem.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "links": [
+      {
+        "title_bn": "পিবিআই মূল ওয়েবসাইট",
+        "title_en": "PBI Official Website",
+        "url": "https://pbi.gov.bd/",
+        "type": "department_website"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "category_bn": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "category_en": "Law Enforcement Forces",
+    "name_bn": "আর্মড পুলিশ ব্যাটালিয়ন (এপিবিএন)",
+    "name_en": "Armed Police Battalion (APBn)",
+    "summary_bn": "বিমানবন্দর, গুরুত্বপূর্ণ স্থাপনা ও বিশেষ নিরাপত্তা দায়িত্ব পালন।",
+    "summary_en": "Airport security, vital installations & specialized armed policing.",
+    "website": "https://2apbn.gov.bd/",
+    "logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3a/Armed_Police_Battalion_Monogram.svg/330px-Armed_Police_Battalion_Monogram.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "id": 12,
+    "category_bn": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "category_en": "Law Enforcement Forces",
+    "name_bn": "সিটিটিসি / ঢাকা মেট্রোপলিটন পুলিশ (DMP)",
+    "name_en": "CTTC (via Dhaka Metropolitan Police - DMP)",
+    "summary_bn": "ঢাকা মেট্রোপলিটন পুলিশ (DMP) পোর্টালের অধীনে CTTC, উগ্রবাদ ও সাইবার সন্ত্রাস প্রতিরোধ ইউনিট।",
+    "summary_en": "Counter Terrorism & Transnational Crime (CTTC) unit linked via Dhaka Metropolitan Police (DMP).",
+    "website": "https://dmp.gov.bd",
+    "logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/82/Counter_Terrorism_and_Transnational_Crime_Emblem.svg/330px-Counter_Terrorism_and_Transnational_Crime_Emblem.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "links": [
+      {
+        "title_bn": "ঢাকা মেট্রোপলিটন পুলিশ (DMP) / সিটিটিসি পোর্টাল",
+        "title_en": "Dhaka Metropolitan Police (DMP) — CTTC Related Unit",
+        "url": "https://dmp.gov.bd",
+        "type": "department_website"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "category_bn": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "category_en": "Law Enforcement Forces",
+    "name_bn": "হাইওয়ে পুলিশ",
+    "name_en": "Highway Police",
+    "summary_bn": "জাতীয় মহাসড়কে নির্বিঘ্ন যান চলাচল ও সড়ক দুর্ঘটনা প্রতিরোধ।",
+    "summary_en": "Safe highway traffic management & road accident prevention.",
+    "website": "https://www.highwaypolice.gov.bd",
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Highway_Police_%28Bangladesh%29.jpg/330px-Highway_Police_%28Bangladesh%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "links": [
+      {
+        "title_bn": "হাইওয়ে পুলিশ অফিসিয়াল ওয়েবসাইট",
+        "title_en": "Highway Police Official Website",
+        "url": "https://www.highwaypolice.gov.bd",
+        "type": "department_website"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "category_bn": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "category_en": "Law Enforcement Forces",
+    "name_bn": "নৌ পুলিশ",
+    "name_en": "River Police",
+    "summary_bn": "নৌপথে যাত্রী ও পণ্য নিরাপত্তা এবং নদীতে জলদস্যু দমন।",
+    "summary_en": "Inland waterways safety, vessel protection & river crime control.",
+    "website": "https://riverpolice.portal.gov.bd",
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Bangladesh_River_Police.jpg/330px-Bangladesh_River_Police.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "id": 15,
+    "category_bn": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "category_en": "Law Enforcement Forces",
+    "name_bn": "রেলওয়ে পুলিশ",
+    "name_en": "Railway Police",
+    "summary_bn": "ট্রেন ও রেলস্টেশনের যাত্রী নিরাপত্তা এবং রেল সম্পদ সুরক্ষা।",
+    "summary_en": "Railway station safety, train passenger protection & track security.",
+    "website": "https://police.portal.gov.bd/pages/static-pages/railway-police-hq-xzsgwe-6acdfc27011ef1fa8e226367",
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Railway_Police_%28Bangladesh%29.jpg/330px-Railway_Police_%28Bangladesh%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "id": 16,
+    "category_bn": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "category_en": "Law Enforcement Forces",
+    "name_bn": "ট্যুরিস্ট পুলিশ",
+    "name_en": "Tourist Police",
+    "summary_bn": "দেশি-বিদেশি পর্যটকদের সার্বক্ষণিক নিরাপত্তা ও ভ্রমণ সহায়তা।",
+    "summary_en": "Dedicated safety, assistance & security for local and foreign tourists.",
+    "website": "https://touristpolice.gov.bd",
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Tourist_Police_Bangladesh.jpg/330px-Tourist_Police_Bangladesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "links": [
+      {
+        "title_bn": "ট্যুরিস্ট পুলিশ অফিসিয়াল ওয়েবসাইট",
+        "title_en": "Tourist Police Official Website",
+        "url": "https://touristpolice.gov.bd",
+        "type": "department_website"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "category_bn": "আইনশৃঙ্খলা রক্ষাকারী বাহিনী",
+    "category_en": "Law Enforcement Forces",
+    "name_bn": "ইন্ডাস্ট্রিয়াল পুলিশ",
+    "name_en": "Industrial Police",
+    "summary_bn": "শিল্পাঞ্চল, কারখানা ও রপ্তানি খাতে শান্তিশৃঙ্খলা ও নিরাপত্তা রক্ষা।",
+    "summary_en": "Industrial zone policing, factory security & labour peace support.",
+    "website": "https://iphq.police.gov.bd/",
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Industrial_Police_%28Bangladesh%29.jpg/330px-Industrial_Police_%28Bangladesh%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "id": 18,
+    "category_bn": "তদন্ত, দুর্নীতি দমন ও বিশেষ নিরাপত্তা",
+    "category_en": "Investigation & Special Security",
+    "name_bn": "স্পেশাল ব্রাঞ্চ (এসবি)",
+    "name_en": "Special Branch (SB)",
+    "summary_bn": "পাসপোর্ট ভেরিফিকেশন, ইমিগ্রেশন ও রাষ্ট্রীয় গোয়েন্দা তথ্য সংগ্রহ।",
+    "summary_en": "Passport verification, immigration checks & internal intelligence.",
+    "website": "https://specialbranch.gov.bd",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/6/69/SpecialBranch.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  },
+  {
+    "id": 19,
+    "category_bn": "তদন্ত, দুর্নীতি দমন ও বিশেষ নিরাপত্তা",
+    "category_en": "Investigation & Special Security",
+    "name_bn": "স্পেশাল সিকিউরিটি ফোর্স (এসএসএফ)",
+    "name_en": "Special Security Force (SSF)",
+    "summary_bn": "রাষ্ট্রের অতিগুরুত্বপূর্ণ (VVIP) ব্যক্তিবর্গের বিশেষ নিরাপত্তা বিধান।",
+    "summary_en": "Close physical security for heads of state and VVIP dignitaries.",
+    "website": "https://ssf.portal.gov.bd/",
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Seal_of_the_Special_Security_Force_%28SSF%29.svg/330px-Seal_of_the_Special_Security_Force_%28SSF%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "id": 21,
+    "category_bn": "তদন্ত, দুর্নীতি দমন ও বিশেষ নিরাপত্তা",
+    "category_en": "Investigation & Special Security",
+    "name_bn": "দুর্নীতি দমন কমিশন (দুদক)",
+    "name_en": "Anti-Corruption Commission (ACC)",
+    "summary_bn": "দুর্নীতি, ঘুষ ও অর্থ পাচারের অনুসন্ধান ও আইনি প্রতিকার।",
+    "summary_en": "Independent investigation & prosecution of corruption and bribery.",
+    "website": "https://acc.org.bd",
+    "logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/db/Seal_of_the_Anti-Corruption_Commission_%28Bangladesh%29.svg/330px-Seal_of_the_Anti-Corruption_Commission_%28Bangladesh%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "id": 22,
+    "category_bn": "তদন্ত, দুর্নীতি দমন ও বিশেষ নিরাপত্তা",
+    "category_en": "Investigation & Special Security",
+    "name_bn": "মাদকদ্রব্য নিয়ন্ত্রণ অধিদপ্তর",
+    "name_en": "Department of Narcotics Control (DNC)",
+    "summary_bn": "অবৈধ মাদক চোরাচালান দমন, সচেতনতা ও মাদকাসক্তি নিরাময় সেবা।",
+    "summary_en": "Narcotics enforcement, drug trafficking control & rehabilitation.",
+    "website": "https://dnc.gov.bd",
+    "logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/50/Seal_of_Department_of_Narcotics_Control.svg/330px-Seal_of_Department_of_Narcotics_Control.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "id": 23,
+    "category_bn": "জরুরি উদ্ধার, কারা ও পরিবেশ সেবা",
+    "category_en": "Rescue, Prisons & Environment",
+    "name_bn": "বাংলাদেশ ফায়ার সার্ভিস ও সিভিল ডিফেন্স",
+    "name_en": "Bangladesh Fire Service & Civil Defence",
+    "summary_bn": "অগ্নিনির্বাপণ, দুর্যোগ মোকাবেলা, অ্যাম্বুলেন্স ও নাগরিক উদ্ধার সেবা।",
+    "summary_en": "Firefighting, disaster rescue, emergency ambulance & safety training.",
+    "website": "https://fireservice.gov.bd",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/e/eb/Bangladesh_Fire_Service_%26_Civil_Defence_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  },
+  {
+    "id": 24,
+    "category_bn": "জরুরি উদ্ধার, কারা ও পরিবেশ সেবা",
+    "category_en": "Rescue, Prisons & Environment",
+    "name_bn": "বাংলাদেশ জেল (কারা অধিদপ্তর)",
+    "name_en": "Bangladesh Jail (Department of Prisons)",
+    "summary_bn": "কারাগার ব্যবস্থাপনা, বন্দিদের সংশোধন ও পুনর্বাসন কার্যক্রম।",
+    "summary_en": "Correctional facility administration, inmate welfare & rehabilitation.",
+    "website": "https://prison.gov.bd",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/b/b2/Bangladesh_Jail_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  },
+  {
+    "id": 25,
+    "category_bn": "জরুরি উদ্ধার, কারা ও পরিবেশ সেবা",
+    "category_en": "Rescue, Prisons & Environment",
+    "name_bn": "বন বিভাগ",
+    "name_en": "Bangladesh Forest Department",
+    "summary_bn": "বনাঞ্চল সংরক্ষণ, বন্যপ্রাণী সুরক্ষা ও জলবায়ু উপযোগী বনায়ন।",
+    "summary_en": "Forest conservation, wildlife protection & social afforestation.",
+    "website": "https://bforest.gov.bd",
+    "logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f9/Forest_Department_%28Bangladesh%29_logo.svg/330px-Forest_Department_%28Bangladesh%29_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  }
+]

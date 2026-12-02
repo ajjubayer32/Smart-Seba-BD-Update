@@ -1,0 +1,1681 @@
+[
+  {
+    "category": "সরকারি কোম্পানি ও সংস্থা",
+    "total": 100,
+    "items": [
+      {
+        "id": 1,
+        "name_bn": "আশুগঞ্জ পাওয়ার স্টেশন কোম্পানী লিঃ",
+        "name_en": "Ashuganj Power Station Company Ltd.",
+        "website": "https://apscl.gov.bd",
+        "logo": "OFFICIAL_LOGO_URL",
+        "logo_source": "Official Website",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "name_bn": "আশুগঞ্জ ফার্টিলাইজার এন্ড কেমিক্যাল কোম্পানী লিঃ (এএফসিসিএল)",
+        "name_en": "Ashuganj Fertilizer & Chemical Company Ltd.",
+        "website": "https://afccl.gov.bd",
+        "logo": "OFFICIAL_LOGO_URL",
+        "logo_source": "Official Website",
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "category": "দপ্তর/সংস্থা",
+    "total": 111,
+    "items": [
+      {
+        "id": 1,
+        "name_bn": "কৃষি তথ্য সার্ভিস (এআইএস)",
+        "website": "https://ais.gov.bd"
+      },
+      {
+        "id": 2,
+        "name_bn": "এয়ারপোর্ট আর্মড পুলিশ ব্যাটালিয়ন",
+        "website": "https://airportarmedpolice.portal.gov.bd"
+      },
+      {
+        "id": 3,
+        "name_bn": "কৃত্রিম প্রজনন দপ্তর, প্রাণিসম্পদ অধিদপ্তর",
+        "website": "https://aic.dls.gov.bd"
+      },
+      {
+        "id": 4,
+        "name_bn": "এটর্নি জেনারেলের কার্যালয়",
+        "website": "https://attorneygeneral.gov.bd"
+      },
+      {
+        "id": 5,
+        "name_bn": "বিএফডিসি ফিস হারবার এন্ড শিপইয়ার্ড",
+        "website": "https://fhs.bfdc.gov.bd"
+      },
+      {
+        "id": 6,
+        "name_bn": "বাংলাদেশ বিমান বাহিনী",
+        "website": "https://baf.mil.bd"
+      },
+      {
+        "id": 7,
+        "name_bn": "বাংলাদেশ আনসার ও গ্রাম প্রতিরক্ষা বাহিনী",
+        "website": "https://ansarvdp.gov.bd",
+        "sub_items": [
+          {
+            "name_bn": "বাংলাদেশ আনসার ও ভিডিপি একাডেমী",
+            "website": "https://avacademy.gov.bd"
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "name_bn": "বাংলাদেশ সেনা বাহিনী",
+        "website": "https://army.portal.gov.bd"
+      },
+      {
+        "id": 9,
+        "name_bn": "বাংলাদেশ সেনাবাহিনী",
+        "website": "https://army.mil.bd"
+      },
+      {
+        "id": 10,
+        "name_bn": "বাংলাদেশ বোর্ড অব ইউনানী এন্ড আয়ুর্বেদিক সিস্টেমস্‌ অব মেডিসিন",
+        "website": "https://bbuasm.portal.gov.bd"
+      },
+      {
+        "id": 11,
+        "name_bn": "বাংলাদেশ কোস্ট গার্ড",
+        "website": "https://coastguard.gov.bd"
+      },
+      {
+        "id": 12,
+        "name_bn": "বাংলাদেশ কম্পিউটার কাউন্সিল (বিসিসি)",
+        "website": "https://bcc.gov.bd"
+      },
+      {
+        "id": 13,
+        "name_bn": "বাংলাদেশ ফরম ও প্রকাশনা অফিস",
+        "website": "https://bfpo.dpp.gov.bd"
+      },
+      {
+        "id": 14,
+        "name_bn": "বাংলাদেশ সরকারী মুদ্রণালয়",
+        "website": "https://bgpress.dpp.gov.bd"
+      },
+      {
+        "id": 15,
+        "name_bn": "বাংলাদেশ হজ অফিস, জেদ্দা",
+        "website": "https://haj-jeddah.portal.gov.bd"
+      },
+      {
+        "id": 16,
+        "name_bn": "বাংলাদেশ শিল্প কারিগরি সহায়তা কেন্দ্র (বিটাক)",
+        "website": "https://bitac.gov.bd",
+        "sub_items": [
+          {
+            "name_bn": "টুল এন্ড টেকনোলজি ইনস্টিটিউট (টিটিআই), বিটাক",
+            "website": "https://tti.bitac.gov.bd"
+          }
+        ]
+      },
+      {
+        "id": 17,
+        "name_bn": "বাংলাদেশ জাতীয় কর্তৃপক্ষ, রাসায়নিক অস্ত্র কনভেনশন",
+        "website": "https://bnacwcafd.gov.bd"
+      },
+      {
+        "id": 18,
+        "name_bn": "বাংলাদেশ ন্যাশনাল হারবেরিয়াম",
+        "website": "https://bnh.gov.bd"
+      },
+      {
+        "id": 19,
+        "name_bn": "বাংলাদেশ জাতীয় পুষ্টি পরিষদ কার্যালয়",
+        "website": "https://bnnc.gov.bd"
+      },
+      {
+        "id": 20,
+        "name_bn": "বাংলাদেশ জাতীয় সমাজকল্যাণ পরিষদ",
+        "website": "https://bnswc.gov.bd"
+      },
+      {
+        "id": 21,
+        "name_bn": "বাংলাদেশ নৌবাহিনী",
+        "website": "https://navy.mil.bd",
+        "sub_items": [
+          {
+            "name_bn": "ডকইয়ার্ড এন্ড ইঞ্জিনিয়ারিং ওয়ার্কস লিঃ",
+            "website": "https://dewbn.portal.gov.bd"
+          }
+        ]
+      },
+      {
+        "id": 22,
+        "name_bn": "বাংলাদেশ সমরাস্ত্র কারখানা",
+        "website": "https://bof.gov.bd"
+      },
+      {
+        "id": 23,
+        "name_bn": "বাংলাদেশ সংবাদ সংস্থা (বাসস)",
+        "website": "https://bss.org.bd"
+      },
+      {
+        "id": 24,
+        "name_bn": "বাংলাদেশ স্কাউটস",
+        "website": "https://scouts.gov.bd"
+      },
+      {
+        "id": 25,
+        "name_bn": "বাংলাদেশ নিরাপত্তা মুদ্রণালয়",
+        "website": "https://bsppress.dpp.gov.bd"
+      },
+      {
+        "id": 26,
+        "name_bn": "বাংলাদেশ মহাকাশ গবেষণা ও দূর অনুধাবন প্রতিষ্ঠান (স্পারসো)",
+        "website": "https://sparrso.gov.bd"
+      },
+      {
+        "id": 27,
+        "name_bn": "বাংলাদেশ স্টেশনারী অফিস",
+        "website": "https://bso.dpp.gov.bd"
+      },
+      {
+        "id": 28,
+        "name_bn": "বেতার প্রকাশনা দপ্তর",
+        "website": "https://bpo.betar.gov.bd"
+      },
+      {
+        "id": 29,
+        "name_bn": "বর্ডার গার্ড বাংলাদেশ",
+        "website": "https://bgb.gov.bd"
+      },
+      {
+        "id": 30,
+        "name_bn": "কেন্দ্রীয় রাসায়নিক পরীক্ষাগার",
+        "website": "https://chiefchemlab.portal.gov.bd"
+      },
+      {
+        "id": 31,
+        "name_bn": "কেন্দ্রীয় রোগ অনুসন্ধান গবেষণাগার (সিডিআইএল)",
+        "website": "https://cdildls.portal.gov.bd"
+      },
+      {
+        "id": 32,
+        "name_bn": "কেন্দ্রীয় তহবিল",
+        "website": "https://centralfund.gov.bd"
+      },
+      {
+        "id": 33,
+        "name_bn": "কেন্দ্রীয় ঔষধাগার",
+        "website": "https://cmsd.gov.bd"
+      },
+      {
+        "id": 34,
+        "name_bn": "কেন্দ্রীয় মুরগি খামার",
+        "website": "https://cpf.portal.gov.bd"
+      },
+      {
+        "id": 35,
+        "name_bn": "পার্বত্য চট্টগ্রাম আঞ্চলিক পরিষদ",
+        "website": "https://chtrc.gov.bd"
+      },
+      {
+        "id": 36,
+        "name_bn": "চট্টগ্রাম স্টক এক্সচেঞ্জ",
+        "website": "https://cse.portal.gov.bd"
+      },
+      {
+        "id": 37,
+        "name_bn": "হিসাব নিয়ন্ত্রক (রাজস্ব)-এর দপ্তর",
+        "website": "https://coa-revenue.gov.bd"
+      },
+      {
+        "id": 38,
+        "name_bn": "বাংলাদেশ কপিরাইট অফিস",
+        "website": "https://copyrightoffice.gov.bd"
+      },
+      {
+        "id": 39,
+        "name_bn": "কক্সবাজার সাংস্কৃতিক কেন্দ্র, কক্সবাজার",
+        "website": "https://coxculturecenter.portal.gov.bd"
+      },
+      {
+        "id": 40,
+        "name_bn": "ঢাকা কাস্টম হাউস",
+        "website": "https://nbr-dhk.portal.gov.bd"
+      },
+      {
+        "id": 41,
+        "name_bn": "কাস্টম হাউস, চট্টগ্রাম",
+        "website": "https://chc.gov.bd"
+      },
+      {
+        "id": 42,
+        "name_bn": "কাস্টমস হাউস আইসিডি, চট্টগ্রাম",
+        "website": "https://chic.gov.bd"
+      },
+      {
+        "id": 43,
+        "name_bn": "কাস্টমস হাউস, মোংলা",
+        "website": "https://mch.portal.gov.bd"
+      },
+      {
+        "id": 44,
+        "name_bn": "কাস্টমস, এক্সাইজ এবং মূল্য সংযোজন কর আপিল ট্রাইব্যুনাল",
+        "website": "https://cevt.gov.bd"
+      },
+      {
+        "id": 45,
+        "name_bn": "প্রতিরক্ষা গোয়েন্দা মহাপরিদপ্তর",
+        "website": "https://dgfi.gov.bd"
+      },
+      {
+        "id": 46,
+        "name_bn": "গুপ্তসংকেত পরিদপ্তর",
+        "website": "https://doc.portal.gov.bd"
+      },
+      {
+        "id": 47,
+        "name_bn": "বিস্ফোরক পরিদপ্তর",
+        "website": "https://explosives.gov.bd"
+      },
+      {
+        "id": 48,
+        "name_bn": "সামরিক ভূ-সম্পত্তি প্রশাসন দপ্তর, কেন্দ্রীয় সার্কেল",
+        "website": "https://meoc.gov.bd"
+      },
+      {
+        "id": 49,
+        "name_bn": "বিনিয়ন্ত্রণ ও ব্যবসা সহজীকরণ",
+        "website": "https://deregulation.gov.bd"
+      },
+      {
+        "id": 50,
+        "name_bn": "ঢাকা মশক নিবারণী দপ্তর",
+        "website": "https://dmco.gov.bd"
+      },
+      {
+        "id": 51,
+        "name_bn": "দিয়ারা অপারেশন",
+        "website": "https://diara.gov.bd"
+      },
+      {
+        "id": 52,
+        "name_bn": "সামরিক চিকিৎসা সার্ভিস মহাপরিদপ্তর",
+        "website": "https://dgms.portal.gov.bd"
+      },
+      {
+        "id": 53,
+        "name_bn": "সরকারি আবাসন পরিদপ্তর",
+        "website": "https://doga.gov.bd"
+      },
+      {
+        "id": 54,
+        "name_bn": "অভ্যন্তরীণ নিরীক্ষা পরিদপ্তর",
+        "website": "https://doia.gov.bd"
+      },
+      {
+        "id": 55,
+        "name_bn": "নাবিক কল্যাণ পরিদপ্তর",
+        "website": "https://dsw.gov.bd"
+      },
+      {
+        "id": 56,
+        "name_bn": "ক্রীড়া পরিদপ্তর",
+        "website": "https://ds.gov.bd"
+      },
+      {
+        "id": 57,
+        "name_bn": "রোগ নিয়ন্ত্রণ, স্বাস্থ্য অধিদপ্তর",
+        "website": "https://dc.dghs.gov.bd"
+      },
+      {
+        "id": 58,
+        "name_bn": "শারীরিক প্রতিবন্ধীদের প্রশিক্ষণ ও পুনর্বাসন কেন্দ্র (ইআরসিপিএইচ)",
+        "website": "https://ercph.portal.gov.bd"
+      },
+      {
+        "id": 59,
+        "name_bn": "বহির্বিশ্ব সার্ভিস দপ্তর",
+        "website": "https://external.betar.gov.bd"
+      },
+      {
+        "id": 60,
+        "name_bn": "ফাইন্যান্স কন্ট্রোলার (আর্মি) পে-১",
+        "website": "https://fcarmypay1.portal.gov.bd"
+      },
+      {
+        "id": 61,
+        "name_bn": "ফাইন্যান্স কন্ট্রোলার (আর্মি) পে-২",
+        "website": "https://fcarmypay2.portal.gov.bd"
+      },
+      {
+        "id": 62,
+        "name_bn": "ফায়ার সার্ভিস ও সিভিল ডিফেন্স, ট্রেনিং কমপ্লেক্স, মিরপুর, ঢাকা",
+        "website": "https://fireservicetc.portal.gov.bd"
+      },
+      {
+        "id": 63,
+        "name_bn": "মৎস্য ও প্রাণিসম্পদ তথ্য দপ্তর",
+        "website": "https://flid.gov.bd"
+      },
+      {
+        "id": 64,
+        "name_bn": "খাদ্য পরিকল্পনা ও পরিধারণ ইউনিট (এফপিএমইউ)",
+        "website": "https://fpmu.mofood.gov.bd"
+      },
+      {
+        "id": 65,
+        "name_bn": "গভর্নমেন্ট প্রিন্টিং প্রেস",
+        "website": "https://gppress.dpp.gov.bd"
+      },
+      {
+        "id": 66,
+        "name_bn": "জনস্বাস্থ্য পুষ্টি প্রতিষ্ঠান",
+        "website": "https://iphn.dghs.gov.bd"
+      },
+      {
+        "id": 67,
+        "name_bn": "আন্ত:বাহিনী জনসংযোগ পরিদপ্তর (আইএসপিআর), ঢাকা সেনানিবাস",
+        "website": "https://ispr.portal.gov.bd"
+      },
+      {
+        "id": 68,
+        "name_bn": "আন্তঃবাহিনী নির্বাচন পর্ষদ (আইএসএসবি)",
+        "website": "https://issb-bd.org"
+      },
+      {
+        "id": 69,
+        "name_bn": "আন্তর্জাতিক কর ইউনিট",
+        "website": "https://itu.gov.bd"
+      },
+      {
+        "id": 70,
+        "name_bn": "তদন্ত সংস্থা, আন্তর্জাতিক অপরাধ ট্রাইব্যুনাল, বাংলাদেশ",
+        "website": "https://ictbdinvestigation.gov.bd"
+      },
+      {
+        "id": 71,
+        "name_bn": "জাতীয় মহিলা সংস্থা",
+        "website": "https://jms.gov.bd"
+      },
+      {
+        "id": 72,
+        "name_bn": "ক্ষুদ্র নৃ-গোষ্ঠীর সাংস্কৃতিক প্রতিষ্ঠান, দিনাজপুর",
+        "website": "https://knspdinajpur.gov.bd"
+      },
+      {
+        "id": 73,
+        "name_bn": "ক্ষুদ্র নৃ-গোষ্ঠীর সাংস্কৃতিক প্রতিষ্ঠান, হালুয়াঘাট",
+        "website": "https://knsphaluaghat.gov.bd"
+      },
+      {
+        "id": 74,
+        "name_bn": "ক্ষুদ্র নৃ-গোষ্ঠীর সাংস্কৃতিক প্রতিষ্ঠান, নওগাঁ",
+        "website": "https://knspnaogaon.gov.bd"
+      },
+      {
+        "id": 75,
+        "name_bn": "প্রাণিসম্পদ ঔষধাগার",
+        "website": "https://lms.dls.gov.bd"
+      },
+      {
+        "id": 76,
+        "name_bn": "প্রাণিসম্পদ গবেষণা প্রতিষ্ঠান",
+        "website": "https://lri.gov.bd"
+      },
+      {
+        "id": 77,
+        "name_bn": "নৌ-বাণিজ্য দপ্তর",
+        "website": "https://mmd.portal.gov.bd"
+      },
+      {
+        "id": 78,
+        "name_bn": "মিনিস্ট্রি অব ডিফেন্স কনস্ট্যাবিউলারি (এমওডিসি)",
+        "website": "https://modc.gov.bd"
+      },
+      {
+        "id": 79,
+        "name_bn": "বাংলাদেশ জাতীয় আরকাইভস",
+        "website": "https://nab.portal.gov.bd"
+      },
+      {
+        "id": 80,
+        "name_bn": "ন্যাশনাল প্রোডাকটিভিটি অর্গানাইজেশন (এনপিও)",
+        "website": "https://npo.gov.bd"
+      },
+      {
+        "id": 81,
+        "name_bn": "জাতীয় ক্রীড়া পরিষদ",
+        "website": "https://nsc.gov.bd",
+        "sub_items": [
+          {
+            "name_bn": "বাংলাদেশ ব্রিজ ফেডারেশন, ঢাকা",
+            "website": "https://bbf.portal.gov.bd"
+          },
+          {
+            "name_bn": "বাংলাদেশ দাবা ফেডারেশন",
+            "website": "https://bdchessfed.portal.gov.bd"
+          }
+        ]
+      },
+      {
+        "id": 82,
+        "name_bn": "ন্যাশনাল টেলিকমিউনিকেশন মনিটরিং সেন্টার",
+        "website": "https://ntmc.gov.bd"
+      },
+      {
+        "id": 83,
+        "name_bn": "নভোথিয়েটার",
+        "website": "https://novotheatre.gov.bd"
+      },
+      {
+        "id": 84,
+        "name_bn": "প্রধান বয়লার পরিদর্শকের কার্যালয়",
+        "website": "https://boiler.gov.bd"
+      },
+      {
+        "id": 85,
+        "name_bn": "শরণার্থী ত্রাণ ও প্রত্যাবাসন কমিশনারের কার্যালয়",
+        "website": "https://rrrc.gov.bd"
+      },
+      {
+        "id": 86,
+        "name_bn": "বাংলাদেশ ওয়াক্‌ফ প্রশাসকের কার্যালয়",
+        "website": "https://waqf.gov.bd"
+      },
+      {
+        "id": 87,
+        "name_bn": "চিফ একাউন্টস এন্ড ফিন্যান্স অফিসার এর কার্যালয়",
+        "website": "https://cafomolwa.portal.gov.bd"
+      },
+      {
+        "id": 88,
+        "name_bn": "প্রধান প্রশাসনিক কর্মকর্তার কার্যালয়",
+        "website": "https://dcd.gov.bd"
+      },
+      {
+        "id": 89,
+        "name_bn": "প্রধান বিদ্যুৎ পরিদর্শকের দপ্তর",
+        "website": "https://ocei.gov.bd"
+      },
+      {
+        "id": 90,
+        "name_bn": "কন্ট্রোলার জেনারেল ডিফেন্স ফাইন্যান্স এর কার্যালয়",
+        "website": "https://cgdf.gov.bd",
+        "sub_items": [
+          {
+            "name_bn": "ফাইন্যান্স কন্ট্রোলার (আর্মি) পে-১",
+            "website": "https://fcarmypay1.portal.gov.bd"
+          },
+          {
+            "name_bn": "ফাইন্যান্স কন্ট্রোলার (আর্মি) পে-২",
+            "website": "https://fcarmypay2.portal.gov.bd"
+          },
+          {
+            "name_bn": "ফাইন্যান্স কন্ট্রোলার (আর্মি), লগ এরিয়া এর কার্যালয়, ঢাকা সেনানিবাস",
+            "website": "https://fclog.cgdf.gov.bd"
+          }
+        ]
+      },
+      {
+        "id": 91,
+        "name_bn": "হিসাব মহানিয়ন্ত্রকের কার্যালয়",
+        "website": "https://cga.gov.bd"
+      },
+      {
+        "id": 92,
+        "name_bn": "কন্ট্রোলার অব সার্টিফাইং অথরিটিজ",
+        "website": "https://cca.gov.bd"
+      },
+      {
+        "id": 93,
+        "name_bn": "রেজিস্ট্রার জেনারেলের কার্যালয়, জন্ম ও মৃত্যু নিবন্ধন",
+        "website": "https://orgbdr.gov.bd"
+      },
+      {
+        "id": 94,
+        "name_bn": "যৌথমূলধন কোম্পানি ও ফার্মসমূহের পরিদপ্তর",
+        "website": "https://roc.gov.bd"
+      },
+      {
+        "id": 95,
+        "name_bn": "সিনিয়র অর্থ নিয়ন্ত্রক (প্রতিরক্ষা ক্রয়) এর কার্যালয়",
+        "website": "https://sfc-dp.gov.bd"
+      },
+      {
+        "id": 96,
+        "name_bn": "স্টেশন প্রকৌশলীর কার্যালয়, মনিটরিং পরিদপ্তর",
+        "website": "https://monitoringeng.betar.gov.bd"
+      },
+      {
+        "id": 97,
+        "name_bn": "কারিগরী কার্যক্রমের দপ্তর, ট্রান্সক্রিপশন সার্ভিস, বাংলাদেশ বেতার, ঢাকা",
+        "website": "https://tstrans.betar.gov.bd"
+      },
+      {
+        "id": 98,
+        "name_bn": "চিফ একাউন্টস এন্ড ফিন্যান্স অফিসার এর কার্যালয়, জনপ্রশাসন মন্ত্রণালয়",
+        "website": "https://cafomopa.portal.gov.bd"
+      },
+      {
+        "id": 99,
+        "name_bn": "আমদানি ও রপ্তানি প্রধান নিয়ন্ত্রকের দপ্তর",
+        "website": "https://ccie.gov.bd"
+      },
+      {
+        "id": 100,
+        "name_bn": "পুলিশ টেলিকম সংস্থা",
+        "website": "https://telecom-police.portal.gov.bd"
+      },
+      {
+        "id": 101,
+        "name_bn": "পাওয়ার সেল",
+        "website": "https://powercell.gov.bd"
+      },
+      {
+        "id": 102,
+        "name_bn": "নৌ পুলিশ হেডকোয়াটার্স, ঢাকা",
+        "website": "https://riverpolice.portal.gov.bd"
+      },
+      {
+        "id": 103,
+        "name_bn": "সামাজিকবিজ্ঞান গবেষণা পরিষদ",
+        "website": "https://ssrc.portal.gov.bd"
+      },
+      {
+        "id": 104,
+        "name_bn": "স্পেশাল রেসপন্স ইউনিট, বাংলাদেশ পুলিশ, ঢাকা",
+        "website": "https://sru.police.gov.bd"
+      },
+      {
+        "id": 105,
+        "name_bn": "স্পেশাল সিকিউরিটি ফোর্স",
+        "website": "https://ssf.portal.gov.bd"
+      },
+      {
+        "id": 106,
+        "name_bn": "মহাশক্তি প্রেরণ কেন্দ্র, বাংলাদেশ বেতার",
+        "website": "https://dhamrai.betar.gov.bd"
+      },
+      {
+        "id": 107,
+        "name_bn": "কারিগরি কার্য (বাস্তবায়ন)",
+        "website": "https://tsi.betar.gov.bd"
+      },
+      {
+        "id": 108,
+        "name_bn": "ট্যুরিস্ট পুলিশ হেডকোয়ার্টার্স",
+        "website": "https://touristpolice.gov.bd"
+      },
+      {
+        "id": 109,
+        "name_bn": "ট্রান্সপোর্ট এন্ড ইকুইপমেন্ট মেইনটেনেন্স অর্গানাইজেশন (টেমো)",
+        "website": "https://temo.gov.bd"
+      },
+      {
+        "id": 110,
+        "name_bn": "বাংলাদেশ বিশ্ববিদ্যালয় মঞ্জুরী কমিশন",
+        "website": "https://ugc.gov.bd"
+      },
+      {
+        "id": 111,
+        "name_bn": "পানি সম্পদ পরিকল্পনা সংস্থা (ওয়ারপো)",
+        "website": "https://warpo.gov.bd"
+      }
+    ]
+  },
+  {
+    "category": "ইনস্টিটিউট",
+    "total": 69,
+    "items": [
+      {
+        "id": 1,
+        "name_bn": "বাংলাদেশ মৎস্য গবেষণা ইনস্টিটিউট",
+        "website": "https://fri.gov.bd"
+      },
+      {
+        "id": 2,
+        "name_bn": "বিসিএসআইআর ঢাকা গবেষণাগার",
+        "website": "https://dhakalabs.bcsir.gov.bd"
+      },
+      {
+        "id": 3,
+        "name_bn": "বিসিএসআইআর গবেষণাগার, চট্টগ্রাম",
+        "website": "https://chattogramlabs.bcsir.gov.bd"
+      },
+      {
+        "id": 4,
+        "name_bn": "বিসিএসআইআর গবেষণাগার, রাজশাহী",
+        "website": "https://rajshahilabs.bcsir.gov.bd"
+      },
+      {
+        "id": 5,
+        "name_bn": "বিসিক ট্রেনিং ইনস্টিটিউট (সাবেক স্কিটি)",
+        "website": "https://scitidhaka.bscic.gov.bd"
+      },
+      {
+        "id": 6,
+        "name_bn": "বাংলাদেশ কৃষি গবেষণা ইনস্টিটিউট",
+        "website": "https://bari.gov.bd"
+      },
+      {
+        "id": 7,
+        "name_bn": "বাংলাদেশ চলচ্চিত্র ও টেলিভিশন ইনস্টিটিউট",
+        "website": "https://bcti.gov.bd"
+      },
+      {
+        "id": 8,
+        "name_bn": "বাংলাদেশ বিজ্ঞান ও শিল্প গবেষণা পরিষদ (বিসিএসআইআর)",
+        "website": "https://bcsir.gov.bd",
+        "sub_items": [
+          {
+            "name_bn": "বিসিএসআইআর ঢাকা গবেষণাগার",
+            "website": "https://dhakalabs.bcsir.gov.bd"
+          },
+          {
+            "name_bn": "বিসিএসআইআর গবেষণাগার, চট্টগ্রাম",
+            "website": "https://chattogramlabs.bcsir.gov.bd"
+          },
+          {
+            "name_bn": "বিসিএসআইআর গবেষণাগার, রাজশাহী",
+            "website": "https://rajshahilabs.bcsir.gov.bd"
+          },
+          {
+            "name_bn": "বায়োমেডিক্যাল এন্ড টক্সিকোলজিক্যাল রিসার্চ ইনস্টিটিউট, বিসিএসআইআর",
+            "website": "https://btri.bcsir.gov.bd"
+          },
+          {
+            "name_bn": "খাদ্য বিজ্ঞান ও প্রযুক্তি ইনস্টিটিউট, বিসিএসআইআর",
+            "website": "https://ifst.bcsir.gov.bd"
+          },
+          {
+            "name_bn": "কাঁচ এবং সিরামিক গবেষণা ও পরীক্ষণ ইনস্টিটিউট, বিসিএসআইআর",
+            "website": "https://igcrt.bcsir.gov.bd"
+          },
+          {
+            "name_bn": "ইন্সটিটিউট অব মাইনিং, মিনারেলজি এন্ড মেটালার্জি, বিসিএসআইআর",
+            "website": "https://immm.bcsir.gov.bd"
+          },
+          {
+            "name_bn": "ইন্সটিটিউট অব ন্যাশনাল এনালাইটিক্যাল রিসার্চ এন্ড সার্ভিস, বিসিএসআইআর",
+            "website": "https://inars.bcsir.gov.bd"
+          },
+          {
+            "name_bn": "ইনস্টিটিউট অব টেকনোলজি ট্রান্সফার অ্যান্ড ইনোভেশন (আইটিটিআই)",
+            "website": "https://itti.bcsir.gov.bd"
+          },
+          {
+            "name_bn": "চামড়া গবেষণা ইনস্টিটিউট, বিসিএসআইআর",
+            "website": "https://lri.bcsir.gov.bd"
+          },
+          {
+            "name_bn": "পাইলট প্ল্যান্ট এন্ড প্রসেস ডেভেলপমেন্ট সেন্টার, বিসিএসআইআর",
+            "website": "https://pppdc.bcsir.gov.bd"
+          },
+          {
+            "name_bn": "ইনস্টিটিউট অব এনার্জি রিসার্চ্ এন্ড ডেভেলপমেন্ট, বিসিএসআইআর",
+            "website": "https://ierd.bcsir.gov.bd"
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "name_bn": "বাংলাদেশ ফরেন ট্রেড ইনস্টিটিউট",
+        "website": "https://bfti.portal.gov.bd"
+      },
+      {
+        "id": 10,
+        "name_bn": "বাংলাদেশ বন গবেষণা ইনস্টিটিউট (বিএফআরআই)",
+        "website": "https://bfri.gov.bd"
+      },
+      {
+        "id": 11,
+        "name_bn": "বাংলাদেশ ইন্সটিটিউট অব ক্যাপিটাল মার্কেট",
+        "website": "https://bicm.gov.bd"
+      },
+      {
+        "id": 12,
+        "name_bn": "বাংলাদেশ শিশু স্বাস্থ্য ইনস্টিটিউট",
+        "website": "https://bich.portal.gov.bd"
+      },
+      {
+        "id": 13,
+        "name_bn": "বাংলাদেশ উন্নয়ন গবেষণা প্রতিষ্ঠান (বিআইডিএস)",
+        "website": "https://bids.gov.bd"
+      },
+      {
+        "id": 14,
+        "name_bn": "বিআইএসএস",
+        "website": "https://biiss.org"
+      },
+      {
+        "id": 15,
+        "name_bn": "বাংলাদেশ ইনস্টিটিউট অব ম্যানেজমেন্ট",
+        "website": "https://bim.gov.bd"
+      },
+      {
+        "id": 16,
+        "name_bn": "বাংলাদেশ ইনস্টিটিউট অব মেরিন টেকনোলজি",
+        "website": "https://bimt.gov.bd"
+      },
+      {
+        "id": 17,
+        "name_bn": "বাংলাদেশ পরমাণু কৃষি গবেষণা ইনস্টিটিউট",
+        "website": "https://bina.gov.bd"
+      },
+      {
+        "id": 18,
+        "name_bn": "বাংলাদেশ ফলিত পুষ্টি গবেষণা ও প্রশিক্ষণ ইনস্টিটিউট (বারটান)",
+        "website": "https://birtan.gov.bd"
+      },
+      {
+        "id": 19,
+        "name_bn": "বাংলাদেশ ইনস্টিটিউট অব ট্রপিক্যাল এন্ড ইনফেকশাস ডিজিজেস (বিআইটিআইডি)",
+        "website": "https://bitid.portal.gov.bd"
+      },
+      {
+        "id": 20,
+        "name_bn": "বাংলাদেশ পাট গবেষণা ইনস্টিটিউট (বিজেআরআই)",
+        "website": "https://bjri.gov.bd"
+      },
+      {
+        "id": 21,
+        "name_bn": "বাংলাদেশ ক্রীড়া শিক্ষা প্রতিষ্ঠান",
+        "website": "https://bksp.gov.bd"
+      },
+      {
+        "id": 22,
+        "name_bn": "বাংলাদেশ প্রাণিসম্পদ গবেষণা ইনস্টিটিউট",
+        "website": "https://blri.gov.bd"
+      },
+      {
+        "id": 23,
+        "name_bn": "বাংলাদেশ ন্যাশনাল সায়েন্টিফিক এন্ড টেকনিক্যাল ডকুমেন্টেশন সেন্টার",
+        "website": "https://bansdoc.gov.bd"
+      },
+      {
+        "id": 24,
+        "name_bn": "বাংলাদেশ ওশানোগ্রাফিক রিসার্চ ইনস্টিটিউট",
+        "website": "https://bori.gov.bd"
+      },
+      {
+        "id": 25,
+        "name_bn": "বাংলাদেশ পেট্রোলিয়াম ইন্সটিটিউট",
+        "website": "https://bpi.gov.bd"
+      },
+      {
+        "id": 26,
+        "name_bn": "বাংলাদেশ পাওয়ার ম্যানেজমেন্ট ইনস্টিটিউট",
+        "website": "https://bpmi.gov.bd"
+      },
+      {
+        "id": 27,
+        "name_bn": "বাংলাদেশ রেফারেন্স ইনস্টিটিউট ফর কেমিক্যাল মেজারমেন্টস্‌ (বিআরআইসিএম)",
+        "website": "https://bricm.gov.bd"
+      },
+      {
+        "id": 28,
+        "name_bn": "বাংলাদেশ ধান গবেষণা ইনস্টিটিউট",
+        "website": "https://brri.gov.bd"
+      },
+      {
+        "id": 29,
+        "name_bn": "বাংলাদেশ রেশম গবেষণা ও প্রশিক্ষণ ইনস্টিটিউট",
+        "website": "https://bsrti.gov.bd"
+      },
+      {
+        "id": 30,
+        "name_bn": "বাংলাদেশ শিশু হাসপাতাল ও ইনস্টিটিউট",
+        "website": "https://bshi.gov.bd"
+      },
+      {
+        "id": 31,
+        "name_bn": "বাংলাদেশ স্ট্যান্ডার্ডস এন্ড টেস্টিং ইনস্টিটিউশন",
+        "website": "https://bsti.gov.bd"
+      },
+      {
+        "id": 32,
+        "name_bn": "বাংলাদেশ সুগারক্রপ গবেষণা ইনস্টিটিউট",
+        "website": "https://bsri.gov.bd"
+      },
+      {
+        "id": 33,
+        "name_bn": "বাংলাদেশ চা গবেষণা ইনস্টিটিউট",
+        "website": "https://btri.gov.bd"
+      },
+      {
+        "id": 34,
+        "name_bn": "বাংলাদেশ গম ও ভুট্টা গবেষণা ইনস্টিটিউট",
+        "website": "https://bwmri.gov.bd"
+      },
+      {
+        "id": 35,
+        "name_bn": "বায়োমেডিক্যাল এন্ড টক্সিকোলজিক্যাল রিসার্চ ইনস্টিটিউট, বিসিএসআইআর",
+        "website": "https://btri.bcsir.gov.bd"
+      },
+      {
+        "id": 36,
+        "name_bn": "পরিবেশ ও জলবায়ু পরিবর্তন গবেষণা কেন্দ্র",
+        "website": "https://ceccr.gov.bd"
+      },
+      {
+        "id": 37,
+        "name_bn": "ক্ষুদ্র নৃগোষ্ঠীর সাংস্কৃতিক ইনস্টিটিউট, রাঙ্গামাটি",
+        "website": "https://knsirangamati.portal.gov.bd"
+      },
+      {
+        "id": 38,
+        "name_bn": "নির্বাচনি প্রশিক্ষণ ইনস্টিটিউট",
+        "website": "https://eti.ecs.gov.bd"
+      },
+      {
+        "id": 39,
+        "name_bn": "হাউজিং এন্ড বিল্ডিং রিসার্চ ইনস্টিটিউট",
+        "website": "https://hbri.gov.bd"
+      },
+      {
+        "id": 40,
+        "name_bn": "ইনস্টিটিউট অব চার্টাড সেক্রেটারীজ অব বাংলাদেশ",
+        "website": "https://icsb.edu.bd"
+      },
+      {
+        "id": 41,
+        "name_bn": "রোগতত্ত্ব, রোগ নিয়ন্ত্রণ ও গবেষণা ইনস্টিটিউট",
+        "website": "https://iedcr.gov.bd"
+      },
+      {
+        "id": 42,
+        "name_bn": "খাদ্য বিজ্ঞান ও প্রযুক্তি ইনস্টিটিউট, বিসিএসআইআর",
+        "website": "https://ifst.bcsir.gov.bd"
+      },
+      {
+        "id": 43,
+        "name_bn": "কাঁচ এবং সিরামিক গবেষণা ও পরীক্ষণ ইনস্টিটিউট, বিসিএসআইআর",
+        "website": "https://igcrt.bcsir.gov.bd"
+      },
+      {
+        "id": 44,
+        "name_bn": "ইন্সটিটিউট অব মাইনিং, মিনারেলজি এন্ড মেটালার্জি, বিসিএসআইআর",
+        "website": "https://immm.bcsir.gov.bd"
+      },
+      {
+        "id": 45,
+        "name_bn": "ইন্সটিটিউট অব ন্যাশনাল এনালাইটিক্যাল রিসার্চ এন্ড সার্ভিস, বিসিএসআইআর",
+        "website": "https://inars.bcsir.gov.bd"
+      },
+      {
+        "id": 46,
+        "name_bn": "জনস্বাস্থ্য ইনস্টিটিউট",
+        "website": "https://iph.portal.gov.bd"
+      },
+      {
+        "id": 47,
+        "name_bn": "ইনস্টিটিউট অব টেকনোলজি ট্রান্সফার অ্যান্ড ইনোভেশন (আইটিটিআই)",
+        "website": "https://itti.bcsir.gov.bd"
+      },
+      {
+        "id": 48,
+        "name_bn": "আন্তর্জাতিক মাতৃভাষা ইনস্টিটিউট",
+        "website": "https://imli.gov.bd"
+      },
+      {
+        "id": 49,
+        "name_bn": "বিচার প্রশাসন প্রশিক্ষণ ইনস্টিটিউট",
+        "website": "https://jati.portal.gov.bd"
+      },
+      {
+        "id": 50,
+        "name_bn": "কবি নজরুল ইনস্টিটিউট",
+        "website": "https://nazrulinstitute.gov.bd"
+      },
+      {
+        "id": 51,
+        "name_bn": "ক্ষুদ্র নৃগোষ্ঠীর সাংস্কৃতিক ইনস্টিটিউট, খাগড়াছড়ি",
+        "website": "https://knsikhagrachari.gov.bd"
+      },
+      {
+        "id": 52,
+        "name_bn": "চামড়া গবেষণা ইনস্টিটিউট, বিসিএসআইআর",
+        "website": "https://lri.bcsir.gov.bd"
+      },
+      {
+        "id": 53,
+        "name_bn": "লেজিসলেটিভ প্রশিক্ষণ ও গবেষণা ইনস্টিটিউট",
+        "website": "https://ltri.portal.gov.bd"
+      },
+      {
+        "id": 54,
+        "name_bn": "মিলিটারি ইনস্টিটিউট অব সায়েন্স অ্যান্ড টেকনোলজি",
+        "website": "https://mist.ac.bd"
+      },
+      {
+        "id": 55,
+        "name_bn": "ন্যাশনাল ইনস্টিটিউট অব বায়োটেকনোলজি",
+        "website": "https://nib.gov.bd"
+      },
+      {
+        "id": 56,
+        "name_bn": "জাতীয় হৃদরোগ ইনস্টিটিউট ও হাসপাতাল",
+        "website": "https://nicvd.gov.bd"
+      },
+      {
+        "id": 57,
+        "name_bn": "জাতীয় পরিবেশ ও জলবায়ু পরিবর্তন ইনস্টিটিউট",
+        "website": "https://niecc.gov.bd"
+      },
+      {
+        "id": 58,
+        "name_bn": "ন্যাশনাল ইনস্টিটিউট অব কিডনি ডিজিজেস এন্ড ইউরোলজি",
+        "website": "https://nikdu.portal.gov.bd"
+      },
+      {
+        "id": 59,
+        "name_bn": "ন্যাশনাল ইনস্টিটিউট অব ল্যাবরেটরি মেডিসিন এন্ড রেফারেল সেন্টার",
+        "website": "https://nilmrc.gov.bd"
+      },
+      {
+        "id": 60,
+        "name_bn": "জাতীয় স্থানীয় সরকার ইনস্টিটিউট",
+        "website": "https://nilg.gov.bd"
+      },
+      {
+        "id": 61,
+        "name_bn": "জাতীয় গণমাধ্যম ইনস্টিটিউট",
+        "website": "https://nimc.gov.bd"
+      },
+      {
+        "id": 62,
+        "name_bn": "জাতীয় চক্ষু বিজ্ঞান ইনস্টিটিউট ও হাসপাতাল",
+        "website": "https://nioh.gov.bd"
+      },
+      {
+        "id": 63,
+        "name_bn": "জাতীয় যুব উন্নয়ন ইনস্টিটিউট",
+        "website": "https://niyd.gov.bd"
+      },
+      {
+        "id": 64,
+        "name_bn": "পাইলট প্ল্যান্ট এন্ড প্রসেস ডেভেলপমেন্ট সেন্টার, বিসিএসআইআর",
+        "website": "https://pppdc.bcsir.gov.bd"
+      },
+      {
+        "id": 65,
+        "name_bn": "প্রেস ইনস্টিটিউট বাংলাদেশ (পিআইবি)",
+        "website": "https://pib.gov.bd"
+      },
+      {
+        "id": 66,
+        "name_bn": "নদী গবেষণা ইনস্টিটিউট",
+        "website": "https://rri.gov.bd"
+      },
+      {
+        "id": 67,
+        "name_bn": "ক্ষুদ্র নৃগোষ্ঠীর সাংস্কৃতিক ইনস্টিটিউট, বান্দরবান",
+        "website": "https://ksibandarban.portal.gov.bd"
+      },
+      {
+        "id": 68,
+        "name_bn": "মৃত্তিকা সম্পদ উন্নয়ন ইনস্টিটিউট",
+        "website": "https://srdi.gov.bd"
+      },
+      {
+        "id": 69,
+        "name_bn": "টুল এন্ড টেকনোলজি ইনস্টিটিউট (টিটিআই), বিটাক",
+        "website": "https://tti.bitac.gov.bd"
+      }
+    ]
+  },
+  {
+    "category": "কর্তৃপক্ষ/অথরিটি",
+    "total": 40,
+    "items": [
+      {
+        "id": 1,
+        "name_bn": "বাংলাদেশ পরমাণু শক্তি নিয়ন্ত্রণ কর্তৃপক্ষ",
+        "website": "https://baera.gov.bd"
+      },
+      {
+        "id": 2,
+        "name_bn": "বাংলাদেশ সেতু কর্তৃপক্ষ",
+        "website": "https://bba.gov.bd"
+      },
+      {
+        "id": 3,
+        "name_bn": "বাংলাদেশ বিল্ডিং রেগুলেটরি অথরিটি (বিবিআরএ)",
+        "website": "https://bbra.portal.gov.bd"
+      },
+      {
+        "id": 4,
+        "name_bn": "বাংলাদেশ অর্থনৈতিক অঞ্চল কর্তৃপক্ষ",
+        "website": "https://beza.portal.gov.bd"
+      },
+      {
+        "id": 5,
+        "name_bn": "বাংলাদেশ নিরাপদ খাদ্য কর্তৃপক্ষ",
+        "website": "https://bfsa.gov.bd"
+      },
+      {
+        "id": 6,
+        "name_bn": "বাংলাদেশ হাই-টেক পার্ক কর্তৃপক্ষ",
+        "website": "https://bhtpa.gov.bd"
+      },
+      {
+        "id": 7,
+        "name_bn": "বাংলাদেশ অভ্যন্তরীণ নৌ-পরিবহন কর্তৃপক্ষ",
+        "website": "https://biwta.gov.bd"
+      },
+      {
+        "id": 8,
+        "name_bn": "বাংলাদেশ স্থলবন্দর কর্তৃপক্ষ",
+        "website": "https://blpa.gov.bd"
+      },
+      {
+        "id": 9,
+        "name_bn": "বাংলাদেশ পাবলিক প্রকিউরমেন্ট অথরিটি",
+        "website": "https://bppa.gov.bd"
+      },
+      {
+        "id": 10,
+        "name_bn": "বাংলাদেশ সড়ক পরিবহন কর্তৃপক্ষ",
+        "website": "https://brta.gov.bd"
+      },
+      {
+        "id": 11,
+        "name_bn": "বরেন্দ্র বহুমুখী উন্নয়ন কর্তৃপক্ষ",
+        "website": "https://bmda.gov.bd"
+      },
+      {
+        "id": 12,
+        "name_bn": "বরিশাল উন্নয়ন কর্তৃপক্ষ",
+        "website": "https://brda.portal.gov.bd"
+      },
+      {
+        "id": 13,
+        "name_bn": "চট্টগ্রাম উন্নয়ন কর্তৃপক্ষ",
+        "website": "https://cda.gov.bd"
+      },
+      {
+        "id": 14,
+        "name_bn": "চট্টগ্রাম পানি সরবরাহ ও পয়:নিষ্কাশন কর্তৃপক্ষ",
+        "website": "https://ctg-wasa.org.bd"
+      },
+      {
+        "id": 15,
+        "name_bn": "চট্টগ্রাম বন্দর কর্তৃপক্ষ",
+        "website": "https://cpa.gov.bd"
+      },
+      {
+        "id": 16,
+        "name_bn": "বাংলাদেশ বেসামরিক বিমান চলাচল কর্তৃপক্ষ",
+        "website": "https://caab.gov.bd"
+      },
+      {
+        "id": 17,
+        "name_bn": "কক্সবাজার উন্নয়ন কর্তৃপক্ষ",
+        "website": "https://coxda.gov.bd"
+      },
+      {
+        "id": 18,
+        "name_bn": "কুমিল্লা উন্নয়ন কর্তৃপক্ষ",
+        "website": "https://cuda.gov.bd"
+      },
+      {
+        "id": 19,
+        "name_bn": "ঢাকা পরিবহন সমন্বয় কর্তৃপক্ষ",
+        "website": "https://dtca.gov.bd"
+      },
+      {
+        "id": 20,
+        "name_bn": "ঢাকা ওয়াসা",
+        "website": "https://dwasa.gov.bd"
+      },
+      {
+        "id": 21,
+        "name_bn": "গাজীপুর উন্নয়ন কর্তৃপক্ষ",
+        "website": "https://gda.gov.bd"
+      },
+      {
+        "id": 22,
+        "name_bn": "বীমা উন্নয়ন ও নিয়ন্ত্রণ কর্তৃপক্ষ",
+        "website": "https://idra.portal.gov.bd"
+      },
+      {
+        "id": 23,
+        "name_bn": "খুলনা উন্নয়ন কর্তৃপক্ষ",
+        "website": "https://kda.gov.bd"
+      },
+      {
+        "id": 24,
+        "name_bn": "খুলনা ওয়াসা",
+        "website": "https://kwasa.gov.bd"
+      },
+      {
+        "id": 25,
+        "name_bn": "মহেশখালী সমন্বিত উন্নয়ন কর্তৃপক্ষ (মিডা)",
+        "website": "https://mida.gov.bd"
+      },
+      {
+        "id": 26,
+        "name_bn": "মেইলিং অপারেটর ও কুরিয়ার সার্ভিস লাইসেন্সিং কর্তৃপক্ষ",
+        "website": "https://mocsla.portal.gov.bd"
+      },
+      {
+        "id": 27,
+        "name_bn": "মাইক্রোক্রেডিট রেগুলেটরী অথরিটি",
+        "website": "https://mra.gov.bd"
+      },
+      {
+        "id": 28,
+        "name_bn": "মোংলা বন্দর কর্তৃপক্ষ",
+        "website": "https://mpa.gov.bd"
+      },
+      {
+        "id": 29,
+        "name_bn": "নারায়ণগঞ্জ উন্নয়ন কর্তৃপক্ষ",
+        "website": "https://nda.gov.bd"
+      },
+      {
+        "id": 30,
+        "name_bn": "জাতীয় গৃহায়ন কর্তৃপক্ষ",
+        "website": "https://nha.gov.bd"
+      },
+      {
+        "id": 31,
+        "name_bn": "জাতীয় পেনশন কর্তৃপক্ষ",
+        "website": "https://npa.gov.bd"
+      },
+      {
+        "id": 32,
+        "name_bn": "জাতীয় দক্ষতা উন্নয়ন কর্তৃপক্ষ",
+        "website": "https://nsda.gov.bd"
+      },
+      {
+        "id": 33,
+        "name_bn": "পায়রা বন্দর কর্তৃপক্ষ",
+        "website": "https://ppa.gov.bd"
+      },
+      {
+        "id": 34,
+        "name_bn": "পাবলিক প্রাইভেট পার্টনারশিপ কর্তৃপক্ষ",
+        "website": "https://pppa.gov.bd"
+      },
+      {
+        "id": 35,
+        "name_bn": "রাজধানী উন্নয়ন কর্তৃপক্ষ (রাজউক)",
+        "website": "https://rajuk.gov.bd"
+      },
+      {
+        "id": 36,
+        "name_bn": "রাজশাহী উন্নয়ন কর্তৃপক্ষ",
+        "website": "https://rdarajshahi.gov.bd"
+      },
+      {
+        "id": 37,
+        "name_bn": "রাজশাহী ওয়াসা",
+        "website": "https://rajshahiwasa.portal.gov.bd"
+      },
+      {
+        "id": 38,
+        "name_bn": "রংপুর উন্নয়ন কর্তৃপক্ষ",
+        "website": "https://rpda.gov.bd"
+      },
+      {
+        "id": 39,
+        "name_bn": "সিলেট উন্নয়ন কর্তৃপক্ষ",
+        "website": "https://sda.gov.bd"
+      },
+      {
+        "id": 40,
+        "name_bn": "টেকসই ও নবায়নযোগ্য জ্বালানি উন্নয়ন কর্তৃপক্ষ (স্রেডা)",
+        "website": "https://sreda.gov.bd"
+      }
+    ]
+  },
+  {
+    "category": "অন্যান্য",
+    "total": 77,
+    "items": [
+      {
+        "id": 1,
+        "name_bn": "এডিশনাল চিফ কন্ট্রোলার অব ডিফেন্স ফাইন্যান্স আর্মি (সিভিল) এর কার্যালয় [পুরাতন অর্থ নিয়ন্ত্রক (বিবিধ) এর কার্যালয়]",
+        "website": "https://fcmisc.portal.gov.bd"
+      },
+      {
+        "id": 2,
+        "name_bn": "বিআইএলআইএ",
+        "website": "https://biliabd.org"
+      },
+      {
+        "id": 3,
+        "name_bn": "বিএভিএস মেটারনিটি হাসপাতাল",
+        "website": "https://bavs.gov.bd"
+      },
+      {
+        "id": 4,
+        "name_bn": "বিয়াম ফাউন্ডেশন গবেষণা ও পরামর্শ সেবা কেন্দ্র",
+        "website": "https://bfrcsc.portal.gov.bd"
+      },
+      {
+        "id": 5,
+        "name_bn": "বাংলাদেশ বেতার",
+        "website": "https://betar.gov.bd",
+        "sub_items": [
+          {
+            "name_bn": "বেতার প্রকাশনা দপ্তর",
+            "website": "https://bpo.betar.gov.bd"
+          },
+          {
+            "name_bn": "বহির্বিশ্ব সার্ভিস দপ্তর",
+            "website": "https://external.betar.gov.bd"
+          },
+          {
+            "name_bn": "স্টেশন প্রকৌশলীর কার্যালয়, মনিটরিং পরিদপ্তর",
+            "website": "https://monitoringeng.betar.gov.bd"
+          },
+          {
+            "name_bn": "কারিগরী কার্যক্রমের দপ্তর, ট্রান্সক্রিপশন সার্ভিস, বাংলাদেশ বেতার, ঢাকা",
+            "website": "https://tstrans.betar.gov.bd"
+          },
+          {
+            "name_bn": "মহাশক্তি প্রেরণ কেন্দ্র, বাংলাদেশ বেতার",
+            "website": "https://dhamrai.betar.gov.bd"
+          },
+          {
+            "name_bn": "কেন্দ্রীয় বার্তা সংস্থা",
+            "website": "https://news.betar.gov.bd"
+          },
+          {
+            "name_bn": "বাণিজ্যিক কার্যক্রম, বাংলাদেশ বেতার, ঢাকা",
+            "website": "https://commercial.betar.gov.bd"
+          },
+          {
+            "name_bn": "কৃষি সার্ভিস দপ্তর, বাংলাদেশ বেতার, ঢাকা",
+            "website": "https://farm.betar.gov.bd"
+          },
+          {
+            "name_bn": "উচ্চ শক্তি প্রেরণ কেন্দ্র-৩, বাংলাদেশ বেতার, নওয়াপাড়া, যশোর",
+            "website": "https://hpt3.betar.gov.bd"
+          },
+          {
+            "name_bn": "উচ্চশক্তি প্রেরণ কেন্দ্র-১, বাংলাদেশ বেতার, সাভার, ঢাকা",
+            "website": "https://hpt1.betar.gov.bd"
+          },
+          {
+            "name_bn": "উচ্চ শক্তি প্রেরণ কেন্দ্র-২, বাংলাদেশ বেতার, সাভার, ঢাকা",
+            "website": "https://hpt2.betar.gov.bd"
+          },
+          {
+            "name_bn": "জাতীয় বেতার ভবন, বাংলাদেশ বেতার, আগারগাঁও ঢাকা",
+            "website": "https://nbh.betar.gov.bd"
+          },
+          {
+            "name_bn": "ট্রান্সক্রিপশন সার্ভিস, বাংলাদেশ বেতার, ঢাকা",
+            "website": "https://trans.betar.gov.bd"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "name_bn": "বাংলাদেশ কেন্দ্রীয় পাবলিক লাইব্রেরি",
+        "website": "https://bcpl.gov.bd"
+      },
+      {
+        "id": 7,
+        "name_bn": "বাংলাদেশ ফিল্ম আর্কাইভ",
+        "website": "https://bfa.gov.bd"
+      },
+      {
+        "id": 8,
+        "name_bn": "বাংলাদেশ গার্ল গাইডস্ এসোসিয়েশন",
+        "website": "https://girlguides.portal.gov.bd"
+      },
+      {
+        "id": 9,
+        "name_bn": "বাংলাদেশ জাতীয় চিড়িয়াখানা",
+        "website": "https://bnzoo.gov.bd"
+      },
+      {
+        "id": 10,
+        "name_bn": "বাংলাদেশ স্কাউটস, এয়ার অঞ্চল",
+        "website": "https://air.scouts.gov.bd"
+      },
+      {
+        "id": 11,
+        "name_bn": "ক্যান্টনমেন্ট বোর্ড, বীর উত্তম শহীদ মাহবুব সেনানিবাস",
+        "website": "https://busmscb.portal.gov.bd"
+      },
+      {
+        "id": 12,
+        "name_bn": "ক্যান্টনমেন্ট বোর্ড, কুমিল্লা ক্যান্টনমেন্ট",
+        "website": "https://ccbc.gov.bd"
+      },
+      {
+        "id": 13,
+        "name_bn": "কেন্দ্রীয় গো প্রজনন ও দুগ্ধ খামার, সাভার, ঢাকা",
+        "website": "https://ccbs.gov.bd"
+      },
+      {
+        "id": 14,
+        "name_bn": "কেন্দ্রীয় বার্তা সংস্থা",
+        "website": "https://news.betar.gov.bd"
+      },
+      {
+        "id": 15,
+        "name_bn": "কেন্দ্রীয় পুলিশ হাসপাতাল, রাজারবাগ, ঢাকা",
+        "website": "https://cph.portal.gov.bd"
+      },
+      {
+        "id": 16,
+        "name_bn": "পার্বত্য চট্টগ্রাম ঐতিহ্য সংরক্ষণ ও গবেষণা কেন্দ্র",
+        "website": "https://chtheritage.gov.bd"
+      },
+      {
+        "id": 17,
+        "name_bn": "সিভিল সার্জনের কার্যালয়, বাংলাদেশ সচিবালয় ক্লিনিক",
+        "website": "https://secretariatclinic.portal.gov.bd"
+      },
+      {
+        "id": 18,
+        "name_bn": "বাণিজ্যিক কার্যক্রম, বাংলাদেশ বেতার, ঢাকা",
+        "website": "https://commercial.betar.gov.bd"
+      },
+      {
+        "id": 19,
+        "name_bn": "বাধ্যতামূলক প্রাথমিক শিক্ষা বাস্তবায়ন পরিবীক্ষন ইউনিট",
+        "website": "https://cpeimu.gov.bd"
+      },
+      {
+        "id": 20,
+        "name_bn": "ঢাকা ষ্টীল ওয়ার্কস লিঃ",
+        "website": "https://dswl.gov.bd"
+      },
+      {
+        "id": 21,
+        "name_bn": "ঢাকা ক্যান্টনমেন্ট বোর্ড",
+        "website": "https://dcb.gov.bd"
+      },
+      {
+        "id": 22,
+        "name_bn": "ঢাকা মেট্রোপলিটন পুলিশ",
+        "website": "https://dmp.portal.gov.bd"
+      },
+      {
+        "id": 23,
+        "name_bn": "ডিউটি ফ্রি অপারেশন্স",
+        "website": "https://dfo.parjatan.portal.gov.bd"
+      },
+      {
+        "id": 24,
+        "name_bn": "কৃষি সার্ভিস দপ্তর, বাংলাদেশ বেতার, ঢাকা",
+        "website": "https://farm.betar.gov.bd"
+      },
+      {
+        "id": 25,
+        "name_bn": "গাজীপুর ক্যান্টনমেন্ট বোর্ড",
+        "website": "https://gcb.gov.bd"
+      },
+      {
+        "id": 26,
+        "name_bn": "গভর্নেন্স ইনোভেশন ইউনিট",
+        "website": "https://giupmo.gov.bd"
+      },
+      {
+        "id": 27,
+        "name_bn": "সরকারি কর্মচারী হাসপাতাল",
+        "website": "https://skh.gov.bd"
+      },
+      {
+        "id": 28,
+        "name_bn": "সরকারি সমুদ্র পরিবহন অফিস",
+        "website": "https://gso.gov.bd"
+      },
+      {
+        "id": 29,
+        "name_bn": "গৃহায়ন তহবিল",
+        "website": "https://gtfmu.portal.gov.bd"
+      },
+      {
+        "id": 30,
+        "name_bn": "উচ্চ শক্তি প্রেরণ কেন্দ্র-৩, বাংলাদেশ বেতার, নওয়াপাড়া, যশোর",
+        "website": "https://hpt3.betar.gov.bd"
+      },
+      {
+        "id": 31,
+        "name_bn": "হজ অফিস, ঢাকা",
+        "website": "https://hajoffice.gov.bd"
+      },
+      {
+        "id": 32,
+        "name_bn": "স্বাস্থ্য অর্থনীতি ইউনিট",
+        "website": "https://heu.gov.bd"
+      },
+      {
+        "id": 33,
+        "name_bn": "উচ্চশক্তি প্রেরণ কেন্দ্র-১, বাংলাদেশ বেতার, সাভার, ঢাকা",
+        "website": "https://hpt1.betar.gov.bd"
+      },
+      {
+        "id": 34,
+        "name_bn": "উচ্চ শক্তি প্রেরণ কেন্দ্র-২, বাংলাদেশ বেতার, সাভার, ঢাকা",
+        "website": "https://hpt2.betar.gov.bd"
+      },
+      {
+        "id": 35,
+        "name_bn": "হর্টিকালচার উইং, ডিএই",
+        "website": "https://hort.dae.gov.bd"
+      },
+      {
+        "id": 36,
+        "name_bn": "হসপিটালাইজড প্রিজনার্স সিকিউরিটি ইউনিট (এইচপিএসইউ), ঢাকা",
+        "website": "https://hpsu.prison.gov.bd"
+      },
+      {
+        "id": 37,
+        "name_bn": "হোটেল অবকাশ ঢাকা",
+        "website": "https://abakash.parjatan.gov.bd"
+      },
+      {
+        "id": 38,
+        "name_bn": "হোটেল মধুমতি টুঙ্গীপাড়া",
+        "website": "https://madhumoti.parjatan.gov.bd"
+      },
+      {
+        "id": 39,
+        "name_bn": "হোটেল নেটং টেকনাফ",
+        "website": "https://netaung.parjatan.gov.bd"
+      },
+      {
+        "id": 40,
+        "name_bn": "হোটেল শৈবাল কক্সবাজার",
+        "website": "https://shaibal.portal.gov.bd"
+      },
+      {
+        "id": 41,
+        "name_bn": "হাইড্রোকার্বন ইউনিট, জ্বালানি ও খনিজ সম্পদ বিভাগ",
+        "website": "https://hcu.gov.bd"
+      },
+      {
+        "id": 42,
+        "name_bn": "আয়কর গোয়েন্দা ও তদন্ত ইউনিট",
+        "website": "https://itiiu.portal.gov.bd"
+      },
+      {
+        "id": 43,
+        "name_bn": "জাতীয় গ্রন্থকেন্দ্র",
+        "website": "https://jgk.gov.bd"
+      },
+      {
+        "id": 44,
+        "name_bn": "জয় রেস্তোরাঁ সাভার",
+        "website": "https://joyrestaurant.parjatan.gov.bd"
+      },
+      {
+        "id": 45,
+        "name_bn": "শ্রম আপীল টাইব্যুনাল",
+        "website": "https://lat.portal.gov.bd"
+      },
+      {
+        "id": 46,
+        "name_bn": "বৃহৎ করদাতা ইউনিট",
+        "website": "https://ltu.gov.bd"
+      },
+      {
+        "id": 47,
+        "name_bn": "মিলিটারি ইঞ্জিনিয়ার সার্ভিসেস",
+        "website": "https://mes.portal.gov.bd"
+      },
+      {
+        "id": 48,
+        "name_bn": "মোটেল প্রবাল কক্সবাজার",
+        "website": "https://probal.portal.gov.bd"
+      },
+      {
+        "id": 49,
+        "name_bn": "মোটেল উপল কক্সবাজার",
+        "website": "https://upal.parjatan.gov.bd"
+      },
+      {
+        "id": 50,
+        "name_bn": "ময়মনসিংহ ক্যান্টনমেন্ট বোর্ড",
+        "website": "https://mcb.gov.bd"
+      },
+      {
+        "id": 51,
+        "name_bn": "এনএটিপি বিএআরসি অঙ্গ",
+        "website": "https://natpbarc.portal.gov.bd"
+      },
+      {
+        "id": 52,
+        "name_bn": "এন এ টি পি-২, প্রাণিসম্পদ অঙ্গ",
+        "website": "https://natpdls.portal.gov.bd"
+      },
+      {
+        "id": 53,
+        "name_bn": "জাতীয় এইডস/এসটিডি কন্ট্রোল",
+        "website": "https://asp.gov.bd"
+      },
+      {
+        "id": 54,
+        "name_bn": "জাতীয় উদ্ভিদ উদ্যান, মিরপুর, ঢাকা",
+        "website": "https://nbg.portal.gov.bd"
+      },
+      {
+        "id": 55,
+        "name_bn": "জাতীয় বেতার ভবন, বাংলাদেশ বেতার, আগারগাঁও ঢাকা",
+        "website": "https://nbh.betar.gov.bd"
+      },
+      {
+        "id": 56,
+        "name_bn": "জাতীয় দুর্যোগ ব্যবস্থাপনা তথ্য বাতায়ন",
+        "website": "https://ndmis.gov.bd"
+      },
+      {
+        "id": 57,
+        "name_bn": "জাতীয় বক্ষব্যাধি ইনস্টিটিউট ও হাসপাতাল, মহাখালী, ঢাকা",
+        "website": "https://nidch.gov.bd"
+      },
+      {
+        "id": 58,
+        "name_bn": "জাতীয় তামাক নিয়ন্ত্রণ সেল",
+        "website": "https://ntcc.gov.bd"
+      },
+      {
+        "id": 59,
+        "name_bn": "চা বাগান শ্রমিক ভবিষ্য তহবিল",
+        "website": "https://csbt.gov.bd"
+      },
+      {
+        "id": 60,
+        "name_bn": "চীফ প্রসিকিউটর কার্যালয়, আন্তর্জাতিক অপরাধ ট্রাইব্যুনাল",
+        "website": "https://ictcp.gov.bd"
+      },
+      {
+        "id": 61,
+        "name_bn": "ফাইন্যান্স কন্ট্রোলার (আর্মি), লগ এরিয়া এর কার্যালয়, ঢাকা সেনানিবাস",
+        "website": "https://fclog.cgdf.gov.bd"
+      },
+      {
+        "id": 62,
+        "name_bn": "প্ল্যানিং, মনিটরিং এন্ড রিসার্চ, স্বাস্থ্য অধিদপ্তর",
+        "website": "https://pmr.dghs.gov.bd"
+      },
+      {
+        "id": 63,
+        "name_bn": "উদ্ভিদ সংগনিরোধ উইং, ডিএই",
+        "website": "https://pqwhq.dae.gov.bd"
+      },
+      {
+        "id": 64,
+        "name_bn": "প্রধানমন্ত্রীর প্রেস উইং",
+        "website": "https://presswing.pmo.gov.bd"
+      },
+      {
+        "id": 65,
+        "name_bn": "প্রকল্প উন্নয়ন ইউনিট, বাংলাদেশ চা বোর্ড",
+        "website": "https://pduteaboard.gov.bd"
+      },
+      {
+        "id": 66,
+        "name_bn": "কোয়ালিটি কন্ট্রোল ল্যাবরেটরি",
+        "website": "https://qamdhaka.fisheries.gov.bd"
+      },
+      {
+        "id": 67,
+        "name_bn": "মান নিয়ন্ত্রণ গবেষণাগার, প্রাণিসম্পদ অধিদপ্তর",
+        "website": "https://qclabdls.gov.bd"
+      },
+      {
+        "id": 68,
+        "name_bn": "সাভার ক্যান্টনমেন্ট বোর্ড",
+        "website": "https://scb.gov.bd"
+      },
+      {
+        "id": 69,
+        "name_bn": "শহীদ জিয়াউর রহমান মেডিকেল কলেজ হাসপাতাল",
+        "website": "https://szrmch.portal.gov.bd"
+      },
+      {
+        "id": 70,
+        "name_bn": "সলিসিটর অনুবিভাগ",
+        "website": "https://solicitor.lawjusticediv.gov.bd"
+      },
+      {
+        "id": 71,
+        "name_bn": "South Asian Regional Standards Organization",
+        "website": "https://sarso.portal.gov.bd"
+      },
+      {
+        "id": 72,
+        "name_bn": "স্ট্রেনদেনিং পাবলিক ফাইন্যান্সিয়াল ম্যানেজমেন্ট প্রোগ্রাম টু এনাবল সার্ভিস ডেলিভারি (SPFMS)",
+        "website": "https://spfms.gov.bd"
+      },
+      {
+        "id": 73,
+        "name_bn": "বাংলাদেশ সুপ্রীম কোর্ট",
+        "website": "https://supremecourt.portal.gov.bd"
+      },
+      {
+        "id": 74,
+        "name_bn": "ট্রান্সক্রিপশন সার্ভিস, বাংলাদেশ বেতার, ঢাকা",
+        "website": "https://trans.betar.gov.bd"
+      },
+      {
+        "id": 75,
+        "name_bn": "ট্যাকসেস আপীলাত ট্রাইবুনাল",
+        "website": "https://tat.gov.bd"
+      },
+      {
+        "id": 76,
+        "name_bn": "উপজাতীয় শরণার্থী বিষয়ক টাস্কফোর্স",
+        "website": "https://tratf.gov.bd"
+      },
+      {
+        "id": 77,
+        "name_bn": "বন্যপ্রাণী অপরাধ দমন ইউনিট",
+        "website": "https://wccu.bforest.gov.bd"
+      }
+    ]
+  }
+]
