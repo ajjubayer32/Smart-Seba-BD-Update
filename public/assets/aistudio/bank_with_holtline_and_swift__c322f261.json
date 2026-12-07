@@ -1,0 +1,408 @@
+{
+  "central_bank": [
+    {
+      "serial": 1,
+      "name_en": "Bangladesh Bank",
+      "name_bn": "বাংলাদেশ ব্যাংক",
+      "swift_code": "BBDDDH",
+      "hotline": "16236"
+    }
+  ],
+  "state_owned_commercial_banks": [
+    {
+      "serial": 1,
+      "name_en": "Sonali Bank PLC",
+      "name_bn": "সোনালী ব্যাংক পিএলসি",
+      "swift_code": "BSONBDDH",
+      "hotline": "16639"
+    },
+    {
+      "serial": 2,
+      "name_en": "Janata Bank PLC",
+      "name_bn": "জনতা ব্যাংক পিএলসি",
+      "swift_code": "JANBBDDH",
+      "hotline": "16100"
+    },
+    {
+      "serial": 3,
+      "name_en": "Agrani Bank PLC",
+      "name_bn": "অগ্রণী ব্যাংক পিএলসি",
+      "swift_code": "AGBKBDDH",
+      "hotline": "16425"
+    },
+    {
+      "serial": 4,
+      "name_en": "Rupali Bank PLC",
+      "name_bn": "রূপালী ব্যাংক পিএলসি",
+      "swift_code": "RUPBBDDH",
+      "hotline": "16507"
+    },
+    {
+      "serial": 5,
+      "name_en": "BASIC Bank PLC",
+      "name_bn": "বেসিক ব্যাংক পিএলসি",
+      "swift_code": "BAPBBDDH",
+      "hotline": null
+    },
+    {
+      "serial": 6,
+      "name_en": "Bangladesh Development Bank PLC",
+      "name_bn": "বাংলাদেশ ডেভেলপমেন্ট ব্যাংক পিএলসি",
+      "swift_code": "BDDBBDDH",
+      "hotline": null
+    },
+    {
+      "serial": 7,
+      "name_en": "Sammilito Islami Bank PLC",
+      "name_bn": "সম্মিলিত ইসলামী ব্যাংক পিএলসি",
+      "swift_code": null,
+      "hotline": null
+    }
+  ],
+  "state_owned_specialized_banks": [
+    {
+      "serial": 1,
+      "name_en": "Bangladesh Krishi Bank",
+      "name_bn": "বাংলাদেশ কৃষি ব্যাংক",
+      "swift_code": "BKRBBDDH",
+      "hotline": null
+    },
+    {
+      "serial": 2,
+      "name_en": "Rajshahi Krishi Unnayan Bank",
+      "name_bn": "রাজশাহী কৃষি উন্নয়ন ব্যাংক",
+      "swift_code": null,
+      "hotline": null
+    },
+    {
+      "serial": 3,
+      "name_en": "Probashi Kallyan Bank",
+      "name_bn": "প্রবাসী কল্যাণ ব্যাংক",
+      "swift_code": null,
+      "hotline": "16264"
+    }
+  ],
+  "non_scheduled_specialized_banks": [
+    {
+      "serial": 1,
+      "name_en": "Ansar VDP Unnayan Bank",
+      "name_bn": "আনসার-ভিডিপি উন্নয়ন ব্যাংক",
+      "swift_code": null,
+      "hotline": null
+    },
+    {
+      "serial": 2,
+      "name_en": "Karmasangsthan Bank",
+      "name_bn": "কর্মসংস্থান ব্যাংক",
+      "swift_code": null,
+      "hotline": null
+    },
+    {
+      "serial": 3,
+      "name_en": "Grameen Bank",
+      "name_bn": "গ্রামীণ ব্যাংক",
+      "swift_code": null,
+      "hotline": null
+    },
+    {
+      "serial": 4,
+      "name_en": "Palli Sanchay Bank",
+      "name_bn": "পল্লী সঞ্চয় ব্যাংক",
+      "swift_code": null,
+      "hotline": null
+    }
+  ],
+  "private_commercial_banks": {
+    "conventional": [
+      {
+        "serial": 1,
+        "name_en": "AB Bank PLC",
+        "name_bn": "এবি ব্যাংক পিএলসি",
+        "swift_code": "ABBLBDDH",
+        "hotline": "16207"
+      },
+      {
+        "serial": 2,
+        "name_en": "Bangladesh Commerce Bank Limited",
+        "name_bn": "বাংলাদেশ কমার্স ব্যাংক লিমিটেড",
+        "swift_code": "BCBLBDDH",
+        "hotline": null
+      },
+      {
+        "serial": 3,
+        "name_en": "Bank Asia PLC",
+        "name_bn": "ব্যাংক এশিয়া পিএলসি",
+        "swift_code": "BALBBDDH",
+        "hotline": "16205"
+      },
+      {
+        "serial": 4,
+        "name_en": "BRAC Bank PLC",
+        "name_bn": "ব্র্যাক ব্যাংক পিএলসি",
+        "swift_code": "BRAKBDDH",
+        "hotline": "16221"
+      },
+      {
+        "serial": 5,
+        "name_en": "The City Bank PLC",
+        "name_bn": "সিটি ব্যাংক পিএলসি",
+        "swift_code": "CIBLBDDH",
+        "hotline": "16234"
+      },
+      {
+        "serial": 6,
+        "name_en": "Community Bank Bangladesh PLC",
+        "name_bn": "কমিউনিটি ব্যাংক বাংলাদেশ পিএলসি",
+        "swift_code": null,
+        "hotline": "16695"
+      },
+      {
+        "serial": 7,
+        "name_en": "Dhaka Bank PLC",
+        "name_bn": "ঢাকা ব্যাংক পিএলসি",
+        "swift_code": "DHAKBDDH",
+        "hotline": "16474"
+      },
+      {
+        "serial": 8,
+        "name_en": "Dutch-Bangla Bank PLC",
+        "name_bn": "ডাচ-বাংলা ব্যাংক পিএলসি",
+        "swift_code": "DBBLBDDH",
+        "hotline": "16216"
+      },
+      {
+        "serial": 9,
+        "name_en": "Eastern Bank PLC",
+        "name_bn": "ইস্টার্ন ব্যাংক পিএলসি",
+        "swift_code": "EBLDBDDH",
+        "hotline": "16230"
+      },
+      {
+        "serial": 10,
+        "name_en": "IFIC Bank PLC",
+        "name_bn": "আইএফআইসি ব্যাংক পিএলসি",
+        "swift_code": "IFICBDDH",
+        "hotline": "16255"
+      },
+      {
+        "serial": 11,
+        "name_en": "Jamuna Bank PLC",
+        "name_bn": "যমুনা ব্যাংক পিএলসি",
+        "swift_code": "JAMUBDDH",
+        "hotline": "16526"
+      },
+      {
+        "serial": 12,
+        "name_en": "Meghna Bank PLC",
+        "name_bn": "মেঘনা ব্যাংক পিএলসি",
+        "swift_code": "MGBLBDDH",
+        "hotline": null
+      },
+      {
+        "serial": 13,
+        "name_en": "Mercantile Bank PLC",
+        "name_bn": "মার্কেন্টাইল ব্যাংক পিএলসি",
+        "swift_code": "MBLBBDDH",
+        "hotline": "16258"
+      },
+      {
+        "serial": 14,
+        "name_en": "Midland Bank PLC",
+        "name_bn": "মিডল্যান্ড ব্যাংক পিএলসি",
+        "swift_code": "MDLBBDH",
+        "hotline": null
+      },
+      {
+        "serial": 15,
+        "name_en": "Modhumoti Bank PLC",
+        "name_bn": "মধুমতি ব্যাংক পিএলসি",
+        "swift_code": "MODHBDDH",
+        "hotline": null
+      },
+      {
+        "serial": 16,
+        "name_en": "Mutual Trust Bank PLC",
+        "name_bn": "মিউচুয়াল ট্রাস্ট ব্যাংক পিএলসি",
+        "swift_code": "MTBLBDDH",
+        "hotline": "16219"
+      },
+      {
+        "serial": 17,
+        "name_en": "National Bank PLC",
+        "name_bn": "ন্যাশনাল ব্যাংক পিএলসি",
+        "swift_code": "NBLBBDDH",
+        "hotline": null
+      },
+      {
+        "serial": 18,
+        "name_en": "National Credit & Commerce Bank PLC",
+        "name_bn": "এনসিসি ব্যাংক পিএলসি",
+        "swift_code": "NCCLBDDH",
+        "hotline": "16249"
+      },
+      {
+        "serial": 19,
+        "name_en": "NRB Bank PLC",
+        "name_bn": "এনআরবি ব্যাংক পিএলসি",
+        "swift_code": "NRBBBDDH",
+        "hotline": null
+      },
+      {
+        "serial": 20,
+        "name_en": "NRBC Bank PLC",
+        "name_bn": "এনআরবিসি ব্যাংক পিএলসি",
+        "swift_code": "NRBDBDDH",
+        "hotline": "16603"
+      },
+      {
+        "serial": 21,
+        "name_en": "ONE Bank PLC",
+        "name_bn": "ওয়ান ব্যাংক পিএলসি",
+        "swift_code": "ONEBBDDH",
+        "hotline": "16269"
+      },
+      {
+        "serial": 22,
+        "name_en": "Padma Bank PLC",
+        "name_bn": "পদ্মা ব্যাংক পিএলসি",
+        "swift_code": null,
+        "hotline": null
+      },
+      {
+        "serial": 23,
+        "name_en": "The Premier Bank PLC",
+        "name_bn": "প্রিমিয়ার ব্যাংক পিএলসি",
+        "swift_code": "PRMRBDDH",
+        "hotline": "16218"
+      },
+      {
+        "serial": 24,
+        "name_en": "Prime Bank PLC",
+        "name_bn": "প্রাইম ব্যাংক পিএলসি",
+        "swift_code": "PRBLBDDH",
+        "hotline": "16218"
+      },
+      {
+        "serial": 25,
+        "name_en": "Pubali Bank PLC",
+        "name_bn": "পূবালী ব্যাংক পিএলসি",
+        "swift_code": "PBLBBDDH",
+        "hotline": "16239"
+      },
+      {
+        "serial": 26,
+        "name_en": "South Bangla Agriculture & Commerce Bank PLC",
+        "name_bn": "সাউথ বাংলা অ্যাগ্রিকালচার অ্যান্ড কমার্স ব্যাংক পিএলসি",
+        "swift_code": "SBACBDDH",
+        "hotline": null
+      },
+      {
+        "serial": 27,
+        "name_en": "Southeast Bank PLC",
+        "name_bn": "সাউথইস্ট ব্যাংক পিএলসি",
+        "swift_code": "SEBDBDDH",
+        "hotline": "16247"
+      },
+      {
+        "serial": 28,
+        "name_en": "Shimanto Bank PLC",
+        "name_bn": "সীমান্ত ব্যাংক পিএলসি",
+        "swift_code": null,
+        "hotline": null
+      },
+      {
+        "serial": 29,
+        "name_en": "Trust Bank PLC",
+        "name_bn": "ট্রাস্ট ব্যাংক পিএলসি",
+        "swift_code": "TTBLBDDH",
+        "hotline": "16201"
+      },
+      {
+        "serial": 30,
+        "name_en": "United Commercial Bank PLC",
+        "name_bn": "ইউনাইটেড কমার্শিয়াল ব্যাংক পিএলসি",
+        "swift_code": "UCBLBDDH",
+        "hotline": "16419"
+      },
+      {
+        "serial": 31,
+        "name_en": "Uttara Bank PLC",
+        "name_bn": "উত্তরা ব্যাংক পিএলসি",
+        "swift_code": "UTBLBDDH",
+        "hotline": null
+      }
+    ],
+    "islami_shariah_based": [
+      {
+        "serial": 1,
+        "name_en": "Al-Arafah Islami Bank PLC",
+        "name_bn": "আল-আরাফাহ্ ইসলামী ব্যাংক পিএলসি",
+        "swift_code": "ALARBDDH",
+        "hotline": "16434"
+      },
+      {
+        "serial": 2,
+        "name_en": "EXIM Bank PLC",
+        "name_bn": "এক্সিম ব্যাংক পিএলসি",
+        "swift_code": "EXBKBDDH",
+        "hotline": "16217"
+      },
+      {
+        "serial": 3,
+        "name_en": "First Security Islami Bank PLC",
+        "name_bn": "ফার্স্ট সিকিউরিটি ইসলামী ব্যাংক পিএলসি",
+        "swift_code": "FSEBBDDH",
+        "hotline": "16257"
+      },
+      {
+        "serial": 4,
+        "name_en": "Global Islami Bank PLC",
+        "name_bn": "গ্লোবাল ইসলামী ব্যাংক পিএলসি",
+        "swift_code": "GROBBDDH",
+        "hotline": null
+      },
+      {
+        "serial": 5,
+        "name_en": "ICB Islamic Bank PLC",
+        "name_bn": "আইসিবি ইসলামিক ব্যাংক পিএলসি",
+        "swift_code": null,
+        "hotline": null
+      },
+      {
+        "serial": 6,
+        "name_en": "Islami Bank Bangladesh PLC",
+        "name_bn": "ইসলামী ব্যাংক বাংলাদেশ পিএলসি",
+        "swift_code": "IBBLBDDH",
+        "hotline": "16259"
+      },
+      {
+        "serial": 7,
+        "name_en": "Shahjalal Islami Bank PLC",
+        "name_bn": "শাহ্‌জালাল ইসলামী ব্যাংক পিএলসি",
+        "swift_code": "SJIBBDDH",
+        "hotline": "16472"
+      },
+      {
+        "serial": 8,
+        "name_en": "Social Islami Bank PLC",
+        "name_bn": "সোশ্যাল ইসলামী ব্যাংক পিএলসি",
+        "swift_code": "SOIVBDDH",
+        "hotline": "16491"
+      },
+      {
+        "serial": 9,
+        "name_en": "Standard Bank PLC",
+        "name_bn": "স্ট্যান্ডার্ড ব্যাংক পিএলসি",
+        "swift_code": "SDBLBDDH",
+        "hotline": null
+      },
+      {
+        "serial": 10,
+        "name_en": "Union Bank PLC",
+        "name_bn": "ইউনিয়ন ব্যাংক পিএলসি",
+        "swift_code": "UNILBDDH",
+        "hotline": null
+      }
+    ]
+  }
+}

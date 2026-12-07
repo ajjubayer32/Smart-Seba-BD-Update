@@ -36,12 +36,17 @@ import com.example.model.HelplineItem
 import com.example.model.HomeDirectoryCatalog
 import com.example.model.HomeOrgCategory
 import com.example.model.HomeOrgItem
+import com.example.model.MedicalHospitalItem
 import com.example.model.MinistriesDirectoryData
 import com.example.model.MinistryDepartmentGroup
 import com.example.model.MinistryDirectoryItem
 import com.example.model.OfficesDirectoryData
 import com.example.model.PinnedServiceEntry
+import com.example.model.PostOfficeDirectoryData
+import com.example.model.PrivateInternationalUniversityDirectoryData
+import com.example.model.PublicUniversityDirectoryData
 import com.example.model.SearchSuggestion
+import com.example.model.ThanaDirectoryData
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -75,8 +80,13 @@ private data class BaseDirectoryBundle(
     val forcesAgencies: List<ForceAgencyItem>,
     val ministriesData: MinistriesDirectoryData,
     val homeCatalog: HomeDirectoryCatalog,
+    val medicalHospitals: List<MedicalHospitalItem>,
     val helplines: List<HelplineItem>,
     val tips: List<CitizenTip>,
+    val thanaDirectory: ThanaDirectoryData? = null,
+    val postOfficeDirectory: PostOfficeDirectoryData? = null,
+    val publicUniversityDirectory: PublicUniversityDirectoryData? = null,
+    val privateInternationalUniversityDirectory: PrivateInternationalUniversityDirectoryData? = null,
     val loadedAtMillis: Long = System.currentTimeMillis()
 )
 
@@ -155,6 +165,7 @@ data class GovBdUiState(
     val homeOrgCategories: List<HomeOrgCategory> = emptyList(),
     val govtBanks: List<HomeOrgItem> = emptyList(),
     val lawJusticeGroups: List<HomeOrgCategory> = emptyList(),
+    val medicalHospitals: List<MedicalHospitalItem> = emptyList(),
     val helplines: List<HelplineItem> = emptyList(),
     val customSuggestions: List<CustomSearchSuggestion> = emptyList(),
     val tips: List<CitizenTip> = emptyList(),
@@ -162,6 +173,10 @@ data class GovBdUiState(
     val bookmarkedIds: Set<String> = emptySet(),
     val orderedPinnedIds: List<String> = emptyList(),
     val bdAdminDirectory: BdAdminDirectory? = null,
+    val thanaDirectory: ThanaDirectoryData? = null,
+    val postOfficeDirectory: PostOfficeDirectoryData? = null,
+    val publicUniversityDirectory: PublicUniversityDirectoryData? = null,
+    val privateInternationalUniversityDirectory: PrivateInternationalUniversityDirectoryData? = null,
     val adminSearchQuery: String = "",
     val adminSelectedDivisionId: String? = null,
     val adminSelectedDistrictId: String? = null,
@@ -278,6 +293,12 @@ data class GovBdUiState(
         get() = if (homeSearchQuery.isBlank()) emptyList()
         else GovDirectoryRepository.rankSearchHomeOrgItems(allHomeOrgItems, homeSearchQuery, enableTypoTolerantSearch)
 
+    val homeFilteredHospitals: List<MedicalHospitalItem>
+        get() = if (homeSearchQuery.isBlank()) emptyList()
+        else medicalHospitals.filter {
+            GovDirectoryRepository.matchesHospitalSearch(it, homeSearchQuery, enableTypoTolerantSearch)
+        }
+
     val pinnedIdsSet: Set<String>
         get() = orderedPinnedIds.toSet()
 
@@ -285,6 +306,15 @@ data class GovBdUiState(
         get() {
             if (orderedPinnedIds.isEmpty()) return emptyList()
             val orgMap = allHomeOrgItems.associateBy { it.id }
+            val hospMap = medicalHospitals.associateBy { it.id }
+            val pubUnivMap = publicUniversityDirectory?.categories
+                ?.flatMap { it.items }
+                ?.associateBy { it.id }
+                .orEmpty()
+            val privIntlUnivMap = privateInternationalUniversityDirectory?.categories
+                ?.flatMap { it.items }
+                ?.associateBy { it.id }
+                .orEmpty()
             val siteMap = allEditableWebsites.associateBy { it.id }
             val citMap = allCitizenServices.associateBy { it.id }
             val forceMap = forcesAgencies.associateBy { "force_${it.id}" }
@@ -430,6 +460,41 @@ data class GovBdUiState(
                             ?: "https://bangladesh.gov.bd",
                         iconKey = "location",
                         colorKey = "teal"
+                    )
+                } ?: hospMap[id]?.let { hosp ->
+                    PinnedServiceEntry(
+                        id = hosp.id,
+                        titleBn = hosp.nameBn,
+                        titleEn = hosp.nameEn,
+                        subtitleBn = hosp.areaBn.ifBlank { hosp.domainDisplay },
+                        subtitleEn = hosp.areaEn.ifBlank { hosp.domainDisplay },
+                        url = hosp.websiteUrl,
+                        logoUrl = hosp.logoUrl,
+                        iconKey = "health",
+                        colorKey = "pink"
+                    )
+                } ?: pubUnivMap[id]?.let { univ ->
+                    PinnedServiceEntry(
+                        id = univ.id,
+                        titleBn = univ.nameBn,
+                        titleEn = univ.nameEn,
+                        subtitleBn = "${univ.shortName} • ${univ.location}",
+                        subtitleEn = "${univ.shortName} • ${univ.location}",
+                        url = univ.website,
+                        iconKey = "school",
+                        colorKey = "green"
+                    )
+                } ?: privIntlUnivMap[id]?.let { univ ->
+                    PinnedServiceEntry(
+                        id = univ.id,
+                        titleBn = univ.nameBn.ifBlank { univ.nameEn },
+                        titleEn = univ.nameEn,
+                        subtitleBn = univ.categoryBn,
+                        subtitleEn = univ.categoryEn,
+                        url = univ.website,
+                        logoUrl = univ.logoUrl,
+                        iconKey = "school",
+                        colorKey = "indigo"
                     )
                 }
             }
@@ -668,6 +733,12 @@ class GovBdViewModel(application: Application) : AndroidViewModel(application) {
                 val forcesAgencies = directoryRepository.loadForcesAgencies()
                 val ministriesData = directoryRepository.loadMinistriesDirectory()
                 val homeCatalog = directoryRepository.loadHomeDirectoryCatalog()
+                val medicalHospitals = directoryRepository.loadMedicalHospitals()
+                val thanaDirectory = directoryRepository.loadThanaDirectory()
+                val postOfficeDirectory = directoryRepository.loadPostOfficeDirectory()
+                val publicUniversityDirectory = directoryRepository.loadPublicUniversityDirectory()
+                val privateInternationalUniversityDirectory =
+                    directoryRepository.loadPrivateInternationalUniversityDirectory()
                 val helplines = directoryRepository.getHelplines()
                 val tips = directoryRepository.getCitizenTips()
                 baseDataFlow.value = BaseDirectoryBundle(
@@ -678,8 +749,13 @@ class GovBdViewModel(application: Application) : AndroidViewModel(application) {
                     forcesAgencies = forcesAgencies,
                     ministriesData = ministriesData,
                     homeCatalog = homeCatalog,
+                    medicalHospitals = medicalHospitals,
                     helplines = helplines,
                     tips = tips,
+                    thanaDirectory = thanaDirectory,
+                    postOfficeDirectory = postOfficeDirectory,
+                    publicUniversityDirectory = publicUniversityDirectory,
+                    privateInternationalUniversityDirectory = privateInternationalUniversityDirectory,
                     loadedAtMillis = System.currentTimeMillis()
                 )
             }.onFailure { err ->
@@ -1099,10 +1175,15 @@ class GovBdViewModel(application: Application) : AndroidViewModel(application) {
             homeOrgCategories = base.homeCatalog.orgCategories,
             govtBanks = base.homeCatalog.govtBanks,
             lawJusticeGroups = base.homeCatalog.lawJusticeGroups,
+            medicalHospitals = base.medicalHospitals,
             helplines = mergedHelplines,
             customSuggestions = mergedSuggestions,
             tips = base.tips,
             bdAdminDirectory = mergedAdminDir,
+            thanaDirectory = base.thanaDirectory,
+            postOfficeDirectory = base.postOfficeDirectory,
+            publicUniversityDirectory = base.publicUniversityDirectory,
+            privateInternationalUniversityDirectory = base.privateInternationalUniversityDirectory,
             bookmarkedIds = prefs.bookmarks,
             orderedPinnedIds = prefs.orderedPinnedIds,
             isBangla = prefs.isBangla,

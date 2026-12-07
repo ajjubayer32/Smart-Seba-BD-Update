@@ -11,6 +11,7 @@
           "name_en": "National Identity Card (NID) Services",
           "department_bn": "বাংলাদেশ নির্বাচন কমিশন",
           "department_en": "Bangladesh Election Commission",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Election_Commission_Logo.svg?width=300",
           "url": "https://services.nidw.gov.bd"
         },
         {
@@ -18,6 +19,7 @@
           "name_en": "Birth & Death Registration (BDRIS)",
           "department_bn": "রেজিস্ট্রার জেনারেলের কার্যালয়, স্থানীয় সরকার বিভাগ",
           "department_en": "Office of the Registrar General, Local Government Division",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Logo_of_Office_of_the_Registrar_General%2C_Birth_%26_Death_Registration.svg?width=300",
           "url": "https://bdris.gov.bd"
         },
         {
@@ -25,6 +27,7 @@
           "name_en": "e-Passport Portal",
           "department_bn": "ইমিগ্রেশন ও পাসপোর্ট অধিদপ্তর (DIP), স্বরাষ্ট্র মন্ত্রণালয়",
           "department_en": "Department of Immigration & Passports (DIP), Ministry of Home Affairs",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Department_of_Immigration_%26_Passports_Seal.svg?width=300",
           "url": "https://www.epassport.gov.bd"
         },
         {
@@ -32,6 +35,7 @@
           "name_en": "Police Clearance Certificate",
           "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
           "department_en": "Bangladesh Police, Ministry of Home Affairs",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Police_Insignia_Patch.svg?width=300",
           "url": "https://pcc.police.gov.bd"
         },
         {
@@ -75,6 +79,7 @@
           "name_en": "Directorate of Secondary and Higher Education (DSHE)",
           "department_bn": "মাধ্যমিক ও উচ্চশিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
           "department_en": "Secondary and Higher Education Division, Ministry of Education",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Logo_of_Directorate_of_Secondary_and_Higher_Education.svg?width=300",
           "url": "https://dshe.gov.bd"
         },
         {
@@ -82,6 +87,7 @@
           "name_en": "Directorate of Primary Education (DPE)",
           "department_bn": "প্রাথমিক ও গণশিক্ষা মন্ত্রণালয়",
           "department_en": "Ministry of Primary and Mass Education",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Directorate_of_Primary_Education_logo.svg?width=300",
           "url": "https://dpe.gov.bd"
         },
         {
@@ -96,6 +102,7 @@
           "name_en": "Bangladesh Technical Education Board (BTEB)",
           "department_bn": "কারিগরি ও মাদ্রাসা শিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
           "department_en": "Technical and Madrasah Education Division, Ministry of Education",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Bangladesh_Technical_Education_Board_Emblem.svg?width=300",
           "url": "https://bteb.gov.bd"
         }
       ]
@@ -156,7 +163,8 @@
           "name_en": "National Board of Revenue (NBR)",
           "department_bn": "অভ্যন্তরীণ সম্পদ বিভাগ, অর্থ মন্ত্রণালয়",
           "department_en": "Internal Resources Division, Ministry of Finance",
-          "url": "https://nbr.gov.bd/"
+          "url": "https://nbr.gov.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/NBR_logo.svg?width=300"
         },
         {
           "name_bn": "ই-টিআইএন নিবন্ধন (e-TIN Registration)",
@@ -170,14 +178,16 @@
           "name_en": "Online Income Tax Return (e-Return)",
           "department_bn": "জাতীয় রাজস্ব বোর্ড (NBR), অর্থ মন্ত্রণালয়",
           "department_en": "National Board of Revenue (NBR), Ministry of Finance",
-          "url": "https://etaxnbr.gov.bd"
+          "url": "https://etaxnbr.gov.bd",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/NBR_logo.svg?width=300"
         },
         {
           "name_bn": "এ-চালান (Automated Challan - সরকারি ফি জমা)",
           "name_en": "Automated Challan System (A-Challan)",
           "department_bn": "অর্থ বিভাগ, অর্থ মন্ত্রণালয়",
           "department_en": "Finance Division, Ministry of Finance",
-          "url": "https://ibas.finance.gov.bd/"
+          "url": "https://ibas.finance.gov.bd/",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/IBAS_logo.svg?width=300"
         },
         {
           "name_bn": "বাংলাদেশ ব্যাংক (কেন্দ্রীয় ব্যাংক ও বৈদেশিক মুদ্রা)",
@@ -198,7 +208,8 @@
           "name_en": "myGov Portal",
           "department_bn": "এটুআই (a2i), তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ",
           "department_en": "a2i, Information and Communication Technology Division",
-          "url": "https://www.mygov.bd"
+          "url": "https://www.mygov.bd",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/MyGov_logo.svg?width=300"
         }
       ]
     },
@@ -214,70 +225,80 @@
           "department_bn": "স্বরাষ্ট্র মন্ত্রণালয়",
           "department_en": "Ministry of Home Affairs",
           "hotline": "999",
-          "url": "https://www.police.gov.bd/"
+          "url": "https://www.police.gov.bd/",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Police_Insignia_Patch.svg?width=300"
         },
         {
           "name_bn": "অনলাইন জিডি (Online GD)",
           "name_en": "Bangladesh Police Online GD",
           "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
           "department_en": "Bangladesh Police, Ministry of Home Affairs",
-          "url": "https://gd.police.gov.bd"
+          "url": "https://gd.police.gov.bd",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Police_Insignia_Patch.svg?width=300"
         },
         {
           "name_bn": "পুলিশ ক্লিয়ারেন্স সার্টিফিকেট (PCC)",
           "name_en": "Police Clearance Certificate",
           "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
           "department_en": "Bangladesh Police, Ministry of Home Affairs",
-          "url": "https://pcc.police.gov.bd"
+          "url": "https://pcc.police.gov.bd",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Police_Insignia_Patch.svg?width=300"
         },
         {
           "name_bn": "র‍্যাপিড অ্যাকশন ব্যাটালিয়ন (RAB)",
           "name_en": "Rapid Action Battalion (RAB)",
           "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
           "department_en": "Bangladesh Police, Ministry of Home Affairs",
-          "url": "https://rab.portal.gov.bd/"
+          "url": "https://rab.portal.gov.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Rapid_Action_Battalion_(RAB)_Emblem.svg?width=300"
         },
         {
           "name_bn": "সিআইডি (Criminal Investigation Dept - CID)",
           "name_en": "Criminal Investigation Department (CID)",
           "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
           "department_en": "Bangladesh Police, Ministry of Home Affairs",
-          "url": "https://www.cid.gov.bd/"
+          "url": "https://www.cid.gov.bd/",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_the_Criminal_Investigation_Department_(Bangladesh).png?width=300"
         },
         {
           "name_bn": "পুলিশ ব্যুরো অব ইনভেস্টিগেশন (PBI)",
           "name_en": "Police Bureau of Investigation (PBI)",
           "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
           "department_en": "Bangladesh Police, Ministry of Home Affairs",
-          "url": "https://pbi.gov.bd/"
+          "url": "https://pbi.gov.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Police_Bureau_of_Investigation_(PBI)_BD_Emblem.svg?width=300"
         },
         {
           "name_bn": "ইন্ডাস্ট্রিয়াল পুলিশ (Industrial Police)",
           "name_en": "Industrial Police Bangladesh",
           "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
           "department_en": "Bangladesh Police, Ministry of Home Affairs",
-          "url": "https://iphq.police.gov.bd/"
+          "url": "https://iphq.police.gov.bd/",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Industrial_Police_(Bangladesh).jpg?width=300"
         },
         {
           "name_bn": "ট্যুরিস্ট পুলিশ বাংলাদেশ (Tourist Police)",
           "name_en": "Tourist Police Bangladesh",
           "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
           "department_en": "Bangladesh Police, Ministry of Home Affairs",
-          "url": "https://touristpolice.gov.bd"
+          "url": "https://touristpolice.gov.bd",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tourist_Police_Bangladesh.jpg?width=300"
         },
         {
           "name_bn": "হাইওয়ে পুলিশ বাংলাদেশ (Highway Police)",
           "name_en": "Highway Police Bangladesh",
           "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
           "department_en": "Bangladesh Police, Ministry of Home Affairs",
-          "url": "https://www.highwaypolice.gov.bd"
+          "url": "https://www.highwaypolice.gov.bd",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Highway_Police_(Bangladesh).jpg?width=300"
         },
         {
           "name_bn": "বাংলাদেশ পুলিশ নিয়োগ পোর্টাল",
           "name_en": "Bangladesh Police Recruitment Portal",
           "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
           "department_en": "Bangladesh Police, Ministry of Home Affairs",
-          "url": "http://police.teletalk.com.bd"
+          "url": "http://police.teletalk.com.bd",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Police_Insignia_Patch.svg?width=300"
         }
       ]
     },
@@ -292,14 +313,16 @@
           "name_en": "BMET Registration & Clearance",
           "department_bn": "জনশক্তি কর্মসংস্থান ও প্রশিক্ষণ ব্যুরো (BMET), প্রবাসী কল্যাণ মন্ত্রণালয়",
           "department_en": "Bureau of Manpower, Employment and Training (BMET), Ministry of Expatriates' Welfare",
-          "url": "http://www.bmet.gov.bd"
+          "url": "http://www.bmet.gov.bd",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Bureau_of_Manpower_Employment_and_Training.png?width=300"
         },
         {
           "name_bn": "ওয়েজ আর্নার্স কল্যাণ বোর্ড (WEWB - প্রবাসী কল্যাণ কার্ড)",
           "name_en": "Wage Earners' Welfare Board (WEWB)",
           "department_bn": "ওয়েজ আর্নার্স কল্যাণ বোর্ড, প্রবাসী কল্যাণ মন্ত্রণালয়",
           "department_en": "Wage Earners' Welfare Board, Ministry of Expatriates' Welfare",
-          "url": "https://www.wewb.gov.bd"
+          "url": "https://www.wewb.gov.bd",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/WEWB.jpg?width=300"
         },
         {
           "name_bn": "আমি প্রবাসী পোর্টাল (Ami Probashi)",
@@ -367,7 +390,8 @@
           "department_bn": "দুর্নীতি দমন কমিশন (দুদক)",
           "department_en": "Anti-Corruption Commission (ACC)",
           "hotline": "106",
-          "url": "https://acc.org.bd"
+          "url": "https://acc.org.bd",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Seal_of_the_Anti-Corruption_Commission_(Bangladesh).svg?width=300"
         },
         {
           "name_bn": "স্বাস্থ্য বাতায়ন (২৪ ঘণ্টা ডাক্তার পরামর্শ)",
@@ -375,7 +399,8 @@
           "department_bn": "স্বাস্থ্য অধিদপ্তর (DGHS)",
           "department_en": "Directorate General of Health Services",
           "hotline": "16263",
-          "url": "https://16263.dghs.gov.bd"
+          "url": "https://16263.dghs.gov.bd",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Directorate_General_of_Health_Services(DGHS).svg?width=300"
         },
         {
           "name_bn": "ভূমি সেবা হটলাইন",
@@ -406,6 +431,7 @@
           "name_en": "Shastho Batayon (16263)",
           "department_bn": "স্বাস্থ্য অধিদপ্তর (DGHS), স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়",
           "department_en": "Directorate General of Health Services (DGHS), Ministry of Health and Family Welfare",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Directorate_General_of_Health_Services(DGHS).svg?width=300",
           "url": "https://16263.dghs.gov.bd"
         },
         {
@@ -420,6 +446,7 @@
           "name_en": "DGHS Portal",
           "department_bn": "স্বাস্থ্য সেবা বিভাগ, স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়",
           "department_en": "Health Services Division, Ministry of Health and Family Welfare",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Directorate_General_of_Health_Services(DGHS).svg?width=300",
           "url": "https://dghs.gov.bd"
         },
         {
@@ -563,21 +590,24 @@
           "name_en": "BRTA Service Portal (BSP)",
           "department_bn": "বাংলাদেশ সড়ক পরিবহন কর্তৃপক্ষ (BRTA), সড়ক পরিবহন ও সেতু মন্ত্রণালয়",
           "department_en": "Bangladesh Road Transport Authority (BRTA), Ministry of Road Transport and Bridges",
-          "url": "https://bsp.brta.gov.bd"
+          "url": "https://bsp.brta.gov.bd",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_Bangladesh_Road_Transport_Authority_(BRTA).svg?width=300"
         },
         {
           "name_bn": "বাংলাদেশ রেলওয়ে ই-টিকিট",
           "name_en": "Bangladesh Railway e-Ticket",
           "department_bn": "বাংলাদেশ রেলওয়ে, রেলপথ মন্ত্রণালয়",
           "department_en": "Bangladesh Railway, Ministry of Railways",
-          "url": "https://eticket.railway.gov.bd"
+          "url": "https://eticket.railway.gov.bd",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Railway_Logo.svg?width=300"
         },
         {
           "name_bn": "বিআইডব্লিউটিসি অনলাইন টিকিট",
           "name_en": "BIWTC Online Ticket",
           "department_bn": "বাংলাদেশ অভ্যন্তরীণ নৌ-পরিবহন কর্পোরেশন, নৌপরিবহন মন্ত্রণালয়",
           "department_en": "Bangladesh Inland Water Transport Corporation, Ministry of Shipping",
-          "url": "https://biwtc.gov.bd"
+          "url": "https://biwtc.gov.bd",
+          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%85%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A7%80%E0%A6%A3_%E0%A6%A8%E0%A7%8C-%E0%A6%AA%E0%A6%B0%E0%A6%BF%E0%A6%AC%E0%A6%B9%E0%A6%A8_%E0%A6%95%E0%A6%B0%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%87%E0%A6%B6%E0%A6%A8_%E0%A6%8F%E0%A6%B0_%E0%A6%AE%E0%A6%A8%E0%A7%8B%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE.png?width=300"
         }
       ]
     },
@@ -592,35 +622,40 @@
           "name_en": "Bangladesh Rural Electrification Board (BREB)",
           "department_bn": "বিদ্যুৎ বিভাগ, বিদ্যুৎ, জ্বালানি ও খনিজ সম্পদ মন্ত্রণালয়",
           "department_en": "Power Division, Ministry of Power, Energy and Mineral Resources",
-          "url": "https://reb.gov.bd"
+          "url": "https://reb.gov.bd",
+          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%AA%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A7%80_%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%A4%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A8_%E0%A6%AC%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%B0_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.png?width=300"
         },
         {
           "name_bn": "ডেসকো (DESCO - ঢাকা ইলেকট্রিক সাপ্লাই)",
           "name_en": "Dhaka Electric Supply Company (DESCO)",
           "department_bn": "বিদ্যুৎ বিভাগ, বিদ্যুৎ, জ্বালানি ও খনিজ সম্পদ মন্ত্রণালয়",
           "department_en": "Power Division, Ministry of Power, Energy and Mineral Resources",
-          "url": "https://desco.gov.bd/"
+          "url": "https://desco.gov.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Logo_of_DESCO.svg?width=300"
         },
         {
           "name_bn": "নেসকো (NESCO - নর্দান ইলেকট্রিসিটি সাপ্লাই)",
           "name_en": "Northern Electricity Supply Company (NESCO)",
           "department_bn": "বিদ্যুৎ বিভাগ, বিদ্যুৎ, জ্বালানি ও খনিজ সম্পদ মন্ত্রণালয়",
           "department_en": "Power Division, Ministry of Power, Energy and Mineral Resources",
-          "url": "https://nesco.gov.bd"
+          "url": "https://nesco.gov.bd",
+          "logo_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Logo_of_NESCO.png"
         },
         {
           "name_bn": "তিতাস গ্যাস ট্রান্সমিসন এন্ড ডিস্ট্রিবিউশন",
           "name_en": "Titas Gas Transmission & Distribution",
           "department_bn": "জ্বালানি ও খনিজ সম্পদ বিভাগ",
           "department_en": "Energy and Mineral Resources Division",
-          "url": "https://titasgas.gov.bd/"
+          "url": "https://titasgas.gov.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Titas_Gas_logo.png?width=300"
         },
         {
           "name_bn": "ঢাকা ওয়াসা (Dhaka WASA)",
           "name_en": "Dhaka Water Supply and Sewerage Authority",
           "department_bn": "স্থানীয় সরকার বিভাগ",
           "department_en": "Local Government Division",
-          "url": "https://dwasa.org.bd"
+          "url": "https://dwasa.org.bd",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Seal_of_Dhaka_Water_Supply_and_Sewerage_Authority.svg?width=300"
         }
       ]
     },
@@ -635,42 +670,48 @@
           "name_en": "National University (NU)",
           "department_bn": "মাধ্যমিক ও উচ্চশিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
           "department_en": "Secondary and Higher Education Division, Ministry of Education",
-          "url": "https://www.nu.ac.bd"
+          "url": "https://www.nu.ac.bd",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/National_University%2C_Bangladesh_crest.svg?width=300"
         },
         {
           "name_bn": "জাতীয় বিশ্ববিদ্যালয় ভর্তি পোর্টাল (NU Admission)",
           "name_en": "National University Admission Portal",
           "department_bn": "জাতীয় বিশ্ববিদ্যালয়, শিক্ষা মন্ত্রণালয়",
           "department_en": "National University, Ministry of Education",
-          "url": "https://app11.nu.edu.bd/"
+          "url": "https://app11.nu.edu.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/National_University%2C_Bangladesh_crest.svg?width=300"
         },
         {
           "name_bn": "বাংলাদেশ উন্মুক্ত বিশ্ববিদ্যালয় (BOU)",
           "name_en": "Bangladesh Open University (BOU)",
           "department_bn": "মাধ্যমিক ও উচ্চশিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
           "department_en": "Secondary and Higher Education Division, Ministry of Education",
-          "url": "https://www.bou.ac.bd"
+          "url": "https://www.bou.ac.bd",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Seal_of_the_Bangladesh_Open_University_(BOU).svg?width=300"
         },
         {
           "name_bn": "বিশ্ববিদ্যালয় মঞ্জুরী কমিশন (UGC)",
           "name_en": "University Grants Commission (UGC)",
           "department_bn": "মাধ্যমিক ও উচ্চশিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
           "department_en": "Secondary and Higher Education Division, Ministry of Education",
-          "url": "https://ugc.gov.bd"
+          "url": "https://ugc.gov.bd",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%9F_%E0%A6%AE%E0%A6%9E%E0%A7%8D%E0%A6%9C%E0%A7%81%E0%A6%B0%E0%A7%80_%E0%A6%95%E0%A6%AE%E0%A6%BF%E0%A6%B6%E0%A6%A8%E0%A7%87%E0%A6%B0_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.svg?width=300"
         },
         {
           "name_bn": "প্রধানমন্ত্রীর শিক্ষা সহায়তা ট্রাস্ট (PMEAT - উপবৃত্তি)",
           "name_en": "Prime Minister's Education Assistance Trust (PMEAT)",
           "department_bn": "মাধ্যমিক ও উচ্চশিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
           "department_en": "Secondary and Higher Education Division, Ministry of Education",
-          "url": "https://pmeat.gov.bd"
+          "url": "https://pmeat.gov.bd",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pmeat.svg?width=300"
         },
         {
           "name_bn": "জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB)",
           "name_en": "National Curriculum and Textbook Board (NCTB)",
           "department_bn": "শিক্ষা মন্ত্রণালয়",
           "department_en": "Ministry of Education",
-          "url": "https://nctb.gov.bd"
+          "url": "https://nctb.gov.bd",
+          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A7%80%E0%A7%9F_%E0%A6%B6%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%AE_%E0%A6%93_%E0%A6%AA%E0%A6%BE%E0%A6%A0%E0%A7%8D%E0%A6%AF%E0%A6%AA%E0%A7%81%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%95_%E0%A6%AC%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%A1-%E0%A6%8F%E0%A6%B0_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.svg?width=300"
         },
         {
           "name_bn": "মুক্তপাঠ (সরকারি ই-লার্নিং প্ল্যাটফর্ম)",
@@ -699,35 +740,40 @@
           "name_en": "Bangladesh Public Service Commission (BPSC)",
           "department_bn": "বাংলাদেশ সরকারি কর্ম কমিশন সচিবালয়",
           "department_en": "Bangladesh Public Service Commission Secretariat",
-          "url": "https://bpsc.gov.bd"
+          "url": "https://bpsc.gov.bd",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Public_Service_Commission_Word_Mark.svg?width=300"
         },
         {
           "name_bn": "বিপিএসসি টেলিটক আবেদন পোর্টাল (BCS & Non-Cadre)",
           "name_en": "BPSC Teletalk Application Portal",
           "department_bn": "বাংলাদেশ সরকারি কর্ম কমিশন (BPSC)",
           "department_en": "Bangladesh Public Service Commission (BPSC)",
-          "url": "http://bpsc.teletalk.com.bd"
+          "url": "http://bpsc.teletalk.com.bd",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Public_Service_Commission_Word_Mark.svg?width=300"
         },
         {
           "name_bn": "প্রাথমিক শিক্ষক নিয়োগ পোর্টাল (DPE Recruitment)",
           "name_en": "Primary Teacher Recruitment Portal (DPE)",
           "department_bn": "প্রাথমিক শিক্ষা অধিদপ্তর, প্রাথমিক ও গণশিক্ষা মন্ত্রণালয়",
           "department_en": "Directorate of Primary Education, Ministry of Primary and Mass Education",
-          "url": "http://dpe.teletalk.com.bd"
+          "url": "http://dpe.teletalk.com.bd",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Directorate_of_Primary_Education_logo.svg?width=300"
         },
         {
           "name_bn": "বেসরকারি শিক্ষক নিবন্ধন ও প্রত্যয়ন কর্তৃপক্ষ (NTRCA)",
           "name_en": "Non-Government Teachers' Registration and Certification Authority (NTRCA)",
           "department_bn": "মাধ্যমিক ও উচ্চশিক্ষা বিভাগ, শিক্ষা মন্ত্রণালয়",
           "department_en": "Secondary and Higher Education Division, Ministry of Education",
-          "url": "https://ntrca.gov.bd"
+          "url": "https://ntrca.gov.bd",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Non-Government_Teachers%27_Registration_and_Certification_Authority_logo.jpeg?width=300"
         },
         {
           "name_bn": "এনটিআরসিএ টেলিটক আবেদন পোর্টাল",
           "name_en": "NTRCA Teletalk Application Portal",
           "department_bn": "এনটিআরসিএ (NTRCA)",
           "department_en": "NTRCA",
-          "url": "http://ntrca.teletalk.com.bd"
+          "url": "http://ntrca.teletalk.com.bd",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Non-Government_Teachers%27_Registration_and_Certification_Authority_logo.jpeg?width=300"
         },
         {
           "name_bn": "বাংলাদেশ ব্যাংক নিয়োগ পোর্টাল (e-Recruitment)",
@@ -741,14 +787,16 @@
           "name_en": "Bangladesh Police Recruitment Portal",
           "department_bn": "বাংলাদেশ পুলিশ, স্বরাষ্ট্র মন্ত্রণালয়",
           "department_en": "Bangladesh Police, Ministry of Home Affairs",
-          "url": "http://police.teletalk.com.bd"
+          "url": "http://police.teletalk.com.bd",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Police_Insignia_Patch.svg?width=300"
         },
         {
           "name_bn": "বাংলাদেশ সেনাবাহিনী নিয়োগ পোর্টাল (Join Bangladesh Army)",
           "name_en": "Join Bangladesh Army Portal",
           "department_bn": "বাংলাদেশ সেনাবাহিনী, প্রতিরক্ষা মন্ত্রণালয়",
           "department_en": "Bangladesh Army, Ministry of Defence",
-          "url": "https://join.army.mil.bd/"
+          "url": "https://join.army.mil.bd/",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Roundel_of_Bangladesh_%E2%80%93_Army_Aviation.svg?width=300"
         },
         {
           "name_bn": "জনপ্রশাসন মন্ত্রণালয় (MoPA - নিয়োগ ও প্রজ্ঞাপন)",
@@ -777,7 +825,8 @@
           "name_en": "BIDA One Stop Service",
           "department_bn": "বাংলাদেশ বিনিয়োগ উন্নয়ন কর্তৃপক্ষ, প্রধান উপদেষ্টার কার্যালয়",
           "department_en": "Bangladesh Investment Development Authority (BIDA)",
-          "url": "https://bidaquickserv.org"
+          "url": "https://bidaquickserv.org",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/BIDA_Official_Logo.svg?width=300"
         },
         {
           "name_bn": "কৃষি বাতায়ন ও কৃষকের জানালা",

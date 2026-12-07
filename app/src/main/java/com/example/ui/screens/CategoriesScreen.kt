@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -63,6 +64,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -81,10 +84,12 @@ import com.example.ui.GovBdUiState
 import com.example.ui.PortalSortOrder
 import com.example.ui.components.BdGovtLogoEmblem
 import com.example.ui.components.CompactPortalCard
+import com.example.ui.components.OrganizationLogoView
 import com.example.ui.components.PortalLogoView
 import com.example.ui.components.RecentSearchesPanel
 import com.example.ui.components.SearchPillBar
 import com.example.ui.components.SearchSuggestionsPanel
+import com.example.ui.components.categoryColorStyle
 import com.example.ui.components.categoryIconFor
 import com.example.ui.theme.LocalGovBdColors
 
@@ -141,26 +146,51 @@ fun CategoriesScreen(
             ) {
                 // Header Row
                 item {
+                    val headerStyle = categoryColorStyle("blue")
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = if (isBangla) "দপ্তরসমূহ ও সেবাসমূহ" else "দপ্তরসমূহ • Offices & Portals",
-                                style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp),
-                                color = MaterialTheme.colorScheme.onBackground
-                            )
-                            Text(
-                                text = if (isBangla) {
-                                    "সকল মন্ত্রণালয়, ${uiState.officeDirectoryPortalsCount}টি সরকারি দপ্তর ও ৬৪ জেলার পোর্টাল"
-                                } else {
-                                    "Ministries, ${uiState.officeDirectoryPortalsCount} Govt Offices & 64 Districts"
-                                },
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                        Row(
+                            modifier = Modifier.weight(1f),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(42.dp)
+                                    .clip(RoundedCornerShape(13.dp))
+                                    .background(
+                                        Brush.linearGradient(
+                                            colors = listOf(headerStyle.iconGradStart, headerStyle.iconGradEnd)
+                                        )
+                                    ),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.AccountBalance,
+                                    contentDescription = null,
+                                    tint = Color.White,
+                                    modifier = Modifier.size(21.dp)
+                                )
+                            }
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = if (isBangla) "দপ্তরসমূহ ও সেবাসমূহ" else "দপ্তরসমূহ • Offices & Portals",
+                                    style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp, fontWeight = FontWeight.ExtraBold),
+                                    color = MaterialTheme.colorScheme.onBackground
+                                )
+                                Text(
+                                    text = if (isBangla) {
+                                        "সকল মন্ত্রণালয়, ${uiState.officeDirectoryPortalsCount}টি সরকারি দপ্তর ও ৬৪ জেলার পোর্টাল"
+                                    } else {
+                                        "Ministries, ${uiState.officeDirectoryPortalsCount} Govt Offices & 64 Districts"
+                                    },
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                         }
 
                         Surface(
@@ -249,6 +279,7 @@ fun CategoriesScreen(
                             label = if (isBangla) "সকল সেবা" else "All Services",
                             selected = uiState.selectedCategoryId == GovBdUiState.CATEGORY_ALL,
                             icon = Icons.Rounded.Apps,
+                            colorKey = "blue",
                             onClick = { onSelectCategory(GovBdUiState.CATEGORY_ALL) },
                             testTag = "chip_all_services"
                         )
@@ -261,6 +292,7 @@ fun CategoriesScreen(
                             },
                             selected = uiState.selectedCategoryId == GovBdUiState.CATEGORY_MINISTRIES_DIVISIONS,
                             icon = Icons.Rounded.AccountTree,
+                            colorKey = "indigo",
                             onClick = { onSelectCategory(GovBdUiState.CATEGORY_MINISTRIES_DIVISIONS) },
                             testTag = "chip_ministries_divisions"
                         )
@@ -273,6 +305,7 @@ fun CategoriesScreen(
                             },
                             selected = uiState.selectedCategoryId == GovBdUiState.CATEGORY_OFFICES_ONLY,
                             icon = Icons.Rounded.AccountBalance,
+                            colorKey = "amber",
                             onClick = { onSelectCategory(GovBdUiState.CATEGORY_OFFICES_ONLY) },
                             testTag = "chip_offices_99"
                         )
@@ -281,6 +314,7 @@ fun CategoriesScreen(
                             label = if (isBangla) "৮ বিভাগ ও ৬৪ জেলা" else "Divisions & 64 Districts",
                             selected = uiState.selectedCategoryId == GovBdUiState.CATEGORY_DIVISIONS,
                             icon = Icons.Rounded.LocationCity,
+                            colorKey = "teal",
                             onClick = { onSelectCategory(GovBdUiState.CATEGORY_DIVISIONS) },
                             testTag = "chip_divisions"
                         )
@@ -290,6 +324,7 @@ fun CategoriesScreen(
                                 label = if (isBangla) cat.nameBn else shortCategoryLabel(cat.id, cat.nameEn),
                                 selected = uiState.selectedCategoryId == cat.id,
                                 icon = categoryIconFor(cat.id),
+                                colorKey = directoryCategoryColorKey(cat.id),
                                 onClick = { onSelectCategory(cat.id) },
                                 testTag = "chip_${cat.id}"
                             )
@@ -710,20 +745,32 @@ fun CategoriesScreen(
     }
 }
 
+private fun directoryCategoryColorKey(catId: String): String = when (catId) {
+    "cat_essential", "office_cat_6" -> "green"
+    "cat_land", "office_cat_8" -> "teal"
+    "cat_education", "office_cat_2" -> "indigo"
+    "cat_finance_tax", "office_cat_3" -> "amber"
+    "cat_health", "office_cat_5" -> "red"
+    "cat_transport_jobs", "office_cat_7" -> "cyan"
+    "cat_ministries", "office_cat_4" -> "purple"
+    else -> "blue"
+}
+
 @Composable
 private fun CategoryFilterChip(
     label: String,
     selected: Boolean,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
+    colorKey: String = "blue",
     onClick: () -> Unit,
     testTag: String
 ) {
-    val ext = LocalGovBdColors.current
+    val style = categoryColorStyle(colorKey)
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(50),
-        color = if (selected) ext.brandPrimary else MaterialTheme.colorScheme.surface,
-        border = if (selected) null else BorderStroke(1.dp, ext.cardBorder),
+        color = if (selected) style.iconGradEnd else style.chipBg,
+        border = if (selected) null else BorderStroke(1.dp, style.iconTint.copy(alpha = 0.25f)),
         modifier = Modifier.testTag(testTag)
     ) {
         Row(
@@ -733,16 +780,16 @@ private fun CategoryFilterChip(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = if (selected) ext.brandOnPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = if (selected) Color.White else style.iconTint,
                 modifier = Modifier.size(16.dp)
             )
             Spacer(modifier = Modifier.width(6.dp))
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelMedium.copy(
-                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                    fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold
                 ),
-                color = if (selected) ext.brandOnPrimary else MaterialTheme.colorScheme.onSurface,
+                color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface,
                 maxLines = 1
             )
         }
@@ -764,16 +811,34 @@ private fun DivisionExpandableCard(
     onTogglePin: (id: String, title: String?) -> Unit = { _, _ -> }
 ) {
     val ext = LocalGovBdColors.current
+    val style = categoryColorStyle("teal")
     val haptic = LocalHapticFeedback.current
     Card(
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, ext.cardBorder),
+        border = BorderStroke(1.dp, style.iconTint.copy(alpha = if (ext.isDark) 0.28f else 0.22f)),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("division_card_${division.id}")
     ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            style.chipBg.copy(alpha = if (ext.isDark) 0.35f else 0.4f),
+                            MaterialTheme.colorScheme.surface
+                        )
+                    )
+                )
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(2.5.dp)
+                    .background(Brush.horizontalGradient(listOf(style.iconGradStart, style.iconGradEnd)))
+            )
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -956,6 +1021,7 @@ private fun MinistryWithDepartmentsCard(
     onOpenDepartment: (DepartmentUnit) -> Unit
 ) {
     val ext = LocalGovBdColors.current
+    val style = categoryColorStyle("indigo")
     val haptic = LocalHapticFeedback.current
     val isMinistryPinned = group.id in pinnedIds
     Card(
@@ -963,14 +1029,31 @@ private fun MinistryWithDepartmentsCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(
             if (isMinistryPinned) 1.5.dp else 1.dp,
-            if (isMinistryPinned) ext.amberText.copy(alpha = 0.65f) else ext.cardBorder
+            if (isMinistryPinned) ext.amberText.copy(alpha = 0.65f) else style.iconTint.copy(alpha = if (ext.isDark) 0.28f else 0.22f)
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.5.dp),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("ministry_group_card_${group.id}")
     ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            style.chipBg.copy(alpha = if (ext.isDark) 0.35f else 0.38f),
+                            MaterialTheme.colorScheme.surface
+                        )
+                    )
+                )
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(2.5.dp)
+                    .background(Brush.horizontalGradient(listOf(style.iconGradStart, style.iconGradEnd)))
+            )
             // Parent Ministry Header
             Row(
                 modifier = Modifier
@@ -985,7 +1068,16 @@ private fun MinistryWithDepartmentsCard(
                     .padding(horizontal = 14.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                BdGovtLogoEmblem(size = 42.dp)
+                OrganizationLogoView(
+                    logoUrl = "",
+                    fallbackIcon = Icons.Rounded.AccountBalance,
+                    colorKey = "amber",
+                    contentDescription = if (isBangla) group.ministryBn else group.ministryEn,
+                    size = 42.dp,
+                    isGovtEntity = true,
+                    itemId = group.id,
+                    portalUrl = group.url
+                )
                 Spacer(modifier = Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Surface(
@@ -1134,7 +1226,7 @@ private fun MinistryWithDepartmentsCard(
                                     horizontalArrangement = Arrangement.spacedBy(3.dp)
                                 ) {
                                     Text(
-                                        text = if (isBangla) "ওয়েবসাইট" else "Portal",
+                                        text = if (isBangla) "ভিজিট" else "Visit",
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                         color = ext.softMintText
                                     )
@@ -1166,13 +1258,14 @@ private fun MinistryPortalCard(
     modifier: Modifier = Modifier
 ) {
     val ext = LocalGovBdColors.current
+    val style = categoryColorStyle("blue")
     val haptic = LocalHapticFeedback.current
     Surface(
         shape = RoundedCornerShape(15.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(
             if (isPinned) 1.5.dp else 1.dp,
-            if (isPinned) ext.amberText.copy(alpha = 0.65f) else ext.cardBorder
+            if (isPinned) ext.amberText.copy(alpha = 0.65f) else style.iconTint.copy(alpha = if (ext.isDark) 0.26f else 0.20f)
         ),
         shadowElevation = 0.5.dp,
         modifier = modifier
@@ -1190,10 +1283,27 @@ private fun MinistryPortalCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            style.chipBg.copy(alpha = if (ext.isDark) 0.3f else 0.35f),
+                            MaterialTheme.colorScheme.surface
+                        )
+                    )
+                )
                 .padding(horizontal = 13.dp, vertical = 11.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            BdGovtLogoEmblem(size = 40.dp)
+            OrganizationLogoView(
+                logoUrl = "",
+                fallbackIcon = Icons.Rounded.AccountBalance,
+                colorKey = "blue",
+                contentDescription = if (isBangla) ministry.nameBn else ministry.nameEn,
+                size = 40.dp,
+                isGovtEntity = true,
+                itemId = ministry.id,
+                portalUrl = ministry.url
+            )
             Spacer(modifier = Modifier.width(10.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(

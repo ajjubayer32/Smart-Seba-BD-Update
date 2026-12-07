@@ -13,6 +13,7 @@ data class HomeTileSpec(
     val countTextEn: String? = null,
     val subtitleBn: String? = null,
     val subtitleEn: String? = null,
+    val portalUrl: String? = null,
     val colorKey: String,
     val iconKey: String,
     val onClick: () -> Unit
@@ -84,6 +85,7 @@ object HomeSectionDataBuilder {
                 descBn = s.departmentBn,
                 descEn = s.departmentEn,
                 url = s.url,
+                logoUrl = s.logoUrl,
                 hotline = s.hotline
             )
         }
@@ -159,6 +161,26 @@ object HomeSectionDataBuilder {
         val coreIds = listOf(7, 1, 2, 3, 4, 5, 6)
         val matched = coreIds.mapNotNull { id -> forces.firstOrNull { it.id == id } }
         return if (matched.isNotEmpty()) matched else forces.take(7)
+    }
+
+    fun selectHomePreviewForces(forces: List<ForceAgencyItem>): List<ForceAgencyItem> {
+        // Bangladesh Police, Bangladesh Army, Bangladesh Navy, Bangladesh Air Force
+        val previewIds = listOf(7, 1, 2, 3)
+        val matched = previewIds.mapNotNull { id -> forces.firstOrNull { it.id == id } }
+        return if (matched.isNotEmpty()) matched else forces.take(4)
+    }
+
+    fun selectHomePreviewBanks(banks: List<HomeOrgItem>): List<HomeOrgItem> {
+        val keyBankIds = listOf(
+            "bank_bb",
+            "bank_sonali",
+            "bank_janata",
+            "bank_agrani",
+            "bank_rupali",
+            "bank_krishi"
+        )
+        val matched = keyBankIds.mapNotNull { id -> banks.firstOrNull { it.id == id } }
+        return if (matched.isNotEmpty()) matched else banks.take(6)
     }
 
     fun selectPoliceAndLawUnits(forces: List<ForceAgencyItem>): List<ForceAgencyItem> {

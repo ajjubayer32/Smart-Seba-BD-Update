@@ -25,13 +25,30 @@ import com.example.model.HomeOrgCategory
 import com.example.model.HomeOrgItem
 import com.example.model.HomeOrgSubItem
 import com.example.model.LogoPolicy
+import com.example.model.MedicalHospitalItem
 import com.example.model.MinistriesDirectoryData
 import com.example.model.MinistryDepartmentGroup
 import com.example.model.MinistryDirectoryItem
 import com.example.model.OfficesDirectoryData
 import com.example.model.OrganizationLink
+import com.example.model.DistrictPoliceGroup
+import com.example.model.DivisionPoliceGroup
+import com.example.model.MetropolitanPoliceUnit
+import com.example.model.PostOfficeDirectoryData
+import com.example.model.PostOfficeItem
+import com.example.model.PostalDistrictGroup
+import com.example.model.PostalDivisionGroup
+import com.example.model.PostalUpazilaGroup
+import com.example.model.PublicUniversityCategoryGroup
+import com.example.model.PublicUniversityDirectoryData
+import com.example.model.PublicUniversityItem
+import com.example.model.PrivateInternationalUniversityCategoryGroup
+import com.example.model.PrivateInternationalUniversityDirectoryData
+import com.example.model.PrivateInternationalUniversityItem
 import com.example.model.SearchSuggestion
 import com.example.model.SearchSuggestionTarget
+import com.example.model.ThanaDirectoryData
+import com.example.model.ThanaStationItem
 import com.example.model.WebsiteLinkType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -378,6 +395,7 @@ class GovDirectoryRepository(private val context: Context) {
                                 departmentEn = sObj.optString("department_en", ""),
                                 url = sObj.getString("url"),
                                 hotline = sObj.optString("hotline", ""),
+                                logoUrl = sObj.optString("logo_url", ""),
                                 buttonLabelBn = sObj.optString("button_label_bn", ""),
                                 buttonLabelEn = sObj.optString("button_label_en", ""),
                                 orderIndex = j
@@ -398,6 +416,344 @@ class GovDirectoryRepository(private val context: Context) {
             }
         }
     }
+
+    suspend fun loadThanaDirectory(): ThanaDirectoryData = withContext(Dispatchers.IO) {
+        val jsonText = context.assets.open("bangladesh_thanas_directory.json")
+            .bufferedReader()
+            .use { it.readText() }
+        val root = JSONObject(jsonText)
+        val meta = root.optJSONObject("metadata")
+        val divsArr = root.getJSONArray("divisions")
+        val allMetros = mutableListOf<MetropolitanPoliceUnit>()
+
+        val divisions = buildList(divsArr.length()) {
+            for (i in 0 until divsArr.length()) {
+                val divObj = divsArr.getJSONObject(i)
+                val divEn = divObj.getString("division_en")
+                val divBn = divObj.getString("division_bn")
+                val distsArr = divObj.getJSONArray("districts")
+
+                val districts = buildList(distsArr.length()) {
+                    for (j in 0 until distsArr.length()) {
+                        val distObj = distsArr.getJSONObject(j)
+                        val distEn = distObj.getString("district_en")
+                        val distBn = distObj.getString("district_bn")
+                        val distSlug = distEn.lowercase().replace(Regex("[^a-z0-9]+"), "_")
+                        val distWebsite = distObj.optString("district_police_website", "")
+                            .takeIf { it.isNotBlank() && !distObj.isNull("district_police_website") }
+
+                        val muObj = distObj.optJSONObject("metropolitan_unit")
+                        val metroUnit = if (muObj != null) {
+                            val rawCode = muObj.getString("code")
+                            val code = rawCode.lowercase()
+                            val mThanasArr = muObj.getJSONArray("thanas")
+                            val mThanas = buildList(mThanasArr.length()) {
+                                for (k in 0 until mThanasArr.length()) {
+                                    val tObj = mThanasArr.getJSONObject(k)
+                                    val tEn = tObj.getString("thana_en")
+                                    val tBn = tObj.getString("thana_bn")
+                                    val tWeb = tObj.optString("website", "")
+                                        .takeIf { it.isNotBlank() && !tObj.isNull("website") }
+                                    add(
+                                        ThanaStationItem(
+                                            id = "thana_${code}_${k}_$distSlug",
+                                            thanaEn = tEn,
+                                            thanaBn = tBn,
+                                            isMetropolitan = true,
+                                            metroCode = rawCode,
+                                            website = tWeb
+                                        )
+                                    )
+                                }
+                            }
+                            MetropolitanPoliceUnit(
+                                id = "metro_$code",
+                                code = rawCode,
+                                nameEn = muObj.getString("name_en"),
+                                nameBn = muObj.getString("name_bn"),
+                                districtEn = distEn,
+                                districtBn = distBn,
+                                divisionEn = divEn,
+                                divisionBn = divBn,
+                                website = muObj.getString("website"),
+                                thanas = mThanas
+                            ).also { allMetros.add(it) }
+                        } else null
+
+                        val upzArr = distObj.getJSONArray("upazila_thanas")
+                        val upzThanas = buildList(upzArr.length()) {
+                            for (k in 0 until upzArr.length()) {
+                                val tObj = upzArr.getJSONObject(k)
+                                val tEn = tObj.getString("thana_en")
+                                val tBn = tObj.getString("thana_bn")
+                                val tWeb = tObj.optString("website", "")
+                                    .takeIf { it.isNotBlank() && !tObj.isNull("website") }
+                                add(
+                                    ThanaStationItem(
+                                        id = "thana_dist_${distSlug}_$k",
+                                        thanaEn = tEn,
+                                        thanaBn = tBn,
+                                        isMetropolitan = false,
+                                        metroCode = null,
+                                        website = tWeb
+                                    )
+                                )
+                            }
+                        }
+
+                        add(
+                            DistrictPoliceGroup(
+                                id = "dist_police_$distSlug",
+                                districtEn = distEn,
+                                districtBn = distBn,
+                                divisionEn = divEn,
+                                divisionBn = divBn,
+                                districtPoliceWebsite = distWebsite,
+                                metropolitanUnit = metroUnit,
+                                upazilaThanas = upzThanas
+                            )
+                        )
+                    }
+                }
+
+                add(
+                    DivisionPoliceGroup(
+                        divisionEn = divEn,
+                        divisionBn = divBn,
+                        districts = districts
+                    )
+                )
+            }
+        }
+
+        val totalThanas = divisions.sumOf { it.totalThanasCount }
+        ThanaDirectoryData(
+            totalDivisions = divisions.size,
+            totalDistricts = divisions.sumOf { it.districts.size },
+            totalMetropolitanUnits = allMetros.size,
+            totalThanas = totalThanas,
+            reportEmail = meta?.optString("report_email", "iamjubayer@gmail.com") ?: "iamjubayer@gmail.com",
+            divisions = divisions,
+            metropolitanUnits = allMetros
+        )
+    }
+
+    suspend fun loadPostOfficeDirectory(): PostOfficeDirectoryData = withContext(Dispatchers.IO) {
+        val jsonText = context.assets.open("bangladesh_post_offices.json")
+            .bufferedReader()
+            .use { it.readText() }
+        val root = JSONObject(jsonText)
+        val meta = root.getJSONObject("metadata")
+        val sourceUrlsArr = meta.optJSONArray("source_urls") ?: JSONArray()
+        val sourceUrls = buildList(sourceUrlsArr.length()) {
+            for (i in 0 until sourceUrlsArr.length()) {
+                val u = sourceUrlsArr.optString(i, "").trim()
+                if (u.isNotEmpty()) add(u)
+            }
+        }
+
+        val officesArr = root.getJSONArray("post_offices")
+        val allItems = buildList(officesArr.length()) {
+            for (i in 0 until officesArr.length()) {
+                val obj = officesArr.getJSONObject(i)
+                add(
+                    PostOfficeItem(
+                        id = "post_office_${i}_${obj.optString("post_code", "").trim()}",
+                        divisionBn = obj.optString("division_bn", ""),
+                        divisionEn = obj.optString("division_en", ""),
+                        districtPostalBn = obj.optString("district_postal_bn", ""),
+                        districtPostalEn = obj.optString("district_postal_en", ""),
+                        postalThanaBn = obj.optString("postal_thana_bn", ""),
+                        postalThanaEn = obj.optString("postal_thana_en", ""),
+                        postOfficeBn = obj.optString("post_office_bn", ""),
+                        postOfficeEn = obj.optString("post_office_en", ""),
+                        postCode = obj.optString("post_code", ""),
+                        verificationNoteBn = obj.optString("verification_note_bn", ""),
+                        source = obj.optString("source", "")
+                    )
+                )
+            }
+        }
+
+        val divisionOrder = listOf(
+            "Dhaka", "Chittagong", "Rajshahi", "Khulna",
+            "Barisal", "Sylhet", "Rangpur", "Mymensingh"
+        ).withIndex().associate { it.value.lowercase() to it.index }
+
+        val divisions = allItems
+            .groupBy { it.divisionEn }
+            .entries
+            .sortedWith(compareBy({ divisionOrder[it.key.lowercase()] ?: Int.MAX_VALUE }, { it.key }))
+            .map { (divEn, divItems) ->
+                val divBn = divItems.firstOrNull { it.divisionBn.isNotBlank() }?.divisionBn ?: divEn
+                val divSlug = divEn.lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_')
+
+                val districts = divItems
+                    .groupBy { it.districtPostalBn }
+                    .entries
+                    .mapIndexed { distIdx, (distBn, distItems) ->
+                        val dominantDistEn = distItems
+                            .groupingBy { it.districtPostalEn }
+                            .eachCount()
+                            .maxByOrNull { it.value }
+                            ?.key
+                            .orEmpty()
+                        val distSlug = dominantDistEn.lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_')
+
+                        val upazilas = distItems
+                            .groupBy { it.postalThanaBn }
+                            .entries
+                            .mapIndexed { upzIdx, (thanaBn, thanaItems) ->
+                                val dominantThanaEn = thanaItems
+                                    .groupingBy { it.postalThanaEn }
+                                    .eachCount()
+                                    .maxByOrNull { it.value }
+                                    ?.key
+                                    .orEmpty()
+                                PostalUpazilaGroup(
+                                    id = "post_upz_${divSlug}_${distSlug}_${distIdx}_$upzIdx",
+                                    postalThanaBn = thanaBn,
+                                    postalThanaEn = dominantThanaEn,
+                                    postOffices = thanaItems
+                                )
+                            }
+
+                        PostalDistrictGroup(
+                            id = "post_dist_${divSlug}_${distSlug}_$distIdx",
+                            districtPostalBn = distBn,
+                            districtPostalEn = dominantDistEn,
+                            divisionBn = divBn,
+                            divisionEn = divEn,
+                            upazilas = upazilas
+                        )
+                    }
+
+                PostalDivisionGroup(
+                    id = "post_div_$divSlug",
+                    divisionBn = divBn,
+                    divisionEn = divEn,
+                    districts = districts
+                )
+            }
+
+        PostOfficeDirectoryData(
+            title = meta.optString("title", "Bangladesh Post Offices Directory"),
+            createdDate = meta.optString("created_date", ""),
+            recordCount = meta.optInt("record_count", allItems.size),
+            coverageDisclaimerBn = meta.optString("coverage_disclaimer_bn", ""),
+            districtDisclaimerBn = meta.optString("district_disclaimer_bn", ""),
+            verificationDisclaimerBn = meta.optString("verification_disclaimer_bn", ""),
+            sourceUrls = sourceUrls,
+            divisions = divisions
+        )
+    }
+
+    suspend fun loadPublicUniversityDirectory(): PublicUniversityDirectoryData = withContext(Dispatchers.IO) {
+        val jsonText = context.assets.open("public_universities.json")
+            .bufferedReader()
+            .use { it.readText() }
+        val root = JSONObject(jsonText)
+        val categoriesArr = root.optJSONArray("categories") ?: JSONArray()
+        val categories = buildList(categoriesArr.length()) {
+            for (i in 0 until categoriesArr.length()) {
+                val catObj = categoriesArr.getJSONObject(i)
+                val catId = catObj.optString("category_id", "").trim()
+                val catBn = catObj.optString("category_bn", "").trim()
+                val catEn = catObj.optString("category_en", "").trim()
+                val itemsArr = catObj.optJSONArray("items") ?: JSONArray()
+                val items = buildList(itemsArr.length()) {
+                    for (j in 0 until itemsArr.length()) {
+                        val obj = itemsArr.getJSONObject(j)
+                        val numericId = obj.optInt("id", j + 1)
+                        add(
+                            PublicUniversityItem(
+                                id = "pub_univ_$numericId",
+                                numericId = numericId,
+                                categoryId = catId,
+                                categoryBn = catBn,
+                                categoryEn = catEn,
+                                nameBn = obj.optString("name_bn", "").trim(),
+                                nameEn = obj.optString("name_en", "").trim(),
+                                shortName = obj.optString("short_name", "").trim(),
+                                location = obj.optString("location", "").trim(),
+                                website = obj.optString("website", "").trim()
+                            )
+                        )
+                    }
+                }
+                add(
+                    PublicUniversityCategoryGroup(
+                        categoryId = catId,
+                        categoryBn = catBn,
+                        categoryEn = catEn,
+                        count = catObj.optInt("count", items.size),
+                        items = items
+                    )
+                )
+            }
+        }
+        PublicUniversityDirectoryData(
+            country = root.optString("country", "Bangladesh"),
+            type = root.optString("type", "Public Universities"),
+            totalCount = root.optInt("total_count", categories.sumOf { it.items.size }),
+            categories = categories
+        )
+    }
+
+    suspend fun loadPrivateInternationalUniversityDirectory(): PrivateInternationalUniversityDirectoryData =
+        withContext(Dispatchers.IO) {
+            val jsonText = context.assets.open("private_international_universities.json")
+                .bufferedReader()
+                .use { it.readText() }
+            val root = JSONObject(jsonText)
+            val categoriesArr = root.optJSONArray("categories") ?: JSONArray()
+            val categories = buildList(categoriesArr.length()) {
+                for (i in 0 until categoriesArr.length()) {
+                    val catObj = categoriesArr.getJSONObject(i)
+                    val catId = catObj.optString("category_id", "").trim()
+                    val catBn = catObj.optString("category_bn", "").trim()
+                    val catEn = catObj.optString("category_en", "").trim()
+                    val source = catObj.optString("source", "UGC Bangladesh").trim()
+                    val itemsArr = catObj.optJSONArray("items") ?: JSONArray()
+                    val items = buildList(itemsArr.length()) {
+                        for (j in 0 until itemsArr.length()) {
+                            val obj = itemsArr.getJSONObject(j)
+                            val serial = obj.optInt("serial", j + 1)
+                            val itemId = obj.optString("id", "").trim()
+                                .ifBlank { "${catId}_$serial" }
+                            add(
+                                PrivateInternationalUniversityItem(
+                                    id = itemId,
+                                    serial = serial,
+                                    categoryId = catId,
+                                    categoryBn = catBn,
+                                    categoryEn = catEn,
+                                    nameBn = obj.optString("name_bn", "").trim(),
+                                    nameEn = obj.optString("name_en", "").trim(),
+                                    website = obj.optString("website", "").trim(),
+                                    logoUrl = obj.optString("logo_url", "").trim()
+                                )
+                            )
+                        }
+                    }
+                    add(
+                        PrivateInternationalUniversityCategoryGroup(
+                            categoryId = catId,
+                            categoryBn = catBn,
+                            categoryEn = catEn,
+                            source = source,
+                            count = catObj.optInt("count", items.size),
+                            items = items
+                        )
+                    )
+                }
+            }
+            PrivateInternationalUniversityDirectoryData(
+                country = root.optString("country", "Bangladesh"),
+                totalCount = root.optInt("total_count", categories.sumOf { it.items.size }),
+                categories = categories
+            )
+        }
 
     suspend fun loadForcesAgencies(): List<ForceAgencyItem> = withContext(Dispatchers.IO) {
         val jsonText = context.assets.open("forces_agencies.json")
@@ -560,7 +916,11 @@ class GovDirectoryRepository(private val context: Context) {
                         badgeEn = obj.optString("badge_en", ""),
                         hotline = obj.optString("hotline", ""),
                         keywords = kws,
-                        subItems = subItems
+                        subItems = subItems,
+                        bankCategory = obj.optString("bank_category", ""),
+                        swiftCode = obj.optString("swift_code", ""),
+                        appName = obj.optString("app_name", ""),
+                        isNonScheduled = obj.optBoolean("is_non_scheduled", false)
                     )
                 )
             }
@@ -620,181 +980,619 @@ class GovDirectoryRepository(private val context: Context) {
         )
     }
 
+    suspend fun loadMedicalHospitals(): List<MedicalHospitalItem> = withContext(Dispatchers.IO) {
+        val jsonText = context.assets.open("medical_hospitals.json")
+            .bufferedReader()
+            .use { it.readText() }
+        val root = JSONObject(jsonText)
+        val arr = root.getJSONArray("hospitals")
+        buildList(arr.length()) {
+            for (i in 0 until arr.length()) {
+                val obj = arr.getJSONObject(i)
+                val kwArr = obj.optJSONArray("keywords")
+                val kws = if (kwArr != null) {
+                    buildList(kwArr.length()) {
+                        for (k in 0 until kwArr.length()) add(kwArr.getString(k))
+                    }
+                } else emptyList()
+                add(
+                    MedicalHospitalItem(
+                        id = obj.getString("id"),
+                        category = obj.getString("category"),
+                        division = obj.getString("division"),
+                        areaBn = obj.optString("area_bn", ""),
+                        areaEn = obj.optString("area_en", ""),
+                        nameBn = obj.getString("name_bn"),
+                        nameEn = obj.getString("name_en"),
+                        logoUrl = obj.optString("logo_url", ""),
+                        websiteUrl = obj.getString("website_url"),
+                        linkType = obj.optString("link_type", "official"),
+                        hotline = obj.optString("hotline", ""),
+                        keywords = kws
+                    )
+                )
+            }
+        }
+    }
+
     fun getHelplines(): List<HelplineItem> = listOf(
+        // TIER 1 — অতি জরুরি ও জীবনরক্ষাকারী হেল্পলাইন (Priority Urgent First)
         HelplineItem(
             number = "999",
+            numberBn = "৯৯৯",
             titleBn = "জাতীয় জরুরি সেবা",
             titleEn = "National Emergency Service",
             ministryBn = "বাংলাদেশ পুলিশ",
             ministryEn = "Bangladesh Police",
-            descriptionBn = "বাংলাদেশ পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স সেবার জন্য তাৎক্ষণিক ২৪/৭ সংযোগ।",
-            descriptionEn = "Immediate 24/7 response for Bangladesh Police, Fire Service, and Ambulance.",
+            descriptionBn = "পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স সেবার জন্য দেশের সবচেয়ে জরুরি টোল-ফ্রি ২৪/৭ নম্বর।",
+            descriptionEn = "Immediate 24/7 toll-free national emergency response for Police, Fire Service, and Ambulance.",
             badgeLeftBn = "জাতীয় জরুরি সেবা",
             badgeLeftEn = "National Emergency",
             badgeRightBn = "টোল-ফ্রি ২৪/৭",
             badgeRightEn = "Toll-Free 24/7",
-            footerInfoBn = "সারাদেশে ২৪ ঘণ্টা সচল",
-            footerInfoEn = "Active 24/7 Nationwide",
+            footerInfoBn = "দিনরাত ২৪ ঘণ্টা • বিনা মূল্যে",
+            footerInfoEn = "Active 24/7 • Toll-Free",
             ctaBn = "কল করুন ৯৯৯ (Call 999 Now)",
             ctaEn = "Call 999 Now (Toll-Free)",
             filterGroup = HelplineFilter.EMERGENCY,
             isHeroEmergency = true,
+            isUrgentPriority = true,
+            websiteUrl = "https://999.gov.bd",
+            sectorKey = "emergency",
+            detailsBn = "যেকোনো পরিস্থিতিতে এখন সবচেয়ে জরুরি নম্বর হলো ৯৯৯। এটি দেশের জাতীয় জরুরি সেবা নম্বর। যেকোনো দুর্ঘটনার মুখোমুখি হলে জরুরি সেবা পেতে দেশের যেকোনো স্থান থেকে যে কেউ এই নম্বরে ফোন করতে পারেন। পুলিশের অধীনে এই কল সেন্টার পরিচালিত হচ্ছে। এই নম্বরে ফোন করে পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স সেবা কিংবা এ-সংক্রান্ত তথ্য পাওয়া যাবে। দিনরাত ২৪ ঘণ্টা এ কল সেন্টার চালু থাকে এবং যেকোনো ফোন থেকে বিনা মূল্যে কল করা যায়।",
+            detailsEn = "Bangladesh's primary 24/7 toll-free National Emergency Service operated under Bangladesh Police, connecting citizens to Police, Fire Service, and Ambulance support nationwide.",
             subTagsBn = listOf("পুলিশ (Police)", "ফায়ার সার্ভিস (Fire)", "অ্যাম্বুলেন্স (Medical)"),
             subTagsEn = listOf("Police", "Fire Service", "Ambulance"),
-            keywords = listOf("999", "police", "fire", "ambulance", "emergency", "জরুরি", "পুলিশ")
+            keywords = listOf("999", "৯৯৯", "police", "fire", "ambulance", "emergency", "জরুরি", "পুলিশ", "অ্যাম্বুলেন্স")
         ),
         HelplineItem(
-            number = "333",
-            titleBn = "নাগরিক বাতায়ন",
-            titleEn = "National Citizen Info Hub",
-            ministryBn = "এটুআই (a2i)",
-            ministryEn = "a2i / ICT Division",
-            descriptionBn = "সরকারি কর্মকর্তাদের তথ্য, সামাজিক সমস্যা প্রতিকার, প্রত্যয়ন ও নাগরিক সেবা নির্দেশিকা।",
-            descriptionEn = "Government officer contacts, civic service guidance, and social complaint support.",
-            badgeLeftBn = "সরকারি তথ্য ও নাগরিক সেবা",
-            badgeLeftEn = "Citizen Info & Govt Services",
-            badgeRightBn = "এটুআই (a2i)",
-            badgeRightEn = "a2i Program",
-            footerInfoBn = "শর্টকাট ডায়াল: ১ চাপুন তথ্যের জন্য, ২ জরুরি সহায়তায়",
-            footerInfoEn = "Shortcut: Press 1 for Info, 2 for Urgent Assistance",
-            ctaBn = "কল করুন ৩৩৩ (Call 333 - Free)",
-            ctaEn = "Call 333 (Citizen Info)",
-            filterGroup = HelplineFilter.CITIZEN_INFO,
-            isHeroCitizen = true,
-            keywords = listOf("333", "info", "citizen", "a2i", "নাগরিক", "তথ্য")
-        ),
-        HelplineItem(
-            number = "109",
-            titleBn = "নারী ও শিশু সেল",
-            titleEn = "Women & Children Support Cell",
-            ministryBn = "মহিলা ও শিশু বিষয়ক মন্ত্রণালয়",
-            ministryEn = "Ministry of Women & Children Affairs",
-            descriptionBn = "পারিবারিক সহিংসতা, নির্যাতন ও যৌন হয়রানি প্রতিরোধে তাৎক্ষণিক পুলিশি সাহায্য, আইনি পরামর্শ ও মনস্তাত্ত্বিক কাউন্সেলিং।",
-            descriptionEn = "Immediate police help, legal advice, and counseling against violence towards women and children.",
-            badgeLeftBn = "মহিলা ও শিশু বিষয়ক মন্ত্রণালয়",
-            badgeLeftEn = "Women & Children Affairs",
-            badgeRightBn = "টোল-ফ্রি",
-            badgeRightEn = "Toll-Free",
-            footerInfoBn = "২৪/৭ টোল-ফ্রি ও সম্পূর্ণ গোপনীয়",
-            footerInfoEn = "24/7 Toll-Free & Confidential",
-            ctaBn = "কল করুন",
-            ctaEn = "Call 109",
+            number = "102",
+            numberBn = "১০২",
+            titleBn = "ফায়ার সার্ভিস ও সিভিল ডিফেন্স",
+            titleEn = "Fire Service & Civil Defence",
+            ministryBn = "ফায়ার সার্ভিস ও সিভিল ডিফেন্স",
+            ministryEn = "Fire Service & Civil Defence",
+            descriptionBn = "অগ্নিকাণ্ড, উদ্ধার অভিযান ও জরুরি দুর্যোগ মোকাবিলায় ঢাকা কেন্দ্রীয় নিয়ন্ত্রণ কক্ষের ৩ ডিজিটের হটলাইন।",
+            descriptionEn = "3-digit emergency fire, rescue, and disaster control hotline reachable from all operators.",
+            badgeLeftBn = "ফায়ার সার্ভিস",
+            badgeLeftEn = "Fire & Rescue",
+            badgeRightBn = "জরুরি ২৪/৭",
+            badgeRightEn = "Emergency 24/7",
+            footerInfoBn = "সকল অপারেটর • ২৪/৭ সচল",
+            footerInfoEn = "All Operators • 24/7 Active",
+            ctaBn = "কল করুন ১০২",
+            ctaEn = "Call 102",
             filterGroup = HelplineFilter.EMERGENCY,
-            keywords = listOf("109", "women", "child", "narishishu", "নারী", "শিশু")
-        ),
-        HelplineItem(
-            number = "106",
-            titleBn = "দুদক হটলাইন",
-            titleEn = "Anti-Corruption Commission Helpline",
-            ministryBn = "দুদক (ACC)",
-            ministryEn = "Anti-Corruption Commission",
-            descriptionBn = "সরকারি দপ্তরে ঘুষ গ্রহণ, দুর্নীতি, অর্থ পাচার ও চাঁদাবাজির তথ্য সরাসরি অভিযোগ জানান। পরিচয় সুরক্ষিত রাখা হয়।",
-            descriptionEn = "Report bribery, corruption, or extortion in government offices directly with identity protection.",
-            badgeLeftBn = "দুদক (ACC)",
-            badgeLeftEn = "ACC Hotline",
-            badgeRightBn = "গোপনীয়",
-            badgeRightEn = "Confidential",
-            footerInfoBn = "সকাল ৯টা - বিকেল ৫টা (কর্মদিবস)",
-            footerInfoEn = "9:00 AM - 5:00 PM (Working Days)",
-            ctaBn = "অভিযোগ করুন",
-            ctaEn = "Report (106)",
-            filterGroup = HelplineFilter.CITIZEN_INFO,
-            keywords = listOf("106", "acc", "dudok", "corruption", "দুদক", "দুর্নীতি")
-        ),
-        HelplineItem(
-            number = "16122",
-            titleBn = "ভূমিসেবা হটলাইন",
-            titleEn = "Citizen Land Service & e-Namzari Support",
-            ministryBn = "ভূমি মন্ত্রণালয়",
-            ministryEn = "Ministry of Land",
-            descriptionBn = "ই-নামজারি, খতিয়ান প্রাপ্তি, ভূমি উন্নয়ন কর (খাজনা) পরিশোধ এবং জমিজমা বিরোধ নিষ্পত্তির সরকারি পরামর্শ।",
-            descriptionEn = "Official support for e-Namzari mutation, Khatian copies, and land tax payment.",
-            badgeLeftBn = "ভূমি মন্ত্রণালয়",
-            badgeLeftEn = "Ministry of Land",
-            badgeRightBn = "ভূমিসেবা",
-            badgeRightEn = "Land Support",
-            footerInfoBn = "২৪ ঘণ্টা খোলা (টোল-ফ্রি)",
-            footerInfoEn = "Open 24 Hours (Toll-Free)",
-            ctaBn = "কল করুন",
-            ctaEn = "Call 16122",
-            filterGroup = HelplineFilter.CITIZEN_INFO,
-            keywords = listOf("16122", "land", "namzari", "khajna", "khatian", "ভূমি", "নামজারি")
+            isUrgentPriority = true,
+            websiteUrl = "https://fireservice.gov.bd",
+            altNumbersBn = "নিয়ন্ত্রণ কক্ষ: ০২২২৩৩৫৫৫৫৫",
+            sectorKey = "fire",
+            detailsBn = "ফায়ার সার্ভিস ও সিভিল ডিফেন্স অধিদপ্তরের ঢাকা কেন্দ্রীয় নিয়ন্ত্রণ কক্ষে চালু হয়েছে নতুন হটলাইন নম্বর ১০২। যেকোনো জরুরি সেবা গ্রহণের জন্য সকল অপারেটর থেকে এই নম্বরে ফোন করা যাবে। পাশাপাশি পূর্বে চালু থাকা ০২২২৩৩৫৫৫৫৫ নম্বরটিও সচল রয়েছে।",
+            detailsEn = "Central control room emergency hotline (102) for Bangladesh Fire Service & Civil Defence, reachable across all mobile operators alongside 02223355555.",
+            keywords = listOf("102", "১০২", "02223355555", "fire", "rescue", "ফায়ার", "অগ্নিকাণ্ড", "দমকল")
         ),
         HelplineItem(
             number = "16263",
+            numberBn = "১৬২৬৩",
             titleBn = "স্বাস্থ্য বাতায়ন",
-            titleEn = "National Telemedicine & Health Helpline",
+            titleEn = "Shastho Batayon (Health Helpline)",
             ministryBn = "স্বাস্থ্য অধিদপ্তর (DGHS)",
             ministryEn = "DGHS Bangladesh",
-            descriptionBn = "রেজিস্টার্ড এমবিবিএস ডাক্তারের সাথে সরাসরি কথা বলে প্রাথমিক চিকিৎসা পরামর্শ, অ্যাম্বুলেন্স সন্ধান ও হাসপাতাল তথ্য।",
-            descriptionEn = "Speak directly with registered MBBS doctors for medical guidance, ambulance & hospital info.",
+            descriptionBn = "রেজিস্টার্ড এমবিবিএস ডাক্তারের পরামর্শ, অ্যাম্বুলেন্স সন্ধান ও সরকারি হাসপাতাল তথ্য সেবা।",
+            descriptionEn = "24/7 MBBS doctor telemedicine consultation, ambulance coordination, and hospital directory.",
             badgeLeftBn = "স্বাস্থ্য অধিদপ্তর (DGHS)",
             badgeLeftEn = "DGHS Health",
             badgeRightBn = "টেলিমেডিসিন",
             badgeRightEn = "Telemedicine",
             footerInfoBn = "২৪/৭ সরকারি টেলি-মেডিসিন",
             footerInfoEn = "24/7 Govt Tele-Medicine",
-            ctaBn = "ডাক্তার কল",
-            ctaEn = "Call Doctor",
+            ctaBn = "কল করুন ১৬২৬৩",
+            ctaEn = "Call 16263",
             filterGroup = HelplineFilter.HEALTH_LEGAL,
-            keywords = listOf("16263", "health", "doctor", "hospital", "স্বাস্থ্য", "ডাক্তার")
+            isUrgentPriority = true,
+            websiteUrl = "https://16263.dghs.gov.bd",
+            sectorKey = "health",
+            detailsBn = "স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয় এবং স্বাস্থ্য অধিদপ্তরের অধীনে পরিচালিত জাতীয় স্বাস্থ্য হেল্পলাইন ১৬২৬৩। দিনরাত ২৪ ঘণ্টা এমবিবিএস চিকিৎসকের প্রাথমিক চিকিৎসা পরামর্শ, অ্যাম্বুলেন্স সহায়তা এবং নিকটস্থ সরকারি হাসপাতালের তথ্য পাওয়া যায়।",
+            detailsEn = "National 24/7 telemedicine and emergency medical advice hotline operated by the Directorate General of Health Services (DGHS).",
+            keywords = listOf("16263", "১৬২৬৩", "health", "doctor", "hospital", "ambulance", "স্বাস্থ্য", "ডাক্তার", "চিকিৎসা")
         ),
         HelplineItem(
-            number = "16430",
-            titleBn = "আইনি সহায়তা",
-            titleEn = "National Legal Aid Services Organization",
-            ministryBn = "আইন ও বিচার বিভাগ",
-            ministryEn = "Law and Justice Division",
-            descriptionBn = "অসহায়, দরিদ্র ও প্রান্তিক নাগরিকদের জন্য সরকারি খরচে মামলা পরিচালনা, পরামর্শ ও বিনামূল্যে আইনজীবী নিয়োগ সহায়তা।",
-            descriptionEn = "Free legal counseling and government-funded legal representation for eligible citizens.",
-            badgeLeftBn = "আইন ও বিচার বিভাগ",
-            badgeLeftEn = "Law & Justice Div",
-            badgeRightBn = "ফ্রি আইনি সেবা",
-            badgeRightEn = "Free Legal Aid",
-            footerInfoBn = "টোল-ফ্রি সরকারি আইনি সেবা",
-            footerInfoEn = "Toll-Free Govt Legal Aid",
-            ctaBn = "পরামর্শ নিন",
-            ctaEn = "Legal Advice",
-            filterGroup = HelplineFilter.HEALTH_LEGAL,
-            keywords = listOf("16430", "legal", "law", "aid", "আইন", "আইনি সহায়তা")
+            number = "109",
+            numberBn = "১০৯",
+            titleBn = "নারী ও শিশু নির্যাতন প্রতিরোধ সেল",
+            titleEn = "Women & Children Support Cell",
+            ministryBn = "মহিলা ও শিশু বিষয়ক মন্ত্রণালয়",
+            ministryEn = "Ministry of Women & Children Affairs",
+            descriptionBn = "নারী ও শিশু নির্যাতন প্রতিরোধে জরুরি উদ্ধার, আইনি দিকনির্দেশনা ও মনোসামাজিক কাউন্সেলিং।",
+            descriptionEn = "24/7 toll-free rescue, legal guidance, and psychosocial counseling for women and children.",
+            badgeLeftBn = "মহিলা ও শিশু বিষয়ক মন্ত্রণালয়",
+            badgeLeftEn = "Women & Children Affairs",
+            badgeRightBn = "টোল-ফ্রি ২৪/৭",
+            badgeRightEn = "Toll-Free 24/7",
+            footerInfoBn = "২৪/৭ টোল-ফ্রি ও সম্পূর্ণ গোপনীয়",
+            footerInfoEn = "24/7 Toll-Free & Confidential",
+            ctaBn = "কল করুন ১০৯",
+            ctaEn = "Call 109",
+            filterGroup = HelplineFilter.EMERGENCY,
+            isUrgentPriority = true,
+            websiteUrl = "https://mowca.gov.bd",
+            sectorKey = "women_child",
+            detailsBn = "বাংলাদেশ সরকার ও ডেনমার্ক সরকারের যৌথ উদ্যোগে পরিচালিত মহিলা ও শিশু বিষয়ক মন্ত্রণালয়ের অধীন নারী নির্যাতন প্রতিরোধে ন্যাশনাল হেল্পলাইন সেন্টার প্রতিষ্ঠা করা হয়েছে। এর মাধ্যমে নির্যাতনের শিকার নারী ও শিশুকে আইনি দিকনির্দেশনা, মনোসামাজিক কাউন্সেলিং এবং উদ্ধারে সহায়তা প্রদান করা হয়।",
+            detailsEn = "National Helpline Centre for Violence Against Women and Children under MoWCA, offering legal guidance, psychosocial counseling, and rescue coordination.",
+            keywords = listOf("109", "১০৯", "women", "child", "mowca", "নারী", "শিশু", "নির্যাতন")
         ),
         HelplineItem(
             number = "1098",
-            titleBn = "চাইল্ড হেল্পলাইন",
+            numberBn = "১০৯৮",
+            titleBn = "চাইল্ড হেল্পলাইন বাংলাদেশ",
             titleEn = "Child Helpline Bangladesh (Toll Free)",
             ministryBn = "সমাজসেবা অধিদপ্তর",
             ministryEn = "Dept. of Social Services",
-            descriptionBn = "ঝুঁকিপূর্ণ বা পথশিশুদের পুনর্বাসন, বাল্যবিয়ে প্রতিরোধ, শিশু নির্যাতন ও নিখোঁজ শিশুর জরুরি সুরক্ষায় তাৎক্ষণিক ব্যবস্থা।",
-            descriptionEn = "Emergency protection for children, preventing child marriage, abuse, and missing child rescue.",
+            descriptionBn = "শিশু সুরক্ষা, সহিংসতা ও শোষণ প্রতিরোধ এবং জরুরি উদ্ধারে ২৪ ঘণ্টা বিনামূল্যে সহায়তা।",
+            descriptionEn = "24/7 free emergency child protection, rescue, and anti-abuse hotline with UNICEF support.",
             badgeLeftBn = "সমাজসেবা অধিদপ্তর",
             badgeLeftEn = "Social Services",
-            badgeRightBn = "টোল-ফ্রি",
-            badgeRightEn = "Toll-Free",
+            badgeRightBn = "টোল-ফ্রি ২৪/৭",
+            badgeRightEn = "Toll-Free 24/7",
             footerInfoBn = "২৪ ঘণ্টা বিনামূল্যে সচল",
             footerInfoEn = "Active 24 Hours Free",
-            ctaBn = "কল করুন",
+            ctaBn = "কল করুন ১০৯৮",
             ctaEn = "Call 1098",
             filterGroup = HelplineFilter.EMERGENCY,
-            keywords = listOf("1098", "child", "shishu", "সমাজসেবা", "শিশু")
+            isUrgentPriority = true,
+            websiteUrl = "https://msw.gov.bd",
+            sectorKey = "child",
+            detailsBn = "শিশুদের সুরক্ষায় সমাজসেবা অধিদপ্তরের অধীনে ইউনিসেফের সহায়তায় চাইল্ড হেল্পলাইন ১০৯৮ চালু হয়েছে। কোনো শিশু সহিংসতা, নির্যাতন ও শোষণের শিকার হলে বিনামূল্যে ১০৯৮ নম্বরে ফোন করে ২৪ ঘণ্টা সহায়তা চাওয়া যাবে।",
+            detailsEn = "Toll-free 24/7 Child Helpline 1098 under the Department of Social Services (supported by UNICEF) for protecting children facing abuse or exploitation.",
+            keywords = listOf("1098", "১০৯৮", "child", "shishu", "dss", "msw", "সমাজসেবা", "শিশু")
         ),
         HelplineItem(
             number = "1090",
-            titleBn = "দুর্যোগ আগাম বার্তা",
-            titleEn = "Disaster Early Warning & Weather Alerts (IVR)",
-            ministryBn = "দুর্যোগ ব্যবস্থাপনা মন্ত্রণালয়",
+            numberBn = "১০৯০",
+            titleBn = "দুর্যোগ আগাম বার্তা (IVR)",
+            titleEn = "Disaster Early Warning & Weather Alerts",
+            ministryBn = "দুর্যোগ ব্যবস্থাপনা ও ত্রাণ মন্ত্রণালয়",
             ministryEn = "Ministry of Disaster Management",
-            descriptionBn = "ঘূর্ণিঝড়, জলোচ্ছ্বাস, নদ-নদীর বন্যা ও সমুদ্র বন্দরের সতর্কতা সংকেত সম্পর্কে ইন্টারেক্টিভ ভয়েস রেসপন্স (IVR) বার্তা।",
-            descriptionEn = "Interactive Voice Response (IVR) alerts for cyclones, floods, and maritime warning signals.",
+            descriptionBn = "ঘূর্ণিঝড়, বন্যা, নদী বন্দর সতর্ক সংকেত, সমুদ্রগামী জেলে বার্তা ও দৈনন্দিন আবহাওয়া তথ্য।",
+            descriptionEn = "Toll-free IVR weather alerts, cyclone warnings, river port signals, and flood updates.",
             badgeLeftBn = "দুর্যোগ ব্যবস্থাপনা",
             badgeLeftEn = "Disaster Mgmt",
-            badgeRightBn = "IVR আবহাওয়া",
-            badgeRightEn = "Weather IVR",
-            footerInfoBn = "স্বয়ংক্রিয় ভয়েস আবহাওয়া তথ্য",
-            footerInfoEn = "Automated Weather Voice Alert",
-            ctaBn = "সংকেত শুনুন",
-            ctaEn = "Listen Alert",
+            badgeRightBn = "টোল-ফ্রি IVR",
+            badgeRightEn = "Toll-Free IVR",
+            footerInfoBn = "টোল-ফ্রি • ২৪/৭ আবহাওয়া বার্তা",
+            footerInfoEn = "Toll-Free • 24/7 Weather IVR",
+            ctaBn = "কল করুন ১০৯০",
+            ctaEn = "Call 1090",
+            filterGroup = HelplineFilter.EMERGENCY,
+            isUrgentPriority = true,
+            websiteUrl = "https://ddm.gov.bd",
+            sectorKey = "disaster",
+            detailsBn = "দুর্যোগ ও ত্রাণ মন্ত্রণালয়ের উদ্যোগে মোবাইল ফোনের মাধ্যমে দুর্যোগের আগাম বার্তা চাহিদা মোতাবেক অবহিতকরণের জন্য টোল-ফ্রি Interactive Voice Response (IVR) পদ্ধতি চালু করা হয়েছে। ১০৯০ নম্বরে ডায়াল করে সমুদ্রগামী জেলেদের বার্তা, নদী বন্দরের সতর্ক সংকেত, দৈনন্দিন আবহাওয়া, ঘূর্ণিঝড়ের সংকেত ও বন্যার তথ্য জানা যাবে।",
+            detailsEn = "Toll-free IVR early warning line providing fishermen alerts, river port danger signals, daily forecasts, cyclone warnings, and flood bulletins.",
+            keywords = listOf("1090", "১০৯০", "weather", "cyclone", "flood", "disaster", "ddm", "আবহাওয়া", "দুর্যোগ", "বন্যা")
+        ),
+        HelplineItem(
+            number = "16111",
+            numberBn = "১৬১১১",
+            titleBn = "বাংলাদেশ কোস্ট গার্ড হেল্পলাইন",
+            titleEn = "Bangladesh Coast Guard Emergency",
+            ministryBn = "বাংলাদেশ কোস্ট গার্ড",
+            ministryEn = "Bangladesh Coast Guard",
+            descriptionBn = "দেশের উপকূল, সমুদ্র এলাকা ও নৌপথে যেকোনো জরুরি উদ্ধার ও নিরাপত্তা সহায়তা।",
+            descriptionEn = "24/7 emergency maritime, coastal, and riverine rescue & security assistance.",
+            badgeLeftBn = "কোস্ট গার্ড",
+            badgeLeftEn = "Coast Guard",
+            badgeRightBn = "নৌ ও উপকূল ২৪/৭",
+            badgeRightEn = "Maritime 24/7",
+            footerInfoBn = "দিনরাত ২৪ ঘণ্টা সচল",
+            footerInfoEn = "Active 24 Hours Daily",
+            ctaBn = "কল করুন ১৬১১১",
+            ctaEn = "Call 16111",
+            filterGroup = HelplineFilter.EMERGENCY,
+            isUrgentPriority = true,
+            websiteUrl = "https://www.coastguard.gov.bd",
+            altNumbersBn = "স্যাটেলাইট ফোন: +৮৮০৯৬১০৯১৬১১১",
+            sectorKey = "coastguard",
+            detailsBn = "দেশের উপকূল, সমুদ্র এলাকা ও নৌপথে যেকোনো জরুরি সেবা ও তথ্য প্রদানের জন্য বাংলাদেশ কোস্ট গার্ডের নম্বর ১৬১১১ (স্যাটেলাইট ফোনে +৮৮০৯৬১০৯১৬১১১) দিনরাত ২৪ ঘণ্টা চালু রয়েছে।",
+            detailsEn = "Bangladesh Coast Guard 24/7 hotline for maritime emergencies, coastal distress, and inland waterway rescue (+8809610916111 on satellite phones).",
+            keywords = listOf("16111", "১৬১১১", "coastguard", "sea", "river", "rescue", "কোস্ট গার্ড", "সমুদ্র", "উপকূল")
+        ),
+        HelplineItem(
+            number = "+8801908888888",
+            numberBn = "+৮৮ ০১৯০৮৮৮৮৮৮৮",
+            titleBn = "মাদকদ্রব্য নিয়ন্ত্রণ অধিদপ্তর হটলাইন",
+            titleEn = "Narcotics Control Hotline (DNC)",
+            ministryBn = "মাদকদ্রব্য নিয়ন্ত্রণ অধিদপ্তর",
+            ministryEn = "Dept. of Narcotics Control",
+            descriptionBn = "মাদক কারবার ও চোরাচালান সংক্রান্ত তথ্য প্রদান এবং নিয়মিত সেবা গ্রহণের হটলাইন।",
+            descriptionEn = "Report illegal narcotics activity to field officers or access DNC services.",
+            badgeLeftBn = "মাদকদ্রব্য নিয়ন্ত্রণ",
+            badgeLeftEn = "Narcotics Control",
+            badgeRightBn = "জরুরি তথ্য",
+            badgeRightEn = "Direct Line",
+            footerInfoBn = "মাঠ পর্যায়ের কর্মকর্তা সংযোগ",
+            footerInfoEn = "Field Officer Direct Line",
+            ctaBn = "কল করুন",
+            ctaEn = "Call DNC",
+            filterGroup = HelplineFilter.EMERGENCY,
+            isUrgentPriority = true,
+            websiteUrl = "https://dnc.gov.bd",
+            sectorKey = "narcotics",
+            detailsBn = "মাদকদ্রব্য নিয়ন্ত্রণ অধিদপ্তরের মাঠ পর্যায়ের কর্মকর্তাদের কাছে মাদক ব্যবসায়ী সম্পর্কে তথ্য সরবরাহ এবং অধিদপ্তরের নিয়মিত সেবা গ্রহণের জন্য এই হটলাইন নম্বরটি চালু করা হয়েছে।",
+            detailsEn = "Direct hotline for reporting narcotics dealers to Department of Narcotics Control field units and accessing departmental services.",
+            keywords = listOf("01908888888", "০১৯০৮৮৮৮৮৮৮", "dnc", "narcotics", "drug", "মাদক", "মাদকদ্রব্য")
+        ),
+
+        // TIER 2 — জাতীয় নাগরিক তথ্য হাব ও জরুরি আইনি সহায়তা
+        HelplineItem(
+            number = "333",
+            numberBn = "৩৩৩",
+            titleBn = "সরকারি তথ্য ও সেবা (৩৩৩)",
+            titleEn = "National Info & Citizen Service (333)",
+            ministryBn = "এটুআই (a2i) • আইসিটি বিভাগ",
+            ministryEn = "a2i / ICT Division",
+            descriptionBn = "সরকারি সেবা প্রাপ্তির পদ্ধতি, জনপ্রতিনিধি ও কর্মকর্তা তথ্য, পর্যটন, জেলা তথ্য এবং সামাজিক সমস্যা প্রতিকার।",
+            descriptionEn = "Official 24/7 hotline for public service procedures, official contacts, DC/UNO complaints, and disaster requests.",
+            badgeLeftBn = "সরকারি তথ্য ও সেবা",
+            badgeLeftEn = "Govt Info & Service",
+            badgeRightBn = "২৪ ঘণ্টা সেবা",
+            badgeRightEn = "24/7 Service",
+            footerInfoBn = "২৪ ঘণ্টা • প্রবাসী: ০৯৬৬৬৭৮৯৩৩৩",
+            footerInfoEn = "24/7 • Overseas: 09666789333",
+            ctaBn = "কল করুন ৩৩৩ (Call 333 - Free)",
+            ctaEn = "Call 333 (Citizen Info)",
+            filterGroup = HelplineFilter.CITIZEN_INFO,
+            isHeroCitizen = true,
+            websiteUrl = "https://333.gov.bd/",
+            altNumbersBn = "প্রবাসী কল: ০৯৬৬৬৭৮৯৩৩৩",
+            sectorKey = "citizen",
+            detailsBn = "দেশের নাগরিকেরা ৩৩৩ এবং প্রবাসীরা ০৯৬৬৬৭৮৯৩৩৩ নম্বরে কল করে সরকারি সেবা প্রাপ্তির পদ্ধতি, জনপ্রতিনিধি ও সরকারি কর্মচারীদের সঙ্গে যোগাযোগের তথ্য, বিভিন্ন এলাকার পর্যটনের স্থানসমূহ এবং বিভিন্ন জেলা সম্পর্কিত বিস্তারিত তথ্য জানতে পারবেন। ‘সরকারি তথ্য ও সেবা সব সময়’ স্লোগানে চালু কল সেন্টারের মাধ্যমে সামাজিক সমস্যার প্রতিকার ও দুর্যোগের সময় সাহায্যের জন্য জেলা প্রশাসক ও উপজেলা নির্বাহী অফিসারের কাছে অভিযোগ ও আবেদন জানানো যাবে।",
+            detailsEn = "National 24/7 call centre (333 locally, 09666789333 abroad) for government service procedures, district info, DC/UNO grievance reporting, and disaster aid.",
+            keywords = listOf("333", "৩৩৩", "09666789333", "info", "citizen", "a2i", "dc", "uno", "নাগরিক", "তথ্য")
+        ),
+        HelplineItem(
+            number = "103",
+            numberBn = "১০৩",
+            titleBn = "বাংলাদেশ সুপ্রীম কোর্ট হেল্পলাইন",
+            titleEn = "Supreme Court of Bangladesh Helpline",
+            ministryBn = "বাংলাদেশ সুপ্রীম কোর্ট",
+            ministryEn = "Supreme Court of Bangladesh",
+            descriptionBn = "আদালত-সংক্রান্ত তথ্য, আইনি পরামর্শ, অভিযোগ দাখিল ও হোয়াটসঅ্যাপ সাপোর্ট সেবা।",
+            descriptionEn = "Legal information, court guidance, and complaint filing via 103 or official WhatsApp numbers.",
+            badgeLeftBn = "সুপ্রীম কোর্ট",
+            badgeLeftEn = "Supreme Court",
+            badgeRightBn = "আইনি ও আদালত সেবা",
+            badgeRightEn = "Court Helpline",
+            footerInfoBn = "সরাসরি কল ও হোয়াটসঅ্যাপ সেবা",
+            footerInfoEn = "Direct Call & WhatsApp",
+            ctaBn = "কল করুন ১০৩",
+            ctaEn = "Call 103",
             filterGroup = HelplineFilter.HEALTH_LEGAL,
-            keywords = listOf("1090", "weather", "cyclone", "flood", "disaster", "আবহাওয়া", "দুর্যোগ")
+            websiteUrl = "https://supremecourt.gov.bd",
+            altNumbersBn = "হোয়াটসঅ্যাপ: ০১৩১৬১৫৪২১৬, ০১৭৯৫৩৭৩৬৮০",
+            sectorKey = "legal",
+            detailsBn = "বাংলাদেশ সুপ্রীম কোর্ট, সুইডেন সরকার এবং ইউএনডিপি-এর যৌথ উদ্যোগে দেশের জনগণকে আইনি সেবা, পরামর্শ এবং আদালত-সংক্রান্ত তথ্য সহজে পৌঁছে দিতে সুপ্রীম কোর্ট হেল্পলাইন চালু করা হয়েছে। সেবাপ্রার্থী জনগণ হেল্পলাইন-১০৩ নম্বরে সরাসরি কল করতে পারবেন এবং হোয়াটসঅ্যাপ নম্বর ০১৩১৬১৫৪২১৬ ও ০১৭৯৫৩৭৩৬৮০-এর মাধ্যমে অভিযোগ দাখিল ও তথ্য সেবা নিতে পারবেন।",
+            detailsEn = "Joint initiative of the Supreme Court of Bangladesh, Sweden, and UNDP delivering accessible court info and complaint filing via 103 and WhatsApp.",
+            keywords = listOf("103", "১০৩", "supreme", "court", "law", "legal", "whatsapp", "সুপ্রীম কোর্ট", "আদালত", "আইনি")
+        ),
+        HelplineItem(
+            number = "16699",
+            numberBn = "১৬৬৯৯",
+            titleBn = "জাতীয় আইনগত সহায়তা (লিগ্যাল এইড)",
+            titleEn = "National Legal Aid Services (NLASO)",
+            ministryBn = "জাতীয় আইনগত সহায়তা প্রদান সংস্থা",
+            ministryEn = "Law & Justice Division (NLASO)",
+            descriptionBn = "অসহায়, দরিদ্র ও নির্যাতিত নাগরিকদের সরকারি খরচে বিনামূল্যে আইনি পরামর্শ ও মামলা সহায়তা।",
+            descriptionEn = "Toll-free government legal counseling and representation for disadvantaged citizens.",
+            badgeLeftBn = "লিগ্যাল এইড (NLASO)",
+            badgeLeftEn = "Legal Aid",
+            badgeRightBn = "টোল-ফ্রি",
+            badgeRightEn = "Toll-Free",
+            footerInfoBn = "লংকোড: +৮৮০৯৬১২৩১৬৪৩০",
+            footerInfoEn = "Longcode: +8809612316430",
+            ctaBn = "কল করুন ১৬৬৯৯",
+            ctaEn = "Call 16699",
+            filterGroup = HelplineFilter.HEALTH_LEGAL,
+            websiteUrl = "https://nlaso.gov.bd",
+            altNumbersBn = "লংকোড: +৮৮০৯৬১২৩১৬৪৩০",
+            sectorKey = "legal",
+            detailsBn = "অসহায়, দরিদ্র ও নির্যাতিত মানুষের সরকারি আইনি সেবা নিশ্চিত করতে জাতীয় আইনগত সহায়তা প্রদান সংস্থার টোল-ফ্রি শর্টকোড ১৬৬৯৯ এবং লংকোড +৮৮০৯৬১২৩১৬৪৩০ চালু রয়েছে।",
+            detailsEn = "Toll-free shortcode 16699 and longcode +8809612316430 operated by NLASO providing free legal advice and representation.",
+            keywords = listOf("16699", "১৬৬৯৯", "16430", "+8809612316430", "legal", "law", "aid", "nlaso", "আইন", "আইনি সহায়তা")
+        ),
+
+        // TIER 3 — নাগরিক সেবা, পাসপোর্ট, প্রবাসী ও ইউটিলিটি হেল্পলাইন
+        HelplineItem(
+            number = "106",
+            numberBn = "১০৬",
+            titleBn = "দুর্নীতি দমন কমিশন (দুদক) হটলাইন",
+            titleEn = "Anti-Corruption Commission (ACC) Hotline",
+            ministryBn = "দুর্নীতি দমন কমিশন (দুদক)",
+            ministryEn = "Anti-Corruption Commission",
+            descriptionBn = "দুর্নীতি ও অনিয়মের তথ্য অফিস চলাকালীন যেকোনো মোবাইল বা টেলিফোন থেকে বিনা খরচে জানান।",
+            descriptionEn = "Free hotline to report bribery, corruption, or irregularities during office hours.",
+            badgeLeftBn = "দুদক (ACC)",
+            badgeLeftEn = "ACC Hotline",
+            badgeRightBn = "টোল-ফ্রি",
+            badgeRightEn = "Free Call",
+            footerInfoBn = "অফিস সময়: সকাল ৯টা - বিকেল ৫টা",
+            footerInfoEn = "9:00 AM - 5:00 PM (Office Hours)",
+            ctaBn = "কল করুন ১০৬",
+            ctaEn = "Call 106",
+            filterGroup = HelplineFilter.CITIZEN_INFO,
+            websiteUrl = "https://acc.org.bd",
+            sectorKey = "anti_corruption",
+            detailsBn = "দুর্নীতি ও অনিয়মের তথ্য সরাসরি জানাতে চালু হয়েছে দুর্নীতি দমন কমিশনের (দুদক) হটলাইন ‘১০৬’। বিনা খরচে যেকোনো মোবাইল বা টেলিফোন থেকে অফিস চলাকালীন সকাল ৯টা থেকে বিকাল ৫টা পর্যন্ত এই নম্বরে ফ্রি কল করে দুর্নীতির তথ্য জানানো যাবে।",
+            detailsEn = "Free Anti-Corruption Commission hotline (106) active 9:00 AM to 5:00 PM from any mobile or landline for reporting corruption.",
+            keywords = listOf("106", "১০৬", "acc", "dudok", "corruption", "দুদক", "দুর্নীতি")
+        ),
+        HelplineItem(
+            number = "16122",
+            numberBn = "১৬১২২",
+            titleBn = "নাগরিক ভূমিসেবা হটলাইন",
+            titleEn = "Land Service & e-Namzari Helpline",
+            ministryBn = "ভূমি মন্ত্রণালয়",
+            ministryEn = "Ministry of Land",
+            descriptionBn = "ই-নামজারি, খতিয়ান ও ম্যাপের আবেদন, অনলাইন ভূমি উন্নয়ন কর এবং ভূমি সংক্রান্ত আইনি পরামর্শ।",
+            descriptionEn = "Official helpline for e-Namzari, Khatian/map applications, online land tax, and legal land guidance.",
+            badgeLeftBn = "ভূমি মন্ত্রণালয়",
+            badgeLeftEn = "Ministry of Land",
+            badgeRightBn = "ভূমিসেবা",
+            badgeRightEn = "Land Support",
+            footerInfoBn = "বিদেশ থেকে: +৮৮০ ৯৬১২৩ ১৬১২২",
+            footerInfoEn = "Abroad: +880 96123 16122",
+            ctaBn = "কল করুন ১৬১২২",
+            ctaEn = "Call 16122",
+            filterGroup = HelplineFilter.CITIZEN_INFO,
+            websiteUrl = "https://land.gov.bd",
+            altNumbersBn = "বিদেশ থেকে: +৮৮০ ৯৬১২৩ ১৬১২২",
+            sectorKey = "land",
+            detailsBn = "হেল্পলাইন ১৬১২২ (বিদেশ থেকে +৮৮০ ৯৬১২৩ ১৬১২২) নম্বরে কল করে ভূমি সম্পর্কিত আইনি পরামর্শ, ই-নামজারি, খতিয়ান ও ম্যাপের আবেদন এবং ভূমি উন্নয়ন কর অনলাইনে প্রদানসহ যাবতীয় ভূমিসেবা ও অভিযোগ জানানো যাবে।",
+            detailsEn = "Call 16122 (or +880 96123 16122 abroad) for legal land advice, e-Namzari, Khatian, maps, and online land tax support.",
+            keywords = listOf("16122", "১৬১২২", "land", "namzari", "khajna", "khatian", "ভূমি", "নামজারি", "খতিয়ান")
+        ),
+        HelplineItem(
+            number = "16445",
+            numberBn = "১৬৪৪৫",
+            titleBn = "পাসপোর্ট ও ই-পাসপোর্ট হেল্পলাইন",
+            titleEn = "Passport & Immigration Helpline (DIP)",
+            ministryBn = "ইমিগ্রেশন ও পাসপোর্ট অধিদপ্তর",
+            ministryEn = "Dept. of Immigration & Passports",
+            descriptionBn = "এমআরপি, এমআরভি ও ই-পাসপোর্টের আবেদন সংক্রান্ত হালনাগাদ তথ্য সপ্তাহে ৭ দিন ২৪ ঘণ্টা।",
+            descriptionEn = "24/7 updates on MRP, MRV, and e-Passport applications locally and from abroad.",
+            badgeLeftBn = "পাসপোর্ট অধিদপ্তর",
+            badgeLeftEn = "Passport (DIP)",
+            badgeRightBn = "২৪/৭ সচল",
+            badgeRightEn = "24/7 Active",
+            footerInfoBn = "২৪/৭ • বিদেশ থেকে: ০৯৬৬৬৭১৬৪৪৫",
+            footerInfoEn = "24/7 • Abroad: 09666716445",
+            ctaBn = "কল করুন ১৬৪৪৫",
+            ctaEn = "Call 16445",
+            filterGroup = HelplineFilter.CITIZEN_INFO,
+            websiteUrl = "https://dip.gov.bd",
+            altNumbersBn = "বিদেশ থেকে: ০৯৬৬৬৭১৬৪৪৫",
+            sectorKey = "passport",
+            detailsBn = "দেশের অভ্যন্তরে ১৬৪৪৫ নম্বরে এবং বিদেশ থেকে ০৯৬৬৬৭১৬৪৪৫ নম্বরে কল করলে এমআরপি, এমআরভি ও ই-পাসপোর্টের আবেদনসংক্রান্ত হালনাগাদ তথ্য সপ্তাহে ৭ দিন ২৪ ঘণ্টা পাওয়া যাবে।",
+            detailsEn = "24/7 official passport helpline (16445 in BD, 09666716445 from abroad) for MRP, MRV, and e-Passport tracking.",
+            keywords = listOf("16445", "১৬৪৪৫", "09666716445", "passport", "epassport", "dip", "পাসপোর্ট", "ই-পাসপোর্ট")
+        ),
+        HelplineItem(
+            number = "16135",
+            numberBn = "১৬১৩৫",
+            titleBn = "প্রবাসী কল সেন্টার হেল্পলাইন",
+            titleEn = "Probashi Expatriates Call Centre",
+            ministryBn = "প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান",
+            ministryEn = "Ministry of Expatriates' Welfare",
+            descriptionBn = "প্রবাসী কর্মী ও পরিবারের সমস্যা সমাধান, বৈদেশিক কর্মসংস্থান ও ঋণ সহায়তার টোল-ফ্রি তথ্য সেবা।",
+            descriptionEn = "24/7 toll-free assistance for expatriate workers, families, overseas jobs, and loans.",
+            badgeLeftBn = "প্রবাসী কল্যাণ",
+            badgeLeftEn = "Expatriates Welfare",
+            badgeRightBn = "টোল-ফ্রি ২৪/৭",
+            badgeRightEn = "Toll-Free 24/7",
+            footerInfoBn = "২৪ ঘণ্টা • বিদেশ: +৮৮০৯৬১০১০২০৩০",
+            footerInfoEn = "24/7 • Abroad: +8809610102030",
+            ctaBn = "কল করুন ১৬১৩৫",
+            ctaEn = "Call 16135",
+            filterGroup = HelplineFilter.CITIZEN_INFO,
+            websiteUrl = "https://probashi.gov.bd",
+            altNumbersBn = "বিদেশ থেকে: +৮৮০৯৬১০১০২০৩০",
+            sectorKey = "expatriate",
+            detailsBn = "প্রবাসী বাংলাদেশি কর্মী ও তাঁদের পরিবারের সমস্যা সমাধান, বৈদেশিক কর্মসংস্থান ও ঋণ সহায়তার তথ্যের জন্য প্রবাসী কল সেন্টারের টোল-ফ্রি নম্বর ১৬১৩৫ (বিদেশ থেকে +৮৮০৯৬১০১০২০৩০) ২৪ ঘণ্টা চালু রয়েছে।",
+            detailsEn = "24/7 toll-free call centre (16135 locally, +8809610102030 abroad) supporting Bangladeshi expatriates and their families.",
+            keywords = listOf("16135", "১৬১৩৫", "probashi", "expatriate", "migrant", "প্রবাসী", "বিদেশ")
+        ),
+        HelplineItem(
+            number = "16999",
+            numberBn = "১৬৯৯৯",
+            titleBn = "বিদ্যুৎ বিভাগ গ্রাহক অভিযোগ হটলাইন",
+            titleEn = "Power Division Customer Hotline",
+            ministryBn = "বিদ্যুৎ বিভাগ",
+            ministryEn = "Power Division",
+            descriptionBn = "বিদ্যুৎ সংযোগ, বিল ও সেবা সংক্রান্ত যেকোনো অভিযোগ ও তথ্য জানান সপ্তাহে ৭ দিন ২৪ ঘণ্টা।",
+            descriptionEn = "24/7 central electricity & power utility consumer complaint and service line.",
+            badgeLeftBn = "বিদ্যুৎ বিভাগ",
+            badgeLeftEn = "Power Division",
+            badgeRightBn = "২৪/৭ অভিযোগ",
+            badgeRightEn = "24/7 Support",
+            footerInfoBn = "সপ্তাহে ৭ দিন ২৪ ঘণ্টা চালু",
+            footerInfoEn = "Active 24 Hours, 7 Days",
+            ctaBn = "কল করুন ১৬৯৯৯",
+            ctaEn = "Call 16999",
+            filterGroup = HelplineFilter.CITIZEN_INFO,
+            websiteUrl = "https://powerdivision.gov.bd",
+            sectorKey = "power",
+            detailsBn = "বিদ্যুৎ বিভাগ সেবা সংক্রান্ত যেকোনো অভিযোগ এবং তথ্য জানাতে গ্রাহক অভিযোগ হটলাইন (১৬৯৯৯) সপ্তাহে ৭ দিন ২৪ ঘণ্টা চালু রয়েছে।",
+            detailsEn = "24/7 customer grievance and information hotline (16999) for Power Division electricity services.",
+            keywords = listOf("16999", "১৬৯৯৯", "power", "electricity", "bpdb", "বিদ্যুৎ")
+        ),
+        HelplineItem(
+            number = "100",
+            numberBn = "১০০",
+            titleBn = "বিটিআরসি গ্রাহক অভিযোগ হটলাইন",
+            titleEn = "BTRC Telecom Complaint Hotline",
+            ministryBn = "বিটিআরসি (BTRC)",
+            ministryEn = "BTRC Bangladesh",
+            descriptionBn = "মোবাইল অপারেটর, ইন্টারনেট ও টেলিযোগাযোগ সেবা সংক্রান্ত অভিযোগ ও তথ্য সেবা।",
+            descriptionEn = "24/7 consumer helpline for telecom, mobile network, and internet complaints.",
+            badgeLeftBn = "বিটিআরসি (BTRC)",
+            badgeLeftEn = "BTRC Telecom",
+            badgeRightBn = "২৪/৭ সচল",
+            badgeRightEn = "24/7 Active",
+            footerInfoBn = "সপ্তাহে ৭ দিন ২৪ ঘণ্টা চালু",
+            footerInfoEn = "Active 24 Hours, 7 Days",
+            ctaBn = "কল করুন ১০০",
+            ctaEn = "Call 100",
+            filterGroup = HelplineFilter.CITIZEN_INFO,
+            websiteUrl = "https://btrc.gov.bd",
+            sectorKey = "telecom",
+            detailsBn = "টেলিযোগাযোগ সেবা সংক্রান্ত যেকোনো অভিযোগ ও তথ্যের জন্য বিটিআরসি গ্রাহক অভিযোগ হটলাইন (১০০) সপ্তাহে ৭ দিন ২৪ ঘণ্টা চালু রয়েছে।",
+            detailsEn = "BTRC 24/7 short-code (100) for submitting telecommunication and broadband service complaints.",
+            keywords = listOf("100", "১০০", "btrc", "telecom", "internet", "sim", "বিটিআরসি", "টেলিযোগাযোগ", "ইন্টারনেট")
+        ),
+        HelplineItem(
+            number = "16113",
+            numberBn = "১৬১১৩",
+            titleBn = "বিআইডব্লিউটিএ নৌ-যাত্রীসেবা হটলাইন",
+            titleEn = "BIWTA Inland Water Transport Hotline",
+            ministryBn = "বিআইডব্লিউটিএ (BIWTA)",
+            ministryEn = "BIWTA Bangladesh",
+            descriptionBn = "নৌ-পরিবহন যাত্রীদের পরিষেবা সংক্রান্ত প্রশ্ন, ঘাট-টার্মিনাল ও অন্যান্য জরুরি তথ্য সেবা।",
+            descriptionEn = "Official helpline for river transport passengers, ferry/launch queries, and alerts.",
+            badgeLeftBn = "বিআইডব্লিউটিএ",
+            badgeLeftEn = "BIWTA",
+            badgeRightBn = "নৌ-পরিবহন",
+            badgeRightEn = "Water Transport",
+            footerInfoBn = "যাত্রীসেবা ও জরুরি তথ্য",
+            footerInfoEn = "Passenger Queries & Info",
+            ctaBn = "কল করুন ১৬১১৩",
+            ctaEn = "Call 16113",
+            filterGroup = HelplineFilter.CITIZEN_INFO,
+            websiteUrl = "https://biwta.gov.bd",
+            sectorKey = "transport",
+            detailsBn = "বাংলাদেশ অভ্যন্তরীণ নৌ-পরিবহন কর্তৃপক্ষ (BIWTA) যাত্রীদের পরিষেবা সংক্রান্ত প্রশ্ন এবং অন্যান্য জরুরি তথ্যের জন্য হটলাইন নম্বর ১৬১১৩ চালু করেছে।",
+            detailsEn = "BIWTA passenger helpline 16113 for inland water transport inquiries and terminal alerts.",
+            keywords = listOf("16113", "১৬১১৩", "biwta", "launch", "ferry", "river", "নৌ", "লঞ্চ", "বিআইডব্লিউটিএ")
+        ),
+        HelplineItem(
+            number = "16131",
+            numberBn = "১৬১৩১",
+            titleBn = "সর্বজনীন পেনশন কর্তৃপক্ষ হেল্পলাইন",
+            titleEn = "Universal Pension Authority (NPA)",
+            ministryBn = "জাতীয় পেনশন কর্তৃপক্ষ",
+            ministryEn = "National Pension Authority",
+            descriptionBn = "সর্বজনীন পেনশন স্কিমে রেজিস্ট্রেশন থেকে সাবস্ক্রিপশন প্রদান সংক্রান্ত তাৎক্ষণিক প্রশ্ন ও সমাধান।",
+            descriptionEn = "Instant support for Universal Pension registration, installments, and scheme rules.",
+            badgeLeftBn = "পেনশন কর্তৃপক্ষ",
+            badgeLeftEn = "Pension Authority",
+            badgeRightBn = "শর্টকোড ১৬১৩১",
+            badgeRightEn = "Shortcode 16131",
+            footerInfoBn = "রেজিস্ট্রেশন ও কিস্তি সহায়তা",
+            footerInfoEn = "Registration & Installment Help",
+            ctaBn = "কল করুন ১৬১৩১",
+            ctaEn = "Call 16131",
+            filterGroup = HelplineFilter.CITIZEN_INFO,
+            websiteUrl = "https://www.npa.gov.bd",
+            sectorKey = "pension",
+            detailsBn = "সর্বজনীন পেনশন স্কিমে রেজিস্ট্রেশন থেকে সাবস্ক্রিপশন প্রদান সংক্রান্ত তাৎক্ষণিক প্রশ্নের উত্তর প্রদানের জন্য জাতীয় পেনশন কর্তৃপক্ষ ৫ ডিজিটের শর্টকোড ১৬১৩১ চালু করেছে।",
+            detailsEn = "5-digit helpline 16131 operated by the National Pension Authority for Universal Pension registration and payment queries.",
+            keywords = listOf("16131", "১৬১৩১", "pension", "npa", "upension", "পেনশন", "সর্বজনীন")
+        ),
+        HelplineItem(
+            number = "16109",
+            numberBn = "১৬১০৯",
+            titleBn = "বাংলাদেশ কর্মচারী কল্যাণ বোর্ড",
+            titleEn = "Bangladesh Employees Welfare Board (BKKB)",
+            ministryBn = "কর্মচারী কল্যাণ বোর্ড (BKKB)",
+            ministryEn = "BKKB Bangladesh",
+            descriptionBn = "সরকারি কর্মচারীদের কল্যাণ ভাতা, চিকিৎসা ও শিক্ষাবৃত্তি সেবা সম্পর্কিত তথ্য ও হেল্পলাইন।",
+            descriptionEn = "Help desk for government employee welfare grants, medical aid, and stipends.",
+            badgeLeftBn = "কর্মচারী কল্যাণ বোর্ড",
+            badgeLeftEn = "BKKB",
+            badgeRightBn = "অফিস সময়",
+            badgeRightEn = "Office Hours",
+            footerInfoBn = "সকাল ৯টা - বিকেল ৪টা • +৮৮০৯৬৩৯৬৬৬৩৩৩",
+            footerInfoEn = "9 AM - 4 PM • +8809639666333",
+            ctaBn = "কল করুন ১৬১০৯",
+            ctaEn = "Call 16109",
+            filterGroup = HelplineFilter.CITIZEN_INFO,
+            websiteUrl = "https://bkkb.gov.bd",
+            altNumbersBn = "সার্ভিস নম্বর: +৮৮০৯৬৩৯৬৬৬৩৩৩",
+            sectorKey = "welfare",
+            detailsBn = "বাংলাদেশ কর্মচারী কল্যাণ বোর্ডের সেবা সম্পর্কিত বিভিন্ন তথ্য পেতে হেল্পলাইন সার্ভিস নম্বর +৮৮০৯৬৩৯৬৬৬৩৩৩ ও হটলাইন নম্বর ১৬১০৯ (অফিস চলাকালীন সময় সকাল ৯টা থেকে বিকেল ৪টা) চালু রয়েছে।",
+            detailsEn = "BKKB support lines 16109 and +8809639666333 (9:00 AM - 4:00 PM) for employee welfare benefits.",
+            keywords = listOf("16109", "১৬১০৯", "+8809639666333", "bkkb", "employee", "welfare", "কর্মচারী", "কল্যাণ")
+        ),
+        HelplineItem(
+            number = "16171",
+            numberBn = "১৬১৭১",
+            titleBn = "মুক্তিযোদ্ধা কল্যাণ ট্রাস্ট হেল্পলাইন",
+            titleEn = "Freedom Fighter Welfare Trust (BFFWT)",
+            ministryBn = "বাংলাদেশ মুক্তিযোদ্ধা কল্যাণ ট্রাস্ট",
+            ministryEn = "BFFWT Bangladesh",
+            descriptionBn = "রাষ্ট্রীয় সম্মানী ভাতা, অনলাইন তথ্য ফরম পূরণ ও ব্যাংক একাউন্ট সংক্রান্ত সহায়তা।",
+            descriptionEn = "Office-hours support for freedom fighter honorarium forms and bank account updates.",
+            badgeLeftBn = "মুক্তিযোদ্ধা কল্যাণ ট্রাস্ট",
+            badgeLeftEn = "BFFWT",
+            badgeRightBn = "ভাতা সহায়তা",
+            badgeRightEn = "Honorarium Info",
+            footerInfoBn = "অফিস চলাকালীন সময় সচল",
+            footerInfoEn = "Active During Office Hours",
+            ctaBn = "কল করুন ১৬১৭১",
+            ctaEn = "Call 16171",
+            filterGroup = HelplineFilter.CITIZEN_INFO,
+            websiteUrl = "https://bffwt.gov.bd",
+            sectorKey = "welfare",
+            detailsBn = "বাংলাদেশ মুক্তিযোদ্ধা কল্যাণ ট্রাস্ট হতে রাষ্ট্রীয় সম্মানী ভাতাপ্রাপ্তদের অনলাইন তথ্য ফরম পূরণ এবং ভাতাপ্রাপ্তির ব্যাংক একাউন্ট নম্বর সংক্রান্ত তথ্যের জন্য অফিস চলাকালীন সময়ে ১৬১৭১ নম্বরে যোগাযোগ করা যাবে।",
+            detailsEn = "Office-hours helpline 16171 for state honorarium recipients under Bangladesh Freedom Fighter Welfare Trust.",
+            keywords = listOf("16171", "১৬১৭১", "bffwt", "freedom", "ভাতা", "মুক্তিযোদ্ধা")
+        ),
+        HelplineItem(
+            number = "16575",
+            numberBn = "১৬৫৭৫",
+            titleBn = "ই-জিপি (e-GP) সরকারি ক্রয় হেল্পলাইন",
+            titleEn = "e-GP Public Procurement Help Desk",
+            ministryBn = "বিপিপিএ (BPPA / e-GP)",
+            ministryEn = "BPPA (e-GP)",
+            descriptionBn = "ই-জিপি ওয়েব পোর্টালের মাধ্যমে দরপত্র ও সরকারি ক্রয় সংক্রান্ত কার্যক্রমে ২৪/৭ সহায়তা।",
+            descriptionEn = "24/7 technical assistance for e-GP electronic government procurement and tenders.",
+            badgeLeftBn = "ই-জিপি পোর্টাল",
+            badgeLeftEn = "e-GP Portal",
+            badgeRightBn = "২৪/৭ হেল্পলাইন",
+            badgeRightEn = "24/7 Help Desk",
+            footerInfoBn = "২৪ ঘণ্টা ই-জিপি সহায়তা",
+            footerInfoEn = "24 Hours e-GP Assistance",
+            ctaBn = "কল করুন ১৬৫৭৫",
+            ctaEn = "Call 16575",
+            filterGroup = HelplineFilter.CITIZEN_INFO,
+            websiteUrl = "https://eprocure.gov.bd",
+            sectorKey = "procurement",
+            detailsBn = "ই-জিপি (e-GP) ওয়েব পোর্টালের মাধ্যমে ক্রয়কারী সংস্থা ও দরদাতাদের ক্রয় সংক্রান্ত কার্যক্রমে সহায়তার জন্য ই-জিপি হেল্পলাইন নম্বর ১৬৫৭৫-এর ২৪ ঘণ্টা কার্যক্রম চালু থাকে।",
+            detailsEn = "24/7 e-GP help desk (16575) supporting procuring entities and bidders across Bangladesh.",
+            keywords = listOf("16575", "১৬৫৭৫", "egp", "e-gp", "eprocure", "tender", "bppa", "দরপত্র", "ই-জিপি")
+        ),
+        HelplineItem(
+            number = "16357",
+            numberBn = "১৬৩৫৭",
+            titleBn = "তথ্য কমিশন হেল্পলাইন",
+            titleEn = "Information Commission Bangladesh",
+            ministryBn = "তথ্য কমিশন বাংলাদেশ",
+            ministryEn = "Information Commission",
+            descriptionBn = "তথ্য অধিকার আইন ও তথ্য কমিশন সংক্রান্ত যোগাযোগ এবং তথ্য প্রাপ্তি সহায়তা।",
+            descriptionEn = "Official helpline for the Right to Information Act and Information Commission queries.",
+            badgeLeftBn = "তথ্য কমিশন",
+            badgeLeftEn = "Info Commission",
+            badgeRightBn = "তথ্য অধিকার",
+            badgeRightEn = "RTI Support",
+            footerInfoBn = "তথ্য অধিকার ও অফিস সহায়তা",
+            footerInfoEn = "RTI Inquiry Support",
+            ctaBn = "কল করুন ১৬৩৫৭",
+            ctaEn = "Call 16357",
+            filterGroup = HelplineFilter.CITIZEN_INFO,
+            websiteUrl = "https://www.infocom.gov.bd",
+            sectorKey = "info",
+            detailsBn = "তথ্য অধিকার আইন অনুযায়ী নাগরিকদের তথ্য প্রাপ্তি ও তথ্য কমিশন বাংলাদেশ সংক্রান্ত প্রয়োজনীয় যোগাযোগের জন্য অফিসিয়াল হেল্পলাইন নম্বর ১৬৩৫৭ ব্যবহার করা হয়।",
+            detailsEn = "Official helpline 16357 of the Information Commission Bangladesh for Right to Information inquiries.",
+            keywords = listOf("16357", "১৬৩৫৭", "infocom", "rti", "information", "তথ্য কমিশন", "তথ্য")
         )
     )
 
@@ -919,12 +1717,17 @@ class GovDirectoryRepository(private val context: Context) {
             if (tokens.isEmpty()) return true
             val haystack = buildString {
                 append(helpline.number.lowercase()).append(' ')
+                append(helpline.numberBn.lowercase()).append(' ')
+                append(helpline.altNumbersBn.lowercase()).append(' ')
+                append(helpline.websiteUrl.lowercase()).append(' ')
                 append(helpline.titleBn.lowercase()).append(' ')
                 append(helpline.titleEn.lowercase()).append(' ')
                 append(helpline.ministryBn.lowercase()).append(' ')
                 append(helpline.ministryEn.lowercase()).append(' ')
                 append(helpline.descriptionBn.lowercase()).append(' ')
                 append(helpline.descriptionEn.lowercase()).append(' ')
+                append(helpline.detailsBn.lowercase()).append(' ')
+                append(helpline.detailsEn.lowercase()).append(' ')
                 helpline.keywords.forEach { append(it.lowercase()).append(' ') }
             }
             return tokens.all { tokenGroup ->
@@ -1142,6 +1945,10 @@ class GovDirectoryRepository(private val context: Context) {
                 append(item.descEn.lowercase()).append(' ')
                 append(item.badgeBn.lowercase()).append(' ')
                 append(item.badgeEn.lowercase()).append(' ')
+                append(item.hotline.lowercase()).append(' ')
+                append(item.swiftCode.lowercase()).append(' ')
+                append(item.appName.lowercase()).append(' ')
+                append(item.bankCategory.lowercase()).append(' ')
                 append(item.url.lowercase()).append(' ')
                 item.keywords.forEach { append(it.lowercase()).append(' ') }
                 item.subItems.forEach {
@@ -1181,12 +1988,110 @@ class GovDirectoryRepository(private val context: Context) {
                     val nEn = item.nameEn.lowercase()
                     if (nBn.startsWith(q) || nEn.startsWith(q)) score += 140
                     else if (nBn.contains(q) || nEn.contains(q)) score += 90
+                    if (item.swiftCode.equals(q, ignoreCase = true)) score += 150
+                    else if (item.swiftCode.isNotBlank() && item.swiftCode.lowercase().contains(q)) score += 95
+                    if (item.hotline == q) score += 130
+                    if (item.appName.isNotBlank() && item.appName.lowercase().contains(q)) score += 90
                     if (item.keywords.any { it.lowercase() == q }) score += 80
                     else if (item.keywords.any { it.lowercase().contains(q) }) score += 45
                     if (item.domainDisplay.lowercase().contains(q)) score += 30
                     if (item.logoUrl.isNotBlank()) score += 8
                     score
                 }
+        }
+
+        fun matchesHospitalSearch(
+            item: MedicalHospitalItem,
+            rawQuery: String,
+            enableTypoTolerance: Boolean = true
+        ): Boolean {
+            val tokens = expandBanglishTokens(rawQuery)
+            if (tokens.isEmpty()) return true
+            val haystack = buildString {
+                append(item.nameBn.lowercase()).append(' ')
+                append(item.nameEn.lowercase()).append(' ')
+                append(item.areaBn.lowercase()).append(' ')
+                append(item.areaEn.lowercase()).append(' ')
+                append(item.division.lowercase()).append(' ')
+                append(item.category.lowercase()).append(' ')
+                append(item.websiteUrl.lowercase()).append(' ')
+                append(item.hotline.lowercase()).append(' ')
+                item.keywords.forEach { append(it.lowercase()).append(' ') }
+            }
+            val words = if (enableTypoTolerance) {
+                haystack.split(Regex("[\\s/.,()\\-:]+")).filter { it.length >= 3 }
+            } else emptyList()
+            return tokens.all { tokenGroup ->
+                tokenGroup.any { variant ->
+                    haystack.contains(variant) || (
+                        enableTypoTolerance &&
+                            variant.length >= 4 &&
+                            variant.all { it.code in 97..122 } &&
+                            words.any { w -> w.all { it.code in 97..122 } && isFuzzyWordMatch(variant, w) }
+                        )
+                }
+            }
+        }
+
+        fun matchesPublicUniversitySearch(
+            item: PublicUniversityItem,
+            rawQuery: String,
+            enableTypoTolerance: Boolean = true
+        ): Boolean {
+            val tokens = expandBanglishTokens(rawQuery)
+            if (tokens.isEmpty()) return true
+            val haystack = buildString {
+                append(item.nameBn.lowercase()).append(' ')
+                append(item.nameEn.lowercase()).append(' ')
+                append(item.shortName.lowercase()).append(' ')
+                append(item.location.lowercase()).append(' ')
+                append(item.website.lowercase()).append(' ')
+                append(item.categoryBn.lowercase()).append(' ')
+                append(item.categoryEn.lowercase()).append(' ')
+            }
+            val words = if (enableTypoTolerance) {
+                haystack.split(Regex("[\\s/.,()\\-:]+")).filter { it.length >= 3 }
+            } else emptyList()
+            return tokens.all { tokenGroup ->
+                tokenGroup.any { variant ->
+                    haystack.contains(variant) || (
+                        enableTypoTolerance &&
+                            variant.length >= 4 &&
+                            variant.all { it.code in 97..122 } &&
+                            words.any { w -> w.all { it.code in 97..122 } && isFuzzyWordMatch(variant, w) }
+                        )
+                }
+            }
+        }
+
+        fun matchesPrivateInternationalUniversitySearch(
+            item: PrivateInternationalUniversityItem,
+            rawQuery: String,
+            enableTypoTolerance: Boolean = true
+        ): Boolean {
+            val tokens = expandBanglishTokens(rawQuery)
+            if (tokens.isEmpty()) return true
+            val haystack = buildString {
+                append(item.nameBn.lowercase()).append(' ')
+                append(item.nameEn.lowercase()).append(' ')
+                append(item.website.lowercase()).append(' ')
+                append(item.categoryBn.lowercase()).append(' ')
+                append(item.categoryEn.lowercase()).append(' ')
+                append(item.serial.toString())
+            }
+            val words = if (enableTypoTolerance) {
+                haystack.split(Regex("[\\s/.,()\\-:]+")).filter { it.length >= 3 }
+            } else emptyList()
+            return tokens.all { tokenGroup ->
+                tokenGroup.any { variant ->
+                    haystack.contains(variant) || (
+                        enableTypoTolerance &&
+                            variant.length >= 4 &&
+                            variant.all { it.code in 97..122 } &&
+                            words.any { w -> w.all { it.code in 97..122 } && isFuzzyWordMatch(variant, w) }
+                        )
+                }
+            }
         }
 
         fun buildSearchSuggestions(
@@ -1537,7 +2442,10 @@ class GovDirectoryRepository(private val context: Context) {
             "tika" to listOf("vaccine", "surokkha", "টিকা"),
             "shastho" to listOf("health", "dghs", "mohfw", "স্বাস্থ্য"),
             "sastho" to listOf("health", "dghs", "mohfw", "স্বাস্থ্য"),
-            "daktar" to listOf("health", "16263", "doctor", "ডাক্তার"),
+            "haspatal" to listOf("hospital", "medical", "হাসপাতাল", "মেডিকেল"),
+            "hospital" to listOf("hospital", "medical", "হাসপাতাল", "মেডিকেল"),
+            "medical" to listOf("medical", "hospital", "মেডিকেল", "হাসপাতাল"),
+            "daktar" to listOf("health", "16263", "doctor", "hospital", "ডাক্তার"),
             "gari" to listOf("brta", "driving", "vehicle", "গাড়ি"),
             "gadi" to listOf("brta", "driving", "vehicle", "গাড়ি"),
             "license" to listOf("brta", "driving"),

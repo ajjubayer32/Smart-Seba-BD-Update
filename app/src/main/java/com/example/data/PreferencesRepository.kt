@@ -1143,6 +1143,7 @@ class PreferencesRepository(private val context: Context) {
                     add(
                         HelplineItem(
                             number = obj.getString("number"),
+                            numberBn = obj.optString("numberBn", ""),
                             titleBn = obj.getString("titleBn"),
                             titleEn = obj.getString("titleEn"),
                             ministryBn = obj.getString("ministryBn"),
@@ -1158,6 +1159,13 @@ class PreferencesRepository(private val context: Context) {
                             ctaBn = obj.optString("ctaBn", "কল করুন"),
                             ctaEn = obj.optString("ctaEn", "Call Now"),
                             filterGroup = filter,
+                            websiteUrl = obj.optString("websiteUrl", ""),
+                            logoUrl = obj.optString("logoUrl", ""),
+                            altNumbersBn = obj.optString("altNumbersBn", ""),
+                            detailsBn = obj.optString("detailsBn", ""),
+                            detailsEn = obj.optString("detailsEn", ""),
+                            sectorKey = obj.optString("sectorKey", ""),
+                            isUrgentPriority = obj.optBoolean("isUrgentPriority", false),
                             keywords = keywords
                         )
                     )
@@ -1172,6 +1180,7 @@ class PreferencesRepository(private val context: Context) {
             arr.put(
                 JSONObject().apply {
                     put("number", h.number)
+                    put("numberBn", h.numberBn)
                     put("titleBn", h.titleBn)
                     put("titleEn", h.titleEn)
                     put("ministryBn", h.ministryBn)
@@ -1187,6 +1196,13 @@ class PreferencesRepository(private val context: Context) {
                     put("ctaBn", h.ctaBn)
                     put("ctaEn", h.ctaEn)
                     put("filterGroup", h.filterGroup.name)
+                    put("websiteUrl", h.websiteUrl)
+                    put("logoUrl", h.logoUrl)
+                    put("altNumbersBn", h.altNumbersBn)
+                    put("detailsBn", h.detailsBn)
+                    put("detailsEn", h.detailsEn)
+                    put("sectorKey", h.sectorKey)
+                    put("isUrgentPriority", h.isUrgentPriority)
                     put("keywords", JSONArray(h.keywords))
                 }
             )

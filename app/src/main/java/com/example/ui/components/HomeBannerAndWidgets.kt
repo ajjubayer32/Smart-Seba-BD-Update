@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -430,15 +431,19 @@ fun HomeSectionHeader(
         ) {
             Box(
                 modifier = Modifier
-                    .size(32.dp)
-                    .clip(RoundedCornerShape(9.dp))
-                    .background(style.circleBg),
+                    .size(34.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(
+                        Brush.linearGradient(
+                            colors = listOf(style.iconGradStart, style.iconGradEnd)
+                        )
+                    ),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = style.iconTint,
+                    tint = Color.White,
                     modifier = Modifier.size(18.dp)
                 )
             }
@@ -460,17 +465,18 @@ fun HomeSectionHeader(
                     )
                     if (!countText.isNullOrBlank()) {
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
-                            color = MaterialTheme.colorScheme.surfaceVariant
+                            shape = RoundedCornerShape(50),
+                            color = style.circleBg,
+                            border = BorderStroke(1.dp, style.iconTint.copy(alpha = 0.20f))
                         ) {
                             Text(
                                 text = countText,
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontWeight = FontWeight.SemiBold,
+                                    fontWeight = FontWeight.Bold,
                                     fontSize = 10.5.sp
                                 ),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                color = style.iconTint,
+                                modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
                                 maxLines = 1,
                                 softWrap = false
                             )
@@ -492,21 +498,22 @@ fun HomeSectionHeader(
         if (actionLabel != null && onActionClick != null) {
             Surface(
                 onClick = onActionClick,
-                shape = RoundedCornerShape(8.dp),
-                color = Color.Transparent,
+                shape = RoundedCornerShape(50),
+                color = style.chipBg,
+                border = BorderStroke(1.dp, style.iconTint.copy(alpha = 0.25f)),
                 modifier = Modifier
                     .minimumInteractiveComponentSize()
                     .let { base -> if (actionTestTag != null) base.testTag(actionTestTag) else base }
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 6.dp)
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                 ) {
                     Text(
                         text = actionLabel,
                         style = MaterialTheme.typography.labelMedium.copy(
                             fontWeight = FontWeight.Bold,
-                            fontSize = 12.sp
+                            fontSize = 11.5.sp
                         ),
                         color = style.iconTint,
                         maxLines = 1,
@@ -516,7 +523,7 @@ fun HomeSectionHeader(
                         imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                         contentDescription = null,
                         tint = style.iconTint,
-                        modifier = Modifier.size(16.dp)
+                        modifier = Modifier.size(15.dp)
                     )
                 }
             }
@@ -533,43 +540,75 @@ fun CategoryGridTileCard(
     colorKey: String,
     onClick: () -> Unit,
     testTag: String,
+    @DrawableRes iconRes: Int? = null,
     modifier: Modifier = Modifier
 ) {
+    val ext = LocalGovBdColors.current
     val style = categoryColorStyle(colorKey)
+    val surfaceColor = MaterialTheme.colorScheme.surface
+    val cardTint = if (ext.isDark) style.chipBg else style.circleBg.copy(alpha = 0.72f)
 
     Card(
         onClick = onClick,
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, style.cardBorder),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+        shape = RoundedCornerShape(15.dp),
+        colors = CardDefaults.cardColors(containerColor = surfaceColor),
+        border = BorderStroke(1.dp, style.iconTint.copy(alpha = if (ext.isDark) 0.30f else 0.22f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (ext.isDark) 0.dp else 1.5.dp),
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 66.dp)
+            .heightIn(min = 70.dp)
             .testTag(testTag)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 10.dp, vertical = 10.dp),
+                .background(
+                    Brush.linearGradient(
+                        colors = listOf(cardTint, surfaceColor)
+                    )
+                )
+                .padding(horizontal = 11.dp, vertical = 11.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(
-                modifier = Modifier
-                    .size(34.dp)
-                    .clip(RoundedCornerShape(9.dp))
-                    .background(style.circleBg),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = title,
-                    tint = style.iconTint,
-                    modifier = Modifier.size(18.dp)
-                )
+            if (iconRes != null) {
+                Surface(
+                    shape = RoundedCornerShape(11.dp),
+                    color = Color.White,
+                    border = BorderStroke(0.8.dp, style.iconTint.copy(alpha = 0.24f)),
+                    modifier = Modifier.size(42.dp)
+                ) {
+                    Image(
+                        painter = painterResource(id = iconRes),
+                        contentDescription = title,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(2.dp)
+                            .testTag("${testTag}_img")
+                    )
+                }
+            } else {
+                Box(
+                    modifier = Modifier
+                        .size(38.dp)
+                        .clip(RoundedCornerShape(11.dp))
+                        .background(
+                            Brush.linearGradient(
+                                colors = listOf(style.iconGradStart, style.iconGradEnd)
+                            )
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = title,
+                        tint = Color.White,
+                        modifier = Modifier.size(19.dp)
+                    )
+                }
             }
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(10.dp))
 
             Column(
                 modifier = Modifier.weight(1f),
@@ -578,7 +617,7 @@ fun CategoryGridTileCard(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.labelLarge.copy(
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Bold,
                         fontSize = 12.5.sp,
                         lineHeight = 16.sp
                     ),
@@ -589,19 +628,25 @@ fun CategoryGridTileCard(
                 if (!countText.isNullOrBlank() || !subtitle.isNullOrBlank()) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        horizontalArrangement = Arrangement.spacedBy(5.dp)
                     ) {
                         if (!countText.isNullOrBlank()) {
-                            Text(
-                                text = countText,
-                                style = MaterialTheme.typography.labelSmall.copy(
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 10.5.sp
-                                ),
-                                color = style.iconTint,
-                                maxLines = 1,
-                                softWrap = false
-                            )
+                            Surface(
+                                shape = RoundedCornerShape(50),
+                                color = style.circleBg
+                            ) {
+                                Text(
+                                    text = countText,
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 10.sp
+                                    ),
+                                    color = style.iconTint,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.5.dp)
+                                )
+                            }
                         }
                         if (!subtitle.isNullOrBlank()) {
                             Text(
@@ -616,14 +661,22 @@ fun CategoryGridTileCard(
                 }
             }
 
-            Spacer(modifier = Modifier.width(2.dp))
+            Spacer(modifier = Modifier.width(4.dp))
 
-            Icon(
-                imageVector = Icons.Rounded.ChevronRight,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                modifier = Modifier.size(16.dp)
-            )
+            Box(
+                modifier = Modifier
+                    .size(24.dp)
+                    .clip(CircleShape)
+                    .background(style.circleBg),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.ChevronRight,
+                    contentDescription = null,
+                    tint = style.iconTint,
+                    modifier = Modifier.size(15.dp)
+                )
+            }
         }
     }
 }
@@ -680,6 +733,15 @@ fun isLikelyGovtEntity(url: String, categoryId: String): Boolean {
     return false
 }
 
+fun isLikelyGovtEntity(item: com.example.model.HomeOrgItem): Boolean {
+    if (item.bankCategory in setOf("private_conventional", "private_islamic") ||
+        item.id == "bank_grameen"
+    ) {
+        return false
+    }
+    return isLikelyGovtEntity(item.url, item.categoryId)
+}
+
 @Composable
 fun OrganizationLogoView(
     logoUrl: String,
@@ -699,8 +761,21 @@ fun OrganizationLogoView(
     val bundledLogoRes = remember(itemId, portalUrl, logoUrl) {
         resolveBundledLogoRes(id = itemId, url = portalUrl, logoUrl = logoUrl)
     }
-    val modelData: Any? = remember(logoUrl) {
-        val trimmed = logoUrl.trim()
+    val resolvedLogoUrl = remember(itemId, portalUrl, logoUrl, isGovtEntity) {
+        val official = resolveOfficialLogoUrl(id = itemId, url = portalUrl, logoUrl = logoUrl)
+        if (!official.isNullOrBlank()) {
+            official
+        } else {
+            val normalized = normalizeOfficialLogoUrl(logoUrl)
+            if (normalized.isNotBlank() && !(isGovtEntity && isGenericFaviconUrl(normalized))) {
+                normalized
+            } else {
+                null
+            }
+        }
+    }
+    val modelData: Any? = remember(resolvedLogoUrl) {
+        val trimmed = resolvedLogoUrl?.trim().orEmpty()
         when {
             trimmed.isBlank() -> null
             trimmed.startsWith("http://", true) || trimmed.startsWith("https://", true) -> trimmed
@@ -756,7 +831,13 @@ fun OrganizationLogoView(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(if (!isGovtEntity && bundledLogoRes == null && modelData == null) 0.dp else 4.dp),
+                .padding(
+                    when {
+                        !isGovtEntity && bundledLogoRes == null && modelData == null -> 0.dp
+                        size >= 40.dp -> 5.dp
+                        else -> 4.dp
+                    }
+                ),
             contentAlignment = Alignment.Center
         ) {
             when {
@@ -772,6 +853,16 @@ fun OrganizationLogoView(
                     SubcomposeAsyncImage(
                         model = ImageRequest.Builder(context)
                             .data(modelData)
+                            .apply {
+                                if (modelData is String &&
+                                    (modelData.startsWith("http://", true) || modelData.startsWith("https://", true))
+                                ) {
+                                    addHeader(
+                                        "User-Agent",
+                                        "SmartSebaBD/1.0 (https://bangladesh.gov.bd; Android)"
+                                    )
+                                }
+                            }
                             .crossfade(true)
                             .build(),
                         contentDescription = contentDescription,
@@ -797,7 +888,7 @@ fun HomeOrgListCard(
     isPinned: Boolean,
     colorKey: String = "blue",
     fallbackIcon: ImageVector = Icons.Rounded.Public,
-    isGovtEntity: Boolean = isLikelyGovtEntity(item.url, item.categoryId),
+    isGovtEntity: Boolean = isLikelyGovtEntity(item),
     onTogglePin: () -> Unit,
     onOpenPortal: () -> Unit,
     modifier: Modifier = Modifier
@@ -808,14 +899,22 @@ fun HomeOrgListCard(
     val title = if (isBangla) item.nameBn else item.nameEn
     val subtitle = if (isBangla) item.descBn else item.descEn
 
+    val borderTint = if (isPinned) {
+        ext.amberText.copy(alpha = 0.65f)
+    } else {
+        style.iconTint.copy(alpha = if (ext.isDark) 0.28f else 0.18f)
+    }
+    val surfaceColor = MaterialTheme.colorScheme.surface
+    val cardWash = if (ext.isDark) style.chipBg.copy(alpha = 0.55f) else style.chipBg
+
     Surface(
-        shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(if (isPinned) 1.5.dp else 1.dp, if (isPinned) ext.amberText.copy(alpha = 0.65f) else style.cardBorder),
-        shadowElevation = 0.dp,
+        shape = RoundedCornerShape(15.dp),
+        color = surfaceColor,
+        border = BorderStroke(if (isPinned) 1.5.dp else 1.dp, borderTint),
+        shadowElevation = if (ext.isDark) 0.dp else 1.5.dp,
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(15.dp))
             .combinedClickable(
                 onClick = onOpenPortal,
                 onLongClick = {
@@ -828,8 +927,27 @@ fun HomeOrgListCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 12.dp)
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(cardWash, surfaceColor)
+                    )
+                )
         ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(2.5.dp)
+                    .background(
+                        Brush.horizontalGradient(
+                            colors = listOf(style.iconGradStart, style.iconGradEnd)
+                        )
+                    )
+            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp, vertical = 12.dp)
+            ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.Top
@@ -992,7 +1110,7 @@ fun HomeOrgListCard(
                     Surface(
                         onClick = onOpenPortal,
                         shape = RoundedCornerShape(8.dp),
-                        color = ext.brandPrimary,
+                        color = style.iconGradEnd,
                         modifier = Modifier
                             .minimumInteractiveComponentSize()
                             .testTag("org_open_${item.id}")
@@ -1018,6 +1136,7 @@ fun HomeOrgListCard(
                     }
                 }
             }
+            }
         }
     }
 }
@@ -1037,14 +1156,20 @@ fun BankShowcaseGridCard(
     val style = categoryColorStyle("blue")
     val title = if (isBangla) item.nameBn else item.nameEn
 
+    val surfaceColor = MaterialTheme.colorScheme.surface
+    val cardWash = if (ext.isDark) style.chipBg.copy(alpha = 0.55f) else style.chipBg
+
     Surface(
-        shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(if (isPinned) 1.5.dp else 1.dp, if (isPinned) ext.amberText.copy(alpha = 0.65f) else style.cardBorder),
-        shadowElevation = 0.dp,
+        shape = RoundedCornerShape(15.dp),
+        color = surfaceColor,
+        border = BorderStroke(
+            if (isPinned) 1.5.dp else 1.dp,
+            if (isPinned) ext.amberText.copy(alpha = 0.65f) else style.iconTint.copy(alpha = if (ext.isDark) 0.28f else 0.20f)
+        ),
+        shadowElevation = if (ext.isDark) 0.dp else 1.5.dp,
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(15.dp))
             .combinedClickable(
                 onClick = onOpenPortal,
                 onLongClick = {
@@ -1057,6 +1182,11 @@ fun BankShowcaseGridCard(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(cardWash, surfaceColor)
+                    )
+                )
                 .padding(11.dp),
             verticalArrangement = Arrangement.SpaceBetween
         ) {

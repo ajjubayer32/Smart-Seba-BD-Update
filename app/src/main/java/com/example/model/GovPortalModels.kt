@@ -123,6 +123,7 @@ enum class HelplineFilter {
 
 data class HelplineItem(
     val number: String,
+    val numberBn: String = "",
     val titleBn: String,
     val titleEn: String,
     val ministryBn: String,
@@ -140,10 +141,28 @@ data class HelplineItem(
     val filterGroup: HelplineFilter,
     val isHeroEmergency: Boolean = false,
     val isHeroCitizen: Boolean = false,
+    val websiteUrl: String = "",
+    val logoUrl: String = "",
+    val altNumbersBn: String = "",
+    val detailsBn: String = "",
+    val detailsEn: String = "",
+    val sectorKey: String = "",
+    val isUrgentPriority: Boolean = false,
     val subTagsBn: List<String> = emptyList(),
     val subTagsEn: List<String> = emptyList(),
     val keywords: List<String> = emptyList()
-)
+) {
+    val displayNumberBn: String
+        get() = numberBn.ifBlank { number }
+
+    val domainDisplay: String
+        get() = websiteUrl
+            .removePrefix("https://")
+            .removePrefix("http://")
+            .removePrefix("www.")
+            .trimEnd('/')
+            .substringBefore("/")
+}
 
 data class CitizenTip(
     val titleEn: String,
@@ -343,6 +362,7 @@ data class CitizenServiceItem(
     val departmentEn: String,
     val url: String,
     val hotline: String = "",
+    val logoUrl: String = "",
     val buttonLabelBn: String = "",
     val buttonLabelEn: String = "",
     val orderIndex: Int = 0
@@ -405,7 +425,11 @@ data class HomeOrgItem(
     val hotline: String = "",
     val keywords: List<String> = emptyList(),
     val subItems: List<HomeOrgSubItem> = emptyList(),
-    val links: List<OrganizationLink> = emptyList()
+    val links: List<OrganizationLink> = emptyList(),
+    val bankCategory: String = "",
+    val swiftCode: String = "",
+    val appName: String = "",
+    val isNonScheduled: Boolean = false
 ) {
     val domainDisplay: String
         get() = url
@@ -444,3 +468,233 @@ data class PinnedServiceEntry(
     val categoryId: String? = null
 )
 
+data class MedicalHospitalItem(
+    val id: String,
+    val category: String,
+    val division: String,
+    val areaBn: String,
+    val areaEn: String,
+    val nameBn: String,
+    val nameEn: String,
+    val logoUrl: String = "",
+    val websiteUrl: String,
+    val linkType: String = "official",
+    val hotline: String = "",
+    val keywords: List<String> = emptyList()
+) {
+    val isOfficialWebsite: Boolean
+        get() = linkType.equals("official", ignoreCase = true)
+
+    val domainDisplay: String
+        get() = websiteUrl
+            .removePrefix("https://")
+            .removePrefix("http://")
+            .removePrefix("www.")
+            .substringBefore("/")
+}
+
+data class ThanaStationItem(
+    val id: String,
+    val thanaEn: String,
+    val thanaBn: String,
+    val isMetropolitan: Boolean,
+    val metroCode: String? = null,
+    val website: String? = null
+)
+
+data class MetropolitanPoliceUnit(
+    val id: String,
+    val code: String,
+    val nameEn: String,
+    val nameBn: String,
+    val districtEn: String,
+    val districtBn: String,
+    val divisionEn: String,
+    val divisionBn: String,
+    val website: String,
+    val thanas: List<ThanaStationItem>
+) {
+    val domainDisplay: String
+        get() = website
+            .removePrefix("https://")
+            .removePrefix("http://")
+            .removePrefix("www.")
+            .trimEnd('/')
+}
+
+data class DistrictPoliceGroup(
+    val id: String,
+    val districtEn: String,
+    val districtBn: String,
+    val divisionEn: String,
+    val divisionBn: String,
+    val districtPoliceWebsite: String? = null,
+    val metropolitanUnit: MetropolitanPoliceUnit? = null,
+    val upazilaThanas: List<ThanaStationItem>
+) {
+    val totalThanasCount: Int
+        get() = (metropolitanUnit?.thanas?.size ?: 0) + upazilaThanas.size
+
+    val districtPortalDomain: String
+        get() = districtPoliceWebsite
+            ?.removePrefix("https://")
+            ?.removePrefix("http://")
+            ?.removePrefix("www.")
+            ?.trimEnd('/')
+            .orEmpty()
+}
+
+data class DivisionPoliceGroup(
+    val divisionEn: String,
+    val divisionBn: String,
+    val districts: List<DistrictPoliceGroup>
+) {
+    val totalThanasCount: Int
+        get() = districts.sumOf { it.totalThanasCount }
+}
+
+data class ThanaDirectoryData(
+    val totalDivisions: Int,
+    val totalDistricts: Int,
+    val totalMetropolitanUnits: Int,
+    val totalThanas: Int,
+    val reportEmail: String,
+    val divisions: List<DivisionPoliceGroup>,
+    val metropolitanUnits: List<MetropolitanPoliceUnit>
+)
+
+data class PostOfficeItem(
+    val id: String,
+    val divisionBn: String,
+    val divisionEn: String,
+    val districtPostalBn: String,
+    val districtPostalEn: String,
+    val postalThanaBn: String,
+    val postalThanaEn: String,
+    val postOfficeBn: String,
+    val postOfficeEn: String,
+    val postCode: String,
+    val verificationNoteBn: String,
+    val source: String
+) {
+    val hasCustomVerificationNote: Boolean
+        get() = verificationNoteBn.isNotBlank() &&
+            verificationNoteBn != "শুধু রেফারেন্স; স্বাধীন সরকারি যাচাই হয়নি"
+}
+
+data class PostalUpazilaGroup(
+    val id: String,
+    val postalThanaBn: String,
+    val postalThanaEn: String,
+    val postOffices: List<PostOfficeItem>
+)
+
+data class PostalDistrictGroup(
+    val id: String,
+    val districtPostalBn: String,
+    val districtPostalEn: String,
+    val divisionBn: String,
+    val divisionEn: String,
+    val upazilas: List<PostalUpazilaGroup>
+) {
+    val totalPostOfficesCount: Int
+        get() = upazilas.sumOf { it.postOffices.size }
+}
+
+data class PostalDivisionGroup(
+    val id: String,
+    val divisionBn: String,
+    val divisionEn: String,
+    val districts: List<PostalDistrictGroup>
+) {
+    val totalUpazilasCount: Int
+        get() = districts.sumOf { it.upazilas.size }
+
+    val totalPostOfficesCount: Int
+        get() = districts.sumOf { it.totalPostOfficesCount }
+}
+
+data class PostOfficeDirectoryData(
+    val title: String,
+    val createdDate: String,
+    val recordCount: Int,
+    val coverageDisclaimerBn: String,
+    val districtDisclaimerBn: String,
+    val verificationDisclaimerBn: String,
+    val sourceUrls: List<String>,
+    val divisions: List<PostalDivisionGroup>
+) {
+    val totalDivisions: Int get() = divisions.size
+    val totalDistricts: Int get() = divisions.sumOf { it.districts.size }
+    val totalUpazilas: Int get() = divisions.sumOf { it.totalUpazilasCount }
+    val totalPostOffices: Int get() = divisions.sumOf { it.totalPostOfficesCount }
+}
+
+data class PublicUniversityItem(
+    val id: String,
+    val numericId: Int,
+    val categoryId: String,
+    val categoryBn: String,
+    val categoryEn: String,
+    val nameBn: String,
+    val nameEn: String,
+    val shortName: String,
+    val location: String,
+    val website: String
+) {
+    val domainDisplay: String
+        get() = website
+            .removePrefix("https://")
+            .removePrefix("http://")
+            .removePrefix("www.")
+            .trimEnd('/')
+}
+
+data class PublicUniversityCategoryGroup(
+    val categoryId: String,
+    val categoryBn: String,
+    val categoryEn: String,
+    val count: Int,
+    val items: List<PublicUniversityItem>
+)
+
+data class PublicUniversityDirectoryData(
+    val country: String,
+    val type: String,
+    val totalCount: Int,
+    val categories: List<PublicUniversityCategoryGroup>
+)
+
+data class PrivateInternationalUniversityItem(
+    val id: String,
+    val serial: Int,
+    val categoryId: String,
+    val categoryBn: String,
+    val categoryEn: String,
+    val nameBn: String,
+    val nameEn: String,
+    val website: String,
+    val logoUrl: String = ""
+) {
+    val domainDisplay: String
+        get() = website
+            .removePrefix("https://")
+            .removePrefix("http://")
+            .removePrefix("www.")
+            .trimEnd('/')
+}
+
+data class PrivateInternationalUniversityCategoryGroup(
+    val categoryId: String,
+    val categoryBn: String,
+    val categoryEn: String,
+    val source: String,
+    val count: Int,
+    val items: List<PrivateInternationalUniversityItem>
+)
+
+data class PrivateInternationalUniversityDirectoryData(
+    val country: String,
+    val totalCount: Int,
+    val categories: List<PrivateInternationalUniversityCategoryGroup>
+)

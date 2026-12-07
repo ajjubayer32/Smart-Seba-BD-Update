@@ -1,0 +1,3809 @@
+{
+  "metadata": {
+    "country": "Bangladesh",
+    "total_divisions": 8,
+    "total_districts": 64,
+    "total_metropolitan_units": 8,
+    "total_thanas": 636,
+    "report_email": "iamjubayer@gmail.com",
+    "note": "Individual thanas have no separate standalone websites; only verified Metropolitan Police and live District Police portals are linked."
+  },
+  "divisions": [
+    {
+      "division_en": "Dhaka",
+      "division_bn": "ঢাকা",
+      "districts": [
+        {
+          "district_en": "Dhaka",
+          "district_bn": "ঢাকা",
+          "district_police_website": "https://police.dhaka.gov.bd",
+          "metropolitan_unit": {
+            "code": "DMP",
+            "name_en": "Dhaka Metropolitan Police (DMP)",
+            "name_bn": "ঢাকা মেট্রোপলিটন পুলিশ (ডিএমপি)",
+            "website": "https://dmp.gov.bd",
+            "thanas": [
+              {
+                "thana_en": "Adabor",
+                "thana_bn": "আদাবর",
+                "website": null
+              },
+              {
+                "thana_en": "Airport",
+                "thana_bn": "বিমানবন্দর",
+                "website": null
+              },
+              {
+                "thana_en": "Badda",
+                "thana_bn": "বাড্ডা",
+                "website": null
+              },
+              {
+                "thana_en": "Banani",
+                "thana_bn": "বনানী",
+                "website": null
+              },
+              {
+                "thana_en": "Bangshal",
+                "thana_bn": "বংশাল",
+                "website": null
+              },
+              {
+                "thana_en": "Bhashantek",
+                "thana_bn": "ভাষানটেক",
+                "website": null
+              },
+              {
+                "thana_en": "Cantonment",
+                "thana_bn": "ক্যান্টনমেন্ট",
+                "website": null
+              },
+              {
+                "thana_en": "Chawkbazar",
+                "thana_bn": "চকবাজার",
+                "website": null
+              },
+              {
+                "thana_en": "Darus Salam",
+                "thana_bn": "দারুস সালাম",
+                "website": null
+              },
+              {
+                "thana_en": "Demra",
+                "thana_bn": "ডেমরা",
+                "website": null
+              },
+              {
+                "thana_en": "Dhanmondi",
+                "thana_bn": "ধানমন্ডি",
+                "website": null
+              },
+              {
+                "thana_en": "Gendaria",
+                "thana_bn": "গেন্ডারিয়া",
+                "website": null
+              },
+              {
+                "thana_en": "Gulshan",
+                "thana_bn": "গুলশান",
+                "website": null
+              },
+              {
+                "thana_en": "Hatirjheel",
+                "thana_bn": "হাতিরঝিল",
+                "website": null
+              },
+              {
+                "thana_en": "Hazaribagh",
+                "thana_bn": "হাজারীবাগ",
+                "website": null
+              },
+              {
+                "thana_en": "Jatrabari",
+                "thana_bn": "যাত্রাবাড়ী",
+                "website": null
+              },
+              {
+                "thana_en": "Kadamtali",
+                "thana_bn": "কদমতলী",
+                "website": null
+              },
+              {
+                "thana_en": "Kafrul",
+                "thana_bn": "কাফরুল",
+                "website": null
+              },
+              {
+                "thana_en": "Kalabagan",
+                "thana_bn": "কলাবাগান",
+                "website": null
+              },
+              {
+                "thana_en": "Kamrangirchar",
+                "thana_bn": "কামরাঙ্গীরচর",
+                "website": null
+              },
+              {
+                "thana_en": "Khilgaon",
+                "thana_bn": "খিলগাঁও",
+                "website": null
+              },
+              {
+                "thana_en": "Khilkhet",
+                "thana_bn": "খিলক্ষেত",
+                "website": null
+              },
+              {
+                "thana_en": "Kotwali",
+                "thana_bn": "কোতোয়ালি",
+                "website": null
+              },
+              {
+                "thana_en": "Lalbagh",
+                "thana_bn": "লালবাগ",
+                "website": null
+              },
+              {
+                "thana_en": "Mirpur Model",
+                "thana_bn": "মিরপুর মডেল",
+                "website": null
+              },
+              {
+                "thana_en": "Mohammadpur",
+                "thana_bn": "মোহাম্মদপুর",
+                "website": null
+              },
+              {
+                "thana_en": "Motijheel",
+                "thana_bn": "মতিঝিল",
+                "website": null
+              },
+              {
+                "thana_en": "Mugda",
+                "thana_bn": "মুগদা",
+                "website": null
+              },
+              {
+                "thana_en": "New Market",
+                "thana_bn": "নিউমার্কেট",
+                "website": null
+              },
+              {
+                "thana_en": "Pallabi",
+                "thana_bn": "পল্লবী",
+                "website": null
+              },
+              {
+                "thana_en": "Paltan",
+                "thana_bn": "পল্টন",
+                "website": null
+              },
+              {
+                "thana_en": "Ramna",
+                "thana_bn": "রমনা",
+                "website": null
+              },
+              {
+                "thana_en": "Rampura",
+                "thana_bn": "রামপুরা",
+                "website": null
+              },
+              {
+                "thana_en": "Rupnagar",
+                "thana_bn": "রূপনগর",
+                "website": null
+              },
+              {
+                "thana_en": "Sabujbagh",
+                "thana_bn": "সবুজবাগ",
+                "website": null
+              },
+              {
+                "thana_en": "Shah Ali",
+                "thana_bn": "শাহ আলী",
+                "website": null
+              },
+              {
+                "thana_en": "Shahbagh",
+                "thana_bn": "শাহবাগ",
+                "website": null
+              },
+              {
+                "thana_en": "Shahjahanpur",
+                "thana_bn": "শাহজাহানপুর",
+                "website": null
+              },
+              {
+                "thana_en": "Sher-e-Bangla Nagar",
+                "thana_bn": "শেরেবাংলা নগর",
+                "website": null
+              },
+              {
+                "thana_en": "Shyampur",
+                "thana_bn": "শ্যামপুর",
+                "website": null
+              },
+              {
+                "thana_en": "Sutrapur",
+                "thana_bn": "সূত্রাপুর",
+                "website": null
+              },
+              {
+                "thana_en": "Tejgaon",
+                "thana_bn": "তেজগাঁও",
+                "website": null
+              },
+              {
+                "thana_en": "Tejgaon Industrial Area",
+                "thana_bn": "তেজগাঁও শিল্পাঞ্চল",
+                "website": null
+              },
+              {
+                "thana_en": "Turag",
+                "thana_bn": "তুরাগ",
+                "website": null
+              },
+              {
+                "thana_en": "Uttara East",
+                "thana_bn": "উত্তরা পূর্ব",
+                "website": null
+              },
+              {
+                "thana_en": "Uttara West",
+                "thana_bn": "উত্তরা পশ্চিম",
+                "website": null
+              },
+              {
+                "thana_en": "Uttarkhan",
+                "thana_bn": "উত্তরখান",
+                "website": null
+              },
+              {
+                "thana_en": "Vatara",
+                "thana_bn": "ভাটারা",
+                "website": null
+              },
+              {
+                "thana_en": "Wari",
+                "thana_bn": "ওয়ারী",
+                "website": null
+              },
+              {
+                "thana_en": "Dakshinkhan",
+                "thana_bn": "দক্ষিণখান",
+                "website": null
+              }
+            ]
+          },
+          "upazila_thanas": [
+            {
+              "thana_en": "Dhamrai",
+              "thana_bn": "ধামরাই",
+              "website": null
+            },
+            {
+              "thana_en": "Dohar",
+              "thana_bn": "দোহার",
+              "website": null
+            },
+            {
+              "thana_en": "Keraniganj Model",
+              "thana_bn": "কেরানীগঞ্জ মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "South Keraniganj",
+              "thana_bn": "দক্ষিণ কেরানীগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Nawabganj",
+              "thana_bn": "নবাবগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Savar Model",
+              "thana_bn": "সাভার মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Ashulia",
+              "thana_bn": "আশুলিয়া",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Faridpur",
+          "district_bn": "ফরিদপুর",
+          "district_police_website": "https://police.faridpur.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Kotwali",
+              "thana_bn": "কোতোয়ালি",
+              "website": null
+            },
+            {
+              "thana_en": "Alfadanga",
+              "thana_bn": "আলফাডাঙ্গা",
+              "website": null
+            },
+            {
+              "thana_en": "Bhanga",
+              "thana_bn": "ভাঙ্গা",
+              "website": null
+            },
+            {
+              "thana_en": "Boalmari",
+              "thana_bn": "বোয়ালমারী",
+              "website": null
+            },
+            {
+              "thana_en": "Charbhadrasan",
+              "thana_bn": "চরভদ্রাসন",
+              "website": null
+            },
+            {
+              "thana_en": "Madhukhali",
+              "thana_bn": "মধুখালী",
+              "website": null
+            },
+            {
+              "thana_en": "Nagarkanda",
+              "thana_bn": "নগরকান্দা",
+              "website": null
+            },
+            {
+              "thana_en": "Sadarpur",
+              "thana_bn": "সদরপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Saltha",
+              "thana_bn": "সালথা",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Gazipur",
+          "district_bn": "গাজীপুর",
+          "district_police_website": "https://police.gazipur.gov.bd",
+          "metropolitan_unit": {
+            "code": "GMP",
+            "name_en": "Gazipur Metropolitan Police (GMP)",
+            "name_bn": "গাজীপুর মেট্রোপলিটন পুলিশ (জিএমপি)",
+            "website": "https://gmp.gov.bd",
+            "thanas": [
+              {
+                "thana_en": "Gazipur Sadar",
+                "thana_bn": "গাজীপুর সদর",
+                "website": null
+              },
+              {
+                "thana_en": "Basan",
+                "thana_bn": "বাসন",
+                "website": null
+              },
+              {
+                "thana_en": "Konabari",
+                "thana_bn": "কোনাবাড়ী",
+                "website": null
+              },
+              {
+                "thana_en": "Kashimpur",
+                "thana_bn": "কাশিমপুর",
+                "website": null
+              },
+              {
+                "thana_en": "Gacha",
+                "thana_bn": "গাছা",
+                "website": null
+              },
+              {
+                "thana_en": "Pubail",
+                "thana_bn": "পূবাইল",
+                "website": null
+              },
+              {
+                "thana_en": "Tongi East",
+                "thana_bn": "টঙ্গী পূর্ব",
+                "website": null
+              },
+              {
+                "thana_en": "Tongi West",
+                "thana_bn": "টঙ্গী পশ্চিম",
+                "website": null
+              }
+            ]
+          },
+          "upazila_thanas": [
+            {
+              "thana_en": "Joydebpur",
+              "thana_bn": "জয়দেবপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Kaliakair",
+              "thana_bn": "কালিয়াকৈর",
+              "website": null
+            },
+            {
+              "thana_en": "Kaliganj",
+              "thana_bn": "কালীগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Kapasia",
+              "thana_bn": "কাপাসিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Sreepur",
+              "thana_bn": "শ্রীপুর",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Gopalganj",
+          "district_bn": "গোপালগঞ্জ",
+          "district_police_website": "https://police.gopalganj.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Gopalganj Sadar",
+              "thana_bn": "গোপালগঞ্জ সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Kashiani",
+              "thana_bn": "কাশিয়ানী",
+              "website": null
+            },
+            {
+              "thana_en": "Kotalipara",
+              "thana_bn": "কোটালীপাড়া",
+              "website": null
+            },
+            {
+              "thana_en": "Muksudpur",
+              "thana_bn": "মুকসুদপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Tungipara",
+              "thana_bn": "টুঙ্গিপাড়া",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Kishoreganj",
+          "district_bn": "কিশোরগঞ্জ",
+          "district_police_website": "https://police.kishoreganj.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Kishoreganj Model",
+              "thana_bn": "কিশোরগঞ্জ মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Austagram",
+              "thana_bn": "অষ্টগ্রাম",
+              "website": null
+            },
+            {
+              "thana_en": "Bajitpur",
+              "thana_bn": "বাজিতপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Bhairab",
+              "thana_bn": "ভৈরব",
+              "website": null
+            },
+            {
+              "thana_en": "Hossainpur",
+              "thana_bn": "হোসেনপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Itna",
+              "thana_bn": "ইটনা",
+              "website": null
+            },
+            {
+              "thana_en": "Karimganj",
+              "thana_bn": "করিমগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Katiadi",
+              "thana_bn": "কটিয়াদী",
+              "website": null
+            },
+            {
+              "thana_en": "Kuliarchar",
+              "thana_bn": "কুলিয়ারচর",
+              "website": null
+            },
+            {
+              "thana_en": "Mithamain",
+              "thana_bn": "মিঠামইন",
+              "website": null
+            },
+            {
+              "thana_en": "Nikli",
+              "thana_bn": "নিকলী",
+              "website": null
+            },
+            {
+              "thana_en": "Pakundia",
+              "thana_bn": "পাকুন্দিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Tarail",
+              "thana_bn": "তাড়াইল",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Madaripur",
+          "district_bn": "মাদারীপুর",
+          "district_police_website": "https://police.madaripur.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Madaripur Sadar",
+              "thana_bn": "মাদারীপুর সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Kalkini",
+              "thana_bn": "কালকিনি",
+              "website": null
+            },
+            {
+              "thana_en": "Rajoir",
+              "thana_bn": "রাজৈর",
+              "website": null
+            },
+            {
+              "thana_en": "Shibchar",
+              "thana_bn": "শিবচর",
+              "website": null
+            },
+            {
+              "thana_en": "Dasar",
+              "thana_bn": "ডাসার",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Manikganj",
+          "district_bn": "মানিকগঞ্জ",
+          "district_police_website": "https://police.manikganj.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Manikganj Sadar",
+              "thana_bn": "মানিকগঞ্জ সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Daulatpur",
+              "thana_bn": "দৌলতপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Ghior",
+              "thana_bn": "ঘিওর",
+              "website": null
+            },
+            {
+              "thana_en": "Harirampur",
+              "thana_bn": "হরিরামপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Saturia",
+              "thana_bn": "সাটুরিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Shivalaya",
+              "thana_bn": "শিবালয়",
+              "website": null
+            },
+            {
+              "thana_en": "Singair",
+              "thana_bn": "সিংগাইর",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Munshiganj",
+          "district_bn": "মুন্সীগঞ্জ",
+          "district_police_website": "https://police.munshiganj.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Munshiganj Sadar",
+              "thana_bn": "মুন্সীগঞ্জ সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Gazaria",
+              "thana_bn": "গজারিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Lohajang",
+              "thana_bn": "লৌহজং",
+              "website": null
+            },
+            {
+              "thana_en": "Padma Bridge North",
+              "thana_bn": "পদ্মা সেতু উত্তর",
+              "website": null
+            },
+            {
+              "thana_en": "Sirajdikhan",
+              "thana_bn": "সিরাজদিখান",
+              "website": null
+            },
+            {
+              "thana_en": "Sreenagar",
+              "thana_bn": "শ্রীনগর",
+              "website": null
+            },
+            {
+              "thana_en": "Tongibari",
+              "thana_bn": "টঙ্গীবাড়ী",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Narayanganj",
+          "district_bn": "নারায়ণগঞ্জ",
+          "district_police_website": "https://police.narayanganj.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Narayanganj Sadar Model",
+              "thana_bn": "নারায়ণগঞ্জ সদর মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Fatullah Model",
+              "thana_bn": "ফতুল্লা মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Siddhirganj",
+              "thana_bn": "সিদ্ধিরগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Araihazar",
+              "thana_bn": "আড়াইহাজার",
+              "website": null
+            },
+            {
+              "thana_en": "Bandar",
+              "thana_bn": "বন্দর",
+              "website": null
+            },
+            {
+              "thana_en": "Rupganj",
+              "thana_bn": "রূপগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Sonargaon",
+              "thana_bn": "সোনারগাঁও",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Narsingdi",
+          "district_bn": "নরসিংদী",
+          "district_police_website": "https://police.narsingdi.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Narsingdi Model",
+              "thana_bn": "নরসিংদী মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Madhabdi",
+              "thana_bn": "মাধবদী",
+              "website": null
+            },
+            {
+              "thana_en": "Belabo",
+              "thana_bn": "বেলাবো",
+              "website": null
+            },
+            {
+              "thana_en": "Monohardi",
+              "thana_bn": "মনোহরদী",
+              "website": null
+            },
+            {
+              "thana_en": "Palash",
+              "thana_bn": "পলাশ",
+              "website": null
+            },
+            {
+              "thana_en": "Raipura",
+              "thana_bn": "রায়পুরা",
+              "website": null
+            },
+            {
+              "thana_en": "Shibpur",
+              "thana_bn": "শিবপুর",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Rajbari",
+          "district_bn": "রাজবাড়ী",
+          "district_police_website": "https://police.rajbari.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Rajbari Sadar",
+              "thana_bn": "রাজবাড়ী সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Baliakandi",
+              "thana_bn": "বালিয়াকান্দি",
+              "website": null
+            },
+            {
+              "thana_en": "Goalandaghat",
+              "thana_bn": "গোয়ালন্দঘাট",
+              "website": null
+            },
+            {
+              "thana_en": "Kalukhali",
+              "thana_bn": "কালুখালী",
+              "website": null
+            },
+            {
+              "thana_en": "Pangsha",
+              "thana_bn": "পাংশা",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Shariatpur",
+          "district_bn": "শরীয়তপুর",
+          "district_police_website": "https://police.shariatpur.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Palong Model",
+              "thana_bn": "পালং মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Bhedarganj",
+              "thana_bn": "ভেদরগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Sakhipur",
+              "thana_bn": "সখিপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Damudya",
+              "thana_bn": "ডামুড্যা",
+              "website": null
+            },
+            {
+              "thana_en": "Gosairhat",
+              "thana_bn": "গোসাইরহাট",
+              "website": null
+            },
+            {
+              "thana_en": "Naria",
+              "thana_bn": "নড়িয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Zajira",
+              "thana_bn": "জাজিরা",
+              "website": null
+            },
+            {
+              "thana_en": "Padma Bridge South",
+              "thana_bn": "পদ্মা সেতু দক্ষিণ",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Tangail",
+          "district_bn": "টাঙ্গাইল",
+          "district_police_website": "https://police.tangail.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Tangail Sadar",
+              "thana_bn": "টাঙ্গাইল সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Basail",
+              "thana_bn": "বাসাইল",
+              "website": null
+            },
+            {
+              "thana_en": "Bhuapur",
+              "thana_bn": "ভূঞাপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Bangabandhu Bridge East",
+              "thana_bn": "বঙ্গবন্ধু সেতু পূর্ব",
+              "website": null
+            },
+            {
+              "thana_en": "Delduar",
+              "thana_bn": "দেলদুয়ার",
+              "website": null
+            },
+            {
+              "thana_en": "Dhanbari",
+              "thana_bn": "ধনবাড়ী",
+              "website": null
+            },
+            {
+              "thana_en": "Ghatail",
+              "thana_bn": "ঘাটাইল",
+              "website": null
+            },
+            {
+              "thana_en": "Gopalpur",
+              "thana_bn": "গোপালপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Kalihati",
+              "thana_bn": "কালিহাতী",
+              "website": null
+            },
+            {
+              "thana_en": "Madhupur",
+              "thana_bn": "মধুপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Mirzapur",
+              "thana_bn": "মির্জাপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Nagarpur",
+              "thana_bn": "নাগরপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Sakhipur",
+              "thana_bn": "সখিপুর",
+              "website": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division_en": "Chattogram",
+      "division_bn": "চট্টগ্রাম",
+      "districts": [
+        {
+          "district_en": "Chattogram",
+          "district_bn": "চট্টগ্রাম",
+          "district_police_website": "https://police.chattogram.gov.bd",
+          "metropolitan_unit": {
+            "code": "CMP",
+            "name_en": "Chattogram Metropolitan Police (CMP)",
+            "name_bn": "চট্টগ্রাম মেট্রোপলিটন পুলিশ (সিএমপি)",
+            "website": "https://www.cmp.gov.bd",
+            "thanas": [
+              {
+                "thana_en": "Kotwali",
+                "thana_bn": "কোতোয়ালি",
+                "website": null
+              },
+              {
+                "thana_en": "Panchlaish",
+                "thana_bn": "পাঁচলাইশ",
+                "website": null
+              },
+              {
+                "thana_en": "Chandgaon",
+                "thana_bn": "চান্দগাঁও",
+                "website": null
+              },
+              {
+                "thana_en": "Bayezid Bostami",
+                "thana_bn": "বায়েজিদ বোস্তামী",
+                "website": null
+              },
+              {
+                "thana_en": "Double Mooring",
+                "thana_bn": "ডবলমুরিং",
+                "website": null
+              },
+              {
+                "thana_en": "Pahartali",
+                "thana_bn": "পাহাড়তলী",
+                "website": null
+              },
+              {
+                "thana_en": "Halishahar",
+                "thana_bn": "হালিশহর",
+                "website": null
+              },
+              {
+                "thana_en": "Bandar",
+                "thana_bn": "বন্দর",
+                "website": null
+              },
+              {
+                "thana_en": "Patenga",
+                "thana_bn": "পতেঙ্গা",
+                "website": null
+              },
+              {
+                "thana_en": "Bakalia",
+                "thana_bn": "বাকলিয়া",
+                "website": null
+              },
+              {
+                "thana_en": "Karnaphuli",
+                "thana_bn": "কর্ণফুলী",
+                "website": null
+              },
+              {
+                "thana_en": "Khulshi",
+                "thana_bn": "খুলশী",
+                "website": null
+              },
+              {
+                "thana_en": "Chawkbazar",
+                "thana_bn": "চকবাজার",
+                "website": null
+              },
+              {
+                "thana_en": "Sadarghat",
+                "thana_bn": "সদরঘাট",
+                "website": null
+              },
+              {
+                "thana_en": "Akbarshah",
+                "thana_bn": "আকবরশাহ",
+                "website": null
+              },
+              {
+                "thana_en": "EPZ",
+                "thana_bn": "ইপিজেড",
+                "website": null
+              }
+            ]
+          },
+          "upazila_thanas": [
+            {
+              "thana_en": "Anwara",
+              "thana_bn": "আনোয়ারা",
+              "website": null
+            },
+            {
+              "thana_en": "Banshkhali",
+              "thana_bn": "বাঁশখালী",
+              "website": null
+            },
+            {
+              "thana_en": "Boalkhali",
+              "thana_bn": "বোয়ালখালী",
+              "website": null
+            },
+            {
+              "thana_en": "Chandanaish",
+              "thana_bn": "চন্দনাইশ",
+              "website": null
+            },
+            {
+              "thana_en": "Fatikchhari",
+              "thana_bn": "ফটিকছড়ি",
+              "website": null
+            },
+            {
+              "thana_en": "Bhujpur",
+              "thana_bn": "ভুজপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Hathazari",
+              "thana_bn": "হাটহাজারী",
+              "website": null
+            },
+            {
+              "thana_en": "Lohagara",
+              "thana_bn": "লোহাগাড়া",
+              "website": null
+            },
+            {
+              "thana_en": "Mirsharai",
+              "thana_bn": "মীরসরাই",
+              "website": null
+            },
+            {
+              "thana_en": "Zorarganj",
+              "thana_bn": "জোরারগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Patiya",
+              "thana_bn": "পটিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Rangunia",
+              "thana_bn": "রাঙ্গুনিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "South Rangunia",
+              "thana_bn": "দক্ষিণ রাঙ্গুনিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Raozan",
+              "thana_bn": "রাউজান",
+              "website": null
+            },
+            {
+              "thana_en": "Sandwip",
+              "thana_bn": "সন্দ্বীপ",
+              "website": null
+            },
+            {
+              "thana_en": "Satkania",
+              "thana_bn": "সাতকানিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Sitakunda",
+              "thana_bn": "সীতাকুণ্ড",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Bandarban",
+          "district_bn": "বান্দরবান",
+          "district_police_website": "https://police.bandarban.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Bandarban Sadar",
+              "thana_bn": "বান্দরবান সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Alikadam",
+              "thana_bn": "আলীকদম",
+              "website": null
+            },
+            {
+              "thana_en": "Lama",
+              "thana_bn": "লামা",
+              "website": null
+            },
+            {
+              "thana_en": "Naikhongchhari",
+              "thana_bn": "নাইক্ষ্যংছড়ি",
+              "website": null
+            },
+            {
+              "thana_en": "Rowangchhari",
+              "thana_bn": "রোয়াংছড়ি",
+              "website": null
+            },
+            {
+              "thana_en": "Ruma",
+              "thana_bn": "রুমা",
+              "website": null
+            },
+            {
+              "thana_en": "Thanchi",
+              "thana_bn": "থানচি",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Brahmanbaria",
+          "district_bn": "ব্রাহ্মণবাড়িয়া",
+          "district_police_website": "https://police.brahmanbaria.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Brahmanbaria Sadar Model",
+              "thana_bn": "ব্রাহ্মণবাড়িয়া সদর মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Akhaura",
+              "thana_bn": "আখাউড়া",
+              "website": null
+            },
+            {
+              "thana_en": "Ashuganj",
+              "thana_bn": "আশুগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Bancharampur",
+              "thana_bn": "বাঞ্ছারামপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Bijoynagar",
+              "thana_bn": "বিজয়নগর",
+              "website": null
+            },
+            {
+              "thana_en": "Kasba",
+              "thana_bn": "কসবা",
+              "website": null
+            },
+            {
+              "thana_en": "Nabinagar",
+              "thana_bn": "নবীনগর",
+              "website": null
+            },
+            {
+              "thana_en": "Nasirnagar",
+              "thana_bn": "নাসিরনগর",
+              "website": null
+            },
+            {
+              "thana_en": "Sarail",
+              "thana_bn": "সরাইল",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Chandpur",
+          "district_bn": "চাঁদপুর",
+          "district_police_website": "https://police.chandpur.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Chandpur Sadar Model",
+              "thana_bn": "চাঁদপুর সদর মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Faridganj",
+              "thana_bn": "ফরিদগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Haimchar",
+              "thana_bn": "হাইমচর",
+              "website": null
+            },
+            {
+              "thana_en": "Haziganj",
+              "thana_bn": "হাজীগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Kachua",
+              "thana_bn": "কচুয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Matlab Dakshin",
+              "thana_bn": "মতলব দক্ষিণ",
+              "website": null
+            },
+            {
+              "thana_en": "Matlab Uttar",
+              "thana_bn": "মতলব উত্তর",
+              "website": null
+            },
+            {
+              "thana_en": "Shahrasti",
+              "thana_bn": "শাহরাস্তি",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Cumilla",
+          "district_bn": "কুমিল্লা",
+          "district_police_website": "https://police.cumilla.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Kotwali Model",
+              "thana_bn": "কোতোয়ালি মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Sadar Dakshin Model",
+              "thana_bn": "সদর দক্ষিণ মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Barura",
+              "thana_bn": "বরুড়া",
+              "website": null
+            },
+            {
+              "thana_en": "Brahmanpara",
+              "thana_bn": "ব্রাহ্মণপাড়া",
+              "website": null
+            },
+            {
+              "thana_en": "Burichang",
+              "thana_bn": "বুড়িচং",
+              "website": null
+            },
+            {
+              "thana_en": "Chandina",
+              "thana_bn": "চান্দিনা",
+              "website": null
+            },
+            {
+              "thana_en": "Chauddagram",
+              "thana_bn": "চৌদ্দগ্রাম",
+              "website": null
+            },
+            {
+              "thana_en": "Daudkandi Model",
+              "thana_bn": "দাউদকান্দি মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Debidwar",
+              "thana_bn": "দেবিদ্বার",
+              "website": null
+            },
+            {
+              "thana_en": "Homna",
+              "thana_bn": "হোমনা",
+              "website": null
+            },
+            {
+              "thana_en": "Laksam",
+              "thana_bn": "লাকসাম",
+              "website": null
+            },
+            {
+              "thana_en": "Lalmai",
+              "thana_bn": "লালমাই",
+              "website": null
+            },
+            {
+              "thana_en": "Meghna",
+              "thana_bn": "মেঘনা",
+              "website": null
+            },
+            {
+              "thana_en": "Monohorgonj",
+              "thana_bn": "মনোহরগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Muradnagar",
+              "thana_bn": "মুরাদনগর",
+              "website": null
+            },
+            {
+              "thana_en": "Bangora Bazar",
+              "thana_bn": "বাঙ্গরা বাজার",
+              "website": null
+            },
+            {
+              "thana_en": "Nangalkot",
+              "thana_bn": "নাঙ্গলকোট",
+              "website": null
+            },
+            {
+              "thana_en": "Titas",
+              "thana_bn": "তিতাস",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Cox's Bazar",
+          "district_bn": "কক্সবাজার",
+          "district_police_website": "https://police.coxsbazar.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Cox's Bazar Sadar Model",
+              "thana_bn": "কক্সবাজার সদর মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Chakaria",
+              "thana_bn": "চকরিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Eidgaon",
+              "thana_bn": "ঈদগাঁও",
+              "website": null
+            },
+            {
+              "thana_en": "Kutubdia",
+              "thana_bn": "কুতুবদিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Maheshkhali",
+              "thana_bn": "মহেশখালী",
+              "website": null
+            },
+            {
+              "thana_en": "Pekua",
+              "thana_bn": "পেকুয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Ramu",
+              "thana_bn": "রামু",
+              "website": null
+            },
+            {
+              "thana_en": "Teknaf Model",
+              "thana_bn": "টেকনাফ মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Ukhia",
+              "thana_bn": "উখিয়া",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Feni",
+          "district_bn": "ফেনী",
+          "district_police_website": "https://police.feni.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Feni Model",
+              "thana_bn": "ফেনী মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Chhagalnaiya",
+              "thana_bn": "ছাগলনাইয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Daganbhuiyan",
+              "thana_bn": "দাগনভূঞা",
+              "website": null
+            },
+            {
+              "thana_en": "Fulgazi",
+              "thana_bn": "ফুলগাজী",
+              "website": null
+            },
+            {
+              "thana_en": "Parshuram",
+              "thana_bn": "পরশুরাম",
+              "website": null
+            },
+            {
+              "thana_en": "Sonagazi Model",
+              "thana_bn": "সোনাগাজী মডেল",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Khagrachhari",
+          "district_bn": "খাগড়াছড়ি",
+          "district_police_website": "https://police.khagrachhari.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Khagrachhari Sadar",
+              "thana_bn": "খাগড়াছড়ি সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Dighinala",
+              "thana_bn": "দীঘিনালা",
+              "website": null
+            },
+            {
+              "thana_en": "Guimara",
+              "thana_bn": "গুইমারা",
+              "website": null
+            },
+            {
+              "thana_en": "Lakshmichhari",
+              "thana_bn": "লক্ষ্মীছড়ি",
+              "website": null
+            },
+            {
+              "thana_en": "Mahalchhari",
+              "thana_bn": "মহালছড়ি",
+              "website": null
+            },
+            {
+              "thana_en": "Manikchhari",
+              "thana_bn": "মানিকছড়ি",
+              "website": null
+            },
+            {
+              "thana_en": "Matiranga",
+              "thana_bn": "মাটিরাঙ্গা",
+              "website": null
+            },
+            {
+              "thana_en": "Panchhari",
+              "thana_bn": "পানছড়ি",
+              "website": null
+            },
+            {
+              "thana_en": "Ramgarh",
+              "thana_bn": "রামগড়",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Lakshmipur",
+          "district_bn": "লক্ষ্মীপুর",
+          "district_police_website": "https://police.lakshmipur.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Lakshmipur Sadar Model",
+              "thana_bn": "লক্ষ্মীপুর সদর মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Chandraganj",
+              "thana_bn": "চন্দ্রগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Kamalnagar",
+              "thana_bn": "কমলনগর",
+              "website": null
+            },
+            {
+              "thana_en": "Raipur",
+              "thana_bn": "রায়পুর",
+              "website": null
+            },
+            {
+              "thana_en": "Ramganj",
+              "thana_bn": "রামগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Ramgati",
+              "thana_bn": "রামগতি",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Noakhali",
+          "district_bn": "নোয়াখালী",
+          "district_police_website": "https://police.noakhali.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Sudharam Model",
+              "thana_bn": "সুধারাম মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Begumganj Model",
+              "thana_bn": "বেগমগঞ্জ মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Chatkhil",
+              "thana_bn": "চাটখিল",
+              "website": null
+            },
+            {
+              "thana_en": "Companiganj",
+              "thana_bn": "কোম্পানীগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Hatiya",
+              "thana_bn": "হাতিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Bhasanchar",
+              "thana_bn": "ভাসানচর",
+              "website": null
+            },
+            {
+              "thana_en": "Kabirhat",
+              "thana_bn": "কবিরহাট",
+              "website": null
+            },
+            {
+              "thana_en": "Senbagh",
+              "thana_bn": "সেনবাগ",
+              "website": null
+            },
+            {
+              "thana_en": "Sonaimuri",
+              "thana_bn": "সোনাইমুড়ী",
+              "website": null
+            },
+            {
+              "thana_en": "Charjabbar",
+              "thana_bn": "চরজব্বার",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Rangamati",
+          "district_bn": "রাঙ্গামাটি",
+          "district_police_website": "https://police.rangamati.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Kotwali",
+              "thana_bn": "কোতোয়ালি",
+              "website": null
+            },
+            {
+              "thana_en": "Baghaichhari",
+              "thana_bn": "বাঘাইছড়ি",
+              "website": null
+            },
+            {
+              "thana_en": "Sajek",
+              "thana_bn": "সাজেক",
+              "website": null
+            },
+            {
+              "thana_en": "Barkal",
+              "thana_bn": "বরকল",
+              "website": null
+            },
+            {
+              "thana_en": "Belaichhari",
+              "thana_bn": "বিলাইছড়ি",
+              "website": null
+            },
+            {
+              "thana_en": "Juraichhari",
+              "thana_bn": "জুরাছড়ি",
+              "website": null
+            },
+            {
+              "thana_en": "Kaptai",
+              "thana_bn": "কাপ্তাই",
+              "website": null
+            },
+            {
+              "thana_en": "Chandraghona",
+              "thana_bn": "চন্দ্রঘোনা",
+              "website": null
+            },
+            {
+              "thana_en": "Kawkhali",
+              "thana_bn": "কাউখালী",
+              "website": null
+            },
+            {
+              "thana_en": "Langadu",
+              "thana_bn": "লংগদু",
+              "website": null
+            },
+            {
+              "thana_en": "Naniarchar",
+              "thana_bn": "নানিয়ারচর",
+              "website": null
+            },
+            {
+              "thana_en": "Rajasthali",
+              "thana_bn": "রাজস্থলী",
+              "website": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division_en": "Rajshahi",
+      "division_bn": "রাজশাহী",
+      "districts": [
+        {
+          "district_en": "Rajshahi",
+          "district_bn": "রাজশাহী",
+          "district_police_website": "https://police.rajshahi.gov.bd",
+          "metropolitan_unit": {
+            "code": "RMP",
+            "name_en": "Rajshahi Metropolitan Police (RMP)",
+            "name_bn": "রাজশাহী মেট্রোপলিটন পুলিশ (আরএমপি)",
+            "website": "https://rmp.gov.bd",
+            "thanas": [
+              {
+                "thana_en": "Boalia",
+                "thana_bn": "বোয়ালিয়া",
+                "website": null
+              },
+              {
+                "thana_en": "Rajpara",
+                "thana_bn": "রাজপাড়া",
+                "website": null
+              },
+              {
+                "thana_en": "Motihar",
+                "thana_bn": "মতিহার",
+                "website": null
+              },
+              {
+                "thana_en": "Shah Makhdum",
+                "thana_bn": "শাহ মখদুম",
+                "website": null
+              },
+              {
+                "thana_en": "Chandrima",
+                "thana_bn": "চন্দ্রিমা",
+                "website": null
+              },
+              {
+                "thana_en": "Kashiadanga",
+                "thana_bn": "কাশিয়াডাঙ্গা",
+                "website": null
+              },
+              {
+                "thana_en": "Katakhali",
+                "thana_bn": "কাটাখালী",
+                "website": null
+              },
+              {
+                "thana_en": "Belpukur",
+                "thana_bn": "বেলপুকুর",
+                "website": null
+              },
+              {
+                "thana_en": "Airport",
+                "thana_bn": "এয়ারপোর্ট",
+                "website": null
+              },
+              {
+                "thana_en": "Karnahar",
+                "thana_bn": "কর্ণহার",
+                "website": null
+              },
+              {
+                "thana_en": "Damkura",
+                "thana_bn": "দামকুড়া",
+                "website": null
+              },
+              {
+                "thana_en": "Paba",
+                "thana_bn": "পবা",
+                "website": null
+              }
+            ]
+          },
+          "upazila_thanas": [
+            {
+              "thana_en": "Bagha",
+              "thana_bn": "বাঘা",
+              "website": null
+            },
+            {
+              "thana_en": "Bagmara",
+              "thana_bn": "বাগমারা",
+              "website": null
+            },
+            {
+              "thana_en": "Charghat",
+              "thana_bn": "চারঘাট",
+              "website": null
+            },
+            {
+              "thana_en": "Durgapur",
+              "thana_bn": "দুর্গাপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Godagari Model",
+              "thana_bn": "গোদাগাড়ী মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Mohanpur",
+              "thana_bn": "মোহনপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Puthia",
+              "thana_bn": "পুঠিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Tanore",
+              "thana_bn": "তানোর",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Bogura",
+          "district_bn": "বগুড়া",
+          "district_police_website": "https://police.bogura.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Bogura Sadar",
+              "thana_bn": "বগুড়া সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Adamdighi",
+              "thana_bn": "আদমদীঘি",
+              "website": null
+            },
+            {
+              "thana_en": "Dhunat",
+              "thana_bn": "ধুনট",
+              "website": null
+            },
+            {
+              "thana_en": "Dupchanchia",
+              "thana_bn": "দুপচাঁচিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Gabtali",
+              "thana_bn": "গাবতলী",
+              "website": null
+            },
+            {
+              "thana_en": "Kahaloo",
+              "thana_bn": "কাহালু",
+              "website": null
+            },
+            {
+              "thana_en": "Nandigram",
+              "thana_bn": "নন্দীগ্রাম",
+              "website": null
+            },
+            {
+              "thana_en": "Sariakandi",
+              "thana_bn": "সারিয়াকান্দি",
+              "website": null
+            },
+            {
+              "thana_en": "Shajahanpur",
+              "thana_bn": "শাজাহানপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Sherpur",
+              "thana_bn": "শেরপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Shibganj",
+              "thana_bn": "শিবগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Sonatala",
+              "thana_bn": "সোনাতলা",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Chapainawabganj",
+          "district_bn": "চাঁপাইনবাবগঞ্জ",
+          "district_police_website": "https://police.chapainawabganj.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Chapainawabganj Sadar Model",
+              "thana_bn": "চাঁপাইনবাবগঞ্জ সদর মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Bholahat",
+              "thana_bn": "ভোলাহাট",
+              "website": null
+            },
+            {
+              "thana_en": "Gomastapur",
+              "thana_bn": "গোমস্তাপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Nachole",
+              "thana_bn": "নাচোল",
+              "website": null
+            },
+            {
+              "thana_en": "Shibganj",
+              "thana_bn": "শিবগঞ্জ",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Joypurhat",
+          "district_bn": "জয়পুরহাট",
+          "district_police_website": null,
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Joypurhat Sadar",
+              "thana_bn": "জয়পুরহাট সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Akkelpur",
+              "thana_bn": "আক্কেলপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Kalai",
+              "thana_bn": "কালাই",
+              "website": null
+            },
+            {
+              "thana_en": "Khetlal",
+              "thana_bn": "ক্ষেতলাল",
+              "website": null
+            },
+            {
+              "thana_en": "Panchbibi",
+              "thana_bn": "পাঁচবিবি",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Naogaon",
+          "district_bn": "নওগাঁ",
+          "district_police_website": "https://police.naogaon.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Naogaon Sadar Model",
+              "thana_bn": "নওগাঁ সদর মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Atrai",
+              "thana_bn": "আত্রাই",
+              "website": null
+            },
+            {
+              "thana_en": "Badalgachhi",
+              "thana_bn": "বদলগাছী",
+              "website": null
+            },
+            {
+              "thana_en": "Dhamoirhat",
+              "thana_bn": "ধামইরহাট",
+              "website": null
+            },
+            {
+              "thana_en": "Manda",
+              "thana_bn": "মান্দা",
+              "website": null
+            },
+            {
+              "thana_en": "Mahadebpur",
+              "thana_bn": "মহাদেবপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Niamatpur",
+              "thana_bn": "নিয়ামতপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Patnitala",
+              "thana_bn": "পত্নীতলা",
+              "website": null
+            },
+            {
+              "thana_en": "Porsha",
+              "thana_bn": "পোরশা",
+              "website": null
+            },
+            {
+              "thana_en": "Raninagar",
+              "thana_bn": "রাণীনগর",
+              "website": null
+            },
+            {
+              "thana_en": "Sapahar",
+              "thana_bn": "সাপাহার",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Natore",
+          "district_bn": "নাটোর",
+          "district_police_website": "https://police.natore.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Natore Sadar",
+              "thana_bn": "নাটোর সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Bagatipara",
+              "thana_bn": "বাগাতিপাড়া",
+              "website": null
+            },
+            {
+              "thana_en": "Baraigram",
+              "thana_bn": "বড়াইগ্রাম",
+              "website": null
+            },
+            {
+              "thana_en": "Gurudaspur",
+              "thana_bn": "গুরুদাসপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Lalpur",
+              "thana_bn": "লালপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Naldanga",
+              "thana_bn": "নলডাঙ্গা",
+              "website": null
+            },
+            {
+              "thana_en": "Singra",
+              "thana_bn": "সিংড়া",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Pabna",
+          "district_bn": "পাবনা",
+          "district_police_website": null,
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Pabna Sadar",
+              "thana_bn": "পাবনা সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Atgharia",
+              "thana_bn": "আটঘরিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Bera",
+              "thana_bn": "বেড়া",
+              "website": null
+            },
+            {
+              "thana_en": "Aminpur",
+              "thana_bn": "আমিনপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Bhangura",
+              "thana_bn": "ভাঙ্গুড়া",
+              "website": null
+            },
+            {
+              "thana_en": "Chatmohar",
+              "thana_bn": "চাটমোহর",
+              "website": null
+            },
+            {
+              "thana_en": "Faridpur",
+              "thana_bn": "ফরিদপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Ishwardi",
+              "thana_bn": "ঈশ্বরদী",
+              "website": null
+            },
+            {
+              "thana_en": "Santhia",
+              "thana_bn": "সাঁথিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Ataikula",
+              "thana_bn": "আতাইকুলা",
+              "website": null
+            },
+            {
+              "thana_en": "Sujanagar",
+              "thana_bn": "সুজানগর",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Sirajganj",
+          "district_bn": "সিরাজগঞ্জ",
+          "district_police_website": "https://police.sirajganj.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Sirajganj Sadar",
+              "thana_bn": "সিরাজগঞ্জ সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Bangabandhu Bridge West",
+              "thana_bn": "বঙ্গবন্ধু সেতু পশ্চিম",
+              "website": null
+            },
+            {
+              "thana_en": "Belkuchi",
+              "thana_bn": "বেলকুচি",
+              "website": null
+            },
+            {
+              "thana_en": "Chauhali",
+              "thana_bn": "চৌহালী",
+              "website": null
+            },
+            {
+              "thana_en": "Enayetpur",
+              "thana_bn": "এনায়েতপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Kamarkhanda",
+              "thana_bn": "কামারখন্দ",
+              "website": null
+            },
+            {
+              "thana_en": "Kazipur",
+              "thana_bn": "কাজীপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Raiganj",
+              "thana_bn": "রায়গঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Shahjadpur",
+              "thana_bn": "শাহজাদপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Tarash",
+              "thana_bn": "তাড়াশ",
+              "website": null
+            },
+            {
+              "thana_en": "Ullahpara Model",
+              "thana_bn": "উল্লাপাড়া মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Salanga",
+              "thana_bn": "সলঙ্গা",
+              "website": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division_en": "Khulna",
+      "division_bn": "খুলনা",
+      "districts": [
+        {
+          "district_en": "Khulna",
+          "district_bn": "খুলনা",
+          "district_police_website": "https://police.khulna.gov.bd",
+          "metropolitan_unit": {
+            "code": "KMP",
+            "name_en": "Khulna Metropolitan Police (KMP)",
+            "name_bn": "খুলনা মেট্রোপলিটন পুলিশ (কেএমপি)",
+            "website": "https://kmp.police.gov.bd",
+            "thanas": [
+              {
+                "thana_en": "Khulna Sadar",
+                "thana_bn": "খুলনা সদর",
+                "website": null
+              },
+              {
+                "thana_en": "Sonadanga",
+                "thana_bn": "সোনাডাঙ্গা",
+                "website": null
+              },
+              {
+                "thana_en": "Khalishpur",
+                "thana_bn": "খালিশপুর",
+                "website": null
+              },
+              {
+                "thana_en": "Daulatpur",
+                "thana_bn": "দৌলতপুর",
+                "website": null
+              },
+              {
+                "thana_en": "Khan Jahan Ali",
+                "thana_bn": "খানজাহান আলী",
+                "website": null
+              },
+              {
+                "thana_en": "Labanchara",
+                "thana_bn": "লবণচরা",
+                "website": null
+              },
+              {
+                "thana_en": "Horintana",
+                "thana_bn": "হরিণটানা",
+                "website": null
+              },
+              {
+                "thana_en": "Aranghata",
+                "thana_bn": "আড়ংঘাটা",
+                "website": null
+              }
+            ]
+          },
+          "upazila_thanas": [
+            {
+              "thana_en": "Batiaghata",
+              "thana_bn": "বটিয়াঘাটা",
+              "website": null
+            },
+            {
+              "thana_en": "Dacope",
+              "thana_bn": "দাকোপ",
+              "website": null
+            },
+            {
+              "thana_en": "Dighalia",
+              "thana_bn": "দিঘলিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Dumuria",
+              "thana_bn": "ডুমুরিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Koyra",
+              "thana_bn": "কয়রা",
+              "website": null
+            },
+            {
+              "thana_en": "Paikgachha",
+              "thana_bn": "পাইকগাছা",
+              "website": null
+            },
+            {
+              "thana_en": "Phultala",
+              "thana_bn": "ফুলতলা",
+              "website": null
+            },
+            {
+              "thana_en": "Rupsha",
+              "thana_bn": "রূপসা",
+              "website": null
+            },
+            {
+              "thana_en": "Terokhada",
+              "thana_bn": "তেরখাদা",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Bagerhat",
+          "district_bn": "বাগেরহাট",
+          "district_police_website": "https://police.bagerhat.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Bagerhat Sadar Model",
+              "thana_bn": "বাগেরহাট সদর মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Chitalmari",
+              "thana_bn": "চিতলমারী",
+              "website": null
+            },
+            {
+              "thana_en": "Fakirhat",
+              "thana_bn": "ফকিরহাট",
+              "website": null
+            },
+            {
+              "thana_en": "Kachua",
+              "thana_bn": "কচুয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Mollahat",
+              "thana_bn": "মোল্লাহাট",
+              "website": null
+            },
+            {
+              "thana_en": "Mongla",
+              "thana_bn": "মোংলা",
+              "website": null
+            },
+            {
+              "thana_en": "Morrelganj",
+              "thana_bn": "মোড়েলগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Rampal",
+              "thana_bn": "রামপাল",
+              "website": null
+            },
+            {
+              "thana_en": "Sarankhola",
+              "thana_bn": "শরণখোলা",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Chuadanga",
+          "district_bn": "চুয়াডাঙ্গা",
+          "district_police_website": "https://police.chuadanga.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Chuadanga Sadar",
+              "thana_bn": "চুয়াডাঙ্গা সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Alamdanga",
+              "thana_bn": "আলমডাঙ্গা",
+              "website": null
+            },
+            {
+              "thana_en": "Damurhuda Model",
+              "thana_bn": "দামুড়হুদা মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Darshana",
+              "thana_bn": "দর্শনা",
+              "website": null
+            },
+            {
+              "thana_en": "Jibannagar",
+              "thana_bn": "জীবননগর",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Jashore",
+          "district_bn": "যশোর",
+          "district_police_website": "https://police.jashore.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Kotwali Model",
+              "thana_bn": "কোতোয়ালি মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Abhaynagar",
+              "thana_bn": "অভয়নগর",
+              "website": null
+            },
+            {
+              "thana_en": "Bagherpara",
+              "thana_bn": "বাঘারপাড়া",
+              "website": null
+            },
+            {
+              "thana_en": "Chaugachha",
+              "thana_bn": "চৌগাছা",
+              "website": null
+            },
+            {
+              "thana_en": "Jhikargachha",
+              "thana_bn": "ঝিকরগাছা",
+              "website": null
+            },
+            {
+              "thana_en": "Keshabpur",
+              "thana_bn": "কেশবপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Manirampur",
+              "thana_bn": "মণিরামপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Sharsha",
+              "thana_bn": "শার্শা",
+              "website": null
+            },
+            {
+              "thana_en": "Benapole Port",
+              "thana_bn": "বেনাপোল পোর্ট",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Jhenaidah",
+          "district_bn": "ঝিনাইদহ",
+          "district_police_website": "https://police.jhenaidah.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Jhenaidah Sadar",
+              "thana_bn": "ঝিনাইদহ সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Harinakundu",
+              "thana_bn": "হরিণাকুণ্ডু",
+              "website": null
+            },
+            {
+              "thana_en": "Kaliganj",
+              "thana_bn": "কালীগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Kotchandpur",
+              "thana_bn": "কোটচাঁদপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Maheshpur",
+              "thana_bn": "মহেশপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Shailkupa",
+              "thana_bn": "শৈলকুপা",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Kushtia",
+          "district_bn": "কুষ্টিয়া",
+          "district_police_website": "https://police.kushtia.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Kushtia Model",
+              "thana_bn": "কুষ্টিয়া মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Islamic University",
+              "thana_bn": "ইসলামী বিশ্ববিদ্যালয়",
+              "website": null
+            },
+            {
+              "thana_en": "Bheramara",
+              "thana_bn": "ভেড়ামারা",
+              "website": null
+            },
+            {
+              "thana_en": "Daulatpur",
+              "thana_bn": "দৌলতপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Khoksa",
+              "thana_bn": "খোকসা",
+              "website": null
+            },
+            {
+              "thana_en": "Kumarkhali",
+              "thana_bn": "কুমারখালী",
+              "website": null
+            },
+            {
+              "thana_en": "Mirpur",
+              "thana_bn": "মিরপুর",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Magura",
+          "district_bn": "মাগুরা",
+          "district_police_website": "https://police.magura.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Magura Sadar",
+              "thana_bn": "মাগুরা সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Mohammadpur",
+              "thana_bn": "মহম্মদপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Shalikha",
+              "thana_bn": "শালিখা",
+              "website": null
+            },
+            {
+              "thana_en": "Sreepur",
+              "thana_bn": "শ্রীপুর",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Meherpur",
+          "district_bn": "মেহেরপুর",
+          "district_police_website": "https://police.meherpur.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Meherpur Sadar",
+              "thana_bn": "মেহেরপুর সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Gangni",
+              "thana_bn": "গাংনী",
+              "website": null
+            },
+            {
+              "thana_en": "Mujibnagar",
+              "thana_bn": "মুজিবনগর",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Narail",
+          "district_bn": "নড়াইল",
+          "district_police_website": "https://police.narail.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Narail Sadar",
+              "thana_bn": "নড়াইল সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Kalia",
+              "thana_bn": "কালিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Naragati",
+              "thana_bn": "নড়াগাতী",
+              "website": null
+            },
+            {
+              "thana_en": "Lohagara",
+              "thana_bn": "লোহাগড়া",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Satkhira",
+          "district_bn": "সাতক্ষীরা",
+          "district_police_website": "https://police.satkhira.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Satkhira Sadar",
+              "thana_bn": "সাতক্ষীরা সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Assasuni",
+              "thana_bn": "আশাশুনি",
+              "website": null
+            },
+            {
+              "thana_en": "Debhata",
+              "thana_bn": "দেবহাটা",
+              "website": null
+            },
+            {
+              "thana_en": "Kalaroa",
+              "thana_bn": "কলারোয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Kaliganj",
+              "thana_bn": "কালীগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Shyamnagar",
+              "thana_bn": "শ্যামনগর",
+              "website": null
+            },
+            {
+              "thana_en": "Tala",
+              "thana_bn": "তালা",
+              "website": null
+            },
+            {
+              "thana_en": "Patkelghata",
+              "thana_bn": "পাটকেলঘাটা",
+              "website": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division_en": "Barishal",
+      "division_bn": "বরিশাল",
+      "districts": [
+        {
+          "district_en": "Barishal",
+          "district_bn": "বরিশাল",
+          "district_police_website": "https://police.barishal.gov.bd",
+          "metropolitan_unit": {
+            "code": "BMP",
+            "name_en": "Barishal Metropolitan Police (BMP)",
+            "name_bn": "বরিশাল মেট্রোপলিটন পুলিশ (বিএমপি)",
+            "website": "https://bmp.police.gov.bd",
+            "thanas": [
+              {
+                "thana_en": "Kotwali Model",
+                "thana_bn": "কোতোয়ালি মডেল",
+                "website": null
+              },
+              {
+                "thana_en": "Airport",
+                "thana_bn": "এয়ারপোর্ট",
+                "website": null
+              },
+              {
+                "thana_en": "Bandar",
+                "thana_bn": "বন্দর",
+                "website": null
+              },
+              {
+                "thana_en": "Kawnia",
+                "thana_bn": "কাউনিয়া",
+                "website": null
+              }
+            ]
+          },
+          "upazila_thanas": [
+            {
+              "thana_en": "Agailjhara",
+              "thana_bn": "আগৈলঝাড়া",
+              "website": null
+            },
+            {
+              "thana_en": "Babuganj",
+              "thana_bn": "বাবুগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Bakerganj",
+              "thana_bn": "বাকেরগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Banaripara",
+              "thana_bn": "বানারীপাড়া",
+              "website": null
+            },
+            {
+              "thana_en": "Gaurnadi",
+              "thana_bn": "গৌরনদী",
+              "website": null
+            },
+            {
+              "thana_en": "Hizla",
+              "thana_bn": "হিজলা",
+              "website": null
+            },
+            {
+              "thana_en": "Mehendiganj",
+              "thana_bn": "মেহেন্দিগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Kazirhat",
+              "thana_bn": "কাজিরহাট",
+              "website": null
+            },
+            {
+              "thana_en": "Muladi",
+              "thana_bn": "মুলাদী",
+              "website": null
+            },
+            {
+              "thana_en": "Wazirpur",
+              "thana_bn": "উজিরপুর",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Barguna",
+          "district_bn": "বরগুনা",
+          "district_police_website": null,
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Barguna Sadar",
+              "thana_bn": "বরগুনা সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Amtali",
+              "thana_bn": "আমতলী",
+              "website": null
+            },
+            {
+              "thana_en": "Bamna",
+              "thana_bn": "বামনা",
+              "website": null
+            },
+            {
+              "thana_en": "Betagi",
+              "thana_bn": "বেতাগী",
+              "website": null
+            },
+            {
+              "thana_en": "Patharghata",
+              "thana_bn": "পাথরঘাটা",
+              "website": null
+            },
+            {
+              "thana_en": "Taltali",
+              "thana_bn": "তালতলী",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Bhola",
+          "district_bn": "ভোলা",
+          "district_police_website": "https://police.bhola.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Bhola Sadar Model",
+              "thana_bn": "ভোলা সদর মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Burhanuddin",
+              "thana_bn": "বোরহানউদ্দিন",
+              "website": null
+            },
+            {
+              "thana_en": "Char Fasson",
+              "thana_bn": "চরফ্যাশন",
+              "website": null
+            },
+            {
+              "thana_en": "Shashibhushan",
+              "thana_bn": "শশীভূষণ",
+              "website": null
+            },
+            {
+              "thana_en": "Dularhat",
+              "thana_bn": "দুলারহাট",
+              "website": null
+            },
+            {
+              "thana_en": "Dakshina Aicha",
+              "thana_bn": "দক্ষিণ আইচা",
+              "website": null
+            },
+            {
+              "thana_en": "Daulatkhan",
+              "thana_bn": "দৌলতখান",
+              "website": null
+            },
+            {
+              "thana_en": "Lalmohan",
+              "thana_bn": "লালমোহন",
+              "website": null
+            },
+            {
+              "thana_en": "Manpura",
+              "thana_bn": "মনপুরা",
+              "website": null
+            },
+            {
+              "thana_en": "Tazumuddin",
+              "thana_bn": "তজুমদ্দিন",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Jhalokati",
+          "district_bn": "ঝালকাঠি",
+          "district_police_website": "https://police.jhalakathi.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Jhalokati Sadar",
+              "thana_bn": "ঝালকাঠি সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Kathalia",
+              "thana_bn": "কাঁঠালিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Nalchity",
+              "thana_bn": "নলছিটি",
+              "website": null
+            },
+            {
+              "thana_en": "Rajapur",
+              "thana_bn": "রাজাপুর",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Patuakhali",
+          "district_bn": "পটুয়াখালী",
+          "district_police_website": "https://police.patuakhali.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Patuakhali Sadar",
+              "thana_bn": "পটুয়াখালী সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Bauphal",
+              "thana_bn": "বাউফল",
+              "website": null
+            },
+            {
+              "thana_en": "Dashmina",
+              "thana_bn": "দশমিনা",
+              "website": null
+            },
+            {
+              "thana_en": "Dumki",
+              "thana_bn": "দুমকি",
+              "website": null
+            },
+            {
+              "thana_en": "Galachipa",
+              "thana_bn": "গলাচিপা",
+              "website": null
+            },
+            {
+              "thana_en": "Kalapara",
+              "thana_bn": "কলাপাড়া",
+              "website": null
+            },
+            {
+              "thana_en": "Mahipur",
+              "thana_bn": "মহিপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Mirzaganj",
+              "thana_bn": "মির্জাগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Rangabali",
+              "thana_bn": "রাঙ্গাবালী",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Pirojpur",
+          "district_bn": "পিরোজপুর",
+          "district_police_website": "https://police.pirojpur.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Pirojpur Sadar",
+              "thana_bn": "পিরোজপুর সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Bhandaria",
+              "thana_bn": "ভাণ্ডারিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Kawkhali",
+              "thana_bn": "কাউখালী",
+              "website": null
+            },
+            {
+              "thana_en": "Mathbaria",
+              "thana_bn": "মঠবাড়িয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Nazirpur",
+              "thana_bn": "নাজিরপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Nesarabad",
+              "thana_bn": "নেছারাবাদ",
+              "website": null
+            },
+            {
+              "thana_en": "Indurkani",
+              "thana_bn": "ইন্দুরকানী",
+              "website": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division_en": "Sylhet",
+      "division_bn": "সিলেট",
+      "districts": [
+        {
+          "district_en": "Sylhet",
+          "district_bn": "সিলেট",
+          "district_police_website": "https://police.sylhet.gov.bd",
+          "metropolitan_unit": {
+            "code": "SMP",
+            "name_en": "Sylhet Metropolitan Police (SMP)",
+            "name_bn": "সিলেট মেট্রোপলিটন পুলিশ (এসএমপি)",
+            "website": "https://smp.police.gov.bd",
+            "thanas": [
+              {
+                "thana_en": "Kotwali Model",
+                "thana_bn": "কোতোয়ালি মডেল",
+                "website": null
+              },
+              {
+                "thana_en": "Jalalabad",
+                "thana_bn": "জালালাবাদ",
+                "website": null
+              },
+              {
+                "thana_en": "Airport",
+                "thana_bn": "এয়ারপোর্ট",
+                "website": null
+              },
+              {
+                "thana_en": "South Surma",
+                "thana_bn": "দক্ষিণ সুরমা",
+                "website": null
+              },
+              {
+                "thana_en": "Shahporan",
+                "thana_bn": "শাহপরান",
+                "website": null
+              },
+              {
+                "thana_en": "Moglabazar",
+                "thana_bn": "মোগলাবাজার",
+                "website": null
+              }
+            ]
+          },
+          "upazila_thanas": [
+            {
+              "thana_en": "Balaganj",
+              "thana_bn": "বালাগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Beanibazar",
+              "thana_bn": "বিয়ানীবাজার",
+              "website": null
+            },
+            {
+              "thana_en": "Bishwanath",
+              "thana_bn": "বিশ্বনাথ",
+              "website": null
+            },
+            {
+              "thana_en": "Companiganj",
+              "thana_bn": "কোম্পানীগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Fenchuganj",
+              "thana_bn": "ফেঞ্চুগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Golapganj Model",
+              "thana_bn": "গোলাপগঞ্জ মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Gowainghat",
+              "thana_bn": "গোয়াইনঘাট",
+              "website": null
+            },
+            {
+              "thana_en": "Jaintiapur Model",
+              "thana_bn": "জৈন্তাপুর মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Kanaighat",
+              "thana_bn": "কানাইঘাট",
+              "website": null
+            },
+            {
+              "thana_en": "Osmani Nagar",
+              "thana_bn": "ওসমানীনগর",
+              "website": null
+            },
+            {
+              "thana_en": "Zakiganj",
+              "thana_bn": "জকিগঞ্জ",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Habiganj",
+          "district_bn": "হবিগঞ্জ",
+          "district_police_website": "https://police.habiganj.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Habiganj Sadar Model",
+              "thana_bn": "হবিগঞ্জ সদর মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Ajmiriganj",
+              "thana_bn": "আজমিরীগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Bahubal Model",
+              "thana_bn": "বাহুবল মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Baniachong",
+              "thana_bn": "বানিয়াচং",
+              "website": null
+            },
+            {
+              "thana_en": "Chunarughat",
+              "thana_bn": "চুনারুঘাট",
+              "website": null
+            },
+            {
+              "thana_en": "Lakhai",
+              "thana_bn": "লাখাই",
+              "website": null
+            },
+            {
+              "thana_en": "Madhabpur",
+              "thana_bn": "মাধবপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Nabiganj",
+              "thana_bn": "নবীগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Shaistaganj",
+              "thana_bn": "শায়েস্তাগঞ্জ",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Moulvibazar",
+          "district_bn": "মৌলভীবাজার",
+          "district_police_website": "https://police.moulvibazar.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Moulvibazar Sadar Model",
+              "thana_bn": "মৌলভীবাজার সদর মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Barlekha",
+              "thana_bn": "বড়লেখা",
+              "website": null
+            },
+            {
+              "thana_en": "Juri",
+              "thana_bn": "জুড়ী",
+              "website": null
+            },
+            {
+              "thana_en": "Kamalganj",
+              "thana_bn": "কমলগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Kulaura",
+              "thana_bn": "কুলাউড়া",
+              "website": null
+            },
+            {
+              "thana_en": "Rajnagar",
+              "thana_bn": "রাজনগর",
+              "website": null
+            },
+            {
+              "thana_en": "Sreemangal",
+              "thana_bn": "শ্রীমঙ্গল",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Sunamganj",
+          "district_bn": "সুনামগঞ্জ",
+          "district_police_website": "https://police.sunamganj.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Sunamganj Sadar Model",
+              "thana_bn": "সুনামগঞ্জ সদর মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Bishwamvarpur",
+              "thana_bn": "বিশ্বম্ভরপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Chhatak",
+              "thana_bn": "ছাতক",
+              "website": null
+            },
+            {
+              "thana_en": "Derai",
+              "thana_bn": "দিরাই",
+              "website": null
+            },
+            {
+              "thana_en": "Dharamapasha",
+              "thana_bn": "ধর্মপাশা",
+              "website": null
+            },
+            {
+              "thana_en": "Dowarabazar",
+              "thana_bn": "দোয়ারাবাজার",
+              "website": null
+            },
+            {
+              "thana_en": "Jagannathpur",
+              "thana_bn": "জগন্নাথপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Jamalganj",
+              "thana_bn": "জামালগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Madhyanagar",
+              "thana_bn": "মধ্যনগর",
+              "website": null
+            },
+            {
+              "thana_en": "Shalla",
+              "thana_bn": "শাল্লা",
+              "website": null
+            },
+            {
+              "thana_en": "Shantiganj",
+              "thana_bn": "শান্তিগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Tahirpur",
+              "thana_bn": "তাহিরপুর",
+              "website": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division_en": "Rangpur",
+      "division_bn": "রংপুর",
+      "districts": [
+        {
+          "district_en": "Rangpur",
+          "district_bn": "রংপুর",
+          "district_police_website": "https://police.rangpur.gov.bd",
+          "metropolitan_unit": {
+            "code": "RpMP",
+            "name_en": "Rangpur Metropolitan Police (RpMP)",
+            "name_bn": "রংপুর মেট্রোপলিটন পুলিশ (আরপিএমপি)",
+            "website": "https://rpmp.gov.bd",
+            "thanas": [
+              {
+                "thana_en": "Kotwali",
+                "thana_bn": "কোতোয়ালি",
+                "website": null
+              },
+              {
+                "thana_en": "Tajhat",
+                "thana_bn": "তাজহাট",
+                "website": null
+              },
+              {
+                "thana_en": "Mahiganj",
+                "thana_bn": "মাহিগঞ্জ",
+                "website": null
+              },
+              {
+                "thana_en": "Haragach",
+                "thana_bn": "হারাগাছ",
+                "website": null
+              },
+              {
+                "thana_en": "Parshuram",
+                "thana_bn": "পরশুরাম",
+                "website": null
+              },
+              {
+                "thana_en": "Hazirhat",
+                "thana_bn": "হাজীরহাট",
+                "website": null
+              }
+            ]
+          },
+          "upazila_thanas": [
+            {
+              "thana_en": "Badarganj",
+              "thana_bn": "বদরগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Gangachhara Model",
+              "thana_bn": "গংগাচড়া মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Kaunia",
+              "thana_bn": "কাউনিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Mithapukur",
+              "thana_bn": "মিঠাপুকুর",
+              "website": null
+            },
+            {
+              "thana_en": "Pirgachha",
+              "thana_bn": "পীরগাছা",
+              "website": null
+            },
+            {
+              "thana_en": "Pirganj",
+              "thana_bn": "পীরগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Taraganj",
+              "thana_bn": "তারাগঞ্জ",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Dinajpur",
+          "district_bn": "দিনাজপুর",
+          "district_police_website": "https://police.dinajpur.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Kotwali",
+              "thana_bn": "কোতোয়ালি",
+              "website": null
+            },
+            {
+              "thana_en": "Birampur",
+              "thana_bn": "বিরামপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Birganj",
+              "thana_bn": "বীরগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Biral",
+              "thana_bn": "বিরল",
+              "website": null
+            },
+            {
+              "thana_en": "Bochaganj",
+              "thana_bn": "বোচাগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Chirirbandar",
+              "thana_bn": "চিরিরবন্দর",
+              "website": null
+            },
+            {
+              "thana_en": "Fulbari",
+              "thana_bn": "ফুলবাড়ী",
+              "website": null
+            },
+            {
+              "thana_en": "Ghoraghat",
+              "thana_bn": "ঘোড়াঘাট",
+              "website": null
+            },
+            {
+              "thana_en": "Hakimpur",
+              "thana_bn": "হাকিমপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Kaharole",
+              "thana_bn": "কাহারোল",
+              "website": null
+            },
+            {
+              "thana_en": "Khansama",
+              "thana_bn": "খানসামা",
+              "website": null
+            },
+            {
+              "thana_en": "Nawabganj",
+              "thana_bn": "নবাবগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Parbatipur Model",
+              "thana_bn": "পার্বতীপুর মডেল",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Gaibandha",
+          "district_bn": "গাইবান্ধা",
+          "district_police_website": "https://police.gaibandha.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Gaibandha Sadar",
+              "thana_bn": "গাইবান্ধা সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Fulchhari",
+              "thana_bn": "ফুলছড়ি",
+              "website": null
+            },
+            {
+              "thana_en": "Gobindaganj",
+              "thana_bn": "গোবিন্দগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Palashbari",
+              "thana_bn": "পলাশবাড়ী",
+              "website": null
+            },
+            {
+              "thana_en": "Sadullapur",
+              "thana_bn": "সাদুল্লাপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Sughatta",
+              "thana_bn": "সাঘাটা",
+              "website": null
+            },
+            {
+              "thana_en": "Sundarganj",
+              "thana_bn": "সুন্দরগঞ্জ",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Kurigram",
+          "district_bn": "কুড়িগ্রাম",
+          "district_police_website": "https://police.kurigram.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Kurigram Sadar",
+              "thana_bn": "কুড়িগ্রাম সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Bhurungamari",
+              "thana_bn": "ভূরুঙ্গামারী",
+              "website": null
+            },
+            {
+              "thana_en": "Char Rajibpur",
+              "thana_bn": "চর রাজিবপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Chilmari",
+              "thana_bn": "চিলমারী",
+              "website": null
+            },
+            {
+              "thana_en": "Nageshwari",
+              "thana_bn": "নাগেশ্বরী",
+              "website": null
+            },
+            {
+              "thana_en": "Kachakata",
+              "thana_bn": "কচাকাটা",
+              "website": null
+            },
+            {
+              "thana_en": "Phulbari",
+              "thana_bn": "ফুলবাড়ী",
+              "website": null
+            },
+            {
+              "thana_en": "Rajarhat",
+              "thana_bn": "রাজারহাট",
+              "website": null
+            },
+            {
+              "thana_en": "Raomari",
+              "thana_bn": "রৌমারী",
+              "website": null
+            },
+            {
+              "thana_en": "Ulipur",
+              "thana_bn": "উলিপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Dushmara",
+              "thana_bn": "ঢুষমারা",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Lalmonirhat",
+          "district_bn": "লালমনিরহাট",
+          "district_police_website": "https://police.lalmonirhat.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Lalmonirhat Sadar",
+              "thana_bn": "লালমনিরহাট সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Aditmari",
+              "thana_bn": "আদিতমারী",
+              "website": null
+            },
+            {
+              "thana_en": "Hatibandha",
+              "thana_bn": "হাতীবান্ধা",
+              "website": null
+            },
+            {
+              "thana_en": "Kaliganj",
+              "thana_bn": "কালীগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Patgram",
+              "thana_bn": "পাটগ্রাম",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Nilphamari",
+          "district_bn": "নীলফামারী",
+          "district_police_website": "https://police.nilphamari.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Nilphamari Sadar",
+              "thana_bn": "নীলফামারী সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Dimla",
+              "thana_bn": "ডিমলা",
+              "website": null
+            },
+            {
+              "thana_en": "Domar",
+              "thana_bn": "ডোমার",
+              "website": null
+            },
+            {
+              "thana_en": "Jaldhaka",
+              "thana_bn": "জলঢাকা",
+              "website": null
+            },
+            {
+              "thana_en": "Kishoreganj",
+              "thana_bn": "কিশোরগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Saidpur",
+              "thana_bn": "সৈয়দপুর",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Panchagarh",
+          "district_bn": "পঞ্চগড়",
+          "district_police_website": "https://police.panchagarh.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Panchagarh Sadar",
+              "thana_bn": "পঞ্চগড় সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Atwari",
+              "thana_bn": "আটোয়ারী",
+              "website": null
+            },
+            {
+              "thana_en": "Boda",
+              "thana_bn": "বোদা",
+              "website": null
+            },
+            {
+              "thana_en": "Debiganj",
+              "thana_bn": "দেবীগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Tetulia Model",
+              "thana_bn": "তেঁতুলিয়া মডেল",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Thakurgaon",
+          "district_bn": "ঠাকুরগাঁও",
+          "district_police_website": "https://police.thakurgaon.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Thakurgaon Sadar",
+              "thana_bn": "ঠাকুরগাঁও সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Bhulli",
+              "thana_bn": "ভূল্লী",
+              "website": null
+            },
+            {
+              "thana_en": "Ruhia",
+              "thana_bn": "রুহিয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Baliadangi",
+              "thana_bn": "বালিয়াডাঙ্গী",
+              "website": null
+            },
+            {
+              "thana_en": "Haripur",
+              "thana_bn": "হরিপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Pirganj",
+              "thana_bn": "পীরগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Ranisankail",
+              "thana_bn": "রাণীশংকৈল",
+              "website": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division_en": "Mymensingh",
+      "division_bn": "ময়মনসিংহ",
+      "districts": [
+        {
+          "district_en": "Mymensingh",
+          "district_bn": "ময়মনসিংহ",
+          "district_police_website": "https://police.mymensingh.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Kotwali Model",
+              "thana_bn": "কোতোয়ালি মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Bhaluka Model",
+              "thana_bn": "ভালুকা মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Dhobaura",
+              "thana_bn": "ধোবাউড়া",
+              "website": null
+            },
+            {
+              "thana_en": "Fulbaria",
+              "thana_bn": "ফুলবাড়ীয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Gaffargaon",
+              "thana_bn": "গফরগাঁও",
+              "website": null
+            },
+            {
+              "thana_en": "Pagla",
+              "thana_bn": "পাগলা",
+              "website": null
+            },
+            {
+              "thana_en": "Gauripur",
+              "thana_bn": "গৌরীপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Haluaghat",
+              "thana_bn": "হালুয়াঘাট",
+              "website": null
+            },
+            {
+              "thana_en": "Ishwarganj",
+              "thana_bn": "ঈশ্বরগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Muktagachha",
+              "thana_bn": "মুক্তাগাছা",
+              "website": null
+            },
+            {
+              "thana_en": "Nandail Model",
+              "thana_bn": "নান্দাইল মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Phulpur",
+              "thana_bn": "ফুলপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Tarakanda",
+              "thana_bn": "তারাকান্দা",
+              "website": null
+            },
+            {
+              "thana_en": "Trishal",
+              "thana_bn": "ত্রিশাল",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Jamalpur",
+          "district_bn": "জামালপুর",
+          "district_police_website": "https://police.jamalpur.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Jamalpur Sadar",
+              "thana_bn": "জামালপুর সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Baksiganj",
+              "thana_bn": "বকশীগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Dewanganj Model",
+              "thana_bn": "দেওয়ানগঞ্জ মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Islampur",
+              "thana_bn": "ইসলামপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Madarganj Model",
+              "thana_bn": "মাদারগঞ্জ মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Melandaha",
+              "thana_bn": "মেলান্দহ",
+              "website": null
+            },
+            {
+              "thana_en": "Sarishabari",
+              "thana_bn": "সরিষাবাড়ী",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Netrokona",
+          "district_bn": "নেত্রকোণা",
+          "district_police_website": "https://police.netrokona.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Netrokona Model",
+              "thana_bn": "নেত্রকোণা মডেল",
+              "website": null
+            },
+            {
+              "thana_en": "Atpara",
+              "thana_bn": "আটপাড়া",
+              "website": null
+            },
+            {
+              "thana_en": "Barhatta",
+              "thana_bn": "বারহাট্টা",
+              "website": null
+            },
+            {
+              "thana_en": "Durgapur",
+              "thana_bn": "দুর্গাপুর",
+              "website": null
+            },
+            {
+              "thana_en": "Kalmakanda",
+              "thana_bn": "কলমাকান্দা",
+              "website": null
+            },
+            {
+              "thana_en": "Kendua",
+              "thana_bn": "কেন্দুয়া",
+              "website": null
+            },
+            {
+              "thana_en": "Khaliajuri",
+              "thana_bn": "খালিয়াজুরী",
+              "website": null
+            },
+            {
+              "thana_en": "Madan",
+              "thana_bn": "মদন",
+              "website": null
+            },
+            {
+              "thana_en": "Mohanganj",
+              "thana_bn": "মোহনগঞ্জ",
+              "website": null
+            },
+            {
+              "thana_en": "Purbadhala",
+              "thana_bn": "পূর্বধলা",
+              "website": null
+            }
+          ]
+        },
+        {
+          "district_en": "Sherpur",
+          "district_bn": "শেরপুর",
+          "district_police_website": "https://police.sherpur.gov.bd",
+          "metropolitan_unit": null,
+          "upazila_thanas": [
+            {
+              "thana_en": "Sherpur Sadar",
+              "thana_bn": "শেরপুর সদর",
+              "website": null
+            },
+            {
+              "thana_en": "Jhenaigati",
+              "thana_bn": "ঝিনাইগাতী",
+              "website": null
+            },
+            {
+              "thana_en": "Nakla",
+              "thana_bn": "নকলা",
+              "website": null
+            },
+            {
+              "thana_en": "Nalitabari",
+              "thana_bn": "নালিতাবাড়ী",
+              "website": null
+            },
+            {
+              "thana_en": "Sreebardi",
+              "thana_bn": "শ্রীবরদী",
+              "website": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

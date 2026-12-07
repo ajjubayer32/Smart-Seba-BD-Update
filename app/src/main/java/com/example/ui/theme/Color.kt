@@ -2,12 +2,16 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Authoritative Deep Blue & Neutral Institutional Palette
-val BlueDeep = Color(0xFF0A3D91)
+// Authoritative Deep Blue & Civic Emerald Institutional Palette
+val BlueDeep = Color(0xFF07285E)
 val BluePrimary = Color(0xFF1356B8)
-val BlueMedium = Color(0xFF1A6ED8)
+val BlueMedium = Color(0xFF006A4E)
 val BlueDarkContainer = Color(0xFF072B6B)
 val YellowBrandAccent = Color(0xFFFFD54F)
+
+val LightHeaderStart = Color(0xFF07285E)
+val LightHeaderMid = Color(0xFF0F4C9E)
+val LightHeaderEnd = Color(0xFF006A4E)
 
 val BlueContainer = Color(0xFFEDF3FC)
 val BluePill = Color(0xFFDCE8FA)
@@ -41,9 +45,9 @@ val DarkSurfaceVariant = Color(0xFF19263D)
 val DarkBorder = Color(0xFF253756)
 val DarkBluePrimary = Color(0xFF60A5FA)
 val DarkBlueContainer = Color(0xFF16325C)
-val DarkHeaderStart = Color(0xFF0A2A66)
-val DarkHeaderMid = Color(0xFF0F3B8C)
-val DarkHeaderEnd = Color(0xFF1553B8)
+val DarkHeaderStart = Color(0xFF061B44)
+val DarkHeaderMid = Color(0xFF0D3975)
+val DarkHeaderEnd = Color(0xFF074D3C)
 val DarkOnSurface = Color(0xFFEDF3FC)
 val DarkOnSurfaceVariant = Color(0xFFA7B9D3)
 val DarkAmberBg = Color(0xFF332615)

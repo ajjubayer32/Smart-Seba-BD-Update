@@ -50,6 +50,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -65,6 +67,7 @@ import com.example.ui.components.CompactPortalCard
 import com.example.ui.components.OrganizationLogoView
 import com.example.ui.components.PortalLogoView
 import com.example.ui.components.SearchPillBar
+import com.example.ui.components.categoryColorStyle
 import com.example.ui.components.categoryIconByKey
 import com.example.ui.components.isLikelyGovtEntity
 import com.example.ui.theme.LocalGovBdColors
@@ -123,6 +126,7 @@ fun SavedScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {
+                val amberStyle = categoryColorStyle("amber")
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -130,17 +134,45 @@ fun SavedScreen(
                 ) {
                     Row(
                         modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         if (onBack != null) {
-                            IconButton(
+                            Surface(
                                 onClick = onBack,
-                                modifier = Modifier.testTag("saved_back_button")
+                                shape = CircleShape,
+                                color = ext.softMintBg,
+                                border = BorderStroke(1.dp, ext.cardBorder),
+                                modifier = Modifier
+                                    .size(40.dp)
+                                    .testTag("saved_back_button")
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                                        contentDescription = if (isBangla) "ফিরে যান" else "Back",
+                                        tint = ext.brandPrimary,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                }
+                            }
+                        } else {
+                            Box(
+                                modifier = Modifier
+                                    .size(40.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(
+                                        Brush.linearGradient(
+                                            colors = listOf(amberStyle.iconGradStart, amberStyle.iconGradEnd)
+                                        )
+                                    ),
+                                contentAlignment = Alignment.Center
                             ) {
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                                    contentDescription = if (isBangla) "ফিরে যান" else "Back",
-                                    tint = MaterialTheme.colorScheme.onBackground
+                                    imageVector = Icons.Rounded.Star,
+                                    contentDescription = null,
+                                    tint = Color.White,
+                                    modifier = Modifier.size(20.dp)
                                 )
                             }
                         }
@@ -170,12 +202,13 @@ fun SavedScreen(
 
                     Surface(
                         shape = RoundedCornerShape(50),
-                        color = ext.softMintBg
+                        color = amberStyle.chipBg,
+                        border = BorderStroke(1.dp, amberStyle.iconTint.copy(alpha = 0.25f))
                     ) {
                         Text(
                             text = "${totalAll}${if (isBangla) "টি" else " Items"}",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = ext.softMintText,
+                            color = amberStyle.iconTint,
                             maxLines = 1,
                             softWrap = false,
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
@@ -207,16 +240,19 @@ fun SavedScreen(
                     SavedFilterChip(
                         label = if (isBangla) "সবগুলো ($totalAll)" else "All ($totalAll)",
                         selected = uiState.selectedSavedFilter == SavedFilter.ALL,
+                        colorKey = "green",
                         onClick = { onSelectSavedFilter(SavedFilter.ALL) }
                     )
                     SavedFilterChip(
                         label = if (isBangla) "সেবা পোর্টাল (${uiState.savedWebsites.size})" else "Portals (${uiState.savedWebsites.size})",
                         selected = uiState.selectedSavedFilter == SavedFilter.PORTALS,
+                        colorKey = "blue",
                         onClick = { onSelectSavedFilter(SavedFilter.PORTALS) }
                     )
                     SavedFilterChip(
                         label = if (isBangla) "জেলা (${uiState.savedDistricts.size})" else "Districts (${uiState.savedDistricts.size})",
                         selected = uiState.selectedSavedFilter == SavedFilter.DISTRICTS,
+                        colorKey = "teal",
                         onClick = { onSelectSavedFilter(SavedFilter.DISTRICTS) }
                     )
                 }
@@ -398,12 +434,13 @@ private fun PinnedReorderListCard(
     onMoveDown: () -> Unit
 ) {
     val ext = LocalGovBdColors.current
+    val style = categoryColorStyle(entry.colorKey)
     val title = if (isBangla) entry.titleBn else entry.titleEn
     Card(
         onClick = onOpen,
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, ext.brandPrimary.copy(alpha = 0.25f)),
+        border = BorderStroke(1.dp, style.iconTint.copy(alpha = if (ext.isDark) 0.30f else 0.24f)),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("pinned_tab_card_${entry.id}")
@@ -411,9 +448,27 @@ private fun PinnedReorderListCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            style.chipBg.copy(alpha = if (ext.isDark) 0.35f else 0.4f),
+                            MaterialTheme.colorScheme.surface
+                        )
+                    )
+                )
         ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(2.5.dp)
+                    .background(Brush.horizontalGradient(listOf(style.iconGradStart, style.iconGradEnd)))
+            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
@@ -512,6 +567,7 @@ private fun PinnedReorderListCard(
                 }
             }
         }
+        }
     }
 }
 
@@ -519,21 +575,22 @@ private fun PinnedReorderListCard(
 private fun SavedFilterChip(
     label: String,
     selected: Boolean,
+    colorKey: String = "green",
     onClick: () -> Unit
 ) {
-    val ext = LocalGovBdColors.current
+    val style = categoryColorStyle(colorKey)
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(50),
-        color = if (selected) ext.brandPrimary else MaterialTheme.colorScheme.surface,
-        border = if (selected) null else BorderStroke(1.dp, ext.cardBorder)
+        color = if (selected) style.iconGradEnd else style.chipBg,
+        border = if (selected) null else BorderStroke(1.dp, style.iconTint.copy(alpha = 0.25f))
     ) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelMedium.copy(
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold
             ),
-            color = if (selected) ext.brandOnPrimary else MaterialTheme.colorScheme.onSurface,
+            color = if (selected) Color.White else style.iconTint,
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
         )
     }
@@ -547,16 +604,25 @@ private fun SavedDistrictCard(
     onRemoveBookmark: () -> Unit
 ) {
     val ext = LocalGovBdColors.current
+    val style = categoryColorStyle("teal")
     Card(
         onClick = onOpenPortal,
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, ext.cardBorder),
+        border = BorderStroke(1.dp, style.iconTint.copy(alpha = if (ext.isDark) 0.28f else 0.22f)),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            style.chipBg.copy(alpha = if (ext.isDark) 0.35f else 0.4f),
+                            MaterialTheme.colorScheme.surface
+                        )
+                    )
+                )
                 .padding(horizontal = 14.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -589,21 +655,20 @@ private fun SavedDistrictCard(
                 Icon(
                     imageVector = Icons.Rounded.BookmarkRemove,
                     contentDescription = "Remove bookmark",
-                    tint = ext.brandPrimary
+                    tint = style.iconTint
                 )
             }
             Surface(
                 onClick = onOpenPortal,
                 shape = RoundedCornerShape(12.dp),
-                color = MaterialTheme.colorScheme.background,
-                border = BorderStroke(1.dp, ext.cardBorder),
+                color = style.iconGradEnd,
                 modifier = Modifier.size(40.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
                         contentDescription = "Open district portal",
-                        tint = ext.brandPrimary,
+                        tint = Color.White,
                         modifier = Modifier.size(18.dp)
                     )
                 }
@@ -621,10 +686,11 @@ private fun EmptySavedStateCard(
     onBrowseAll: () -> Unit
 ) {
     val ext = LocalGovBdColors.current
+    val greenStyle = categoryColorStyle("green")
     Card(
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, ext.cardBorder),
+        border = BorderStroke(1.dp, greenStyle.iconTint.copy(alpha = 0.25f)),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("empty_saved_card")
@@ -632,6 +698,14 @@ private fun EmptySavedStateCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            greenStyle.chipBg.copy(alpha = if (ext.isDark) 0.35f else 0.45f),
+                            MaterialTheme.colorScheme.surface
+                        )
+                    )
+                )
                 .padding(22.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -639,13 +713,17 @@ private fun EmptySavedStateCard(
                 modifier = Modifier
                     .size(64.dp)
                     .clip(CircleShape)
-                    .background(ext.softMintBg),
+                    .background(
+                        Brush.linearGradient(
+                            colors = listOf(greenStyle.iconGradStart, greenStyle.iconGradEnd)
+                        )
+                    ),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Star,
                     contentDescription = null,
-                    tint = ext.brandPrimary,
+                    tint = Color.White,
                     modifier = Modifier.size(30.dp)
                 )
             }

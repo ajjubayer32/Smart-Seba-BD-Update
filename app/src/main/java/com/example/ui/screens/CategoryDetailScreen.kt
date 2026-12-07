@@ -67,6 +67,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
+import com.example.data.GovDirectoryRepository
 import com.example.model.CitizenServiceCategory
 import com.example.model.CitizenServiceItem
 import com.example.model.ForceAgencyItem
@@ -103,6 +105,9 @@ sealed interface CategoryDetailTarget {
     data object AllForces : CategoryDetailTarget {
         override val stateKey: String get() = "all_forces"
     }
+    data object GovernmentHospitals : CategoryDetailTarget {
+        override val stateKey: String get() = "government_hospitals"
+    }
     data class ForceOrganizationDetail(val force: ForceAgencyItem) : CategoryDetailTarget {
         override val stateKey: String get() = "force_org_${force.id}"
     }
@@ -130,6 +135,18 @@ sealed interface CategoryDetailTarget {
     ) : CategoryDetailTarget {
         override val stateKey: String get() = "curated_$id"
     }
+    data object ThanaDirectory : CategoryDetailTarget {
+        override val stateKey: String get() = "thana_directory"
+    }
+    data object PostOfficeDirectory : CategoryDetailTarget {
+        override val stateKey: String get() = "post_office_directory"
+    }
+    data object PublicUniversities : CategoryDetailTarget {
+        override val stateKey: String get() = "public_universities"
+    }
+    data object PrivateInternationalUniversities : CategoryDetailTarget {
+        override val stateKey: String get() = "private_international_universities"
+    }
 }
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -140,8 +157,11 @@ fun CategoryDetailScreen(
     onBack: () -> Unit,
     onSelectSubTarget: (CategoryDetailTarget) -> Unit,
     onOpenUrl: (title: String, url: String) -> Unit,
+    onOpenInAppUrl: (title: String, url: String) -> Unit = onOpenUrl,
     onTogglePin: (String) -> Unit,
     onDialNumber: (String) -> Unit,
+    onCopyText: (label: String, text: String) -> Unit = { _, _ -> },
+    onSendEmail: (String) -> Unit = {},
     listState: LazyListState = rememberLazyListState(),
     searchQuery: String? = null,
     onSearchQueryChange: ((String) -> Unit)? = null,
@@ -154,6 +174,20 @@ fun CategoryDetailScreen(
     val isBangla = uiState.isBangla
     val pinnedSet = uiState.pinnedIdsSet
     var localQuery by rememberSaveable(target.stateKey) { mutableStateOf("") }
+    var selectedBankCategory by rememberSaveable(target.stateKey) { mutableStateOf("all") }
+    var selectedHospitalCategory by rememberSaveable(target.stateKey) { mutableStateOf("all") }
+    var selectedHospitalDivision by rememberSaveable(target.stateKey) { mutableStateOf("all") }
+    var selectedThanaScope by rememberSaveable(target.stateKey) { mutableStateOf("all") }
+    var selectedThanaDivision by rememberSaveable(target.stateKey) { mutableStateOf("all") }
+    var expandedMetroIds by rememberSaveable(target.stateKey) { mutableStateOf(listOf("metro_dmp")) }
+    var expandedDistrictIds by rememberSaveable(target.stateKey) { mutableStateOf(emptyList<String>()) }
+    var selectedPostDivision by rememberSaveable(target.stateKey) { mutableStateOf("all") }
+    var selectedPostDistrict by rememberSaveable(target.stateKey) { mutableStateOf("all") }
+    var selectedPostUpazila by rememberSaveable(target.stateKey) { mutableStateOf("all") }
+    var expandedPostDistrictIds by rememberSaveable(target.stateKey) { mutableStateOf(emptyList<String>()) }
+    var postDisclaimerExpanded by rememberSaveable(target.stateKey) { mutableStateOf(false) }
+    var selectedUniversityCategory by rememberSaveable(target.stateKey) { mutableStateOf("all") }
+    var selectedPrivIntlUniversityCategory by rememberSaveable(target.stateKey) { mutableStateOf("all") }
     val query = searchQuery ?: localQuery
     val updateQuery: (String) -> Unit = { next ->
         if (onSearchQueryChange != null) {
@@ -176,8 +210,8 @@ fun CategoryDetailScreen(
                 "blue"
             )
             CategoryDetailTarget.AllGovtBanks -> Triple(
-                if (isBangla) "সরকারি ব্যাংক ও আর্থিক প্রতিষ্ঠান" else "Government Banks & Finance",
-                if (isBangla) "বাংলাদেশ ব্যাংক ও রাষ্ট্রায়ত্ত ব্যাংকসমূহ" else "Bangladesh Bank & State-owned Banks",
+                if (isBangla) "বাংলাদেশের সকল ব্যাংক" else "All Bangladesh Banks",
+                if (isBangla) "কেন্দ্রীয়, রাষ্ট্রায়ত্ত, বিশেষায়িত ও বেসরকারি ব্যাংক" else "Central, State-Owned, Specialized & Private Banks",
                 "blue"
             )
             CategoryDetailTarget.AllEducationBoards -> Triple(
@@ -189,6 +223,11 @@ fun CategoryDetailScreen(
                 if (isBangla) "বাহিনী ও নিরাপত্তা সংস্থাসমূহ" else "Forces & Security Agencies",
                 if (isBangla) "প্রতিরক্ষা, পুলিশ, র‍্যাব, বিজিবি ও জরুরি সেবা" else "Defence, Police, RAB, BGB & Rescue",
                 "indigo"
+            )
+            CategoryDetailTarget.GovernmentHospitals -> Triple(
+                if (isBangla) "সরকারি হাসপাতাল ও মেডিকেল কলেজ" else "Government Hospitals & Medical Colleges",
+                if (isBangla) "মেডিকেল বিশ্ববিদ্যালয়, বিশেষায়িত, মেডিকেল কলেজ ও জেনারেল হাসপাতাল" else "Medical Universities, Specialized, Colleges & General Hospitals",
+                "pink"
             )
             is CategoryDetailTarget.ForceOrganizationDetail -> Triple(
                 if (isBangla) target.force.nameBn else target.force.nameEn,
@@ -219,6 +258,26 @@ fun CategoryDetailScreen(
                 if (isBangla) target.titleBn else target.titleEn,
                 if (isBangla) target.subtitleBn else target.subtitleEn,
                 target.colorKey
+            )
+            CategoryDetailTarget.ThanaDirectory -> Triple(
+                if (isBangla) "থানা ও মেট্রোপলিটন পুলিশ" else "Police Stations & Metro Police",
+                if (isBangla) "৮ মেট্রোপলিটন ও ৬৪ জেলার ৬৩৬টি থানা" else "8 Metropolitan Police Units & 636 Thanas",
+                "cyan"
+            )
+            CategoryDetailTarget.PostOfficeDirectory -> Triple(
+                if (isBangla) "পোস্ট অফিস ও পোস্টকোড ডিরেক্টরি" else "Post Offices & Postcodes",
+                if (isBangla) "৮ বিভাগ • ৬৪ জেলা • ১,৩৪৮টি ডাকঘর" else "8 Divisions • 64 Districts • 1,348 Post Offices",
+                "red"
+            )
+            CategoryDetailTarget.PublicUniversities -> Triple(
+                if (isBangla) "পাবলিক বিশ্ববিদ্যালয়" else "Public Universities",
+                if (isBangla) "৬টি ক্যাটাগরি • ৬১টি সরকারি বিশ্ববিদ্যালয়" else "6 Categories • 61 Public Universities",
+                "green"
+            )
+            CategoryDetailTarget.PrivateInternationalUniversities -> Triple(
+                if (isBangla) "প্রাইভেট ও আন্তর্জাতিক বিশ্ববিদ্যালয়" else "Private & International Universities",
+                if (isBangla) "২টি ক্যাটাগরি • ১১৯টি বিশ্ববিদ্যালয়" else "2 Categories • 119 Universities",
+                "purple"
             )
         }
     }
@@ -296,10 +355,27 @@ fun CategoryDetailScreen(
                     SearchPillBar(
                         query = query,
                         onQueryChange = updateQuery,
-                        placeholder = if (isBangla) {
-                            "এই তালিকায় প্রতিষ্ঠান বা ওয়েবসাইট খুঁজুন..."
-                        } else {
-                            "Search within this category..."
+                        placeholder = when (target) {
+                            CategoryDetailTarget.PostOfficeDirectory -> if (isBangla) {
+                                "পোস্ট অফিস, পোস্টকোড (যেমন 1000), উপজেলা বা জেলা খুঁজুন..."
+                            } else {
+                                "Search post office, postcode (e.g. 1000), upazila or district..."
+                            }
+                            CategoryDetailTarget.PublicUniversities -> if (isBangla) {
+                                "বিশ্ববিদ্যালয়, সংক্ষিপ্ত নাম (যেমন DU, BUET) বা জেলা খুঁজুন..."
+                            } else {
+                                "Search university, short name (e.g. DU, BUET) or location..."
+                            }
+                            CategoryDetailTarget.PrivateInternationalUniversities -> if (isBangla) {
+                                "প্রাইভেট বা আন্তর্জাতিক বিশ্ববিদ্যালয় বা ওয়েবসাইট খুঁজুন..."
+                            } else {
+                                "Search private or international university or website..."
+                            }
+                            else -> if (isBangla) {
+                                "এই তালিকায় প্রতিষ্ঠান বা ওয়েবসাইট খুঁজুন..."
+                            } else {
+                                "Search within this category..."
+                            }
                         },
                         testTag = "category_detail_search"
                     )
@@ -324,6 +400,11 @@ fun CategoryDetailScreen(
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             row.forEach { cat ->
+                                val catIconRes = when (cat.id) {
+                                    "org_banks_finance" -> R.drawable.cat_icon_banks
+                                    "org_education_board" -> R.drawable.cat_icon_education_board
+                                    else -> null
+                                }
                                 CategoryGridTileCard(
                                     title = if (isBangla) cat.nameBn else cat.nameEn,
                                     countText = formatStatCount(cat.totalCount, isBangla),
@@ -337,6 +418,7 @@ fun CategoryDetailScreen(
                                         }
                                     },
                                     testTag = "detail_cat_tile_${cat.id}",
+                                    iconRes = catIconRes,
                                     modifier = Modifier.weight(1f)
                                 )
                             }
@@ -372,23 +454,18 @@ fun CategoryDetailScreen(
 
                 CategoryDetailTarget.AllGovtBanks -> {
                     val banks = uiState.govtBanks.filter { matchesQueryHomeOrg(it, query) }
-                    if (banks.isEmpty()) {
-                        item { EmptyCategoryFilterMessage(isBangla) }
-                    } else {
-                        items(banks, key = { "detail_bank_${it.id}" }) { bank ->
-                            HomeOrgListCard(
-                                item = bank,
-                                isBangla = isBangla,
-                                isPinned = bank.id in pinnedSet,
-                                colorKey = "blue",
-                                fallbackIcon = Icons.Rounded.AccountBalance,
-                                onTogglePin = { onTogglePin(bank.id) },
-                                onOpenPortal = {
-                                    onOpenUrl(if (isBangla) bank.nameBn else bank.nameEn, bank.url)
-                                }
-                            )
-                        }
-                    }
+                    renderCategorizedBankDirectory(
+                        allBanks = uiState.govtBanks,
+                        filteredBanks = banks,
+                        selectedCategoryKey = selectedBankCategory,
+                        onSelectCategoryKey = { selectedBankCategory = it },
+                        isBangla = isBangla,
+                        pinnedSet = pinnedSet,
+                        onTogglePin = onTogglePin,
+                        onOpenUrl = onOpenUrl,
+                        onDialNumber = onDialNumber,
+                        onCopyText = onCopyText
+                    )
                 }
 
                 CategoryDetailTarget.AllEducationBoards -> {
@@ -438,6 +515,116 @@ fun CategoryDetailScreen(
                             )
                         }
                     }
+                }
+
+                CategoryDetailTarget.GovernmentHospitals -> {
+                    val filteredHospitals = uiState.medicalHospitals.filter { hosp ->
+                        GovDirectoryRepository.matchesHospitalSearch(hosp, query, uiState.enableTypoTolerantSearch)
+                    }
+                    renderMedicalHospitalsDirectory(
+                        allHospitals = uiState.medicalHospitals,
+                        filteredHospitals = filteredHospitals,
+                        selectedCategoryKey = selectedHospitalCategory,
+                        onSelectCategoryKey = { selectedHospitalCategory = it },
+                        selectedDivisionKey = selectedHospitalDivision,
+                        onSelectDivisionKey = { selectedHospitalDivision = it },
+                        isBangla = isBangla,
+                        pinnedSet = pinnedSet,
+                        onTogglePin = onTogglePin,
+                        onOpenInAppUrl = onOpenInAppUrl,
+                        onDialNumber = onDialNumber
+                    )
+                }
+
+                CategoryDetailTarget.ThanaDirectory -> {
+                    renderThanaDirectory(
+                        thanaDirectory = uiState.thanaDirectory,
+                        query = query,
+                        selectedScopeKey = selectedThanaScope,
+                        onSelectScopeKey = { selectedThanaScope = it },
+                        selectedDivisionKey = selectedThanaDivision,
+                        onSelectDivisionKey = { selectedThanaDivision = it },
+                        expandedMetroIds = expandedMetroIds.toSet(),
+                        onToggleMetroExpanded = { id ->
+                            expandedMetroIds = if (id in expandedMetroIds) {
+                                expandedMetroIds - id
+                            } else {
+                                expandedMetroIds + id
+                            }
+                        },
+                        expandedDistrictIds = expandedDistrictIds.toSet(),
+                        onToggleDistrictExpanded = { id ->
+                            expandedDistrictIds = if (id in expandedDistrictIds) {
+                                expandedDistrictIds - id
+                            } else {
+                                expandedDistrictIds + id
+                            }
+                        },
+                        isBangla = isBangla,
+                        onOpenUrl = onOpenUrl,
+                        onSendEmail = onSendEmail
+                    )
+                }
+
+                CategoryDetailTarget.PostOfficeDirectory -> {
+                    renderPostOfficeDirectory(
+                        postOfficeDirectory = uiState.postOfficeDirectory,
+                        query = query,
+                        selectedDivisionKey = selectedPostDivision,
+                        onSelectDivisionKey = { divKey ->
+                            selectedPostDivision = divKey
+                            selectedPostDistrict = "all"
+                            selectedPostUpazila = "all"
+                        },
+                        selectedDistrictKey = selectedPostDistrict,
+                        onSelectDistrictKey = { distKey ->
+                            selectedPostDistrict = distKey
+                            selectedPostUpazila = "all"
+                        },
+                        selectedUpazilaKey = selectedPostUpazila,
+                        onSelectUpazilaKey = { selectedPostUpazila = it },
+                        expandedDistrictIds = expandedPostDistrictIds.toSet(),
+                        onToggleDistrictExpanded = { id ->
+                            expandedPostDistrictIds = if (id in expandedPostDistrictIds) {
+                                expandedPostDistrictIds - id
+                            } else {
+                                expandedPostDistrictIds + id
+                            }
+                        },
+                        disclaimerExpanded = postDisclaimerExpanded,
+                        onToggleDisclaimerExpanded = { postDisclaimerExpanded = !postDisclaimerExpanded },
+                        isBangla = isBangla,
+                        onCopyText = onCopyText,
+                        onOpenUrl = onOpenUrl
+                    )
+                }
+
+                CategoryDetailTarget.PublicUniversities -> {
+                    renderPublicUniversitiesDirectory(
+                        universityDirectory = uiState.publicUniversityDirectory,
+                        query = query,
+                        selectedCategoryKey = selectedUniversityCategory,
+                        onSelectCategoryKey = { selectedUniversityCategory = it },
+                        enableTypoTolerantSearch = uiState.enableTypoTolerantSearch,
+                        isBangla = isBangla,
+                        pinnedSet = pinnedSet,
+                        onTogglePin = onTogglePin,
+                        onOpenUrl = onOpenUrl
+                    )
+                }
+
+                CategoryDetailTarget.PrivateInternationalUniversities -> {
+                    renderPrivateInternationalUniversitiesDirectory(
+                        directory = uiState.privateInternationalUniversityDirectory,
+                        query = query,
+                        selectedCategoryKey = selectedPrivIntlUniversityCategory,
+                        onSelectCategoryKey = { selectedPrivIntlUniversityCategory = it },
+                        enableTypoTolerantSearch = uiState.enableTypoTolerantSearch,
+                        isBangla = isBangla,
+                        pinnedSet = pinnedSet,
+                        onTogglePin = onTogglePin,
+                        onOpenUrl = onOpenUrl
+                    )
                 }
 
                 is CategoryDetailTarget.ForceOrganizationDetail -> {
@@ -500,7 +687,16 @@ fun CategoryDetailScreen(
                                         .padding(14.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    BdGovtLogoEmblem(size = 42.dp)
+                                    OrganizationLogoView(
+                                        logoUrl = "",
+                                        fallbackIcon = Icons.Rounded.AccountBalance,
+                                        colorKey = "amber",
+                                        contentDescription = if (isBangla) grp.ministryBn else grp.ministryEn,
+                                        size = 42.dp,
+                                        isGovtEntity = true,
+                                        itemId = grp.id,
+                                        portalUrl = grp.url
+                                    )
                                     Spacer(modifier = Modifier.width(12.dp))
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
@@ -704,6 +900,11 @@ private fun matchesQueryHomeOrg(item: HomeOrgItem, query: String): Boolean {
         item.nameEn.contains(q, true) ||
         item.descBn.contains(q, true) ||
         item.descEn.contains(q, true) ||
+        item.badgeBn.contains(q, true) ||
+        item.badgeEn.contains(q, true) ||
+        item.hotline.contains(q, true) ||
+        item.swiftCode.contains(q, true) ||
+        item.appName.contains(q, true) ||
         item.url.contains(q, true) ||
         item.keywords.any { it.contains(q, true) }
 }
@@ -871,7 +1072,7 @@ private fun CitizenDetailRowCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             OrganizationLogoView(
-                logoUrl = "",
+                logoUrl = item.logoUrl,
                 fallbackIcon = Icons.Rounded.Public,
                 colorKey = "green",
                 contentDescription = title,

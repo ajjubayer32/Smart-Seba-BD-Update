@@ -50,9 +50,9 @@ private val LightExtendedColors = GovBdExtendedColors(
     emergencyBorder = EmergencyRedBorder,
     verifiedText = VerifiedGreen,
     textMuted = TextMuted,
-    headerStart = BlueDeep,
-    headerMid = BluePrimary,
-    headerEnd = BlueMedium,
+    headerStart = LightHeaderStart,
+    headerMid = LightHeaderMid,
+    headerEnd = LightHeaderEnd,
     yellowAccent = YellowBrandAccent
 )
 

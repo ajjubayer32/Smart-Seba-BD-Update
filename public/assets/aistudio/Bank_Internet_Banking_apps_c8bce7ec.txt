@@ -1,0 +1,320 @@
+[
+  {
+    "id": "sonali-bank",
+    "name": "Sonali Bank PLC",
+    "app_name": "Sonali e-Wallet",
+    "category": "State Owned Commercial Bank"
+  },
+  {
+    "id": "janata-bank",
+    "name": "Janata Bank PLC",
+    "app_name": "eJanata",
+    "category": "State Owned Commercial Bank"
+  },
+  {
+    "id": "agrani-bank",
+    "name": "Agrani Bank PLC",
+    "app_name": "Agrani Smart Banking",
+    "category": "State Owned Commercial Bank"
+  },
+  {
+    "id": "rupali-bank",
+    "name": "Rupali Bank PLC",
+    "app_name": "Rupali eBank",
+    "category": "State Owned Commercial Bank"
+  },
+  {
+    "id": "basic-bank",
+    "name": "BASIC Bank PLC",
+    "app_name": "Magpie",
+    "category": "State Owned Commercial Bank"
+  },
+  {
+    "id": "bdbl",
+    "name": "Bangladesh Development Bank PLC",
+    "app_name": "BDBL Digital Banking",
+    "category": "State Owned Commercial Bank"
+  },
+  {
+    "id": "sammilito-islami-bank",
+    "name": "Sammilito Islami Bank PLC",
+    "app_name": "Digital Banking",
+    "category": "State Owned Commercial Bank"
+  },
+  {
+    "id": "bangladesh-krishi-bank",
+    "name": "Bangladesh Krishi Bank",
+    "app_name": "BKB Digital Banking",
+    "category": "State Owned Specialized Bank"
+  },
+  {
+    "id": "rakub",
+    "name": "Rajshahi Krishi Unnayan Bank",
+    "app_name": "RAKUB Digital Banking",
+    "category": "State Owned Specialized Bank"
+  },
+  {
+    "id": "probashi-kallyan-bank",
+    "name": "Probashi Kallyan Bank",
+    "app_name": "PKB Digital Banking",
+    "category": "State Owned Specialized Bank"
+  },
+  {
+    "id": "ab-bank",
+    "name": "AB Bank PLC",
+    "app_name": "AB Direct",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "bangladesh-commerce-bank",
+    "name": "Bangladesh Commerce Bank PLC",
+    "app_name": "BCB Digital Banking",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "bank-asia",
+    "name": "Bank Asia PLC",
+    "app_name": "Bank Asia Digital Banking",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "bengal-commercial-bank",
+    "name": "Bengal Commercial Bank PLC",
+    "app_name": "Bengal iNSPIRE",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "brac-bank",
+    "name": "BRAC Bank PLC",
+    "app_name": "BRAC Bank Astha",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "citizens-bank",
+    "name": "Citizens Bank PLC",
+    "app_name": "Citizens Digital Banking",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "city-bank",
+    "name": "City Bank PLC",
+    "app_name": "Citytouch",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "community-bank",
+    "name": "Community Bank Bangladesh PLC",
+    "app_name": "Community Bank Digital Banking",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "dhaka-bank",
+    "name": "Dhaka Bank PLC",
+    "app_name": "Dhaka Bank Go Plus",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "dutch-bangla-bank",
+    "name": "Dutch-Bangla Bank PLC",
+    "app_name": "NexusPay",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "eastern-bank",
+    "name": "Eastern Bank PLC",
+    "app_name": "EBL Skybanking",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "ific-bank",
+    "name": "IFIC Bank PLC",
+    "app_name": "IFIC Aamar Bank",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "jamuna-bank",
+    "name": "Jamuna Bank PLC",
+    "app_name": "Shadhin",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "meghna-bank",
+    "name": "Meghna Bank PLC",
+    "app_name": "Meghna Bank Digital Banking",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "mercantile-bank",
+    "name": "Mercantile Bank PLC",
+    "app_name": "MBL Rainbow",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "midland-bank",
+    "name": "Midland Bank PLC",
+    "app_name": "Midland Digital Banking",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "modhumoti-bank",
+    "name": "Modhumoti Bank PLC",
+    "app_name": "Modhumoti Digital Banking",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "mutual-trust-bank",
+    "name": "Mutual Trust Bank PLC",
+    "app_name": "MTB Neo",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "national-bank",
+    "name": "National Bank PLC",
+    "app_name": "NBL Apps",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "ncc-bank",
+    "name": "NCC Bank PLC",
+    "app_name": "NCC Digital Banking",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "nrb-bank",
+    "name": "NRB Bank PLC",
+    "app_name": "NRB Click",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "nrb-commercial-bank",
+    "name": "NRBC Bank PLC",
+    "app_name": "NRBC Planet",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "one-bank",
+    "name": "ONE Bank PLC",
+    "app_name": "ONE Click",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "padma-bank",
+    "name": "Padma Bank PLC",
+    "app_name": "Padma Bank Digital Banking",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "prime-bank",
+    "name": "Prime Bank PLC",
+    "app_name": "MyPrime",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "pubali-bank",
+    "name": "Pubali Bank PLC",
+    "app_name": "PI Banking",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "sbac-bank",
+    "name": "South Bangla Agriculture and Commerce Bank PLC",
+    "app_name": "SBAC Digital Banking",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "shimanto-bank",
+    "name": "Shimanto Bank PLC",
+    "app_name": "Shimanto Digital Banking",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "southeast-bank",
+    "name": "Southeast Bank PLC",
+    "app_name": "Southeast Bank Digital Banking",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "premier-bank",
+    "name": "The Premier Bank PLC",
+    "app_name": "Premier Bank Digital Banking",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "trust-bank",
+    "name": "Trust Bank PLC",
+    "app_name": "Trust Money",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "ucb",
+    "name": "United Commercial Bank PLC",
+    "app_name": "UClick",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "uttara-bank",
+    "name": "Uttara Bank PLC",
+    "app_name": "Uttara eWallet",
+    "category": "Private Commercial Bank"
+  },
+  {
+    "id": "al-arafah-islami-bank",
+    "name": "Al-Arafah Islami Bank PLC",
+    "app_name": "aibl iBanking",
+    "category": "Private Islamic Bank"
+  },
+  {
+    "id": "exim-bank",
+    "name": "EXIM Bank PLC",
+    "app_name": "EXIM Digital Banking",
+    "category": "Private Islamic Bank"
+  },
+  {
+    "id": "first-security-islami-bank",
+    "name": "First Security Islami Bank PLC",
+    "app_name": "FSIB Cloud Banking",
+    "category": "Private Islamic Bank"
+  },
+  {
+    "id": "global-islami-bank",
+    "name": "Global Islami Bank PLC",
+    "app_name": "Global Islami Digital Banking",
+    "category": "Private Islamic Bank"
+  },
+  {
+    "id": "icb-islamic-bank",
+    "name": "ICB Islamic Bank PLC",
+    "app_name": "ICB Islamic Digital Banking",
+    "category": "Private Islamic Bank"
+  },
+  {
+    "id": "islami-bank-bangladesh",
+    "name": "Islami Bank Bangladesh PLC",
+    "app_name": "CellFin",
+    "category": "Private Islamic Bank"
+  },
+  {
+    "id": "shahjalal-islami-bank",
+    "name": "Shahjalal Islami Bank PLC",
+    "app_name": "Shahjalal Digital Banking",
+    "category": "Private Islamic Bank"
+  },
+  {
+    "id": "social-islami-bank",
+    "name": "Social Islami Bank PLC",
+    "app_name": "SIBL NOW",
+    "category": "Private Islamic Bank"
+  },
+  {
+    "id": "standard-bank",
+    "name": "Standard Bank PLC",
+    "app_name": "Standard Bank Digital Banking",
+    "category": "Private Islamic Bank"
+  },
+  {
+    "id": "union-bank",
+    "name": "Union Bank PLC",
+    "app_name": "Union Digital Banking",
+    "category": "Private Islamic Bank"
+  }
+]

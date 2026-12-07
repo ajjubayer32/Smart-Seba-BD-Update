@@ -21,8 +21,10 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
@@ -38,6 +40,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -51,6 +54,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -81,6 +85,7 @@ import com.example.ui.screens.GovBdSplashScreen
 import com.example.ui.screens.HelplinesScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.OtherHubScreen
+import com.example.ui.screens.PrivateDirectoryScreen
 import com.example.ui.screens.SavedScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.screens.WebViewScreen
@@ -148,6 +153,7 @@ fun GovBdApp(
             val homeListState = rememberLazyListState()
             val citizenListState = rememberLazyListState()
             val otherHubListState = rememberLazyListState()
+            val privateListState = rememberLazyListState()
             val savedListState = rememberLazyListState()
             val officesListState = rememberLazyListState()
             val bangladeshListState = rememberLazyListState()
@@ -217,6 +223,23 @@ fun GovBdApp(
             var inAppWebTitle by rememberSaveable { mutableStateOf("Smart Seba BD Admin Portal") }
             var inAppWebUrl by rememberSaveable { mutableStateOf("") }
 
+            val openInAppWebView: (title: String, url: String) -> Unit = { title, url ->
+                val trimmed = url.trim()
+                val normalizedUrl = if (
+                    trimmed.startsWith("http://", ignoreCase = true) ||
+                    trimmed.startsWith("https://", ignoreCase = true)
+                ) {
+                    trimmed
+                } else {
+                    "https://$trimmed"
+                }
+                inAppWebTitle = title.ifBlank {
+                    if (uiState.isBangla) "সরকারি স্বাস্থ্য পোর্টাল" else "Govt Health Portal"
+                }
+                inAppWebUrl = normalizedUrl
+                navController.navigate(GovBdRoutes.ADMIN_WEBVIEW) { launchSingleTop = true }
+            }
+
             val openPortal: (title: String, url: String, itemId: String?) -> Unit = { title, url, _ ->
                 val trimmed = url.trim()
                 val isLocalAdminTarget = (
@@ -265,9 +288,16 @@ fun GovBdApp(
                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 clipboard.setPrimaryClip(ClipData.newPlainText(label, text))
                 scope.launch {
-                    snackbarHostState.showSnackbar(
-                        if (uiState.isBangla) "$text কপি করা হয়েছে" else "Copied $text to clipboard"
-                    )
+                    snackbarHostState.currentSnackbarData?.dismiss()
+                    val msg = when {
+                        label.equals("SWIFT", ignoreCase = true) && uiState.isBangla ->
+                            "SWIFT কোড $text কপি হয়েছে — ব্যবহারের আগে ব্যাংকের শাখায় নিশ্চিত হয়ে নিন"
+                        label.equals("SWIFT", ignoreCase = true) ->
+                            "SWIFT $text copied — confirm exact branch SWIFT with your bank before transfer"
+                        uiState.isBangla -> "$text কপি করা হয়েছে"
+                        else -> "Copied $text to clipboard"
+                    }
+                    snackbarHostState.showSnackbar(msg, duration = SnackbarDuration.Short)
                 }
             }
 
@@ -382,6 +412,7 @@ fun GovBdApp(
                             MainTab.HOME -> homeListState.animateScrollToItem(0)
                             MainTab.CITIZEN_SERVICES -> citizenListState.animateScrollToItem(0)
                             MainTab.OTHER -> otherHubListState.animateScrollToItem(0)
+                            MainTab.PRIVATE -> privateListState.animateScrollToItem(0)
                             MainTab.HELPLINES -> helplinesListState.animateScrollToItem(0)
                         }
                     }
@@ -489,8 +520,11 @@ fun GovBdApp(
                                                                 secondaryStack = secondaryStack + SecondaryDestination.CategoryDetail(nextTarget)
                                                             },
                                                             onOpenUrl = { title, url -> openPortal(title, url, null) },
+                                                            onOpenInAppUrl = openInAppWebView,
                                                             onTogglePin = { id -> handleTogglePin(id, null) },
                                                             onDialNumber = dialNumber,
+                                                            onCopyText = copyText,
+                                                            onSendEmail = sendEmail,
                                                             listState = detailState,
                                                             searchQuery = detailQueries[stateKey].orEmpty(),
                                                             onSearchQueryChange = { detailQueries[stateKey] = it }
@@ -579,6 +613,7 @@ fun GovBdApp(
                                                                 onSelectFilter = viewModel::selectHelplineFilter,
                                                                 onDialNumber = dialNumber,
                                                                 onCopyNumber = { num -> copyText("Helpline", num) },
+                                                                onOpenUrl = { title, url -> openPortal(title, url, null) },
                                                                 listState = helplinesListState,
                                                                 modifier = Modifier.weight(1f)
                                                             )
@@ -593,6 +628,7 @@ fun GovBdApp(
                                                         onSearchQueryChange = viewModel::setHomeSearchQuery,
                                                         onSuggestionClick = handleSuggestionClick,
                                                         onOpenUrl = { title, url -> openPortal(title, url, null) },
+                                                        onOpenInAppUrl = openInAppWebView,
                                                         onToggleBookmark = viewModel::toggleBookmark,
                                                         onTogglePin = { id -> handleTogglePin(id, null) },
                                                         onOpenCategoryDetail = { target ->
@@ -648,12 +684,25 @@ fun GovBdApp(
                                                         listState = otherHubListState
                                                     )
 
+                                                    MainTab.PRIVATE -> PrivateDirectoryScreen(
+                                                        uiState = uiState,
+                                                        onOpenCategoryDetail = { target ->
+                                                            secondaryStack = listOf(SecondaryDestination.CategoryDetail(target))
+                                                        },
+                                                        onOpenUrl = { title, url -> openPortal(title, url, null) },
+                                                        onTogglePin = handleTogglePin,
+                                                        onDialNumber = dialNumber,
+                                                        onCopyText = copyText,
+                                                        listState = privateListState
+                                                    )
+
                                                     MainTab.HELPLINES -> HelplinesScreen(
                                                         uiState = uiState,
                                                         onSearchQueryChange = viewModel::setHelplineSearchQuery,
                                                         onSelectFilter = viewModel::selectHelplineFilter,
                                                         onDialNumber = dialNumber,
                                                         onCopyNumber = { num -> copyText("Helpline", num) },
+                                                        onOpenUrl = { title, url -> openPortal(title, url, null) },
                                                         listState = helplinesListState
                                                     )
                                                 }
@@ -883,36 +932,49 @@ private fun SecondaryTopStrip(
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically
+        Box(
+            modifier = Modifier.fillMaxWidth(),
+            contentAlignment = Alignment.Center
         ) {
-            Surface(
-                onClick = onBack,
-                shape = CircleShape,
-                color = ext.softMintBg,
-                border = BorderStroke(1.dp, ext.cardBorder),
+            Row(
                 modifier = Modifier
-                    .size(40.dp)
-                    .testTag("secondary_back_btn")
+                    .widthIn(max = 840.dp)
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = if (isBangla) "ফিরে যান" else "Back",
-                        tint = ext.brandPrimary,
-                        modifier = Modifier.size(20.dp)
-                    )
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .minimumInteractiveComponentSize()
+                        .clip(CircleShape)
+                        .clickable(onClick = onBack)
+                        .testTag("secondary_back_btn"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Surface(
+                        shape = CircleShape,
+                        color = ext.softMintBg,
+                        border = BorderStroke(1.dp, ext.cardBorder),
+                        modifier = Modifier.size(40.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                                contentDescription = if (isBangla) "ফিরে যান" else "Back",
+                                tint = ext.brandPrimary,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    }
                 }
+                Spacer(modifier = Modifier.width(12.dp))
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.onBackground
+                )
             }
-            Spacer(modifier = Modifier.width(10.dp))
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.onBackground
-            )
         }
         HorizontalDivider(color = ext.cardBorder, thickness = 0.8.dp)
     }

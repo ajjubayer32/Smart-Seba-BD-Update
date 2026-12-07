@@ -108,7 +108,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -133,6 +135,8 @@ import com.example.cloud.GoogleAuthHelper
 import com.example.cloud.GoogleSignInButton
 import com.example.ui.GovBdUiState
 import com.example.ui.components.CustomOrBundledLogoImage
+import com.example.ui.components.categoryColorStyle
+import com.example.ui.components.formatStatCount
 import com.example.ui.theme.BanglaFontOption
 import com.example.ui.theme.EnglishFontOption
 import com.example.ui.theme.LocalGovBdColors
@@ -219,25 +223,37 @@ fun SettingsScreen(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    IconButton(
-                        onClick = onBack,
+                    Box(
                         modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .testTag("settings_back_button")
+                            .size(48.dp)
+                            .clip(CircleShape)
+                            .clickable(onClick = onBack)
+                            .testTag("settings_back_button"),
+                        contentAlignment = Alignment.Center
                     ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = if (isBangla) "ফিরে যান" else "Back",
-                            tint = MaterialTheme.colorScheme.onBackground
-                        )
+                        Surface(
+                            shape = CircleShape,
+                            color = ext.softMintBg,
+                            border = BorderStroke(1.dp, ext.cardBorder),
+                            modifier = Modifier.size(40.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                                    contentDescription = if (isBangla) "ফিরে যান" else "Back",
+                                    tint = ext.brandPrimary,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        }
                     }
-                    Spacer(modifier = Modifier.width(4.dp))
+                    Spacer(modifier = Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = if (isBangla) "সেটিংস ও তথ্যসূত্র" else "Settings & Preferences",
                             style = MaterialTheme.typography.titleLarge.copy(
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 20.sp
+                                fontWeight = FontWeight.ExtraBold,
+                                fontSize = 19.sp
                             ),
                             color = MaterialTheme.colorScheme.onBackground
                         )
@@ -259,7 +275,8 @@ fun SettingsScreen(
                 Card(
                     shape = RoundedCornerShape(20.dp),
                     colors = CardDefaults.cardColors(containerColor = Color.Transparent),
-                    border = BorderStroke(1.dp, ext.cardBorder),
+                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.16f)),
+                    elevation = CardDefaults.cardElevation(defaultElevation = if (ext.isDark) 0.dp else 2.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Box(
@@ -267,12 +284,25 @@ fun SettingsScreen(
                             .fillMaxWidth()
                             .background(
                                 Brush.linearGradient(
-                                    colors = listOf(
-                                        ext.brandPrimary.copy(alpha = 0.14f),
-                                        ext.softMintBg
-                                    )
+                                    colors = if (ext.isDark) {
+                                        listOf(Color(0xFF0A2454), Color(0xFF0A3D31), Color(0xFF105542))
+                                    } else {
+                                        listOf(Color(0xFF0A3A84), Color(0xFF006A4E), Color(0xFF0D8B6A))
+                                    }
                                 )
                             )
+                            .drawBehind {
+                                drawCircle(
+                                    color = Color.White.copy(alpha = 0.08f),
+                                    radius = size.height * 0.65f,
+                                    center = Offset(size.width * 0.92f, size.height * 0.16f)
+                                )
+                                drawCircle(
+                                    color = Color(0xFFFFD54F).copy(alpha = 0.10f),
+                                    radius = size.height * 0.35f,
+                                    center = Offset(size.width * 0.78f, size.height * 0.88f)
+                                )
+                            }
                             .padding(16.dp)
                     ) {
                         Row(
@@ -281,14 +311,15 @@ fun SettingsScreen(
                         ) {
                             Surface(
                                 shape = RoundedCornerShape(14.dp),
-                                color = ext.brandPrimary,
+                                color = Color.White.copy(alpha = 0.16f),
+                                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.28f)),
                                 modifier = Modifier.size(48.dp)
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         imageVector = Icons.Rounded.VerifiedUser,
                                         contentDescription = null,
-                                        tint = ext.brandOnPrimary,
+                                        tint = Color.White,
                                         modifier = Modifier.size(24.dp)
                                     )
                                 }
@@ -296,28 +327,30 @@ fun SettingsScreen(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = if (isBangla) uiState.effectiveAppNameBn else uiState.effectiveAppNameEn,
-                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = MaterialTheme.colorScheme.onSurface
+                                    style = MaterialTheme.typography.titleMedium.copy(
+                                        fontWeight = FontWeight.ExtraBold,
+                                        fontSize = 16.5.sp
+                                    ),
+                                    color = Color.White
                                 )
                                 Text(
                                     text = if (isBangla) {
-                                        "$portalCount+ পোর্টাল • ${uiState.officeDirectoryPortalsCount} দপ্তর • ${uiState.totalSavedCount} সংরক্ষিত"
+                                        "${formatStatCount(portalCount, true)}+ পোর্টাল • ${formatStatCount(uiState.officeDirectoryPortalsCount, true)} দপ্তর • ${formatStatCount(uiState.totalSavedCount, true)} সংরক্ষিত"
                                     } else {
                                         "$portalCount+ Portals • ${uiState.officeDirectoryPortalsCount} Offices • ${uiState.totalSavedCount} Saved"
                                     },
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = ext.softMintText
+                                    color = Color.White.copy(alpha = 0.88f)
                                 )
                             }
                             Surface(
                                 shape = RoundedCornerShape(50),
-                                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
-                                border = BorderStroke(1.dp, ext.cardBorder)
+                                color = ext.yellowAccent
                             ) {
                                 Text(
                                     text = if (isBangla) "ফ্রি" else "FREE",
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = ext.brandPrimary,
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.ExtraBold),
+                                    color = Color(0xFF0A2458),
                                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                                 )
                             }
@@ -328,8 +361,15 @@ fun SettingsScreen(
 
             // SECTION 1: APPEARANCE
             item(key = "section_appearance") {
+                val purpleStyle = categoryColorStyle("purple")
+                val indigoStyle = categoryColorStyle("indigo")
+                val greenStyle = categoryColorStyle("green")
+                val orangeStyle = categoryColorStyle("orange")
+                val cyanStyle = categoryColorStyle("cyan")
+
                 SettingsSectionHeader(
                     icon = Icons.Rounded.Palette,
+                    colorKey = "purple",
                     title = if (isBangla) "দৃশ্যপট ও ভাষা" else "Appearance",
                     subtitle = if (isBangla) "থিম, ভাষা, নোটিফিকেশন ও সার্চ পছন্দ" else "Theme, language, alerts & search experience"
                 )
@@ -337,8 +377,8 @@ fun SettingsScreen(
                 Card(
                     shape = RoundedCornerShape(20.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-                    border = BorderStroke(1.dp, ext.cardBorder),
+                    elevation = CardDefaults.cardElevation(defaultElevation = if (ext.isDark) 0.dp else 1.5.dp),
+                    border = BorderStroke(1.dp, purpleStyle.iconTint.copy(alpha = if (ext.isDark) 0.28f else 0.18f)),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("settings_section_appearance_card")
@@ -346,6 +386,7 @@ fun SettingsScreen(
                     Column(modifier = Modifier.fillMaxWidth()) {
                         SettingsSwitchRow(
                             icon = if (isDarkMode) Icons.Rounded.DarkMode else Icons.Rounded.LightMode,
+                            colorKey = if (isDarkMode) "indigo" else "amber",
                             title = if (isBangla) {
                                 if (isDarkMode) "ডার্ক মোড (চালু)" else "ডে / লাইট মোড"
                             } else {
@@ -361,7 +402,11 @@ fun SettingsScreen(
                             switchTestTag = "settings_theme_switch"
                         )
 
-                        HorizontalDivider(color = ext.cardBorder, thickness = 0.8.dp)
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = ext.cardBorder.copy(alpha = 0.7f),
+                            thickness = 0.8.dp
+                        )
 
                         // Language Switcher inside Appearance Card
                         Column(
@@ -375,13 +420,17 @@ fun SettingsScreen(
                                     modifier = Modifier
                                         .size(40.dp)
                                         .clip(RoundedCornerShape(12.dp))
-                                        .background(ext.softMintBg),
+                                        .background(
+                                            Brush.linearGradient(
+                                                colors = listOf(greenStyle.iconGradStart, greenStyle.iconGradEnd)
+                                            )
+                                        ),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Icon(
                                         imageVector = Icons.Rounded.Language,
                                         contentDescription = null,
-                                        tint = ext.brandPrimary,
+                                        tint = Color.White,
                                         modifier = Modifier.size(20.dp)
                                     )
                                 }
@@ -425,12 +474,17 @@ fun SettingsScreen(
                             }
                         }
 
-                        HorizontalDivider(color = ext.cardBorder, thickness = 0.8.dp)
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = ext.cardBorder.copy(alpha = 0.7f),
+                            thickness = 0.8.dp
+                        )
 
                         SettingsActionRow(
                             icon = Icons.Rounded.TextFields,
-                            iconTint = ext.brandPrimary,
-                            iconBg = ext.softMintBg,
+                            iconTint = purpleStyle.iconTint,
+                            iconBg = purpleStyle.circleBg,
+                            colorKey = "purple",
                             title = if (isBangla) "ফন্ট ও টাইপোগ্রাফি (বাংলা ও ইংরেজি)" else "App Fonts & Typography",
                             subtitle = if (isBangla) {
                                 "আপনার পছন্দের বাংলা ও ইংরেজি ফন্ট পরিবর্তন করুন"
@@ -441,10 +495,15 @@ fun SettingsScreen(
                             testTag = "settings_font_picker_row"
                         )
 
-                        HorizontalDivider(color = ext.cardBorder, thickness = 0.8.dp)
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = ext.cardBorder.copy(alpha = 0.7f),
+                            thickness = 0.8.dp
+                        )
 
                         SettingsSwitchRow(
                             icon = Icons.Rounded.Notifications,
+                            colorKey = "orange",
                             title = if (isBangla) "গুরুত্বপূর্ণ আপডেট বিজ্ঞপ্তি" else "Notifications & Alerts",
                             subtitle = if (isBangla) {
                                 "জরুরি সেবা ও নতুন পোর্টাল আপডেট সূচনা"
@@ -456,12 +515,17 @@ fun SettingsScreen(
                             switchTestTag = "settings_notifications_switch"
                         )
 
-                        HorizontalDivider(color = ext.cardBorder, thickness = 0.8.dp)
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = ext.cardBorder.copy(alpha = 0.7f),
+                            thickness = 0.8.dp
+                        )
 
                         SettingsActionRow(
                             icon = Icons.Rounded.Tune,
-                            iconTint = ext.brandPrimary,
-                            iconBg = ext.softMintBg,
+                            iconTint = cyanStyle.iconTint,
+                            iconBg = cyanStyle.circleBg,
+                            colorKey = "cyan",
                             title = if (isBangla) "সার্চ ও ব্রাউজার পছন্দসমূহ" else "Search & Browser Preferences",
                             subtitle = if (isBangla) {
                                 "লাইভ সাজেশন, বানান-সংশোধন ও এক্সটার্নাল ব্রাউজার"
@@ -477,8 +541,15 @@ fun SettingsScreen(
 
             // SECTION 2: ACCOUNT & DIRECTORY MANAGEMENT
             item(key = "section_account") {
+                val blueStyle = categoryColorStyle("blue")
+                val amberStyle = categoryColorStyle("amber")
+                val tealStyle = categoryColorStyle("teal")
+                val redStyle = categoryColorStyle("red")
+                val greenStyle = categoryColorStyle("green")
+
                 SettingsSectionHeader(
                     icon = Icons.Rounded.AccountCircle,
+                    colorKey = "blue",
                     title = if (isBangla) "অ্যাকাউন্ট ও ডাটা ব্যবস্থাপনা" else "Account",
                     subtitle = if (isBangla) "সংরক্ষিত পোর্টাল, অ্যাডমিন লগইন, ব্যাকআপ ও ডাটা" else "Saved portals, admin access, backup & storage"
                 )
@@ -486,8 +557,8 @@ fun SettingsScreen(
                 Card(
                     shape = RoundedCornerShape(20.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-                    border = BorderStroke(1.dp, ext.cardBorder),
+                    elevation = CardDefaults.cardElevation(defaultElevation = if (ext.isDark) 0.dp else 1.5.dp),
+                    border = BorderStroke(1.dp, blueStyle.iconTint.copy(alpha = if (ext.isDark) 0.28f else 0.18f)),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("settings_section_account_card")
@@ -495,8 +566,9 @@ fun SettingsScreen(
                     Column(modifier = Modifier.fillMaxWidth()) {
                         SettingsActionRow(
                             icon = Icons.Rounded.Bookmark,
-                            iconTint = ext.brandPrimary,
-                            iconBg = ext.softMintBg,
+                            iconTint = blueStyle.iconTint,
+                            iconBg = blueStyle.circleBg,
+                            colorKey = "blue",
                             title = if (isBangla) "সংরক্ষিত পোর্টালসমূহ" else "Saved Items",
                             subtitle = if (isBangla) {
                                 "মোট ${uiState.totalSavedCount}টি সেভ করা পোর্টাল ও জেলা দেখুন"
@@ -507,7 +579,11 @@ fun SettingsScreen(
                             testTag = "settings_saved_items_row"
                         )
 
-                        HorizontalDivider(color = ext.cardBorder, thickness = 0.8.dp)
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = ext.cardBorder.copy(alpha = 0.7f),
+                            thickness = 0.8.dp
+                        )
 
                         BrowserAdminPortalPanel(
                             isBangla = isBangla,
@@ -569,13 +645,18 @@ fun SettingsScreen(
                             onPushCloudSync = onPushCloudSync
                         )
 
-                        HorizontalDivider(color = ext.cardBorder, thickness = 0.8.dp)
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = ext.cardBorder.copy(alpha = 0.7f),
+                            thickness = 0.8.dp
+                        )
 
                         val unionsCount = uiState.bdAdminDirectory?.totalUnionsNational ?: 4568
                         SettingsActionRow(
                             icon = Icons.Rounded.Analytics,
-                            iconTint = ext.amberText,
-                            iconBg = ext.amberBg,
+                            iconTint = amberStyle.iconTint,
+                            iconBg = amberStyle.circleBg,
+                            colorKey = "amber",
                             title = if (isBangla) "ক্যাটাগরি ও তথ্য পরিসংখ্যান" else "Data Categories & Statistics",
                             subtitle = if (isBangla) {
                                 "${uiState.categories.size}টি ক্যাটাগরি • ${portalCount}টি পোর্টাল • ৪,৫৬৮টি ইউনিয়ন"
@@ -586,12 +667,17 @@ fun SettingsScreen(
                             testTag = "settings_stats_row"
                         )
 
-                        HorizontalDivider(color = ext.cardBorder, thickness = 0.8.dp)
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = ext.cardBorder.copy(alpha = 0.7f),
+                            thickness = 0.8.dp
+                        )
 
                         SettingsActionRow(
                             icon = Icons.Rounded.Refresh,
-                            iconTint = ext.brandPrimary,
-                            iconBg = ext.softMintBg,
+                            iconTint = tealStyle.iconTint,
+                            iconBg = tealStyle.circleBg,
+                            colorKey = "teal",
                             title = if (isBangla) "সরকারি তথ্য রিফ্রেশ / আপডেট" else "Refresh Government Data",
                             subtitle = if (isBangla) {
                                 "সব দপ্তর, পোর্টাল ও হেল্পলাইন পুনরায় লোড করুন"
@@ -602,12 +688,17 @@ fun SettingsScreen(
                             testTag = "settings_refresh_data_row"
                         )
 
-                        HorizontalDivider(color = ext.cardBorder, thickness = 0.8.dp)
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = ext.cardBorder.copy(alpha = 0.7f),
+                            thickness = 0.8.dp
+                        )
 
                         SettingsActionRow(
                             icon = Icons.Rounded.CleaningServices,
-                            iconTint = ext.emergencyAccent,
-                            iconBg = ext.emergencyBg,
+                            iconTint = redStyle.iconTint,
+                            iconBg = redStyle.circleBg,
+                            colorKey = "red",
                             title = if (isBangla) "ক্যাশ ও সংরক্ষিত ডাটা পরিষ্কার" else "Clear Cache / Saved Data",
                             subtitle = if (isBangla) {
                                 "অস্থায়ী ক্যাশ বা বুকমার্ক তালিকা মুছুন"
@@ -618,12 +709,17 @@ fun SettingsScreen(
                             testTag = "settings_clear_cache_row"
                         )
 
-                        HorizontalDivider(color = ext.cardBorder, thickness = 0.8.dp)
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = ext.cardBorder.copy(alpha = 0.7f),
+                            thickness = 0.8.dp
+                        )
 
                         SettingsActionRow(
                             icon = Icons.Rounded.Lock,
-                            iconTint = ext.brandPrimary,
-                            iconBg = ext.softMintBg,
+                            iconTint = greenStyle.iconTint,
+                            iconBg = greenStyle.circleBg,
+                            colorKey = "green",
                             title = if (isBangla) "নিরাপত্তা ও তথ্য সুরক্ষা" else "Security & Data Safety",
                             subtitle = if (isBangla) {
                                 "লগইনবিহীন ও বিজ্ঞাপনমুক্ত নিরাপদ ব্যবহার"
@@ -639,8 +735,15 @@ fun SettingsScreen(
 
             // SECTION 3: INFORMATION (with Expandable Source Information Card)
             item(key = "section_information") {
+                val tealStyle = categoryColorStyle("teal")
+                val amberStyle = categoryColorStyle("amber")
+                val blueStyle = categoryColorStyle("blue")
+                val indigoStyle = categoryColorStyle("indigo")
+                val greenStyle = categoryColorStyle("green")
+
                 SettingsSectionHeader(
                     icon = Icons.Rounded.Info,
+                    colorKey = "teal",
                     title = if (isBangla) "তথ্যসূত্র ও নীতিমালা" else "Information",
                     subtitle = if (isBangla) "অফিসিয়াল উৎস, অস্বীকৃতি ও অ্যাপ তথ্য" else "Official sources, disclaimer, legal & sharing"
                 )
@@ -659,13 +762,13 @@ fun SettingsScreen(
                     onOpenUrl = onOpenUrl
                 )
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
                 Card(
                     shape = RoundedCornerShape(20.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-                    border = BorderStroke(1.dp, ext.cardBorder),
+                    elevation = CardDefaults.cardElevation(defaultElevation = if (ext.isDark) 0.dp else 1.5.dp),
+                    border = BorderStroke(1.dp, tealStyle.iconTint.copy(alpha = if (ext.isDark) 0.28f else 0.18f)),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("settings_section_information_card")
@@ -673,68 +776,94 @@ fun SettingsScreen(
                     Column(modifier = Modifier.fillMaxWidth()) {
                         SettingsActionRow(
                             icon = Icons.Rounded.Gavel,
-                            iconTint = ext.amberText,
-                            iconBg = ext.amberBg,
+                            iconTint = amberStyle.iconTint,
+                            iconBg = amberStyle.circleBg,
+                            colorKey = "amber",
                             title = if (isBangla) "অস্বীকৃতি ও নাগরিক ডিরেক্টরি" else "Disclaimer & Public Notice",
                             subtitle = if (isBangla) "কোনো সরকারি অ্যাপ নয় • বিস্তারিত পড়ুন" else "Non-official directory notice • Tap to read",
                             onClick = { activeModal = SettingsModalType.DISCLAIMER },
                             testTag = "settings_info_disclaimer"
                         )
 
-                        HorizontalDivider(color = ext.cardBorder, thickness = 0.8.dp)
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = ext.cardBorder.copy(alpha = 0.7f),
+                            thickness = 0.8.dp
+                        )
 
                         SettingsActionRow(
                             icon = Icons.Rounded.Info,
-                            iconTint = ext.brandPrimary,
-                            iconBg = ext.softMintBg,
+                            iconTint = blueStyle.iconTint,
+                            iconBg = blueStyle.circleBg,
+                            colorKey = "blue",
                             title = if (isBangla) "অ্যাপ সম্পর্কে" else "About App",
                             subtitle = if (isBangla) "অ্যাপের লক্ষ্য, সেবা ডিরেক্টরি ও তথ্যের ব্যবহার" else "Mission, free civic access & directory info",
                             onClick = { activeModal = SettingsModalType.ABOUT },
                             testTag = "settings_info_about"
                         )
 
-                        HorizontalDivider(color = ext.cardBorder, thickness = 0.8.dp)
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = ext.cardBorder.copy(alpha = 0.7f),
+                            thickness = 0.8.dp
+                        )
 
                         SettingsActionRow(
                             icon = Icons.Rounded.PrivacyTip,
-                            iconTint = ext.brandPrimary,
-                            iconBg = ext.softMintBg,
+                            iconTint = indigoStyle.iconTint,
+                            iconBg = indigoStyle.circleBg,
+                            colorKey = "indigo",
                             title = if (isBangla) "গোপনীয়তা নীতি (Privacy Policy)" else "Privacy Policy",
                             subtitle = if (isBangla) "নীতিমালা, অফিসিয়াল পলিসি লিংক ও সুরক্ষা" else "Privacy rules, policy link & local safety",
                             onClick = { activeModal = SettingsModalType.PRIVACY_POLICY },
                             testTag = "settings_info_privacy"
                         )
 
-                        HorizontalDivider(color = ext.cardBorder, thickness = 0.8.dp)
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = ext.cardBorder.copy(alpha = 0.7f),
+                            thickness = 0.8.dp
+                        )
 
                         SettingsActionRow(
                             icon = Icons.Rounded.Description,
-                            iconTint = ext.amberText,
-                            iconBg = ext.amberBg,
+                            iconTint = tealStyle.iconTint,
+                            iconBg = tealStyle.circleBg,
+                            colorKey = "teal",
                             title = if (isBangla) "ব্যবহারের শর্তাবলি (Terms)" else "Terms & Conditions",
                             subtitle = if (isBangla) "ডিরেক্টরি ব্যবহারের নিয়মাবলি পড়ুন" else "Usage guidelines and external portal links",
                             onClick = { activeModal = SettingsModalType.TERMS },
                             testTag = "settings_info_terms"
                         )
 
-                        HorizontalDivider(color = ext.cardBorder, thickness = 0.8.dp)
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = ext.cardBorder.copy(alpha = 0.7f),
+                            thickness = 0.8.dp
+                        )
 
                         SettingsActionRow(
                             icon = Icons.Rounded.StarRate,
-                            iconTint = ext.amberText,
-                            iconBg = ext.amberBg,
+                            iconTint = amberStyle.iconTint,
+                            iconBg = amberStyle.circleBg,
+                            colorKey = "amber",
                             title = if (isBangla) "অ্যাপটি রেট করুন" else "Rate App",
                             subtitle = if (isBangla) "আপনার মতামত ও রেটিং দিন" else "Share your feedback or rate Smart Seba BD",
                             onClick = { showRateDialog = true },
                             testTag = "settings_rate_app_row"
                         )
 
-                        HorizontalDivider(color = ext.cardBorder, thickness = 0.8.dp)
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = ext.cardBorder.copy(alpha = 0.7f),
+                            thickness = 0.8.dp
+                        )
 
                         SettingsActionRow(
                             icon = Icons.Rounded.Share,
-                            iconTint = ext.brandPrimary,
-                            iconBg = ext.softMintBg,
+                            iconTint = greenStyle.iconTint,
+                            iconBg = greenStyle.circleBg,
+                            colorKey = "green",
                             title = if (isBangla) "বন্ধু ও পরিবারের সাথে শেয়ার করুন" else "Share App",
                             subtitle = if (isBangla) "Smart Seba BD ডিরেক্টরি পাঠান" else "Invite others to use Smart Seba BD",
                             onClick = onShareApp,
@@ -744,43 +873,49 @@ fun SettingsScreen(
                 }
             }
 
-            // Version Footer
+            // Version Meta Chip between Information and Developer Studio
             item(key = "settings_footer") {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 4.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = ext.softMintBg.copy(alpha = if (ext.isDark) 0.35f else 0.55f),
+                    border = BorderStroke(1.dp, ext.cardBorder),
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(
-                        text = "● ${if (isBangla) uiState.effectiveAppNameBn else uiState.effectiveAppNameEn} • v1.0",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = if (isBangla) {
-                            "১০০% ফ্রি নাগরিক সেবা ডিরেক্টরি • বাংলাদেশ পোর্টাল"
-                        } else {
-                            "100% Free Civic Directory • Public Portals"
-                        },
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center
-                    )
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = "● ${if (isBangla) uiState.effectiveAppNameBn else uiState.effectiveAppNameEn} • v1.0",
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = if (isBangla) {
+                                "১০০% ফ্রি নাগরিক সেবা ডিরেক্টরি • বাংলাদেশ পোর্টাল"
+                            } else {
+                                "100% Free Civic Directory • Public Portals"
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center
+                        )
+                    }
                 }
             }
 
-            // SECTION 4: DEVELOPER & STUDIO CARD (Last Card in Settings)
-            item(key = "section_developer_header") {
+            // SECTION 4: DEVELOPER & STUDIO CARD (Last Card in Settings, unified header + card spacing)
+            item(key = "section_developer") {
                 SettingsSectionHeader(
                     icon = Icons.Rounded.Code,
+                    colorKey = "amber",
                     title = if (isBangla) "ডেভেলপার ও স্টুডিও" else "Developer & Studio",
                     subtitle = if (isBangla) "অ্যাপ নির্মাতা, স্টুডিও ওয়েবসাইট ও যোগাযোগ" else "App creator, studio website & official contact"
                 )
-            }
-
-            item(key = "section_developer_card") {
+                Spacer(modifier = Modifier.height(8.dp))
                 DeveloperShowcaseCard(
                     isBangla = isBangla,
                     onOpenWebsite = {
@@ -978,13 +1113,20 @@ private fun ExpandableSourceInformationCard(
         label = "source_chevron_rotation"
     )
 
+    val tealStyle = categoryColorStyle("teal")
     Card(
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = if (expanded) 2.dp else 1.dp),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = if (ext.isDark) 0.dp else if (expanded) 2.dp else 1.5.dp
+        ),
         border = BorderStroke(
             width = if (expanded) 1.5.dp else 1.dp,
-            color = if (expanded) ext.brandPrimary.copy(alpha = 0.55f) else ext.cardBorder
+            color = if (expanded) {
+                ext.brandPrimary.copy(alpha = 0.55f)
+            } else {
+                tealStyle.iconTint.copy(alpha = if (ext.isDark) 0.28f else 0.18f)
+            }
         ),
         modifier = Modifier
             .fillMaxWidth()
@@ -1000,17 +1142,22 @@ private fun ExpandableSourceInformationCard(
                     .testTag("settings_info_sources"),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                val tealStyle = categoryColorStyle("teal")
                 Box(
                     modifier = Modifier
                         .size(40.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(ext.softMintBg),
+                        .background(
+                            Brush.linearGradient(
+                                colors = listOf(tealStyle.iconGradStart, tealStyle.iconGradEnd)
+                            )
+                        ),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Public,
                         contentDescription = null,
-                        tint = ext.brandPrimary,
+                        tint = Color.White,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -1185,36 +1332,41 @@ private fun ExpandableSourceInformationCard(
 @Composable
 private fun SettingsSectionHeader(
     icon: ImageVector,
+    colorKey: String = "blue",
     title: String,
     subtitle: String
 ) {
-    val ext = LocalGovBdColors.current
+    val style = categoryColorStyle(colorKey)
     Row(
         modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 4.dp),
+            .fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Surface(
-            shape = RoundedCornerShape(8.dp),
-            color = ext.softMintBg,
-            modifier = Modifier.size(28.dp)
+        Box(
+            modifier = Modifier
+                .size(34.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(
+                    Brush.linearGradient(
+                        colors = listOf(style.iconGradStart, style.iconGradEnd)
+                    )
+                ),
+            contentAlignment = Alignment.Center
         ) {
-            Box(contentAlignment = Alignment.Center) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = ext.brandPrimary,
-                    modifier = Modifier.size(16.dp)
-                )
-            }
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = Color.White,
+                modifier = Modifier.size(18.dp)
+            )
         }
         Column {
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleSmall.copy(
                     fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp,
                     letterSpacing = 0.2.sp
                 ),
                 color = MaterialTheme.colorScheme.onBackground
@@ -1240,8 +1392,8 @@ private fun LanguageOptionPill(
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(14.dp),
-        color = if (selected) ext.brandPrimary else MaterialTheme.colorScheme.background,
-        border = if (selected) null else BorderStroke(1.dp, ext.cardBorder),
+        color = if (selected) ext.brandPrimary else ext.softMintBg.copy(alpha = 0.55f),
+        border = if (selected) null else BorderStroke(1.dp, ext.brandPrimary.copy(alpha = 0.20f)),
         modifier = modifier
             .minimumInteractiveComponentSize()
             .testTag(testTag)
@@ -1263,7 +1415,7 @@ private fun LanguageOptionPill(
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                color = if (selected) ext.brandOnPrimary else MaterialTheme.colorScheme.onSurface
+                color = if (selected) ext.brandOnPrimary else ext.brandPrimary
             )
         }
     }
@@ -1272,6 +1424,7 @@ private fun LanguageOptionPill(
 @Composable
 private fun SettingsSwitchRow(
     icon: ImageVector,
+    colorKey: String = "green",
     title: String,
     subtitle: String,
     checked: Boolean,
@@ -1279,6 +1432,7 @@ private fun SettingsSwitchRow(
     switchTestTag: String
 ) {
     val ext = LocalGovBdColors.current
+    val style = categoryColorStyle(colorKey)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -1291,13 +1445,17 @@ private fun SettingsSwitchRow(
             modifier = Modifier
                 .size(40.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(ext.softMintBg),
+                .background(
+                    Brush.linearGradient(
+                        colors = listOf(style.iconGradStart, style.iconGradEnd)
+                    )
+                ),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = ext.brandPrimary,
+                tint = Color.White,
                 modifier = Modifier.size(20.dp)
             )
         }
@@ -1332,11 +1490,13 @@ private fun SettingsActionRow(
     icon: ImageVector,
     iconTint: Color,
     iconBg: Color,
+    colorKey: String? = null,
     title: String,
     subtitle: String,
     onClick: () -> Unit,
     testTag: String
 ) {
+    val gradStyle = colorKey?.let { categoryColorStyle(it) }
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -1350,13 +1510,23 @@ private fun SettingsActionRow(
             modifier = Modifier
                 .size(40.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(iconBg),
+                .let { base ->
+                    if (gradStyle != null) {
+                        base.background(
+                            Brush.linearGradient(
+                                colors = listOf(gradStyle.iconGradStart, gradStyle.iconGradEnd)
+                            )
+                        )
+                    } else {
+                        base.background(iconBg)
+                    }
+                },
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = iconTint,
+                tint = if (gradStyle != null) Color.White else iconTint,
                 modifier = Modifier.size(20.dp)
             )
         }
@@ -1373,11 +1543,20 @@ private fun SettingsActionRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-        Icon(
-            imageVector = Icons.Rounded.ChevronRight,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        Box(
+            modifier = Modifier
+                .size(26.dp)
+                .clip(CircleShape)
+                .background(gradStyle?.circleBg ?: iconBg),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.ChevronRight,
+                contentDescription = null,
+                tint = gradStyle?.iconTint ?: iconTint,
+                modifier = Modifier.size(16.dp)
+            )
+        }
     }
 }
 
@@ -1943,11 +2122,12 @@ internal fun DeveloperShowcaseCard(
     val developerRole = if (isBangla) "ডেভেলপার ও ডিজাইনার" else "Developer & Designer"
     val copyrightYears = remember { formatDeveloperCopyrightYears() }
 
+    val amberStyle = categoryColorStyle("amber")
     Card(
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-        border = BorderStroke(1.dp, ext.cardBorder),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (ext.isDark) 0.dp else 1.5.dp),
+        border = BorderStroke(1.dp, amberStyle.iconTint.copy(alpha = if (ext.isDark) 0.28f else 0.18f)),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("settings_developer_card")
@@ -1965,7 +2145,7 @@ internal fun DeveloperShowcaseCard(
                             )
                         )
                     )
-                    .padding(horizontal = 14.dp, vertical = 12.dp)
+                    .padding(horizontal = 16.dp, vertical = 14.dp)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(
@@ -2082,8 +2262,8 @@ internal fun DeveloperShowcaseCard(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(14.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 // Developer & Designer Name Highlight (Language-sensitive ONLY here)
                 Surface(

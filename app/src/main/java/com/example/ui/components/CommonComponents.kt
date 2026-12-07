@@ -3,10 +3,18 @@ package com.example.ui.components
 import android.graphics.BitmapFactory
 import android.util.Base64
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,14 +30,30 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -103,6 +127,7 @@ import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
@@ -143,10 +168,15 @@ import com.example.model.SearchSuggestion
 import com.example.ui.theme.LocalGovBdColors
 import java.io.File
 
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.unit.IntOffset
+import kotlin.math.roundToInt
+
 enum class MainTab {
     HOME,
     CITIZEN_SERVICES,
     OTHER,
+    PRIVATE,
     HELPLINES
 }
 
@@ -266,34 +296,17 @@ fun PortalLogoView(
     size: Dp = 46.dp,
     url: String = ""
 ) {
-    val ext = LocalGovBdColors.current
-    val bundledLogoRes = remember(siteId, url) {
-        resolveBundledLogoRes(id = siteId, url = url)
-    }
-    if (bundledLogoRes != null) {
-        Surface(
-            shape = RoundedCornerShape(14.dp),
-            color = Color.White,
-            border = BorderStroke(0.8.dp, ext.cardBorder),
-            modifier = modifier.size(size)
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding((size.value * 0.08f).dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Image(
-                    painter = painterResource(id = bundledLogoRes),
-                    contentDescription = null,
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier.fillMaxSize()
-                )
-            }
-        }
-    } else {
-        BdGovtLogoEmblem(modifier = modifier, size = size)
-    }
+    OrganizationLogoView(
+        logoUrl = "",
+        fallbackIcon = Icons.Rounded.Public,
+        colorKey = "blue",
+        contentDescription = "Government Portal Logo",
+        size = size,
+        isGovtEntity = true,
+        itemId = siteId,
+        portalUrl = url,
+        modifier = modifier
+    )
 }
 
 @Composable
@@ -332,14 +345,14 @@ fun GovBdTopAppBar(
 ) {
     val ext = LocalGovBdColors.current
     Surface(
-        shape = RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp),
+        shape = RoundedCornerShape(0.dp),
         color = Color.Transparent,
-        shadowElevation = 4.dp,
+        shadowElevation = 3.dp,
         modifier = modifier
             .fillMaxWidth()
             .testTag("curved_blue_top_header")
     ) {
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
@@ -348,85 +361,133 @@ fun GovBdTopAppBar(
                             ext.headerStart,
                             ext.headerMid,
                             ext.headerEnd
-                        )
+                        ),
+                        start = Offset.Zero,
+                        end = Offset(1200f, 320f)
                     )
                 )
-                .statusBarsPadding()
-                .padding(start = 12.dp, end = 10.dp, top = 10.dp, bottom = 14.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                GovBdEmblemBadge()
-                Spacer(modifier = Modifier.width(8.dp))
-                Box(
-                    modifier = Modifier
-                        .width(1.dp)
-                        .height(32.dp)
-                        .background(Color.White.copy(alpha = 0.42f))
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    val annotatedTitle = buildAnnotatedString {
-                        val sebaIdx = appTitle.indexOf("Seba")
-                        if (sebaIdx >= 0) {
-                            append(appTitle.substring(0, sebaIdx))
-                            withStyle(SpanStyle(color = ext.yellowAccent)) {
-                                append("Seba")
-                            }
-                            append(appTitle.substring(sebaIdx + 4))
-                        } else {
-                            append(appTitle)
-                        }
-                    }
-                    Text(
-                        text = annotatedTitle,
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.ExtraBold,
-                            fontSize = 17.5.sp
-                        ),
-                        color = Color.White,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                .drawBehind {
+                    drawCircle(
+                        color = Color.White.copy(alpha = 0.07f),
+                        radius = size.height * 0.85f,
+                        center = Offset(size.width * 0.90f, size.height * 0.15f)
                     )
-                    Text(
-                        text = appTagline,
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Medium
-                        ),
-                        color = Color.White.copy(alpha = 0.88f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                    drawCircle(
+                        color = ext.yellowAccent.copy(alpha = 0.09f),
+                        radius = size.height * 0.42f,
+                        center = Offset(size.width * 0.72f, size.height * 0.95f)
+                    )
+                    drawCircle(
+                        color = Color(0xFF34D399).copy(alpha = 0.10f),
+                        radius = size.height * 0.55f,
+                        center = Offset(size.width * 0.12f, size.height * 0.92f)
                     )
                 }
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Row(
+                    modifier = Modifier
+                        .widthIn(max = 840.dp)
+                        .fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    GovBdEmblemBadge()
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Box(
+                        modifier = Modifier
+                            .width(1.dp)
+                            .height(30.dp)
+                            .background(Color.White.copy(alpha = 0.36f))
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        val annotatedTitle = buildAnnotatedString {
+                            val sebaIdx = appTitle.indexOf("Seba")
+                            if (sebaIdx >= 0) {
+                                append(appTitle.substring(0, sebaIdx))
+                                withStyle(SpanStyle(color = ext.yellowAccent)) {
+                                    append("Seba")
+                                }
+                                append(appTitle.substring(sebaIdx + 4))
+                            } else {
+                                append(appTitle)
+                            }
+                        }
+                        Text(
+                            text = annotatedTitle,
+                            style = MaterialTheme.typography.titleMedium.copy(
+                                fontWeight = FontWeight.ExtraBold,
+                                fontSize = 17.sp
+                            ),
+                            color = Color.White,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            text = appTagline,
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Medium
+                            ),
+                            color = Color.White.copy(alpha = 0.88f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
 
-                // Quick Search Focus Button
-                TopHeaderCircleButton(
-                    icon = Icons.Rounded.Search,
-                    contentDescription = if (isBangla) "খুঁজুন" else "Search",
-                    onClick = onSearchClick,
-                    testTag = "top_search_button"
-                )
+                    Spacer(modifier = Modifier.width(4.dp))
 
-                // Saved / Pinned Portals Button
-                TopHeaderCircleButton(
-                    icon = Icons.Rounded.Bookmark,
-                    contentDescription = if (isBangla) "সংরক্ষিত ও পিন করা" else "Saved Portals",
-                    badgeCount = pinnedCount,
-                    onClick = onOpenSaved,
-                    testTag = "top_saved_button"
-                )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
+                        // Quick Search Focus Button
+                        TopHeaderCircleButton(
+                            icon = Icons.Rounded.Search,
+                            contentDescription = if (isBangla) "খুঁজুন" else "Search",
+                            onClick = onSearchClick,
+                            testTag = "top_search_button"
+                        )
 
-                // Settings Button
-                TopHeaderCircleButton(
-                    icon = Icons.Rounded.Settings,
-                    contentDescription = if (isBangla) "সেটিংস" else "Settings",
-                    onClick = onOpenSettings,
-                    testTag = "top_settings_button"
-                )
+                        // Saved / Pinned Portals Button
+                        TopHeaderCircleButton(
+                            icon = Icons.Rounded.Bookmark,
+                            contentDescription = if (isBangla) "সংরক্ষিত ও পিন করা" else "Saved Portals",
+                            badgeCount = pinnedCount,
+                            onClick = onOpenSaved,
+                            testTag = "top_saved_button"
+                        )
+
+                        // Settings Button
+                        TopHeaderCircleButton(
+                            icon = Icons.Rounded.Settings,
+                            contentDescription = if (isBangla) "সেটিংস" else "Settings",
+                            onClick = onOpenSettings,
+                            testTag = "top_settings_button"
+                        )
+                    }
+                }
             }
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(2.dp)
+                    .background(
+                        Brush.horizontalGradient(
+                            colors = listOf(
+                                ext.yellowAccent.copy(alpha = 0.65f),
+                                Color.White.copy(alpha = 0.25f),
+                                Color(0xFF34D399).copy(alpha = 0.65f)
+                            )
+                        )
+                    )
+            )
         }
     }
 }
@@ -442,7 +503,8 @@ private fun TopHeaderCircleButton(
     val ext = LocalGovBdColors.current
     Box(
         modifier = Modifier
-            .size(38.dp)
+            .minimumInteractiveComponentSize()
+            .size(48.dp)
             .clip(CircleShape)
             .clickable(onClick = onClick)
             .testTag(testTag),
@@ -451,15 +513,15 @@ private fun TopHeaderCircleButton(
         Surface(
             shape = CircleShape,
             color = Color.White.copy(alpha = 0.16f),
-            border = BorderStroke(0.8.dp, Color.White.copy(alpha = 0.24f)),
-            modifier = Modifier.size(32.dp)
+            border = BorderStroke(0.9.dp, Color.White.copy(alpha = 0.28f)),
+            modifier = Modifier.size(34.dp)
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     imageVector = icon,
                     contentDescription = contentDescription,
                     tint = Color.White,
-                    modifier = Modifier.size(17.dp)
+                    modifier = Modifier.size(18.dp)
                 )
             }
         }
@@ -469,7 +531,7 @@ private fun TopHeaderCircleButton(
                 color = ext.yellowAccent,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .padding(top = 1.dp, end = 1.dp)
+                    .padding(top = 4.dp, end = 4.dp)
             ) {
                 Text(
                     text = if (badgeCount > 99) "99+" else badgeCount.toString(),
@@ -485,6 +547,113 @@ private fun TopHeaderCircleButton(
     }
 }
 
+private fun vectorFromSvgPath(
+    name: String,
+    pathData: String,
+    fillColor: Color = Color.Black,
+    isStroke: Boolean = false,
+    strokeWidth: Float = 2f
+): ImageVector {
+    val nodes = PathParser().parsePathString(pathData).toNodes()
+    return ImageVector.Builder(
+        name = name,
+        defaultWidth = 24.dp,
+        defaultHeight = 24.dp,
+        viewportWidth = 24f,
+        viewportHeight = 24f
+    ).apply {
+        addPath(
+            pathData = nodes,
+            fill = if (isStroke) null else SolidColor(fillColor),
+            stroke = if (isStroke) SolidColor(fillColor) else null,
+            strokeLineWidth = if (isStroke) strokeWidth else 0f,
+            strokeLineCap = StrokeCap.Round,
+            strokeLineJoin = StrokeJoin.Round
+        )
+    }.build()
+}
+
+private fun helplineWaveIcon(): ImageVector {
+    val phonePath = PathParser().parsePathString(
+        "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+    ).toNodes()
+    val waveOuter = PathParser().parsePathString("M14.5 4.5a5 5 0 0 1 5 5").toNodes()
+    val waveInner = PathParser().parsePathString("M14.5 8a1.5 1.5 0 0 1 1.5 1.5").toNodes()
+    return ImageVector.Builder(
+        name = "HelplineWave",
+        defaultWidth = 24.dp,
+        defaultHeight = 24.dp,
+        viewportWidth = 24f,
+        viewportHeight = 24f
+    ).apply {
+        listOf(phonePath, waveOuter, waveInner).forEach { nodes ->
+            addPath(
+                pathData = nodes,
+                fill = null,
+                stroke = SolidColor(Color.Black),
+                strokeLineWidth = 2f,
+                strokeLineCap = StrokeCap.Round,
+                strokeLineJoin = StrokeJoin.Round
+            )
+        }
+    }.build()
+}
+
+@Composable
+private fun rememberBottomNavIcons(): Map<MainTab, ImageVector> = remember {
+    mapOf(
+        MainTab.HOME to vectorFromSvgPath(
+            name = "NavHome",
+            pathData = "M11.37 2.46a1 1 0 0 1 1.26 0l8.5 7.08A1 1 0 0 1 21.5 10.3V20a2 2 0 0 1-2 2h-4.75a.75.75 0 0 1-.75-.75v-5.5a2 2 0 0 0-4 0v5.5a.75.75 0 0 1-.75.75H4.5a2 2 0 0 1-2-2v-9.7a1 1 0 0 1 .37-.76l8.5-7.08z"
+        ),
+        MainTab.CITIZEN_SERVICES to vectorFromSvgPath(
+            name = "NavGovt",
+            pathData = "M12 2.5L3 7.2v1.8h18V7.2L12 2.5zM5 10.5v7h2.5v-7H5zm5.75 0v7h2.5v-7h-2.5zm5.75 0v7H19v-7h-2.5zM3 19v2h18v-2H3z"
+        ),
+        MainTab.OTHER to Icons.Rounded.Apps,
+        MainTab.PRIVATE to vectorFromSvgPath(
+            name = "NavPrivate",
+            pathData = "M6 3a2 2 0 0 0-2 2v16h6v-3.5a1.5 1.5 0 0 1 1.5-1.5h1a1.5 1.5 0 0 1 1.5 1.5V21h6V5a2 2 0 0 0-2-2H6zm2.5 4h2v2h-2V7zm5 0h2v2h-2V7zm-5 4h2v2h-2v-2zm5 0h2v2h-2v-2z"
+        ),
+        MainTab.HELPLINES to helplineWaveIcon()
+    )
+}
+
+@Composable
+private fun AllServicesGridIcon(
+    tint: Color,
+    modifier: Modifier = Modifier
+) {
+    Canvas(modifier = modifier.size(24.dp)) {
+        val unit = size.width / 24f
+        val stroke = Stroke(
+            width = 2.2f * unit,
+            cap = StrokeCap.Round,
+            join = StrokeJoin.Round
+        )
+        val radius = CornerRadius(1.5f * unit, 1.5f * unit)
+        val rectSize = Size(6.5f * unit, 6.5f * unit)
+        drawRoundRect(color = tint, topLeft = Offset(4f * unit, 4f * unit), size = rectSize, cornerRadius = radius, style = stroke)
+        drawRoundRect(color = tint, topLeft = Offset(13.5f * unit, 4f * unit), size = rectSize, cornerRadius = radius, style = stroke)
+        drawRoundRect(color = tint, topLeft = Offset(4f * unit, 13.5f * unit), size = rectSize, cornerRadius = radius, style = stroke)
+        drawRoundRect(color = tint, topLeft = Offset(13.5f * unit, 13.5f * unit), size = rectSize, cornerRadius = radius, style = stroke)
+    }
+}
+
+private data class BottomNavSpec(
+    val tab: MainTab,
+    val labelBn: String,
+    val labelEn: String
+)
+
+private val BOTTOM_NAV_SPECS = listOf(
+    BottomNavSpec(MainTab.HOME, "হোম", "Home"),
+    BottomNavSpec(MainTab.CITIZEN_SERVICES, "সরকারি", "Govt"),
+    BottomNavSpec(MainTab.OTHER, "সকল সেবা", "All Services"),
+    BottomNavSpec(MainTab.PRIVATE, "বেসরকারি", "Private"),
+    BottomNavSpec(MainTab.HELPLINES, "হেল্পলাইন", "Helplines")
+)
+
 @Composable
 fun GovBdBottomBar(
     currentTab: MainTab,
@@ -493,55 +662,216 @@ fun GovBdBottomBar(
     modifier: Modifier = Modifier
 ) {
     val ext = LocalGovBdColors.current
-    Surface(
-        color = MaterialTheme.colorScheme.surface,
-        shadowElevation = 8.dp,
-        tonalElevation = 0.dp,
+    val navIcons = rememberBottomNavIcons()
+    val outerBg = MaterialTheme.colorScheme.background
+    val barBg = if (ext.isDark) MaterialTheme.colorScheme.surface else Color.White
+    val barBorderColor = if (ext.isDark) ext.cardBorder else Color(0xFF0F172A).copy(alpha = 0.06f)
+    val activeColor = if (ext.isDark) Color(0xFF34D399) else Color(0xFF057A55)
+    val inactiveColor = if (ext.isDark) MaterialTheme.colorScheme.onSurfaceVariant else Color(0xFF94A3B8)
+    val centerIdleLabelColor = if (ext.isDark) MaterialTheme.colorScheme.onSurface else Color(0xFF334155)
+    val barShape = RoundedCornerShape(
+        topStart = 26.dp,
+        topEnd = 26.dp,
+        bottomStart = 20.dp,
+        bottomEnd = 20.dp
+    )
+    val barHeight = 58.dp
+    val fabOverhang = 18.dp
+    val totalHeight = barHeight + fabOverhang
+
+    Box(
         modifier = modifier
+            .fillMaxWidth()
+            .background(outerBg)
+            .navigationBarsPadding()
+            .padding(start = 10.dp, end = 10.dp, bottom = 4.dp)
+            .testTag("gov_bd_bottom_bar")
     ) {
-        NavigationBar(
-            containerColor = MaterialTheme.colorScheme.surface,
-            tonalElevation = 0.dp,
-            windowInsets = WindowInsets.navigationBars
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(totalHeight)
         ) {
-            val items = listOf(
-                Triple(MainTab.HOME, Icons.Rounded.Home to Icons.Outlined.Home, if (isBangla) "হোম" else "Home"),
-                Triple(MainTab.CITIZEN_SERVICES, Icons.Rounded.Groups to Icons.Outlined.Groups, if (isBangla) "নাগরিক সেবা" else "Services"),
-                Triple(MainTab.OTHER, Icons.Rounded.Apps to Icons.Outlined.Apps, if (isBangla) "অন্যান্য" else "Other"),
-                Triple(MainTab.HELPLINES, Icons.Rounded.LocalPhone to Icons.Outlined.LocalPhone, if (isBangla) "হেল্পলাইন" else "Helplines")
-            )
-            items.forEach { (tab, icons, label) ->
-                val selected = currentTab == tab
-                NavigationBarItem(
-                    selected = selected,
-                    onClick = { onSelectTab(tab) },
-                    modifier = Modifier.testTag("bottom_tab_${tab.name.lowercase()}"),
-                    icon = {
-                        Icon(
-                            imageVector = if (selected) icons.first else icons.second,
-                            contentDescription = label
+            // Floating white rounded container card anchored to bottom (unclipped sibling for center FAB)
+            Surface(
+                shape = barShape,
+                color = barBg,
+                border = BorderStroke(1.dp, barBorderColor),
+                shadowElevation = if (ext.isDark) 6.dp else 10.dp,
+                tonalElevation = 0.dp,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .height(barHeight)
+            ) {}
+
+            // 5 equal-width columns; center column fills full height so FAB clicks & semantics stay cleanly in-bounds
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 6.dp),
+                verticalAlignment = Alignment.Bottom
+            ) {
+                BOTTOM_NAV_SPECS.forEach { spec ->
+                    val label = if (isBangla) spec.labelBn else spec.labelEn
+                    val isSelected = currentTab == spec.tab
+                    val itemInteraction = remember { MutableInteractionSource() }
+
+                    if (spec.tab == MainTab.OTHER) {
+                        val fabColor by animateColorAsState(
+                            targetValue = if (isSelected) activeColor else centerIdleLabelColor,
+                            animationSpec = tween(220),
+                            label = "center_label_color"
                         )
-                    },
-                    label = {
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontSize = 10.5.sp,
-                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                        val fabScale by animateFloatAsState(
+                            targetValue = if (isSelected) 1.04f else 1f,
+                            animationSpec = spring(
+                                dampingRatio = Spring.DampingRatioMediumBouncy,
+                                stiffness = Spring.StiffnessMediumLow
                             ),
-                            maxLines = 1,
-                            softWrap = false,
-                            overflow = TextOverflow.Ellipsis
+                            label = "center_fab_scale"
                         )
-                    },
-                    colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = if (ext.isDark) ext.brandOnPrimary else Color.White,
-                        selectedTextColor = ext.brandPrimary,
-                        indicatorColor = ext.brandPrimary,
-                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                )
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Bottom,
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .clickable(
+                                    interactionSource = itemInteraction,
+                                    indication = null,
+                                    role = Role.Tab,
+                                    onClick = { onSelectTab(spec.tab) }
+                                )
+                                .semantics { selected = isSelected }
+                                .padding(bottom = 8.dp)
+                                .testTag("bottom_tab_${spec.tab.name.lowercase()}")
+                        ) {
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier = Modifier
+                                    .size(52.dp)
+                                    .graphicsLayer {
+                                        scaleX = fabScale
+                                        scaleY = fabScale
+                                    }
+                                    .shadow(
+                                        elevation = if (isSelected) 12.dp else 8.dp,
+                                        shape = CircleShape,
+                                        ambientColor = Color(0xFF057A55).copy(alpha = if (isSelected) 0.55f else 0.40f),
+                                        spotColor = Color(0xFF057A55).copy(alpha = if (isSelected) 0.55f else 0.40f)
+                                    )
+                                    .clip(CircleShape)
+                                    .background(outerBg)
+                                    .padding(3.dp)
+                                    .clip(CircleShape)
+                                    .background(
+                                        Brush.linearGradient(
+                                            colors = listOf(Color(0xFF098B61), Color(0xFF046847))
+                                        )
+                                    )
+                                    .then(
+                                        if (isSelected) {
+                                            Modifier.border(
+                                                width = 1.5.dp,
+                                                color = Color.White.copy(alpha = 0.45f),
+                                                shape = CircleShape
+                                            )
+                                        } else {
+                                            Modifier
+                                        }
+                                    )
+                            ) {
+                                AllServicesGridIcon(tint = Color.White, modifier = Modifier.size(21.dp))
+                            }
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = label,
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontSize = 11.sp,
+                                    lineHeight = 14.sp,
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
+                                    letterSpacing = (-0.01).sp
+                                ),
+                                color = fabColor,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    } else {
+                        val tint by animateColorAsState(
+                            targetValue = if (isSelected) activeColor else inactiveColor,
+                            animationSpec = tween(220),
+                            label = "tab_tint_${spec.tab.name}"
+                        )
+                        val iconScale by animateFloatAsState(
+                            targetValue = if (isSelected) 1.06f else 1f,
+                            animationSpec = spring(
+                                dampingRatio = Spring.DampingRatioMediumBouncy,
+                                stiffness = Spring.StiffnessMediumLow
+                            ),
+                            label = "tab_scale_${spec.tab.name}"
+                        )
+                        val iconLiftPx by animateDpAsState(
+                            targetValue = if (isSelected) (-1).dp else 0.dp,
+                            animationSpec = spring(
+                                dampingRatio = Spring.DampingRatioMediumBouncy,
+                                stiffness = Spring.StiffnessMediumLow
+                            ),
+                            label = "tab_lift_${spec.tab.name}"
+                        )
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Bottom,
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(barHeight)
+                                .clip(RoundedCornerShape(16.dp))
+                                .clickable(
+                                    interactionSource = itemInteraction,
+                                    indication = null,
+                                    role = Role.Tab,
+                                    onClick = { onSelectTab(spec.tab) }
+                                )
+                                .semantics { selected = isSelected }
+                                .padding(horizontal = 2.dp, vertical = 8.dp)
+                                .testTag("bottom_tab_${spec.tab.name.lowercase()}")
+                        ) {
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier = Modifier
+                                    .size(width = 26.dp, height = 24.dp)
+                                    .offset { IntOffset(0, iconLiftPx.roundToPx()) }
+                                    .graphicsLayer {
+                                        scaleX = iconScale
+                                        scaleY = iconScale
+                                    }
+                            ) {
+                                Icon(
+                                    imageVector = navIcons.getValue(spec.tab),
+                                    contentDescription = label,
+                                    tint = tint,
+                                    modifier = Modifier.size(21.dp)
+                                )
+                            }
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = label,
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontSize = 11.sp,
+                                    lineHeight = 14.sp,
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                    letterSpacing = (-0.01).sp
+                                ),
+                                color = tint,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
             }
         }
     }
@@ -555,28 +885,34 @@ fun GovBdNavRail(
     modifier: Modifier = Modifier
 ) {
     val ext = LocalGovBdColors.current
+    val navIcons = rememberBottomNavIcons()
     NavigationRail(
         containerColor = MaterialTheme.colorScheme.surface,
         modifier = modifier
     ) {
         Spacer(modifier = Modifier.height(12.dp))
-        val items = listOf(
-            Triple(MainTab.HOME, Icons.Rounded.Home to Icons.Outlined.Home, if (isBangla) "হোম" else "Home"),
-            Triple(MainTab.CITIZEN_SERVICES, Icons.Rounded.Groups to Icons.Outlined.Groups, if (isBangla) "নাগরিক সেবা" else "Services"),
-            Triple(MainTab.OTHER, Icons.Rounded.Apps to Icons.Outlined.Apps, if (isBangla) "অন্যান্য" else "Other"),
-            Triple(MainTab.HELPLINES, Icons.Rounded.LocalPhone to Icons.Outlined.LocalPhone, if (isBangla) "হেল্পলাইন" else "Helplines")
-        )
-        items.forEach { (tab, icons, label) ->
-            val selected = currentTab == tab
+        BOTTOM_NAV_SPECS.forEach { spec ->
+            val selected = currentTab == spec.tab
+            val label = if (isBangla) spec.labelBn else spec.labelEn
             NavigationRailItem(
                 selected = selected,
-                onClick = { onSelectTab(tab) },
-                modifier = Modifier.testTag("rail_tab_${tab.name.lowercase()}"),
+                onClick = { onSelectTab(spec.tab) },
+                modifier = Modifier.testTag("rail_tab_${spec.tab.name.lowercase()}"),
                 icon = {
-                    Icon(
-                        imageVector = if (selected) icons.first else icons.second,
-                        contentDescription = label
-                    )
+                    if (spec.tab == MainTab.OTHER) {
+                        AllServicesGridIcon(
+                            tint = if (selected) {
+                                if (ext.isDark) ext.brandOnPrimary else Color.White
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            }
+                        )
+                    } else {
+                        Icon(
+                            imageVector = navIcons.getValue(spec.tab),
+                            contentDescription = label
+                        )
+                    }
                 },
                 label = {
                     Text(
