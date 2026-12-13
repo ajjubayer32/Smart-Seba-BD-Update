@@ -144,6 +144,23 @@ fun BangladeshScreen(
         if (searchQuery.isBlank()) emptyList()
         else searchAdminDirectory(directory, searchQuery)
     }
+    val visibleSearchResults = remember(searchResults) { searchResults.take(80) }
+    val wideDivisionRows = remember(directory.divisions) { directory.divisions.chunked(2) }
+    val wideDistrictRows = remember(selectedDivision) {
+        selectedDivision?.districts?.chunked(2).orEmpty()
+    }
+    val wideUpazilaRows = remember(selectedDistrict) {
+        selectedDistrict?.upazilas?.chunked(2).orEmpty()
+    }
+    val wideUnionRows = remember(selectedUpazila) {
+        selectedUpazila?.unions?.chunked(2).orEmpty()
+    }
+    val matchingDivisionPortal = remember(selectedDivision, uiState.divisions) {
+        selectedDivision?.let { findMatchingDivisionPortal(it, uiState.divisions) }
+    }
+    val matchingDistrictPortal = remember(selectedDistrict, uiState.allDistricts) {
+        selectedDistrict?.let { findMatchingDistrictPortal(it, uiState.allDistricts) }
+    }
 
     BoxWithConstraints(
         modifier = modifier
@@ -166,7 +183,7 @@ fun BangladeshScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 // Header Title with Bangladesh Government Seal
-                item {
+                item(key = "bd_header", contentType = "bd_header") {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -202,7 +219,7 @@ fun BangladeshScreen(
                 }
 
                 // Statistical Summary Card (সংখ্যাগত হিসাব)
-                item {
+                item(key = "bd_stats_card", contentType = "bd_stats_card") {
                     BangladeshStatsCard(
                         directory = directory,
                         isBangla = isBangla,
@@ -213,7 +230,7 @@ fun BangladeshScreen(
                 }
 
                 // Search Bar across Divisions, Districts, Upazilas & Unions
-                item {
+                item(key = "bd_search_bar", contentType = "bd_search_bar") {
                     SearchPillBar(
                         query = uiState.adminSearchQuery,
                         onQueryChange = onSearchQueryChange,
@@ -228,7 +245,7 @@ fun BangladeshScreen(
 
                 // If searching, show unified instant search results
                 if (searchQuery.isNotBlank()) {
-                    item {
+                    item(key = "bd_search_header", contentType = "section_header") {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
@@ -240,7 +257,7 @@ fun BangladeshScreen(
                                 } else {
                                     "Search Results (${searchResults.size})"
                                 },
-                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                                 color = MaterialTheme.colorScheme.onBackground
                             )
                             Text(
@@ -252,7 +269,7 @@ fun BangladeshScreen(
                     }
 
                     if (searchResults.isEmpty()) {
-                        item {
+                        item(key = "bd_search_empty", contentType = "empty_card") {
                             AdminEmptySearchCard(
                                 query = searchQuery,
                                 isBangla = isBangla,
@@ -260,7 +277,13 @@ fun BangladeshScreen(
                             )
                         }
                     } else {
-                        items(searchResults.take(80)) { match ->
+                        itemsIndexed(
+                            items = visibleSearchResults,
+                            key = { idx, match ->
+                                "adm_sr_${match.typeLabelEn}_${match.divisionId}_${match.districtId}_${match.upazilaId}_${match.titleEn}_$idx"
+                            },
+                            contentType = { _, _ -> "admin_search_result" }
+                        ) { _, match ->
                             val adminPinId = match.upazilaId
                                 ?: match.districtId?.let { "adm_dist_$it" }
                                 ?: "adm_div_${match.divisionId}"
@@ -297,7 +320,7 @@ fun BangladeshScreen(
                     }
                 } else {
                     // Breadcrumb Navigation & Step Indicator
-                    item {
+                    item(key = "bd_breadcrumb", contentType = "bd_breadcrumb") {
                         AdminBreadcrumbBar(
                             isBangla = isBangla,
                             selectedDivision = selectedDivision,
@@ -313,7 +336,7 @@ fun BangladeshScreen(
                     // Level-specific interactive content
                     when (currentLevel) {
                         AdminLevel.DIVISIONS -> {
-                            item {
+                            item(key = "bd_level_header_div", contentType = "level_header") {
                                 LevelSectionHeader(
                                     title = if (isBangla) {
                                         "১ম ধাপ: বিভাগ নির্বাচন করুন (${toBanglaDigits(directory.divisions.size)}টি)"
@@ -329,14 +352,17 @@ fun BangladeshScreen(
                             }
 
                             if (isWide) {
-                                val rows = directory.divisions.chunked(2)
-                                items(rows, key = { row -> row.joinToString("_") { it.id } }) { pair ->
+                                itemsIndexed(
+                                    items = wideDivisionRows,
+                                    key = { _, row -> "div_row_${row.first().id}" },
+                                    contentType = { _, _ -> "division_row" }
+                                ) { rowIdx, pair ->
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                                     ) {
-                                        pair.forEachIndexed { _, division ->
-                                            val globalIdx = directory.divisions.indexOf(division) + 1
+                                        pair.forEachIndexed { colIdx, division ->
+                                            val globalIdx = rowIdx * 2 + colIdx + 1
                                             val divPinId = "adm_div_${division.id}"
                                             AdminDivisionCard(
                                                 indexNumber = globalIdx,
@@ -356,7 +382,11 @@ fun BangladeshScreen(
                                     }
                                 }
                             } else {
-                                itemsIndexed(directory.divisions, key = { _, div -> div.id }) { idx, division ->
+                                itemsIndexed(
+                                    items = directory.divisions,
+                                    key = { _, div -> div.id },
+                                    contentType = { _, _ -> "division_card" }
+                                ) { idx, division ->
                                     val divPinId = "adm_div_${division.id}"
                                     AdminDivisionCard(
                                         indexNumber = idx + 1,
@@ -374,12 +404,8 @@ fun BangladeshScreen(
 
                         AdminLevel.DISTRICTS -> {
                             val division = selectedDivision!!
-                            val matchingDivisionPortal = findMatchingDivisionPortal(
-                                division = division,
-                                divisionGroups = uiState.divisions
-                            )
 
-                            item {
+                            item(key = "bd_parent_div_${division.id}", contentType = "parent_banner") {
                                 SelectedParentContextBanner(
                                     badge = if (isBangla) "বিভাগ" else "DIVISION",
                                     title = if (isBangla) "${division.nameBn} বিভাগ" else "${division.nameEn} Division",
@@ -402,7 +428,7 @@ fun BangladeshScreen(
                                 )
                             }
 
-                            item {
+                            item(key = "bd_level_header_dist_${division.id}", contentType = "level_header") {
                                 LevelSectionHeader(
                                     title = if (isBangla) {
                                         "২য় ধাপ: জেলা নির্বাচন করুন (${toBanglaDigits(division.districts.size)}টি)"
@@ -418,14 +444,17 @@ fun BangladeshScreen(
                             }
 
                             if (isWide) {
-                                val rows = division.districts.chunked(2)
-                                items(rows, key = { row -> row.joinToString("_") { it.id } }) { pair ->
+                                itemsIndexed(
+                                    items = wideDistrictRows,
+                                    key = { _, row -> "dist_row_${row.first().id}" },
+                                    contentType = { _, _ -> "district_row" }
+                                ) { rowIdx, pair ->
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                                     ) {
-                                        pair.forEach { district ->
-                                            val globalIdx = division.districts.indexOf(district) + 1
+                                        pair.forEachIndexed { colIdx, district ->
+                                            val globalIdx = rowIdx * 2 + colIdx + 1
                                             val distPinId = "adm_dist_${district.id}"
                                             AdminDistrictCard(
                                                 indexNumber = globalIdx,
@@ -445,7 +474,11 @@ fun BangladeshScreen(
                                     }
                                 }
                             } else {
-                                itemsIndexed(division.districts, key = { _, dist -> dist.id }) { idx, district ->
+                                itemsIndexed(
+                                    items = division.districts,
+                                    key = { _, dist -> dist.id },
+                                    contentType = { _, _ -> "district_card" }
+                                ) { idx, district ->
                                     val distPinId = "adm_dist_${district.id}"
                                     AdminDistrictCard(
                                         indexNumber = idx + 1,
@@ -464,12 +497,8 @@ fun BangladeshScreen(
                         AdminLevel.UPAZILAS -> {
                             val division = selectedDivision!!
                             val district = selectedDistrict!!
-                            val matchingPortal = findMatchingDistrictPortal(
-                                district = district,
-                                allDistricts = uiState.allDistricts
-                            )
 
-                            item {
+                            item(key = "bd_parent_dist_${district.id}", contentType = "parent_banner") {
                                 SelectedParentContextBanner(
                                     badge = if (isBangla) "জেলা" else "DISTRICT",
                                     title = if (isBangla) "${district.nameBn} জেলা" else "${district.nameEn} District",
@@ -478,10 +507,10 @@ fun BangladeshScreen(
                                     } else {
                                         "${division.nameEn} Division • ${district.upazilaCount} Upazilas • ${formatCountEn(district.unionCount)} Unions"
                                     },
-                                    portalActionLabel = if (matchingPortal != null) {
+                                    portalActionLabel = if (matchingDistrictPortal != null) {
                                         if (isBangla) "জেলা পোর্টাল খুলুন" else "Open District Portal"
                                     } else null,
-                                    onOpenPortal = matchingPortal?.let { portal ->
+                                    onOpenPortal = matchingDistrictPortal?.let { portal ->
                                         {
                                             onOpenUrl(
                                                 if (isBangla) portal.nameBn else portal.nameEn,
@@ -492,7 +521,7 @@ fun BangladeshScreen(
                                 )
                             }
 
-                            item {
+                            item(key = "bd_level_header_upz_${district.id}", contentType = "level_header") {
                                 LevelSectionHeader(
                                     title = if (isBangla) {
                                         "৩য় ধাপ: উপজেলা নির্বাচন করুন (${toBanglaDigits(district.upazilas.size)}টি)"
@@ -508,14 +537,17 @@ fun BangladeshScreen(
                             }
 
                             if (isWide) {
-                                val rows = district.upazilas.chunked(2)
-                                items(rows, key = { row -> row.joinToString("_") { it.id } }) { pair ->
+                                itemsIndexed(
+                                    items = wideUpazilaRows,
+                                    key = { _, row -> "upz_row_${row.first().id}" },
+                                    contentType = { _, _ -> "upazila_row" }
+                                ) { rowIdx, pair ->
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                                     ) {
-                                        pair.forEach { upazila ->
-                                            val globalIdx = district.upazilas.indexOf(upazila) + 1
+                                        pair.forEachIndexed { colIdx, upazila ->
+                                            val globalIdx = rowIdx * 2 + colIdx + 1
                                             AdminUpazilaCard(
                                                 indexNumber = globalIdx,
                                                 upazila = upazila,
@@ -544,7 +576,11 @@ fun BangladeshScreen(
                                     }
                                 }
                             } else {
-                                itemsIndexed(district.upazilas, key = { _, upz -> upz.id }) { idx, upazila ->
+                                itemsIndexed(
+                                    items = district.upazilas,
+                                    key = { _, upz -> upz.id },
+                                    contentType = { _, _ -> "upazila_card" }
+                                ) { idx, upazila ->
                                     AdminUpazilaCard(
                                         indexNumber = idx + 1,
                                         upazila = upazila,
@@ -573,19 +609,15 @@ fun BangladeshScreen(
                             val division = selectedDivision!!
                             val district = selectedDistrict!!
                             val upazila = selectedUpazila!!
-                            val matchingPortal = findMatchingDistrictPortal(
-                                district = district,
-                                allDistricts = uiState.allDistricts
-                            )
                             val hasUpazilaUrl = upazila.url.isNotBlank()
-                            val effectivePortalUrl = upazila.url.takeIf { it.isNotBlank() } ?: matchingPortal?.url
+                            val effectivePortalUrl = upazila.url.takeIf { it.isNotBlank() } ?: matchingDistrictPortal?.url
                             val effectivePortalTitle = if (hasUpazilaUrl) {
                                 if (isBangla) "${upazila.nameBn} উপজেলা ওয়েবসাইট" else "${upazila.nameEn} Upazila Website"
                             } else {
-                                if (isBangla) matchingPortal?.nameBn ?: district.nameBn else matchingPortal?.nameEn ?: district.nameEn
+                                if (isBangla) matchingDistrictPortal?.nameBn ?: district.nameBn else matchingDistrictPortal?.nameEn ?: district.nameEn
                             }
 
-                            item {
+                            item(key = "bd_parent_upz_${upazila.id}", contentType = "parent_banner") {
                                 SelectedParentContextBanner(
                                     badge = if (isBangla) "উপজেলা" else "UPAZILA",
                                     title = if (isBangla) "${upazila.nameBn} উপজেলা" else "${upazila.nameEn} Upazila",
@@ -601,7 +633,7 @@ fun BangladeshScreen(
                                     },
                                     portalActionLabel = when {
                                         hasUpazilaUrl -> if (isBangla) "উপজেলা ওয়েবসাইট" else "Upazila Website"
-                                        matchingPortal != null -> if (isBangla) "${district.nameBn} পোর্টাল" else "${district.nameEn} Portal"
+                                        matchingDistrictPortal != null -> if (isBangla) "${district.nameBn} পোর্টাল" else "${district.nameEn} Portal"
                                         else -> null
                                     },
                                     onOpenPortal = effectivePortalUrl?.let { portalUrl ->
@@ -610,7 +642,7 @@ fun BangladeshScreen(
                                 )
                             }
 
-                            item {
+                            item(key = "bd_level_header_union_${upazila.id}", contentType = "level_header") {
                                 LevelSectionHeader(
                                     title = if (isBangla) {
                                         "৪র্থ ধাপ: ইউনিয়ন তালিকা (${toBanglaDigits(upazila.unions.size)}টি)"
@@ -626,7 +658,7 @@ fun BangladeshScreen(
                             }
 
                             if (upazila.unions.isEmpty()) {
-                                item {
+                                item(key = "bd_unions_empty", contentType = "empty_card") {
                                     Card(
                                         shape = RoundedCornerShape(16.dp),
                                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -646,8 +678,11 @@ fun BangladeshScreen(
                                     }
                                 }
                             } else if (isWide) {
-                                val rows = upazila.unions.chunked(2)
-                                itemsIndexed(rows) { rowIdx, pair ->
+                                itemsIndexed(
+                                    items = wideUnionRows,
+                                    key = { rowIdx, _ -> "union_row_${upazila.id}_$rowIdx" },
+                                    contentType = { _, _ -> "union_row" }
+                                ) { rowIdx, pair ->
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -668,7 +703,11 @@ fun BangladeshScreen(
                                     }
                                 }
                             } else {
-                                itemsIndexed(upazila.unions) { idx, unionName ->
+                                itemsIndexed(
+                                    items = upazila.unions,
+                                    key = { idx, unionName -> "union_${upazila.id}_${idx}_$unionName" },
+                                    contentType = { _, _ -> "union_card" }
+                                ) { idx, unionName ->
                                     AdminUnionCard(
                                         indexNumber = idx + 1,
                                         unionName = unionName,
@@ -682,7 +721,7 @@ fun BangladeshScreen(
                 }
 
                 // Official Source Attribution Strip
-                item {
+                item(key = "bd_source_footer", contentType = "source_footer") {
                     val primarySource = uiState.appInfo?.primarySource ?: "https://bangladesh.gov.bd"
                     Surface(
                         onClick = { onOpenUrl("Bangladesh National Portal", primarySource) },
@@ -733,10 +772,13 @@ private fun BangladeshStatsCard(
     onExploreDivisions: () -> Unit
 ) {
     val ext = LocalGovBdColors.current
-    val gradientColors = if (ext.isDark) {
-        listOf(Color(0xFF0A3327), Color(0xFF104B3A))
-    } else {
-        listOf(Color(0xFF006A4E), Color(0xFF00513C))
+    val gradientBrush = remember(ext.isDark) {
+        val gradientColors = if (ext.isDark) {
+            listOf(Color(0xFF0A3327), Color(0xFF104B3A))
+        } else {
+            listOf(Color(0xFF006A4E), Color(0xFF00513C))
+        }
+        Brush.linearGradient(colors = gradientColors)
     }
 
     Card(
@@ -751,7 +793,7 @@ private fun BangladeshStatsCard(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Brush.linearGradient(colors = gradientColors))
+                .background(gradientBrush)
                 .padding(14.dp)
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -770,7 +812,7 @@ private fun BangladeshStatsCard(
                             Text(
                                 text = if (isBangla) "বাংলাদেশ • সংখ্যাগত হিসাব" else "Bangladesh • At a Glance",
                                 style = MaterialTheme.typography.titleMedium.copy(
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = FontWeight.Normal,
                                     fontSize = 15.5.sp
                                 ),
                                 color = Color.White
@@ -798,7 +840,7 @@ private fun BangladeshStatsCard(
                         ) {
                             Text(
                                 text = if (isBangla) "সব বিভাগ" else "All 8 Divs",
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                 color = Color.White,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                             )
@@ -807,36 +849,38 @@ private fun BangladeshStatsCard(
                 }
 
                 // 4 Statistical Tiles
-                val stats = listOf(
-                    StatMetric(
-                        labelBn = "বিভাগ",
-                        labelEn = "Divisions",
-                        valueText = if (isBangla) "${toBanglaDigits(directory.totalDivisions)}টি" else directory.totalDivisions.toString(),
-                        icon = Icons.Rounded.Public,
-                        tag = "stats_card_divisions"
-                    ),
-                    StatMetric(
-                        labelBn = "জেলা",
-                        labelEn = "Districts",
-                        valueText = if (isBangla) "${toBanglaDigits(directory.totalDistricts)}টি" else directory.totalDistricts.toString(),
-                        icon = Icons.Rounded.Map,
-                        tag = "stats_card_districts"
-                    ),
-                    StatMetric(
-                        labelBn = "উপজেলা",
-                        labelEn = "Upazilas",
-                        valueText = if (isBangla) "${toBanglaDigits(directory.totalUpazilas)}টি" else directory.totalUpazilas.toString(),
-                        icon = Icons.Rounded.LocationCity,
-                        tag = "stats_card_upazilas"
-                    ),
-                    StatMetric(
-                        labelBn = "ইউনিয়ন",
-                        labelEn = "Unions",
-                        valueText = if (isBangla) "${formatCountBn(directory.totalUnionsNational)}টি" else formatCountEn(directory.totalUnionsNational),
-                        icon = Icons.Rounded.HolidayVillage,
-                        tag = "stats_card_unions"
+                val stats = remember(directory, isBangla) {
+                    listOf(
+                        StatMetric(
+                            labelBn = "বিভাগ",
+                            labelEn = "Divisions",
+                            valueText = if (isBangla) "${toBanglaDigits(directory.totalDivisions)}টি" else directory.totalDivisions.toString(),
+                            icon = Icons.Rounded.Public,
+                            tag = "stats_card_divisions"
+                        ),
+                        StatMetric(
+                            labelBn = "জেলা",
+                            labelEn = "Districts",
+                            valueText = if (isBangla) "${toBanglaDigits(directory.totalDistricts)}টি" else directory.totalDistricts.toString(),
+                            icon = Icons.Rounded.Map,
+                            tag = "stats_card_districts"
+                        ),
+                        StatMetric(
+                            labelBn = "উপজেলা",
+                            labelEn = "Upazilas",
+                            valueText = if (isBangla) "${toBanglaDigits(directory.totalUpazilas)}টি" else directory.totalUpazilas.toString(),
+                            icon = Icons.Rounded.LocationCity,
+                            tag = "stats_card_upazilas"
+                        ),
+                        StatMetric(
+                            labelBn = "ইউনিয়ন",
+                            labelEn = "Unions",
+                            valueText = if (isBangla) "${formatCountBn(directory.totalUnionsNational)}টি" else formatCountEn(directory.totalUnionsNational),
+                            icon = Icons.Rounded.HolidayVillage,
+                            tag = "stats_card_unions"
+                        )
                     )
-                )
+                }
 
                 if (isWide) {
                     Row(
@@ -947,7 +991,7 @@ private fun StatMetricTile(
                 Text(
                     text = stat.valueText,
                     style = MaterialTheme.typography.titleMedium.copy(
-                        fontWeight = FontWeight.ExtraBold,
+                        fontWeight = FontWeight.Normal,
                         fontSize = 17.sp
                     ),
                     color = Color.White,
@@ -1003,7 +1047,7 @@ private fun AdminBreadcrumbBar(
                         )
                         Text(
                             text = if (isBangla) "ফিরে যান" else "Back",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                             color = ext.brandPrimary
                         )
                     }
@@ -1075,7 +1119,7 @@ private fun BreadcrumbChip(
         Text(
             text = label,
             style = MaterialTheme.typography.labelMedium.copy(
-                fontWeight = if (active) FontWeight.Bold else FontWeight.Medium
+                fontWeight = FontWeight.Normal
             ),
             color = if (active) ext.brandOnPrimary else ext.softMintText,
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
@@ -1104,7 +1148,7 @@ private fun LevelSectionHeader(
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
             text = title,
-            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal),
             color = MaterialTheme.colorScheme.onBackground
         )
         Text(
@@ -1162,7 +1206,7 @@ private fun SelectedParentContextBanner(
                     ) {
                         Text(
                             text = badge,
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                             color = ext.brandPrimary,
                             maxLines = 1,
                             softWrap = false,
@@ -1172,7 +1216,7 @@ private fun SelectedParentContextBanner(
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = title,
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal),
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
@@ -1197,7 +1241,7 @@ private fun SelectedParentContextBanner(
                     ) {
                         Text(
                             text = portalActionLabel,
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                             color = ext.brandOnPrimary,
                             maxLines = 1,
                             softWrap = false
@@ -1267,7 +1311,7 @@ private fun AdminDivisionCard(
                     Box(contentAlignment = Alignment.Center) {
                         Text(
                             text = if (isBangla) toBanglaDigits(indexNumber) else indexNumber.toString(),
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold),
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                             color = ext.brandPrimary
                         )
                     }
@@ -1283,7 +1327,7 @@ private fun AdminDivisionCard(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = if (isBangla) "${division.nameBn} বিভাগ" else "${division.nameEn} Division",
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal),
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -1384,7 +1428,7 @@ private fun AdminDistrictCard(
                     Box(contentAlignment = Alignment.Center) {
                         Text(
                             text = if (isBangla) toBanglaDigits(indexNumber) else indexNumber.toString(),
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                             color = ext.brandPrimary
                         )
                     }
@@ -1401,7 +1445,7 @@ private fun AdminDistrictCard(
                 Text(
                     text = if (isBangla) "${district.nameBn} জেলা" else "${district.nameEn} District",
                     style = MaterialTheme.typography.titleMedium.copy(
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Normal,
                         fontSize = 15.5.sp
                     ),
                     color = MaterialTheme.colorScheme.onSurface,
@@ -1506,7 +1550,7 @@ private fun AdminUpazilaCard(
                         Box(contentAlignment = Alignment.Center) {
                             Text(
                                 text = if (isBangla) toBanglaDigits(indexNumber) else indexNumber.toString(),
-                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                                 color = ext.brandPrimary
                             )
                         }
@@ -1523,7 +1567,7 @@ private fun AdminUpazilaCard(
                     Text(
                         text = if (isBangla) upazila.nameBn else upazila.nameEn,
                         style = MaterialTheme.typography.titleSmall.copy(
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.Normal,
                             fontSize = 15.sp
                         ),
                         color = MaterialTheme.colorScheme.onSurface,
@@ -1587,7 +1631,7 @@ private fun AdminUpazilaCard(
                         ) {
                             Text(
                                 text = if (isBangla) "ওয়েবসাইট" else "Website",
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                 color = ext.brandOnPrimary,
                                 maxLines = 1
                             )
@@ -1640,7 +1684,7 @@ private fun AdminUnionCard(
                     Box(contentAlignment = Alignment.Center) {
                         Text(
                             text = if (isBangla) toBanglaDigits(indexNumber) else indexNumber.toString(),
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                             color = ext.brandPrimary
                         )
                     }
@@ -1655,7 +1699,7 @@ private fun AdminUnionCard(
                 Text(
                     text = unionName,
                     style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Normal,
                         fontSize = 15.sp
                     ),
                     color = MaterialTheme.colorScheme.onSurface,
@@ -1730,7 +1774,7 @@ private fun AdminSearchResultCard(
                     ) {
                         Text(
                             text = if (isBangla) match.typeLabelBn else match.typeLabelEn,
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                             color = ext.softMintText,
                             maxLines = 1,
                             softWrap = false,
@@ -1748,7 +1792,7 @@ private fun AdminSearchResultCard(
                 }
                 Text(
                     text = if (isBangla) match.titleBn else match.titleEn,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
@@ -1775,7 +1819,7 @@ private fun AdminSearchResultCard(
                     ) {
                         Text(
                             text = if (isBangla) "ওয়েবসাইট" else "Portal",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                             color = ext.brandOnPrimary,
                             maxLines = 1,
                             softWrap = false
@@ -1836,7 +1880,7 @@ private fun AdminEmptySearchCard(
             ) {
                 Text(
                     text = if (isBangla) "অনুসন্ধান মুছুন" else "Clear Search",
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                     color = ext.brandPrimary,
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
                 )
@@ -1859,7 +1903,7 @@ private fun CountPill(
             text = text,
             style = MaterialTheme.typography.labelSmall.copy(
                 fontSize = 10.5.sp,
-                fontWeight = FontWeight.SemiBold
+                fontWeight = FontWeight.Normal
             ),
             color = if (isAmber) ext.amberText else ext.softMintText,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),

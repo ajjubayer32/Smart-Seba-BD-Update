@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/assets/app-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;600;700&family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Poppins:wght@400;600;700&family=Roboto:wght@400;500;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#eef4ff;--card:#ffffff;--ink:#0f172a;--muted:#52637a;
@@ -17,7 +17,7 @@
 *{box-sizing:border-box}
 body{
   margin:0;
-  font-family:"Plus Jakarta Sans","Noto Sans Bengali",system-ui,-apple-system,sans-serif;
+  font-family:"Poppins","Hind Siliguri",system-ui,-apple-system,sans-serif;
   background:radial-gradient(circle at top right,#dbeafe 0%,var(--bg) 45%,#e7f6f0 100%);
   color:var(--ink);
   min-height:100vh
@@ -34,12 +34,12 @@ header{
   display:flex;align-items:center;justify-content:center;flex-shrink:0
 }
 .logoFrame img{width:100%;height:100%;object-fit:cover}
-header h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.2px}
+header h1{margin:0;font-size:19px;font-weight:400;letter-spacing:-.2px}
 header small{display:block;font-size:12px;opacity:.9;margin-top:2px}
 .pill{
   display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;
   background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);
-  font-size:12px;font-weight:600;color:#fff;text-decoration:none
+  font-size:12px;font-weight:400;color:#fff;text-decoration:none
 }
 .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.28)}
 .wrap{max-width:1160px;margin:24px auto;padding:0 16px}
@@ -53,8 +53,8 @@ header small{display:block;font-size:12px;opacity:.9;margin-top:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
 .stat{background:#fff;border:1px solid var(--border);border-top:3px solid var(--brand);border-radius:14px;padding:14px;font-size:12.5px;color:var(--muted)}
-.stat b{font-size:24px;color:var(--brand);display:block}
-label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 5px}
+.stat b{font-size:24px;color:var(--brand);display:block;font-weight:400}
+label{display:block;font-size:12px;font-weight:400;color:var(--muted);margin:10px 0 5px}
 input,select,textarea{
   width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:11px;
   font-size:13.5px;background:#fafcff;color:var(--ink);font-family:inherit;outline:none
@@ -62,7 +62,7 @@ input,select,textarea{
 input:focus,select:focus,textarea:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(11,74,159,.12)}
 button{
   background:linear-gradient(135deg,#0b4a9f,#0d5cc7);color:#fff;border:none;border-radius:11px;
-  padding:10px 16px;font-weight:700;cursor:pointer;font-size:13px;font-family:inherit
+  padding:10px 16px;font-weight:400;cursor:pointer;font-size:13px;font-family:inherit
 }
 button.sec{background:#eef4ff;color:var(--brand);border:1px solid #d5e3f8}
 button.danger{background:#fef2f2;color:var(--red);border:1px solid #fecaca}
@@ -72,11 +72,12 @@ button.danger{background:#fef2f2;color:var(--red);border:1px solid #fecaca}
 }
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--border);vertical-align:middle}
-th{color:var(--muted);font-size:11.5px;text-transform:uppercase;background:#f8fafd}
-.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;background:var(--soft);color:var(--brand);font-weight:700}
+th{color:var(--muted);font-size:11.5px;text-transform:uppercase;background:#f8fafd;font-weight:400}
+h1,h2,h3,b,strong{font-weight:400}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;background:var(--soft);color:var(--brand);font-weight:400}
 .toast{
   position:fixed;right:18px;bottom:18px;background:#0b2447;color:#fff;padding:12px 18px;
-  border-radius:12px;display:none;z-index:99;box-shadow:0 12px 28px rgba(0,0,0,.22);font-size:13px;font-weight:600
+  border-radius:12px;display:none;z-index:99;box-shadow:0 12px 28px rgba(0,0,0,.22);font-size:13px;font-weight:400
 }
 .hidden{display:none!important}
 </style>
@@ -86,7 +87,7 @@ th{color:var(--muted);font-size:11.5px;text-transform:uppercase;background:#f8fa
   <div class="brandWrap">
     <div class="logoFrame">
       <img id="hdrLogoImg" src="/assets/app-logo.png" onerror="this.style.display='none';document.getElementById('hdrFallback').style.display='flex'">
-      <span id="hdrFallback" style="display:none;color:#0b4a9f;font-weight:800;font-size:18px">SB</span>
+      <span id="hdrFallback" style="display:none;color:#0b4a9f;font-weight:400;font-size:18px">SB</span>
     </div>
     <div>
       <h1>Smart Seba BD — Cloud Web Admin Portal</h1>
@@ -120,14 +121,12 @@ th{color:var(--muted);font-size:11.5px;text-transform:uppercase;background:#f8fa
     <div class="stats">
       <div class="stat"><b id="stVersion">1</b>Cloud Config Version</div>
       <div class="stat"><b id="stEntries">0</b>Published Cloud Entries</div>
-      <div class="stat"><b id="stBnFont" style="font-size:16px">Noto Sans Bengali</b>বাংলা ফন্ট</div>
-      <div class="stat"><b id="stEnFont" style="font-size:16px">Plus Jakarta Sans</b>English Font</div>
     </div>
 
     <div class="card">
       <div class="row" style="justify-content:space-between">
         <div>
-          <h3 style="margin:0">ব্র্যান্ডিং, অ্যাপ লোগো এবং বাংলা / ইংরেজি ফন্ট কন্ট্রোল</h3>
+          <h3 style="margin:0">ব্র্যান্ডিং ও অ্যাপ লোগো কন্ট্রোল</h3>
           <small style="color:var(--muted)">এখানে সেভ করলে AI Studio বা যেকোনো ডিভাইসের অ্যাপে সাথে সাথে আপডেট হবে</small>
         </div>
         <span class="badge" id="adminEmailBadge">Admin</span>
@@ -139,29 +138,6 @@ th{color:var(--muted);font-size:11.5px;text-transform:uppercase;background:#f8fa
         <div><label>ট্যাগলাইন (বাংলা)</label><input id="c_taglineBn" placeholder="সকল সরকারি সেবা হাতের মুঠোয়"></div>
         <div><label>Tagline (English)</label><input id="c_taglineEn" placeholder="All Govt Services at Your Fingertips"></div>
         <div><label>মূল সরকারি সোর্স URL</label><input id="c_sourceUrl" placeholder="https://bangladesh.gov.bd"></div>
-      </div>
-
-      <div class="grid" style="margin-top:8px">
-        <div>
-          <label>অ্যাপের বাংলা ফন্ট (Bangla Font)</label>
-          <select id="c_bnFont" onchange="updateFontPreview()">
-            <option value="noto_sans_bengali">Noto Sans Bengali (ডিফল্ট পরিচ্ছন্ন)</option>
-            <option value="hind_siliguri">Hind Siliguri (আধুনিক পঠনযোগ্য)</option>
-            <option value="baloo_da_2">Baloo Da 2 (গোল ও প্রাণবন্ত)</option>
-            <option value="tiro_bangla">Tiro Bangla (ক্লাসিক বাংলা)</option>
-          </select>
-          <div class="fontPreview" id="bnFontPreview">স্মার্ট সেবা বিডি — সকল সরকারি ও নাগরিক সেবা এখন এক ঠিকানায়।</div>
-        </div>
-        <div>
-          <label>App English Font</label>
-          <select id="c_enFont" onchange="updateFontPreview()">
-            <option value="plus_jakarta_sans">Plus Jakarta Sans (Modern UI)</option>
-            <option value="roboto">Roboto (Classic Android)</option>
-            <option value="inter">Inter (Crisp Directory)</option>
-            <option value="poppins">Poppins (Geometric Friendly)</option>
-          </select>
-          <div class="fontPreview" id="enFontPreview">Smart Seba BD — All Bangladesh Government Portals & Services.</div>
-        </div>
       </div>
 
       <div class="grid" style="margin-top:8px">
@@ -255,31 +231,11 @@ if (location.protocol === 'file:') {
   document.getElementById('localPortalLink').classList.add('hidden');
 }
 
-const BN_FONTS = {
-  noto_sans_bengali: '"Noto Sans Bengali", sans-serif',
-  hind_siliguri: '"Hind Siliguri", sans-serif',
-  baloo_da_2: '"Baloo Da 2", sans-serif',
-  tiro_bangla: '"Tiro Bangla", serif'
-};
-const EN_FONTS = {
-  plus_jakarta_sans: '"Plus Jakarta Sans", sans-serif',
-  roboto: '"Roboto", sans-serif',
-  inter: '"Inter", sans-serif',
-  poppins: '"Poppins", sans-serif'
-};
-
 window.toast = function(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg;
   el.style.display = 'block';
   setTimeout(() => { el.style.display = 'none'; }, 2800);
-};
-
-window.updateFontPreview = function() {
-  const bn = document.getElementById('c_bnFont').value;
-  const en = document.getElementById('c_enFont').value;
-  document.getElementById('bnFontPreview').style.fontFamily = BN_FONTS[bn] || BN_FONTS.noto_sans_bengali;
-  document.getElementById('enFontPreview').style.fontFamily = EN_FONTS[en] || EN_FONTS.plus_jakarta_sans;
 };
 
 window.compressImageToInput = function(input, targetId) {
@@ -348,15 +304,11 @@ function startListeners() {
     const d = snap.data();
     currentConfig = d;
     document.getElementById('stVersion').textContent = String(d.version || 1);
-    document.getElementById('stBnFont').textContent = d.banglaFontKey || 'noto_sans_bengali';
-    document.getElementById('stEnFont').textContent = d.englishFontKey || 'plus_jakarta_sans';
     document.getElementById('c_appNameBn').value = d.appNameBn || '';
     document.getElementById('c_appNameEn').value = d.appNameEn || '';
     document.getElementById('c_taglineBn').value = d.taglineBn || '';
     document.getElementById('c_taglineEn').value = d.taglineEn || '';
     document.getElementById('c_sourceUrl').value = d.primarySourceUrl || '';
-    document.getElementById('c_bnFont').value = d.banglaFontKey || 'noto_sans_bengali';
-    document.getElementById('c_enFont').value = d.englishFontKey || 'plus_jakarta_sans';
     document.getElementById('c_logoUrl').value = d.customAppLogoUrl || '';
     document.getElementById('c_sealUrl').value = d.customGovtSealUrl || '';
     document.getElementById('c_discBn').value = d.disclaimerBn || '';
@@ -365,7 +317,6 @@ function startListeners() {
       document.getElementById('hdrLogoImg').src = d.customAppLogoUrl;
       document.getElementById('hdrLogoImg').style.display = 'block';
     }
-    updateFontPreview();
   }, (err) => {
     document.getElementById('syncStatusText').textContent = 'Permission check failed: ' + err.code;
   });
@@ -404,8 +355,8 @@ window.saveCloudConfig = async function() {
     const payload = {
       updatedByUid: currentUser.uid,
       version: nextVersion,
-      banglaFontKey: document.getElementById('c_bnFont').value,
-      englishFontKey: document.getElementById('c_enFont').value,
+      banglaFontKey: 'hind_siliguri',
+      englishFontKey: 'poppins',
       createdAt: prevCreated || serverTimestamp(),
       updatedAt: serverTimestamp()
     };
@@ -500,7 +451,6 @@ window.clearEntryForm = function() {
 
 function escHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function escAttr(s){return String(s||'').replace(/'/g,"\\'").replace(/"/g,'&quot;');}
-updateFontPreview();
 </script>
 </body>
 </html>

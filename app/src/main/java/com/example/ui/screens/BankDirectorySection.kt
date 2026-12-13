@@ -37,6 +37,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -45,8 +47,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -57,6 +59,7 @@ import com.example.ui.components.formatStatCount
 import com.example.ui.components.isLikelyGovtEntity
 import com.example.ui.theme.LocalGovBdColors
 
+@Immutable
 data class BankCategoryGroupSpec(
     val key: String,
     val chipBn: String,
@@ -67,6 +70,52 @@ data class BankCategoryGroupSpec(
     val subtitleEn: String,
     val colorKey: String
 )
+
+@Immutable
+data class BankDirectoryMemo(
+    val categoryCounts: Map<String, Int>,
+    val visibleBanks: List<HomeOrgItem>,
+    val grouped: List<Pair<BankCategoryGroupSpec, List<HomeOrgItem>>>,
+    val uncategorized: List<HomeOrgItem>
+)
+
+@Composable
+fun rememberBankDirectoryMemo(
+    allBanks: List<HomeOrgItem>,
+    filteredBanks: List<HomeOrgItem>,
+    selectedCategoryKey: String
+): BankDirectoryMemo {
+    val categoryCounts = remember(allBanks) {
+        allBanks.groupingBy { it.bankCategory }.eachCount()
+    }
+    val visibleBanks = remember(filteredBanks, selectedCategoryKey) {
+        if (selectedCategoryKey == "all") {
+            filteredBanks
+        } else {
+            filteredBanks.filter { it.bankCategory == selectedCategoryKey }
+        }
+    }
+    val (grouped, uncategorized) = remember(visibleBanks, selectedCategoryKey) {
+        if (selectedCategoryKey != "all" || visibleBanks.isEmpty()) {
+            emptyList<Pair<BankCategoryGroupSpec, List<HomeOrgItem>>>() to emptyList()
+        } else {
+            val g = BANK_CATEGORY_GROUPS.mapNotNull { spec ->
+                val groupItems = visibleBanks.filter { it.bankCategory == spec.key }
+                if (groupItems.isEmpty()) null else spec to groupItems
+            }
+            val uncat = visibleBanks.filter { b -> BANK_CATEGORY_GROUPS.none { it.key == b.bankCategory } }
+            g to uncat
+        }
+    }
+    return remember(categoryCounts, visibleBanks, grouped, uncategorized) {
+        BankDirectoryMemo(
+            categoryCounts = categoryCounts,
+            visibleBanks = visibleBanks,
+            grouped = grouped,
+            uncategorized = uncategorized
+        )
+    }
+}
 
 val BANK_CATEGORY_GROUPS: List<BankCategoryGroupSpec> = listOf(
     BankCategoryGroupSpec(
@@ -137,6 +186,7 @@ fun bankGroupColorKey(categoryKey: String): String =
 fun LazyListScope.renderCategorizedBankDirectory(
     allBanks: List<HomeOrgItem>,
     filteredBanks: List<HomeOrgItem>,
+    precomputedMemo: BankDirectoryMemo? = null,
     selectedCategoryKey: String,
     onSelectCategoryKey: (String) -> Unit,
     isBangla: Boolean,
@@ -146,10 +196,34 @@ fun LazyListScope.renderCategorizedBankDirectory(
     onDialNumber: (String) -> Unit,
     onCopyText: (label: String, text: String) -> Unit
 ) {
+    val memo = precomputedMemo ?: run {
+        val visible = if (selectedCategoryKey == "all") {
+            filteredBanks
+        } else {
+            filteredBanks.filter { it.bankCategory == selectedCategoryKey }
+        }
+        val grouped = if (selectedCategoryKey == "all" && visible.isNotEmpty()) {
+            BANK_CATEGORY_GROUPS.mapNotNull { spec ->
+                val groupItems = visible.filter { it.bankCategory == spec.key }
+                if (groupItems.isEmpty()) null else spec to groupItems
+            }
+        } else emptyList()
+        val uncategorized = if (selectedCategoryKey == "all" && visible.isNotEmpty()) {
+            visible.filter { b -> BANK_CATEGORY_GROUPS.none { it.key == b.bankCategory } }
+        } else emptyList()
+        BankDirectoryMemo(
+            categoryCounts = allBanks.groupingBy { it.bankCategory }.eachCount(),
+            visibleBanks = visible,
+            grouped = grouped,
+            uncategorized = uncategorized
+        )
+    }
+
     // 1. Category Filter Strip (Mobile responsive horizontal scroll)
-    item(key = "bank_category_filter_strip") {
+    item(key = "bank_category_filter_strip", contentType = "bank_category_filter_strip") {
         BankCategoryFilterRow(
-            allBanks = allBanks,
+            allBanksCount = allBanks.size,
+            categoryCounts = memo.categoryCounts,
             selectedCategoryKey = selectedCategoryKey,
             onSelectCategoryKey = onSelectCategoryKey,
             isBangla = isBangla
@@ -157,39 +231,33 @@ fun LazyListScope.renderCategorizedBankDirectory(
     }
 
     // 2. Prominent SWIFT Confirmation Warning Banner
-    item(key = "bank_swift_warning_banner") {
+    item(key = "bank_swift_warning_banner", contentType = "bank_swift_warning_banner") {
         SwiftVerificationWarningCard(isBangla = isBangla)
     }
 
-    val visibleBanks = if (selectedCategoryKey == "all") {
-        filteredBanks
-    } else {
-        filteredBanks.filter { it.bankCategory == selectedCategoryKey }
-    }
+    val visibleBanks = memo.visibleBanks
 
     if (visibleBanks.isEmpty()) {
-        item(key = "bank_empty_filter") {
+        item(key = "bank_empty_filter", contentType = "bank_empty_filter") {
             EmptyBankFilterCard(isBangla = isBangla)
         }
         return
     }
 
     if (selectedCategoryKey == "all") {
-        val grouped = BANK_CATEGORY_GROUPS.mapNotNull { spec ->
-            val groupItems = visibleBanks.filter { it.bankCategory == spec.key }
-            if (groupItems.isEmpty()) null else spec to groupItems
-        }
-        val uncategorized = visibleBanks.filter { b -> BANK_CATEGORY_GROUPS.none { it.key == b.bankCategory } }
-
-        grouped.forEach { (spec, groupItems) ->
-            item(key = "bank_grp_hdr_${spec.key}") {
+        memo.grouped.forEach { (spec, groupItems) ->
+            item(key = "bank_grp_hdr_${spec.key}", contentType = "bank_section_header") {
                 BankSectionHeaderCard(
                     spec = spec,
                     count = groupItems.size,
                     isBangla = isBangla
                 )
             }
-            items(groupItems, key = { "detail_bank_${it.id}" }) { bank ->
+            items(
+                items = groupItems,
+                key = { "detail_bank_${it.id}" },
+                contentType = { "bank_detail_card" }
+            ) { bank ->
                 BankDetailCard(
                     item = bank,
                     colorKey = spec.colorKey,
@@ -203,8 +271,12 @@ fun LazyListScope.renderCategorizedBankDirectory(
             }
         }
 
-        if (uncategorized.isNotEmpty()) {
-            items(uncategorized, key = { "detail_bank_${it.id}" }) { bank ->
+        if (memo.uncategorized.isNotEmpty()) {
+            items(
+                items = memo.uncategorized,
+                key = { "detail_bank_${it.id}" },
+                contentType = { "bank_detail_card" }
+            ) { bank ->
                 BankDetailCard(
                     item = bank,
                     colorKey = "blue",
@@ -220,7 +292,7 @@ fun LazyListScope.renderCategorizedBankDirectory(
     } else {
         val activeSpec = BANK_CATEGORY_GROUPS.firstOrNull { it.key == selectedCategoryKey }
         if (activeSpec != null) {
-            item(key = "bank_grp_hdr_${activeSpec.key}") {
+            item(key = "bank_grp_hdr_${activeSpec.key}", contentType = "bank_section_header") {
                 BankSectionHeaderCard(
                     spec = activeSpec,
                     count = visibleBanks.size,
@@ -228,7 +300,11 @@ fun LazyListScope.renderCategorizedBankDirectory(
                 )
             }
         }
-        items(visibleBanks, key = { "detail_bank_${it.id}" }) { bank ->
+        items(
+            items = visibleBanks,
+            key = { "detail_bank_${it.id}" },
+            contentType = { "bank_detail_card" }
+        ) { bank ->
             BankDetailCard(
                 item = bank,
                 colorKey = bankGroupColorKey(bank.bankCategory),
@@ -245,7 +321,8 @@ fun LazyListScope.renderCategorizedBankDirectory(
 
 @Composable
 private fun BankCategoryFilterRow(
-    allBanks: List<HomeOrgItem>,
+    allBanksCount: Int,
+    categoryCounts: Map<String, Int>,
     selectedCategoryKey: String,
     onSelectCategoryKey: (String) -> Unit,
     isBangla: Boolean
@@ -262,9 +339,9 @@ private fun BankCategoryFilterRow(
         val allSelected = selectedCategoryKey == "all"
         BankFilterChipPill(
             label = if (isBangla) {
-                "সবগুলো (${formatStatCount(allBanks.size, true)})"
+                "সবগুলো (${formatStatCount(allBanksCount, true)})"
             } else {
-                "All (${allBanks.size})"
+                "All ($allBanksCount)"
             },
             selected = allSelected,
             accentColor = ext.brandPrimary,
@@ -273,7 +350,7 @@ private fun BankCategoryFilterRow(
         )
 
         BANK_CATEGORY_GROUPS.forEach { spec ->
-            val count = allBanks.count { it.bankCategory == spec.key }
+            val count = categoryCounts[spec.key] ?: 0
             if (count > 0) {
                 val style = categoryColorStyle(spec.colorKey)
                 val isSelected = selectedCategoryKey == spec.key
@@ -321,7 +398,7 @@ private fun BankFilterChipPill(
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelLarge.copy(
-                    fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                    fontWeight = FontWeight.Normal,
                     fontSize = 12.5.sp
                 ),
                 color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface,
@@ -369,7 +446,7 @@ private fun SwiftVerificationWarningCard(isBangla: Boolean) {
                         "Notice: Confirm SWIFT Code Before Transfers"
                     },
                     style = MaterialTheme.typography.labelLarge.copy(
-                        fontWeight = FontWeight.ExtraBold,
+                        fontWeight = FontWeight.Normal,
                         fontSize = 13.sp
                     ),
                     color = ext.amberText
@@ -381,7 +458,8 @@ private fun SwiftVerificationWarningCard(isBangla: Boolean) {
                         "Before entering any SWIFT/BIC code for remittance or international transfers, verify the exact code (especially branch-specific suffix characters) with your bank branch."
                     },
                     style = MaterialTheme.typography.bodySmall.copy(lineHeight = 17.sp),
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = MaterialTheme.colorScheme.onSurface,
+                    textAlign = TextAlign.Justify
                 )
             }
         }
@@ -413,7 +491,7 @@ private fun BankSectionHeaderCard(
             Text(
                 text = if (isBangla) spec.titleBn else spec.titleEn,
                 style = MaterialTheme.typography.titleSmall.copy(
-                    fontWeight = FontWeight.ExtraBold,
+                    fontWeight = FontWeight.Normal,
                     fontSize = 14.5.sp
                 ),
                 color = MaterialTheme.colorScheme.onBackground,
@@ -435,7 +513,7 @@ private fun BankSectionHeaderCard(
         ) {
             Text(
                 text = formatStatCount(count, isBangla),
-                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                 color = style.iconTint,
                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
             )
@@ -470,6 +548,12 @@ internal fun BankDetailCard(
     }
     val surfaceColor = MaterialTheme.colorScheme.surface
     val cardWash = if (ext.isDark) style.chipBg.copy(alpha = 0.45f) else style.chipBg
+    val cardBgBrush = remember(cardWash, surfaceColor) {
+        Brush.verticalGradient(colors = listOf(cardWash, surfaceColor))
+    }
+    val topBarBrush = remember(style.iconGradStart, style.iconGradEnd) {
+        Brush.horizontalGradient(colors = listOf(style.iconGradStart, style.iconGradEnd))
+    }
 
     Surface(
         shape = RoundedCornerShape(15.dp),
@@ -491,13 +575,13 @@ internal fun BankDetailCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Brush.verticalGradient(colors = listOf(cardWash, surfaceColor)))
+                .background(cardBgBrush)
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(2.5.dp)
-                    .background(Brush.horizontalGradient(colors = listOf(style.iconGradStart, style.iconGradEnd)))
+                    .background(topBarBrush)
             )
 
             Column(
@@ -528,7 +612,7 @@ internal fun BankDetailCard(
                             text = title,
                             style = MaterialTheme.typography.titleSmall.copy(
                                 fontSize = 15.sp,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Normal
                             ),
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 2,
@@ -549,7 +633,8 @@ internal fun BankDetailCard(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 2,
-                                overflow = TextOverflow.Ellipsis
+                                overflow = TextOverflow.Ellipsis,
+                                textAlign = TextAlign.Justify
                             )
                         }
                     }
@@ -570,7 +655,7 @@ internal fun BankDetailCard(
                             Text(
                                 text = categoryBadge,
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontWeight = FontWeight.SemiBold,
+                                    fontWeight = FontWeight.Normal,
                                     fontSize = 10.5.sp
                                 ),
                                 color = if (item.isNonScheduled) ext.amberText else style.iconTint,
@@ -597,8 +682,7 @@ internal fun BankDetailCard(
                                 Text(
                                     text = "SWIFT: ${item.swiftCode}",
                                     style = MaterialTheme.typography.labelSmall.copy(
-                                        fontFamily = FontFamily.Monospace,
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.Normal,
                                         fontSize = 11.sp
                                     ),
                                     color = ext.amberText,
@@ -637,7 +721,7 @@ internal fun BankDetailCard(
                                 Text(
                                     text = if (isBangla) "হটলাইন: ${item.hotline}" else "Hotline: ${item.hotline}",
                                     style = MaterialTheme.typography.labelSmall.copy(
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.Normal,
                                         fontSize = 11.sp
                                     ),
                                     color = ext.emergencyAccent,
@@ -669,7 +753,7 @@ internal fun BankDetailCard(
                                 Text(
                                     text = item.appName,
                                     style = MaterialTheme.typography.labelSmall.copy(
-                                        fontWeight = FontWeight.SemiBold,
+                                        fontWeight = FontWeight.Normal,
                                         fontSize = 11.sp
                                     ),
                                     color = ext.verifiedText,
@@ -692,9 +776,8 @@ internal fun BankDetailCard(
                     Text(
                         text = item.domainDisplay,
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontFamily = FontFamily.Monospace,
                             fontSize = 11.5.sp,
-                            fontWeight = FontWeight.Medium
+                            fontWeight = FontWeight.Normal
                         ),
                         color = ext.verifiedText,
                         maxLines = 1,
@@ -748,7 +831,7 @@ internal fun BankDetailCard(
                             ) {
                                 Text(
                                     text = if (isBangla) "ভিজিট করুন" else "Visit",
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                     color = Color.White,
                                     maxLines = 1,
                                     softWrap = false

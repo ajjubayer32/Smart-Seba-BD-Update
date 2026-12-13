@@ -18,7 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -45,6 +45,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -54,8 +56,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -68,12 +70,49 @@ import com.example.ui.components.categoryColorStyle
 import com.example.ui.components.formatStatCount
 import com.example.ui.theme.LocalGovBdColors
 
+@Immutable
 private data class UniversityCategoryVisual(
     val colorKey: String,
     val icon: ImageVector,
     val chipShortBn: String,
     val chipShortEn: String
 )
+
+@Immutable
+data class PublicUniversityDirectoryMemo(
+    val visibleCategories: List<PublicUniversityCategoryGroup>
+)
+
+@Composable
+fun rememberPublicUniversityDirectoryMemo(
+    universityDirectory: PublicUniversityDirectoryData?,
+    query: String,
+    selectedCategoryKey: String,
+    enableTypoTolerantSearch: Boolean
+): PublicUniversityDirectoryMemo {
+    val visibleCategories = remember(universityDirectory, query, selectedCategoryKey, enableTypoTolerantSearch) {
+        universityDirectory?.categories?.mapNotNull { cat ->
+            if (selectedCategoryKey != "all" && cat.categoryId != selectedCategoryKey) {
+                return@mapNotNull null
+            }
+            val filteredItems = if (query.isBlank()) {
+                cat.items
+            } else {
+                cat.items.filter { item ->
+                    GovDirectoryRepository.matchesPublicUniversitySearch(
+                        item = item,
+                        rawQuery = query,
+                        enableTypoTolerance = enableTypoTolerantSearch
+                    )
+                }
+            }
+            if (filteredItems.isEmpty()) null else cat.copy(items = filteredItems)
+        }.orEmpty()
+    }
+    return remember(visibleCategories) {
+        PublicUniversityDirectoryMemo(visibleCategories = visibleCategories)
+    }
+}
 
 private fun universityCategoryVisual(categoryId: String): UniversityCategoryVisual = when (categoryId) {
     "general_university" -> UniversityCategoryVisual(
@@ -122,6 +161,7 @@ private fun universityCategoryVisual(categoryId: String): UniversityCategoryVisu
 
 fun LazyListScope.renderPublicUniversitiesDirectory(
     universityDirectory: PublicUniversityDirectoryData?,
+    precomputedMemo: PublicUniversityDirectoryMemo? = null,
     query: String,
     selectedCategoryKey: String,
     onSelectCategoryKey: (String) -> Unit,
@@ -132,7 +172,7 @@ fun LazyListScope.renderPublicUniversitiesDirectory(
     onOpenUrl: (title: String, url: String) -> Unit
 ) {
     if (universityDirectory == null) {
-        item(key = "pub_univ_loading") {
+        item(key = "pub_univ_loading", contentType = "pub_univ_loading") {
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -156,14 +196,14 @@ fun LazyListScope.renderPublicUniversitiesDirectory(
         return
     }
 
-    item(key = "pub_univ_overview_banner") {
+    item(key = "pub_univ_overview_banner", contentType = "pub_univ_overview_banner") {
         PublicUniversitiesOverviewBanner(
             directory = universityDirectory,
             isBangla = isBangla
         )
     }
 
-    item(key = "pub_univ_category_filter_row") {
+    item(key = "pub_univ_category_filter_row", contentType = "pub_univ_category_filter_row") {
         PublicUniversityCategoryFilterRow(
             directory = universityDirectory,
             selectedCategoryKey = selectedCategoryKey,
@@ -172,26 +212,27 @@ fun LazyListScope.renderPublicUniversitiesDirectory(
         )
     }
 
-    val visibleCategories = universityDirectory.categories.mapNotNull { cat ->
-        if (selectedCategoryKey != "all" && cat.categoryId != selectedCategoryKey) {
-            return@mapNotNull null
-        }
-        val filteredItems = if (query.isBlank()) {
-            cat.items
-        } else {
-            cat.items.filter { item ->
-                GovDirectoryRepository.matchesPublicUniversitySearch(
-                    item = item,
-                    rawQuery = query,
-                    enableTypoTolerance = enableTypoTolerantSearch
-                )
+    val visibleCategories = precomputedMemo?.visibleCategories
+        ?: universityDirectory.categories.mapNotNull { cat ->
+            if (selectedCategoryKey != "all" && cat.categoryId != selectedCategoryKey) {
+                return@mapNotNull null
             }
+            val filteredItems = if (query.isBlank()) {
+                cat.items
+            } else {
+                cat.items.filter { item ->
+                    GovDirectoryRepository.matchesPublicUniversitySearch(
+                        item = item,
+                        rawQuery = query,
+                        enableTypoTolerance = enableTypoTolerantSearch
+                    )
+                }
+            }
+            if (filteredItems.isEmpty()) null else cat.copy(items = filteredItems)
         }
-        if (filteredItems.isEmpty()) null else cat.copy(items = filteredItems)
-    }
 
     if (visibleCategories.isEmpty()) {
-        item(key = "pub_univ_empty_state") {
+        item(key = "pub_univ_empty_state", contentType = "pub_univ_empty_state") {
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -223,15 +264,20 @@ fun LazyListScope.renderPublicUniversitiesDirectory(
 
     visibleCategories.forEach { categoryGroup ->
         val visual = universityCategoryVisual(categoryGroup.categoryId)
-        item(key = "pub_univ_grp_hdr_${categoryGroup.categoryId}") {
+        item(key = "pub_univ_grp_hdr_${categoryGroup.categoryId}", contentType = "pub_univ_section_header") {
             PublicUniversityCategoryHeaderCard(
                 group = categoryGroup,
                 visual = visual,
                 isBangla = isBangla
             )
         }
-        items(categoryGroup.items, key = { "pub_univ_${it.id}" }) { univ ->
+        itemsIndexed(
+            items = categoryGroup.items,
+            key = { _, it -> "pub_univ_${it.id}" },
+            contentType = { _, _ -> "public_university_card" }
+        ) { index, univ ->
             PublicUniversityCard(
+                serialNumber = index + 1,
                 item = univ,
                 colorKey = visual.colorKey,
                 isBangla = isBangla,
@@ -252,10 +298,13 @@ private fun PublicUniversitiesOverviewBanner(
     isBangla: Boolean
 ) {
     val ext = LocalGovBdColors.current
-    val gradientColors = if (ext.isDark) {
-        listOf(Color(0xFF0A3229), Color(0xFF0E4B3D), Color(0xFF135E4B))
-    } else {
-        listOf(Color(0xFF005A43), Color(0xFF007A5B), Color(0xFF0F9B76))
+    val bannerBrush = remember(ext.isDark) {
+        val gradientColors = if (ext.isDark) {
+            listOf(Color(0xFF0A3229), Color(0xFF0E4B3D), Color(0xFF135E4B))
+        } else {
+            listOf(Color(0xFF005A43), Color(0xFF007A5B), Color(0xFF0F9B76))
+        }
+        Brush.linearGradient(colors = gradientColors)
     }
 
     Card(
@@ -270,7 +319,7 @@ private fun PublicUniversitiesOverviewBanner(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Brush.linearGradient(colors = gradientColors))
+                .background(bannerBrush)
                 .padding(16.dp)
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -302,7 +351,7 @@ private fun PublicUniversitiesOverviewBanner(
                                 "Public Universities of Bangladesh"
                             },
                             style = MaterialTheme.typography.titleMedium.copy(
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Normal,
                                 fontSize = 16.sp
                             ),
                             color = Color.White
@@ -314,7 +363,8 @@ private fun PublicUniversitiesOverviewBanner(
                                 "${directory.totalCount} Public Universities organized across ${directory.categories.size} categories"
                             },
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color.White.copy(alpha = 0.90f)
+                            color = Color.White.copy(alpha = 0.90f),
+                            textAlign = TextAlign.Justify
                         )
                     }
                 }
@@ -337,7 +387,7 @@ private fun PublicUniversitiesOverviewBanner(
                                     "${visual.chipShortEn} (${cat.count})"
                                 },
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = FontWeight.Normal,
                                     fontSize = 10.5.sp
                                 ),
                                 color = Color.White,
@@ -382,7 +432,7 @@ private fun PublicUniversityCategoryFilterRow(
                 } else {
                     "All (${directory.totalCount})"
                 },
-                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                 color = if (allSelected) Color.White else MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
                 softWrap = false,
@@ -411,7 +461,7 @@ private fun PublicUniversityCategoryFilterRow(
                     } else {
                         "${cat.categoryEn} (${cat.count})"
                     },
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                     color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     softWrap = false,
@@ -430,6 +480,9 @@ private fun PublicUniversityCategoryHeaderCard(
 ) {
     val ext = LocalGovBdColors.current
     val style = categoryColorStyle(visual.colorKey)
+    val iconBrush = remember(style.iconGradStart, style.iconGradEnd) {
+        Brush.linearGradient(colors = listOf(style.iconGradStart, style.iconGradEnd))
+    }
     Surface(
         shape = RoundedCornerShape(14.dp),
         color = if (ext.isDark) style.chipBg else style.circleBg.copy(alpha = 0.72f),
@@ -450,11 +503,7 @@ private fun PublicUniversityCategoryHeaderCard(
                 modifier = Modifier
                     .size(34.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(
-                        Brush.linearGradient(
-                            colors = listOf(style.iconGradStart, style.iconGradEnd)
-                        )
-                    ),
+                    .background(iconBrush),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -468,7 +517,7 @@ private fun PublicUniversityCategoryHeaderCard(
                 Text(
                     text = if (isBangla) group.categoryBn else group.categoryEn,
                     style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.ExtraBold,
+                        fontWeight = FontWeight.Normal,
                         fontSize = 14.5.sp
                     ),
                     color = MaterialTheme.colorScheme.onSurface
@@ -488,7 +537,7 @@ private fun PublicUniversityCategoryHeaderCard(
             ) {
                 Text(
                     text = if (isBangla) "${formatStatCount(group.items.size, true)}টি" else "${group.items.size}",
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                     color = style.iconTint,
                     modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
                 )
@@ -500,6 +549,7 @@ private fun PublicUniversityCategoryHeaderCard(
 @OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
 private fun PublicUniversityCard(
+    serialNumber: Int,
     item: PublicUniversityItem,
     colorKey: String,
     isBangla: Boolean,
@@ -520,6 +570,12 @@ private fun PublicUniversityCard(
     }
     val surfaceColor = MaterialTheme.colorScheme.surface
     val cardWash = if (ext.isDark) style.chipBg.copy(alpha = 0.50f) else style.chipBg.copy(alpha = 0.55f)
+    val cardBgBrush = remember(cardWash, surfaceColor) {
+        Brush.verticalGradient(colors = listOf(cardWash, surfaceColor))
+    }
+    val topBarBrush = remember(style.iconGradStart, style.iconGradEnd) {
+        Brush.horizontalGradient(colors = listOf(style.iconGradStart, style.iconGradEnd))
+    }
 
     Surface(
         shape = RoundedCornerShape(15.dp),
@@ -541,17 +597,13 @@ private fun PublicUniversityCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Brush.verticalGradient(colors = listOf(cardWash, surfaceColor)))
+                .background(cardBgBrush)
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(2.5.dp)
-                    .background(
-                        Brush.horizontalGradient(
-                            colors = listOf(style.iconGradStart, style.iconGradEnd)
-                        )
-                    )
+                    .background(topBarBrush)
             )
             Column(
                 modifier = Modifier
@@ -580,7 +632,7 @@ private fun PublicUniversityCard(
                             text = title,
                             style = MaterialTheme.typography.titleSmall.copy(
                                 fontSize = 14.5.sp,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Normal
                             ),
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 2,
@@ -618,6 +670,24 @@ private fun PublicUniversityCard(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
+                    Surface(
+                        shape = RoundedCornerShape(6.dp),
+                        color = style.circleBg,
+                        modifier = Modifier.testTag("pub_univ_serial_${item.id}")
+                    ) {
+                        Text(
+                            text = "#${formatStatCount(serialNumber, isBangla)}",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontWeight = FontWeight.Normal,
+                                fontSize = 10.5.sp
+                            ),
+                            color = style.iconTint,
+                            maxLines = 1,
+                            softWrap = false,
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
+                        )
+                    }
+
                     if (item.shortName.isNotBlank()) {
                         Surface(
                             shape = RoundedCornerShape(6.dp),
@@ -626,7 +696,7 @@ private fun PublicUniversityCard(
                             Text(
                                 text = item.shortName,
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontWeight = FontWeight.ExtraBold,
+                                    fontWeight = FontWeight.Normal,
                                     fontSize = 10.5.sp
                                 ),
                                 color = style.iconTint,
@@ -656,7 +726,7 @@ private fun PublicUniversityCard(
                                 Text(
                                     text = item.location,
                                     style = MaterialTheme.typography.labelSmall.copy(
-                                        fontWeight = FontWeight.Medium,
+                                        fontWeight = FontWeight.Normal,
                                         fontSize = 10.5.sp
                                     ),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -685,8 +755,7 @@ private fun PublicUniversityCard(
                             Text(
                                 text = item.domainDisplay,
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontFamily = FontFamily.Monospace,
-                                    fontWeight = FontWeight.SemiBold,
+                                    fontWeight = FontWeight.Normal,
                                     fontSize = 10.sp
                                 ),
                                 color = ext.verifiedText,
@@ -718,7 +787,7 @@ private fun PublicUniversityCard(
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = if (isBangla) "পোর্টাল ভিজিট করুন" else "Visit Portal",
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal)
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Icon(

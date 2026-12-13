@@ -44,14 +44,16 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -65,8 +67,91 @@ import com.example.ui.components.categoryColorStyle
 import com.example.ui.components.formatStatCount
 import com.example.ui.theme.LocalGovBdColors
 
+@Immutable
+data class PostOfficeDirectoryMemo(
+    val normalizedQuery: String,
+    val selectedDivision: PostalDivisionGroup?,
+    val selectedDistrict: PostalDistrictGroup?,
+    val filteredDivisions: List<PostalDivisionGroup>,
+    val filteredOfficeTotal: Int,
+    val filteredUpzTotal: Int,
+    val filteredDistTotal: Int
+)
+
+@Composable
+fun rememberPostOfficeDirectoryMemo(
+    postOfficeDirectory: PostOfficeDirectoryData?,
+    query: String,
+    selectedDivisionKey: String,
+    selectedDistrictKey: String,
+    selectedUpazilaKey: String
+): PostOfficeDirectoryMemo? {
+    val normalizedQuery = remember(query) { normalizeBanglaDigitsForPostSearch(query.trim()) }
+    val selectedDivision = remember(postOfficeDirectory, selectedDivisionKey) {
+        if (postOfficeDirectory == null || selectedDivisionKey == "all") {
+            null
+        } else {
+            postOfficeDirectory.divisions.firstOrNull {
+                it.id == selectedDivisionKey || it.divisionEn.equals(selectedDivisionKey, ignoreCase = true)
+            }
+        }
+    }
+    val selectedDistrict = remember(selectedDivision, selectedDistrictKey) {
+        if (selectedDivision != null && selectedDistrictKey != "all") {
+            selectedDivision.districts.firstOrNull { it.id == selectedDistrictKey }
+        } else {
+            null
+        }
+    }
+    return remember(postOfficeDirectory, normalizedQuery, selectedDivision, selectedDistrict, selectedUpazilaKey) {
+        postOfficeDirectory?.let { dir ->
+            val hasQuery = normalizedQuery.isNotBlank()
+            val filteredDivisions = dir.divisions
+                .filter { div -> selectedDivision == null || div.id == selectedDivision.id }
+                .mapNotNull { div ->
+                    val filteredDists = div.districts
+                        .filter { dist -> selectedDistrict == null || dist.id == selectedDistrict.id }
+                        .mapNotNull { dist ->
+                            val filteredUpzs = dist.upazilas
+                                .filter { upz -> selectedUpazilaKey == "all" || upz.id == selectedUpazilaKey }
+                                .mapNotNull { upz ->
+                                    if (!hasQuery) {
+                                        upz
+                                    } else {
+                                        val distMatches = dist.districtPostalBn.contains(normalizedQuery, true) ||
+                                            dist.districtPostalEn.contains(normalizedQuery, true) ||
+                                            div.divisionBn.contains(normalizedQuery, true) ||
+                                            div.divisionEn.contains(normalizedQuery, true)
+                                        val upzMatches = upz.postalThanaBn.contains(normalizedQuery, true) ||
+                                            upz.postalThanaEn.contains(normalizedQuery, true)
+                                        if (distMatches || upzMatches) {
+                                            upz
+                                        } else {
+                                            val matchingOffices = upz.postOffices.filter { matchesPostOfficeQuery(it, normalizedQuery) }
+                                            if (matchingOffices.isNotEmpty()) upz.copy(postOffices = matchingOffices) else null
+                                        }
+                                    }
+                                }
+                            if (filteredUpzs.isNotEmpty()) dist.copy(upazilas = filteredUpzs) else null
+                        }
+                    if (filteredDists.isNotEmpty()) div.copy(districts = filteredDists) else null
+                }
+            PostOfficeDirectoryMemo(
+                normalizedQuery = normalizedQuery,
+                selectedDivision = selectedDivision,
+                selectedDistrict = selectedDistrict,
+                filteredDivisions = filteredDivisions,
+                filteredOfficeTotal = filteredDivisions.sumOf { it.totalPostOfficesCount },
+                filteredUpzTotal = filteredDivisions.sumOf { it.totalUpazilasCount },
+                filteredDistTotal = filteredDivisions.sumOf { it.districts.size }
+            )
+        }
+    }
+}
+
 fun LazyListScope.renderPostOfficeDirectory(
     postOfficeDirectory: PostOfficeDirectoryData?,
+    precomputedMemo: PostOfficeDirectoryMemo? = null,
     query: String,
     selectedDivisionKey: String,
     onSelectDivisionKey: (String) -> Unit,
@@ -83,7 +168,7 @@ fun LazyListScope.renderPostOfficeDirectory(
     onOpenUrl: (title: String, url: String) -> Unit
 ) {
     if (postOfficeDirectory == null) {
-        item(key = "post_loading_empty") {
+        item(key = "post_loading_empty", contentType = "post_loading_empty") {
             Surface(
                 shape = RoundedCornerShape(16.dp),
                 color = MaterialTheme.colorScheme.surface,
@@ -101,10 +186,10 @@ fun LazyListScope.renderPostOfficeDirectory(
         return
     }
 
-    val normalizedQuery = normalizeBanglaDigitsForPostSearch(query.trim())
+    val normalizedQuery = precomputedMemo?.normalizedQuery ?: normalizeBanglaDigitsForPostSearch(query.trim())
     val hasQuery = normalizedQuery.isNotBlank()
 
-    item(key = "post_hero_banner") {
+    item(key = "post_hero_banner", contentType = "post_hero_banner") {
         PostOfficeHeroBanner(
             data = postOfficeDirectory,
             isBangla = isBangla,
@@ -117,7 +202,7 @@ fun LazyListScope.renderPostOfficeDirectory(
         )
     }
 
-    item(key = "post_disclaimer_card") {
+    item(key = "post_disclaimer_card", contentType = "post_disclaimer_card") {
         PostOfficeDisclaimerCard(
             data = postOfficeDirectory,
             expanded = disclaimerExpanded,
@@ -127,7 +212,7 @@ fun LazyListScope.renderPostOfficeDirectory(
         )
     }
 
-    item(key = "post_division_filters") {
+    item(key = "post_division_filters", contentType = "post_division_filters") {
         PostDivisionFilterRow(
             data = postOfficeDirectory,
             selectedDivisionKey = selectedDivisionKey,
@@ -136,7 +221,7 @@ fun LazyListScope.renderPostOfficeDirectory(
         )
     }
 
-    val selectedDivision = if (selectedDivisionKey == "all") {
+    val selectedDivision = precomputedMemo?.selectedDivision ?: if (selectedDivisionKey == "all") {
         null
     } else {
         postOfficeDirectory.divisions.firstOrNull {
@@ -145,7 +230,7 @@ fun LazyListScope.renderPostOfficeDirectory(
     }
 
     if (selectedDivision != null) {
-        item(key = "post_district_filters_${selectedDivision.id}") {
+        item(key = "post_district_filters_${selectedDivision.id}", contentType = "post_district_filters") {
             PostDistrictFilterRow(
                 division = selectedDivision,
                 selectedDistrictKey = selectedDistrictKey,
@@ -155,14 +240,14 @@ fun LazyListScope.renderPostOfficeDirectory(
         }
     }
 
-    val selectedDistrict = if (selectedDivision != null && selectedDistrictKey != "all") {
+    val selectedDistrict = precomputedMemo?.selectedDistrict ?: if (selectedDivision != null && selectedDistrictKey != "all") {
         selectedDivision.districts.firstOrNull { it.id == selectedDistrictKey }
     } else {
         null
     }
 
     if (selectedDistrict != null) {
-        item(key = "post_upazila_filters_${selectedDistrict.id}") {
+        item(key = "post_upazila_filters_${selectedDistrict.id}", contentType = "post_upazila_filters") {
             PostUpazilaFilterRow(
                 district = selectedDistrict,
                 selectedUpazilaKey = selectedUpazilaKey,
@@ -172,7 +257,7 @@ fun LazyListScope.renderPostOfficeDirectory(
         }
     }
 
-    val filteredDivisions = postOfficeDirectory.divisions
+    val filteredDivisions = precomputedMemo?.filteredDivisions ?: postOfficeDirectory.divisions
         .filter { div ->
             selectedDivision == null || div.id == selectedDivision.id
         }
@@ -206,7 +291,7 @@ fun LazyListScope.renderPostOfficeDirectory(
         }
 
     if (filteredDivisions.isEmpty()) {
-        item(key = "post_empty_result") {
+        item(key = "post_empty_result", contentType = "post_empty_result") {
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -236,11 +321,11 @@ fun LazyListScope.renderPostOfficeDirectory(
         return
     }
 
-    val filteredOfficeTotal = filteredDivisions.sumOf { it.totalPostOfficesCount }
-    val filteredUpzTotal = filteredDivisions.sumOf { it.totalUpazilasCount }
-    val filteredDistTotal = filteredDivisions.sumOf { it.districts.size }
+    val filteredOfficeTotal = precomputedMemo?.filteredOfficeTotal ?: filteredDivisions.sumOf { it.totalPostOfficesCount }
+    val filteredUpzTotal = precomputedMemo?.filteredUpzTotal ?: filteredDivisions.sumOf { it.totalUpazilasCount }
+    val filteredDistTotal = precomputedMemo?.filteredDistTotal ?: filteredDivisions.sumOf { it.districts.size }
 
-    item(key = "post_results_summary") {
+    item(key = "post_results_summary", contentType = "post_results_summary") {
         val redStyle = categoryColorStyle("red")
         Row(
             modifier = Modifier
@@ -255,7 +340,7 @@ fun LazyListScope.renderPostOfficeDirectory(
                 } else {
                     "Division → District → Upazila Directory"
                 },
-                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold),
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                 color = MaterialTheme.colorScheme.onBackground
             )
             Surface(
@@ -269,7 +354,7 @@ fun LazyListScope.renderPostOfficeDirectory(
                     } else {
                         "$filteredDistTotal Dist • $filteredUpzTotal Upz • $filteredOfficeTotal Offices"
                     },
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                     color = redStyle.iconTint,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                 )
@@ -278,7 +363,7 @@ fun LazyListScope.renderPostOfficeDirectory(
     }
 
     filteredDivisions.forEach { division ->
-        item(key = "post_div_hdr_${division.id}") {
+        item(key = "post_div_hdr_${division.id}", contentType = "post_div_hdr") {
             PostalDivisionHeaderCard(
                 division = division,
                 isBangla = isBangla
@@ -290,7 +375,7 @@ fun LazyListScope.renderPostOfficeDirectory(
                 selectedDistrict != null ||
                 district.id in expandedDistrictIds
 
-            item(key = "post_dist_card_${district.id}") {
+            item(key = "post_dist_card_${district.id}", contentType = "post_dist_card") {
                 PostalDistrictCardHeader(
                     district = district,
                     expanded = autoExpand,
@@ -301,7 +386,7 @@ fun LazyListScope.renderPostOfficeDirectory(
 
             if (autoExpand) {
                 district.upazilas.forEach { upazila ->
-                    item(key = "post_upz_hdr_${upazila.id}") {
+                    item(key = "post_upz_hdr_${upazila.id}", contentType = "post_upz_hdr") {
                         PostalUpazilaSectionHeader(
                             upazila = upazila,
                             district = district,
@@ -311,7 +396,8 @@ fun LazyListScope.renderPostOfficeDirectory(
 
                     items(
                         items = upazila.postOffices,
-                        key = { office -> office.id }
+                        key = { office -> office.id },
+                        contentType = { "post_office_row" }
                     ) { office ->
                         PostOfficeRowCard(
                             office = office,
@@ -379,6 +465,15 @@ private fun PostOfficeHeroBanner(
 ) {
     val ext = LocalGovBdColors.current
     val redStyle = categoryColorStyle("red")
+    val heroBrush = remember(ext.isDark) {
+        Brush.linearGradient(
+            colors = if (ext.isDark) {
+                listOf(Color(0xFF4A1018), Color(0xFF3E1828), Color(0xFF0E3C2F))
+            } else {
+                listOf(Color(0xFFB71C1C), Color(0xFF881337), Color(0xFF006A4E))
+            }
+        )
+    }
 
     Card(
         shape = RoundedCornerShape(20.dp),
@@ -391,15 +486,7 @@ private fun PostOfficeHeroBanner(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.linearGradient(
-                        colors = if (ext.isDark) {
-                            listOf(Color(0xFF4A1018), Color(0xFF3E1828), Color(0xFF0E3C2F))
-                        } else {
-                            listOf(Color(0xFFB71C1C), Color(0xFF881337), Color(0xFF006A4E))
-                        }
-                    )
-                )
+                .background(heroBrush)
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
@@ -425,7 +512,7 @@ private fun PostOfficeHeroBanner(
                             "Bangladesh Post Offices Directory"
                         },
                         style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.ExtraBold,
+                            fontWeight = FontWeight.Normal,
                             fontSize = 16.5.sp
                         ),
                         color = Color.White
@@ -437,7 +524,8 @@ private fun PostOfficeHeroBanner(
                             "All post offices & postal codes grouped by Division → District → Upazila"
                         },
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color.White.copy(alpha = 0.9f)
+                        color = Color.White.copy(alpha = 0.9f),
+                        textAlign = TextAlign.Justify
                     )
                 }
             }
@@ -459,7 +547,7 @@ private fun PostOfficeHeroBanner(
                     ) {
                         Text(
                             text = badge,
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                             color = Color.White,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                         )
@@ -492,7 +580,7 @@ private fun PostOfficeHeroBanner(
                     } else {
                         "Visit Official Portal (bdpost.gov.bd)"
                     },
-                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -550,7 +638,7 @@ private fun PostOfficeDisclaimerCard(
                         } else {
                             "Coverage, Postal District & Verification Notice"
                         },
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold),
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
@@ -593,7 +681,8 @@ private fun PostOfficeDisclaimerCard(
                             Text(
                                 text = note,
                                 style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp),
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.92f)
+                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.92f),
+                                textAlign = TextAlign.Justify
                             )
                         }
                     }
@@ -601,7 +690,7 @@ private fun PostOfficeDisclaimerCard(
                     if (data.sourceUrls.isNotEmpty()) {
                         Text(
                             text = if (isBangla) "তথ্যসূত্র লিংক:" else "Reference Sources:",
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         FlowRow(
@@ -634,7 +723,7 @@ private fun PostOfficeDisclaimerCard(
                                         )
                                         Text(
                                             text = if (idx == 0) host else "$host (${idx + 1})",
-                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                             color = MaterialTheme.colorScheme.onSurface,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis
@@ -686,7 +775,7 @@ private fun PostDivisionFilterRow(
                 ) {
                     Text(
                         text = label,
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal),
                         color = if (selected) ext.brandOnPrimary else MaterialTheme.colorScheme.onSurface
                     )
                 }
@@ -732,7 +821,7 @@ private fun PostDistrictFilterRow(
                     Text(
                         text = label,
                         style = MaterialTheme.typography.labelMedium.copy(
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                            fontWeight = FontWeight.Normal
                         ),
                         color = if (selected) ext.brandPrimary else MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -780,7 +869,7 @@ private fun PostUpazilaFilterRow(
                     Text(
                         text = label,
                         style = MaterialTheme.typography.labelMedium.copy(
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                            fontWeight = FontWeight.Normal
                         ),
                         color = if (selected) redStyle.iconTint else MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -823,7 +912,7 @@ private fun PostalDivisionHeaderCard(
                 )
                 Text(
                     text = if (isBangla) "${division.divisionBn} বিভাগ" else "${division.divisionEn} Division",
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold),
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                     color = ext.brandPrimary
                 )
             }
@@ -833,7 +922,7 @@ private fun PostalDivisionHeaderCard(
                 } else {
                     "${division.districts.size} Districts • ${division.totalPostOfficesCount} Offices"
                 },
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                 color = ext.softMintText
             )
         }
@@ -885,7 +974,7 @@ private fun PostalDistrictCardHeader(
                     } else {
                         "${district.districtPostalEn} District (${district.districtPostalBn})"
                     },
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
@@ -946,7 +1035,7 @@ private fun PostalUpazilaSectionHeader(
                     } else {
                         "${upazila.postalThanaEn} (${upazila.postalThanaBn})"
                     },
-                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal),
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -958,7 +1047,7 @@ private fun PostalUpazilaSectionHeader(
                 } else {
                     "${district.districtPostalEn} • ${upazila.postOffices.size}"
                 },
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                 color = redStyle.iconTint
             )
         }
@@ -1009,7 +1098,7 @@ private fun PostOfficeRowCard(
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
                         text = if (isBangla) office.postOfficeBn else office.postOfficeEn,
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
@@ -1044,8 +1133,7 @@ private fun PostOfficeRowCard(
                         Text(
                             text = office.postCode,
                             style = MaterialTheme.typography.titleSmall.copy(
-                                fontFamily = FontFamily.Monospace,
-                                fontWeight = FontWeight.ExtraBold
+                                fontWeight = FontWeight.Normal
                             ),
                             color = redStyle.iconTint
                         )
@@ -1079,8 +1167,9 @@ private fun PostOfficeRowCard(
                         )
                         Text(
                             text = office.verificationNoteBn,
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                            color = MaterialTheme.colorScheme.onSurface
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
+                            color = MaterialTheme.colorScheme.onSurface,
+                            textAlign = TextAlign.Justify
                         )
                     }
                 }
@@ -1112,7 +1201,7 @@ private fun PostOfficeRowCard(
                         ) {
                             Text(
                                 text = sourceHost,
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                 color = ext.brandPrimary,
                                 modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
                             )

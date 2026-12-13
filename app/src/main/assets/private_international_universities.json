@@ -10,6 +10,14 @@
       "count": 116,
       "items": [
         {
+          "id": "priv_univ_16",
+          "serial": 16,
+          "name_bn": "",
+          "name_en": "BRAC University",
+          "website": "https://www.bracu.ac.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/BRAC_University_monogram.svg?width=300"
+        },
+        {
           "id": "priv_univ_1",
           "serial": 1,
           "name_bn": "",
@@ -18,60 +26,12 @@
           "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/North_South_University_Monogram.svg?width=300"
         },
         {
-          "id": "priv_univ_2",
-          "serial": 2,
-          "name_bn": "",
-          "name_en": "University of Science & Technology Chittagong",
-          "website": "https://www.ustc.edu.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/University_of_Science_and_Technology%2C_Chittagong_%28crest%29.png?width=300"
-        },
-        {
           "id": "priv_univ_3",
           "serial": 3,
           "name_bn": "",
           "name_en": "Independent University, Bangladesh",
-          "website": "https://www.iub.edu.bd/",
+          "website": "https://iub.ac.bd/",
           "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A6%BF%E0%A6%AA%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F_%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC%2C_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.svg?width=300"
-        },
-        {
-          "id": "priv_univ_4",
-          "serial": 4,
-          "name_bn": "",
-          "name_en": "Central Women's University",
-          "website": "https://www.cwu.edu.bd/",
-          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B2_%E0%A6%89%E0%A6%87%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8_%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF.jpeg?width=300"
-        },
-        {
-          "id": "priv_univ_5",
-          "serial": 5,
-          "name_bn": "",
-          "name_en": "International University of Business Agriculture & Technology",
-          "website": "https://www.iubat.edu/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/IUBAT2.png?width=300"
-        },
-        {
-          "id": "priv_univ_6",
-          "serial": 6,
-          "name_bn": "",
-          "name_en": "International Islamic University Chittagong",
-          "website": "https://www.iiuc.ac.bd/",
-          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%86%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A7%8D%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A6%BF%E0%A6%95_%E0%A6%87%E0%A6%B8%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%80_%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC_%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE.png?width=300"
-        },
-        {
-          "id": "priv_univ_7",
-          "serial": 7,
-          "name_bn": "",
-          "name_en": "Ahsanullah University of Science and Technology",
-          "website": "https://www.aust.edu/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Ahsanullah_University_of_Science_and_Technology_Logo.svg?width=300"
-        },
-        {
-          "id": "priv_univ_8",
-          "serial": 8,
-          "name_bn": "",
-          "name_en": "American International University-Bangladesh",
-          "website": "https://www.aiub.ac.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/American_International_University-Bangladesh_Monogram.svg?width=300"
         },
         {
           "id": "priv_univ_9",
@@ -82,12 +42,340 @@
           "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/East-west-university-LogoSVG.svg?width=300"
         },
         {
+          "id": "priv_univ_7",
+          "serial": 7,
+          "name_bn": "",
+          "name_en": "Ahsanullah University of Science and Technology",
+          "website": "https://www.aust.edu/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Ahsanullah_University_of_Science_and_Technology_Logo.svg?width=300"
+        },
+        {
+          "id": "priv_univ_24",
+          "serial": 24,
+          "name_bn": "",
+          "name_en": "Daffodil International University",
+          "website": "https://daffodilvarsity.edu.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Daffodil_International_University_Monogram.svg?width=300"
+        },
+        {
+          "id": "priv_univ_8",
+          "serial": 8,
+          "name_bn": "",
+          "name_en": "American International University-Bangladesh",
+          "website": "https://www.aiub.ac.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/American_International_University-Bangladesh_Monogram.svg?width=300"
+        },
+        {
+          "id": "priv_univ_39",
+          "serial": 39,
+          "name_bn": "",
+          "name_en": "United International University",
+          "website": "https://www.uiu.ac.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/United_International_University_Monogram.svg?width=300"
+        },
+        {
           "id": "priv_univ_10",
           "serial": 10,
           "name_bn": "",
           "name_en": "University of Asia Pacific",
           "website": "https://www.uap-bd.edu/",
           "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/University_of_Asia_Pacific_%28Bangladesh%29_logo.png?width=300"
+        },
+        {
+          "id": "priv_univ_47",
+          "serial": 47,
+          "name_bn": "",
+          "name_en": "University of Liberal Arts Bangladesh",
+          "website": "https://www.ulab.edu.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Logo_Signature_of_the_University_of_Liberal_Arts_Bangladesh_%28vector%29.svg?width=300"
+        },
+        {
+          "id": "priv_univ_23",
+          "serial": 23,
+          "name_bn": "",
+          "name_en": "Southeast University",
+          "website": "https://www.seu.edu.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Southeast_University_%28Bangladesh%29_%28logo%29.png?width=300"
+        },
+        {
+          "id": "priv_univ_31",
+          "serial": 31,
+          "name_bn": "",
+          "name_en": "Green University of Bangladesh",
+          "website": "https://www.green.edu.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Green_University_of_Bangladesh_logo.svg?width=300"
+        },
+        {
+          "id": "priv_univ_25",
+          "serial": 25,
+          "name_bn": "",
+          "name_en": "Stamford University Bangladesh",
+          "website": "https://www.stamforduniversity.edu.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Stamford_University_Bangladesh_Monogram.svg?width=300"
+        },
+        {
+          "id": "priv_univ_6",
+          "serial": 6,
+          "name_bn": "",
+          "name_en": "International Islamic University Chittagong",
+          "website": "https://www.iiuc.ac.bd/",
+          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%86%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A7%8D%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A6%BF%E0%A6%95_%E0%A6%87%E0%A6%B8%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%80_%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC_%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE.png?width=300"
+        },
+        {
+          "id": "priv_univ_42",
+          "serial": 42,
+          "name_bn": "",
+          "name_en": "Bangladesh University of Business & Technology",
+          "website": "https://www.bubt.edu.bd/",
+          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF_%E0%A6%85%E0%A6%AC_%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A6%A8%E0%A7%87%E0%A6%B8_%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1_%E0%A6%9F%E0%A7%87%E0%A6%95%E0%A6%A8%E0%A7%8B%E0%A6%B2%E0%A6%9C%E0%A6%BF%E0%A6%B0_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.png?width=300"
+        },
+        {
+          "id": "priv_univ_5",
+          "serial": 5,
+          "name_bn": "",
+          "name_en": "International University of Business Agriculture & Technology",
+          "website": "https://www.iubat.edu/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/IUBAT2.png?width=300"
+        },
+        {
+          "id": "priv_univ_14",
+          "serial": 14,
+          "name_bn": "",
+          "name_en": "Dhaka International University",
+          "website": "https://www.diu.ac/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Dhaka_International_University.png?width=300"
+        },
+        {
+          "id": "priv_univ_36",
+          "serial": 36,
+          "name_bn": "",
+          "name_en": "Eastern University",
+          "website": "https://www.easternuni.edu.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/EU_SEAL.svg?width=300"
+        },
+        {
+          "id": "priv_univ_26",
+          "serial": 26,
+          "name_bn": "",
+          "name_en": "State University of Bangladesh",
+          "website": "https://www.sub.ac.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Updated_SUB_Logo.jpg?width=300"
+        },
+        {
+          "id": "priv_univ_69",
+          "serial": 69,
+          "name_bn": "",
+          "name_en": "Notre Dame University Bangladesh",
+          "website": "https://www.ndub.edu.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Notre_Dame_University_Bangladesh_Monogram.svg?width=300"
+        },
+        {
+          "id": "priv_univ_51",
+          "serial": 51,
+          "name_bn": "",
+          "name_en": "East Delta University",
+          "website": "https://www.eastdelta.edu.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Seal_of_EDU.jpg?width=300"
+        },
+        {
+          "id": "priv_univ_18",
+          "serial": 18,
+          "name_bn": "",
+          "name_en": "Leading University",
+          "website": "https://www.lus.ac.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Leading_University_Logo.png?width=300"
+        },
+        {
+          "id": "priv_univ_22",
+          "serial": 22,
+          "name_bn": "",
+          "name_en": "Premier University",
+          "website": "https://www.puc.ac.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Logo_of_Premier_University_(PU).png?width=300"
+        },
+        {
+          "id": "priv_univ_37",
+          "serial": 37,
+          "name_bn": "",
+          "name_en": "Metropolitan University",
+          "website": "https://www.metrouni.edu.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/MU_Logo.svg?width=300"
+        },
+        {
+          "id": "priv_univ_38",
+          "serial": 38,
+          "name_bn": "",
+          "name_en": "Uttara University",
+          "website": "https://www.uttarauniversity.edu.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Logo_of_Uttara_University.svg?width=300"
+        },
+        {
+          "id": "priv_univ_15",
+          "serial": 15,
+          "name_bn": "",
+          "name_en": "Manarat International University",
+          "website": "https://www.manarat.ac.bd/",
+          "logo_url": "https://manarat.ac.bd/wp-content/uploads/2021/02/miu-logo.jpeg"
+        },
+        {
+          "id": "priv_univ_67",
+          "serial": 67,
+          "name_bn": "",
+          "name_en": "Bangladesh University of Health Sciences",
+          "website": "https://www.buhs.ac.bd/",
+          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF_%E0%A6%85%E0%A6%AC_%E0%A6%B9%E0%A7%87%E0%A6%B2%E0%A7%8D%E2%80%8C%E0%A6%A5_%E0%A6%B8%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A7%87%E0%A6%B8.png?width=300"
+        },
+        {
+          "id": "priv_univ_44",
+          "serial": 44,
+          "name_bn": "",
+          "name_en": "University of Information Technology & Sciences",
+          "website": "https://www.uits.edu.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/University_of_Information_Technology_and_Sciences_Seal.png?width=300"
+        },
+        {
+          "id": "priv_univ_53",
+          "serial": 53,
+          "name_bn": "",
+          "name_en": "Varendra University",
+          "website": "https://www.vu.edu.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Iconlogo.jpg?width=300"
+        },
+        {
+          "id": "priv_univ_55",
+          "serial": 55,
+          "name_bn": "",
+          "name_en": "BGMEA University of Fashion & Technology",
+          "website": "https://www.buft.edu.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/BGMEA_University_of_Fashion_%26_Technology_logo.png?width=300"
+        },
+        {
+          "id": "priv_univ_68",
+          "serial": 68,
+          "name_bn": "",
+          "name_en": "Chittagong Independent University",
+          "website": "https://www.ciu.ac.bd/",
+          "logo_url": "https://ciu.ac.bd/wp-content/uploads/2025/08/logo.png"
+        },
+        {
+          "id": "priv_univ_80",
+          "serial": 80,
+          "name_bn": "",
+          "name_en": "Bangladesh Army University of Science and Technology (BAUST), Saidpur",
+          "website": "https://www.baust.edu.bd/",
+          "logo_url": "https://baust.edu.bd/images/logo.png"
+        },
+        {
+          "id": "priv_univ_81",
+          "serial": 81,
+          "name_bn": "",
+          "name_en": "Bangladesh Army University of Engineering and Technology (BAUET), Qadirabad",
+          "website": "https://www.bauet.ac.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/BAUET_logo.jpg?width=300"
+        },
+        {
+          "id": "priv_univ_82",
+          "serial": 82,
+          "name_bn": "",
+          "name_en": "Bangladesh Army International University of Science & Technology (BAIUST), Comilla",
+          "website": "https://www.baiust.ac.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Cropped-BAIUST-logo-1.png?width=300"
+        },
+        {
+          "id": "priv_univ_84",
+          "serial": 84,
+          "name_bn": "",
+          "name_en": "Canadian University of Bangladesh",
+          "website": "https://www.cub.edu.bd/",
+          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%95%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%A1%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A8_%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF_%E0%A6%85%E0%A6%AC_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6%E0%A7%87%E0%A6%B0_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.png?width=300"
+        },
+        {
+          "id": "priv_univ_45",
+          "serial": 45,
+          "name_bn": "",
+          "name_en": "Primeasia University",
+          "website": "https://www.primeasia.edu.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Primeasia_University_logo.png?width=300"
+        },
+        {
+          "id": "priv_univ_43",
+          "serial": 43,
+          "name_bn": "",
+          "name_en": "Presidency University",
+          "website": "https://www.presidency.edu.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Presidency_University%2C_Bangladesh_Logo.svg?width=300"
+        },
+        {
+          "id": "priv_univ_33",
+          "serial": 33,
+          "name_bn": "",
+          "name_en": "World University of Bangladesh",
+          "website": "https://www.wub.edu.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/World_University_of_Bangladesh_logo.jpg?width=300"
+        },
+        {
+          "id": "priv_univ_34",
+          "serial": 34,
+          "name_bn": "",
+          "name_en": "Shanto-Mariam University of Creative Technology",
+          "website": "https://www.smuct.ac.bd/",
+          "logo_url": "https://smuct.ac.bd/wp-content/uploads/2020/10/SMUCT-Logo-1-Converted.png"
+        },
+        {
+          "id": "priv_univ_2",
+          "serial": 2,
+          "name_bn": "",
+          "name_en": "University of Science & Technology Chittagong",
+          "website": "https://ustc.ac.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/University_of_Science_and_Technology%2C_Chittagong_%28crest%29.png?width=300"
+        },
+        {
+          "id": "priv_univ_29",
+          "serial": 29,
+          "name_bn": "",
+          "name_en": "Northern University Bangladesh",
+          "website": "https://www.nub.ac.bd/",
+          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%A8%E0%A6%B0%E0%A7%8D%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A8_%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF%E0%A6%B0_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.png?width=300"
+        },
+        {
+          "id": "priv_univ_27",
+          "serial": 27,
+          "name_bn": "",
+          "name_en": "City University",
+          "website": "https://www.cityuniversity.ac.bd/",
+          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF_%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF%E0%A6%B0_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.png?width=300"
+        },
+        {
+          "id": "priv_univ_28",
+          "serial": 28,
+          "name_bn": "",
+          "name_en": "Prime University",
+          "website": "https://www.primeuniversity.edu.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Prime_University.png?width=300"
+        },
+        {
+          "id": "priv_univ_19",
+          "serial": 19,
+          "name_bn": "",
+          "name_en": "BGC Trust University Bangladesh",
+          "website": "https://www.bgctub.ac.bd/",
+          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A6%BF%E0%A6%B8%E0%A6%BF_%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%9F_%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6%E0%A7%87%E0%A6%B0_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.png?width=300"
+        },
+        {
+          "id": "priv_univ_66",
+          "serial": 66,
+          "name_bn": "",
+          "name_en": "Port City International University",
+          "website": "https://www.portcity.edu.bd/",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Port_City_International_University_Logo.png?width=300"
+        },
+        {
+          "id": "priv_univ_4",
+          "serial": 4,
+          "name_bn": "",
+          "name_en": "Central Women's University",
+          "website": "https://www.cwu.edu.bd/",
+          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B2_%E0%A6%89%E0%A6%87%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8_%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF.jpeg?width=300"
         },
         {
           "id": "priv_univ_11",
@@ -114,52 +402,12 @@
           "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Asian_University_of_Bangladesh_Logo.jpg?width=300"
         },
         {
-          "id": "priv_univ_14",
-          "serial": 14,
-          "name_bn": "",
-          "name_en": "Dhaka International University",
-          "website": "https://www.diu.ac/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Dhaka_International_University.png?width=300"
-        },
-        {
-          "id": "priv_univ_15",
-          "serial": 15,
-          "name_bn": "",
-          "name_en": "Manarat International University",
-          "website": "https://www.manarat.ac.bd/",
-          "logo_url": "https://manarat.ac.bd/wp-content/uploads/2021/02/miu-logo.jpeg"
-        },
-        {
-          "id": "priv_univ_16",
-          "serial": 16,
-          "name_bn": "",
-          "name_en": "BRAC University",
-          "website": "https://www.bracu.ac.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/BRAC_University_monogram.svg?width=300"
-        },
-        {
           "id": "priv_univ_17",
           "serial": 17,
           "name_bn": "",
           "name_en": "Bangladesh University",
           "website": "https://www.bu.edu.bd/",
           "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/BU_logo_banner.png?width=300"
-        },
-        {
-          "id": "priv_univ_18",
-          "serial": 18,
-          "name_bn": "",
-          "name_en": "Leading University",
-          "website": "https://www.lus.ac.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Leading_University_Logo.png?width=300"
-        },
-        {
-          "id": "priv_univ_19",
-          "serial": 19,
-          "name_bn": "",
-          "name_en": "BGC Trust University Bangladesh",
-          "website": "https://www.bgctub.ac.bd/",
-          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A6%BF%E0%A6%B8%E0%A6%BF_%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%9F_%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6%E0%A7%87%E0%A6%B0_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.png?width=300"
         },
         {
           "id": "priv_univ_20",
@@ -178,84 +426,12 @@
           "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF_%E0%A6%85%E0%A6%AC_%E0%A6%A1%E0%A7%87%E0%A6%AD%E0%A7%87%E0%A6%B2%E0%A6%AA%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F_%E0%A6%85%E0%A6%B2%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%87%E0%A6%9F%E0%A6%BF%E0%A6%AD.jpg?width=300"
         },
         {
-          "id": "priv_univ_22",
-          "serial": 22,
-          "name_bn": "",
-          "name_en": "Premier University",
-          "website": "https://www.puc.ac.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Logo_of_Premier_University_(PU).png?width=300"
-        },
-        {
-          "id": "priv_univ_23",
-          "serial": 23,
-          "name_bn": "",
-          "name_en": "Southeast University",
-          "website": "https://www.seu.edu.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Southeast_University_%28Bangladesh%29_%28logo%29.png?width=300"
-        },
-        {
-          "id": "priv_univ_24",
-          "serial": 24,
-          "name_bn": "",
-          "name_en": "Daffodil International University",
-          "website": "https://daffodilvarsity.edu.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Daffodil_International_University_Monogram.svg?width=300"
-        },
-        {
-          "id": "priv_univ_25",
-          "serial": 25,
-          "name_bn": "",
-          "name_en": "Stamford University Bangladesh",
-          "website": "https://www.stamforduniversity.edu.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Stamford_University_Bangladesh_Monogram.svg?width=300"
-        },
-        {
-          "id": "priv_univ_26",
-          "serial": 26,
-          "name_bn": "",
-          "name_en": "State University of Bangladesh",
-          "website": "https://www.sub.ac.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Updated_SUB_Logo.jpg?width=300"
-        },
-        {
-          "id": "priv_univ_27",
-          "serial": 27,
-          "name_bn": "",
-          "name_en": "City University",
-          "website": "https://www.cityuniversity.ac.bd/",
-          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF_%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF%E0%A6%B0_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.png?width=300"
-        },
-        {
-          "id": "priv_univ_28",
-          "serial": 28,
-          "name_bn": "",
-          "name_en": "Prime University",
-          "website": "https://www.primeuniversity.edu.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Prime_University.png?width=300"
-        },
-        {
-          "id": "priv_univ_29",
-          "serial": 29,
-          "name_bn": "",
-          "name_en": "Northern University Bangladesh",
-          "website": "https://www.nub.ac.bd/",
-          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%A8%E0%A6%B0%E0%A7%8D%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A8_%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF%E0%A6%B0_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.png?width=300"
-        },
-        {
           "id": "priv_univ_30",
           "serial": 30,
           "name_bn": "",
           "name_en": "Southern University Bangladesh",
-          "website": "https://www.southern.edu.bd/",
+          "website": "https://southern.ac.bd/",
           "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%B8%E0%A6%BE%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A8_%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%8F%E0%A6%B0_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.png?width=300"
-        },
-        {
-          "id": "priv_univ_31",
-          "serial": 31,
-          "name_bn": "",
-          "name_en": "Green University of Bangladesh",
-          "website": "https://www.green.edu.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Green_University_of_Bangladesh_logo.svg?width=300"
         },
         {
           "id": "priv_univ_32",
@@ -266,60 +442,12 @@
           "logo_url": "https://www.pundrauniversity.ac.bd/assets/images/logo/logo.png"
         },
         {
-          "id": "priv_univ_33",
-          "serial": 33,
-          "name_bn": "",
-          "name_en": "World University of Bangladesh",
-          "website": "https://www.wub.edu.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/World_University_of_Bangladesh_logo.jpg?width=300"
-        },
-        {
-          "id": "priv_univ_34",
-          "serial": 34,
-          "name_bn": "",
-          "name_en": "Shanto-Mariam University of Creative Technology",
-          "website": "https://www.smuct.ac.bd/",
-          "logo_url": "https://smuct.ac.bd/wp-content/uploads/2020/10/SMUCT-Logo-1-Converted.png"
-        },
-        {
           "id": "priv_univ_35",
           "serial": 35,
           "name_bn": "",
           "name_en": "The Millennium University",
           "website": "https://www.themillenniumuniversity.edu.bd/",
           "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%A6%E0%A7%8D%E0%A6%AF_%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE_%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.jpg?width=300"
-        },
-        {
-          "id": "priv_univ_36",
-          "serial": 36,
-          "name_bn": "",
-          "name_en": "Eastern University",
-          "website": "https://www.easternuni.edu.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/EU_SEAL.svg?width=300"
-        },
-        {
-          "id": "priv_univ_37",
-          "serial": 37,
-          "name_bn": "",
-          "name_en": "Metropolitan University",
-          "website": "https://www.metrouni.edu.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/MU_Logo.svg?width=300"
-        },
-        {
-          "id": "priv_univ_38",
-          "serial": 38,
-          "name_bn": "",
-          "name_en": "Uttara University",
-          "website": "https://www.uttarauniversity.edu.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Logo_of_Uttara_University.svg?width=300"
-        },
-        {
-          "id": "priv_univ_39",
-          "serial": 39,
-          "name_bn": "",
-          "name_en": "United International University",
-          "website": "https://www.uiu.ac.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/United_International_University_Monogram.svg?width=300"
         },
         {
           "id": "priv_univ_40",
@@ -338,52 +466,12 @@
           "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Victoria_University_of_Bangladesh_%28logo%29.png?width=300"
         },
         {
-          "id": "priv_univ_42",
-          "serial": 42,
-          "name_bn": "",
-          "name_en": "Bangladesh University of Business & Technology",
-          "website": "https://www.bubt.edu.bd/",
-          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF_%E0%A6%85%E0%A6%AC_%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A6%A8%E0%A7%87%E0%A6%B8_%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1_%E0%A6%9F%E0%A7%87%E0%A6%95%E0%A6%A8%E0%A7%8B%E0%A6%B2%E0%A6%9C%E0%A6%BF%E0%A6%B0_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.png?width=300"
-        },
-        {
-          "id": "priv_univ_43",
-          "serial": 43,
-          "name_bn": "",
-          "name_en": "Presidency University",
-          "website": "https://www.presidency.edu.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Presidency_University%2C_Bangladesh_Logo.svg?width=300"
-        },
-        {
-          "id": "priv_univ_44",
-          "serial": 44,
-          "name_bn": "",
-          "name_en": "University of Information Technology & Sciences",
-          "website": "https://www.uits.edu.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/University_of_Information_Technology_and_Sciences_Seal.png?width=300"
-        },
-        {
-          "id": "priv_univ_45",
-          "serial": 45,
-          "name_bn": "",
-          "name_en": "Primeasia University",
-          "website": "https://www.primeasia.edu.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Primeasia_University_logo.png?width=300"
-        },
-        {
           "id": "priv_univ_46",
           "serial": 46,
           "name_bn": "",
           "name_en": "Royal University of Dhaka",
           "website": "https://www.royal.edu.bd/",
           "logo_url": "https://www.royal.edu.bd/wp-content/themes/rudtheme/images/logo.png"
-        },
-        {
-          "id": "priv_univ_47",
-          "serial": 47,
-          "name_bn": "",
-          "name_en": "University of Liberal Arts Bangladesh",
-          "website": "https://www.ulab.edu.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Logo_Signature_of_the_University_of_Liberal_Arts_Bangladesh_%28vector%29.svg?width=300"
         },
         {
           "id": "priv_univ_48",
@@ -410,28 +498,12 @@
           "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%86%E0%A6%B6%E0%A6%BE_%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6.jpeg?width=300"
         },
         {
-          "id": "priv_univ_51",
-          "serial": 51,
-          "name_bn": "",
-          "name_en": "East Delta University",
-          "website": "https://www.eastdelta.edu.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Seal_of_EDU.jpg?width=300"
-        },
-        {
           "id": "priv_univ_52",
           "serial": 52,
           "name_bn": "",
           "name_en": "European University of Bangladesh",
-          "website": "http://eub.edu.bd/",
+          "website": "https://eub.edu.bd/",
           "logo_url": "https://eub.edu.bd/images/logo-eub.png"
-        },
-        {
-          "id": "priv_univ_53",
-          "serial": 53,
-          "name_bn": "",
-          "name_en": "Varendra University",
-          "website": "https://www.vu.edu.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Iconlogo.jpg?width=300"
         },
         {
           "id": "priv_univ_54",
@@ -440,14 +512,6 @@
           "name_en": "Hamdard University Bangladesh",
           "website": "https://www.hamdarduniversity.edu.bd/",
           "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A6%A6%E0%A6%B0%E0%A7%8D%E0%A6%A6_%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6.jpg?width=300"
-        },
-        {
-          "id": "priv_univ_55",
-          "serial": 55,
-          "name_bn": "",
-          "name_en": "BGMEA University of Fashion & Technology",
-          "website": "https://www.buft.edu.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/BGMEA_University_of_Fashion_%26_Technology_logo.png?width=300"
         },
         {
           "id": "priv_univ_56",
@@ -530,38 +594,6 @@
           "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Britannia_University_Logo.png?width=300"
         },
         {
-          "id": "priv_univ_66",
-          "serial": 66,
-          "name_bn": "",
-          "name_en": "Port City International University",
-          "website": "https://www.portcity.edu.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Port_City_International_University_Logo.png?width=300"
-        },
-        {
-          "id": "priv_univ_67",
-          "serial": 67,
-          "name_bn": "",
-          "name_en": "Bangladesh University of Health Sciences",
-          "website": "https://www.buhs.ac.bd/",
-          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF_%E0%A6%85%E0%A6%AC_%E0%A6%B9%E0%A7%87%E0%A6%B2%E0%A7%8D%E2%80%8C%E0%A6%A5_%E0%A6%B8%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A7%87%E0%A6%B8.png?width=300"
-        },
-        {
-          "id": "priv_univ_68",
-          "serial": 68,
-          "name_bn": "",
-          "name_en": "Chittagong Independent University",
-          "website": "https://www.ciu.ac.bd/",
-          "logo_url": "https://ciu.ac.bd/wp-content/uploads/2025/08/logo.png"
-        },
-        {
-          "id": "priv_univ_69",
-          "serial": 69,
-          "name_bn": "",
-          "name_en": "Notre Dame University Bangladesh",
-          "website": "https://www.ndub.edu.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Notre_Dame_University_Bangladesh_Monogram.svg?width=300"
-        },
-        {
           "id": "priv_univ_70",
           "serial": 70,
           "name_bn": "",
@@ -642,44 +674,12 @@
           "logo_url": "https://ccnust.ac.bd/frontend/images/ccnustLogo.png"
         },
         {
-          "id": "priv_univ_80",
-          "serial": 80,
-          "name_bn": "",
-          "name_en": "Bangladesh Army University of Science and Technology (BAUST), Saidpur",
-          "website": "https://www.baust.edu.bd/",
-          "logo_url": "https://baust.edu.bd/images/logo.png"
-        },
-        {
-          "id": "priv_univ_81",
-          "serial": 81,
-          "name_bn": "",
-          "name_en": "Bangladesh Army University of Engineering and Technology (BAUET), Qadirabad",
-          "website": "https://www.bauet.ac.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/BAUET_logo.jpg?width=300"
-        },
-        {
-          "id": "priv_univ_82",
-          "serial": 82,
-          "name_bn": "",
-          "name_en": "Bangladesh Army International University of Science & Technology (BAIUST), Comilla",
-          "website": "https://www.baiust.ac.bd/",
-          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Cropped-BAIUST-logo-1.png?width=300"
-        },
-        {
           "id": "priv_univ_83",
           "serial": 83,
           "name_bn": "",
           "name_en": "University of Scholars",
           "website": "https://www.ius.edu.bd/",
           "logo_url": "https://www.ius.edu.bd/public/frontend/images/scholars_logo_02.png"
-        },
-        {
-          "id": "priv_univ_84",
-          "serial": 84,
-          "name_bn": "",
-          "name_en": "Canadian University of Bangladesh",
-          "website": "https://www.cub.edu.bd/",
-          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%95%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%A1%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A8_%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF_%E0%A6%85%E0%A6%AC_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6%E0%A7%87%E0%A6%B0_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.png?width=300"
         },
         {
           "id": "priv_univ_85",
@@ -830,7 +830,7 @@
           "serial": 103,
           "name_bn": "",
           "name_en": "Microland University of Science and Technology",
-          "website": "https://www.microlanduniversity.org/",
+          "website": "https://www.microlanduniversity.com/",
           "logo_url": "https://www.microlanduniversity.org/wp-content/uploads/2023/12/cropped-301508456_449838077164423_944530498278278157_n.png"
         },
         {
@@ -838,7 +838,7 @@
           "serial": 104,
           "name_bn": "",
           "name_en": "R.T.M Al-Kabir Technical University",
-          "website": "https://www.rtm-aktu.edu.bd/",
+          "website": "https://www.rtm-aktu.ac.bd/",
           "logo_url": "https://www.rtm-aktu.ac.bd/images/Logo.png"
         },
         {

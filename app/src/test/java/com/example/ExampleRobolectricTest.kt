@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -20,6 +21,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import com.example.admin.AdminWebServer
@@ -29,8 +31,11 @@ import com.example.ui.GovBdUiState
 import com.example.ui.components.isGenericFaviconUrl
 import com.example.ui.components.normalizeOfficialLogoUrl
 import com.example.ui.components.resolveBundledLogoRes
+import com.example.ui.components.resolveCachedAssetLogoUri
 import com.example.ui.components.resolveOfficialLogoUrl
 import com.example.ui.screens.formatDeveloperCopyrightYears
+import com.example.ui.theme.AppFontFamily
+import com.example.ui.theme.AppTypography
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
@@ -898,32 +903,65 @@ class ExampleRobolectricTest {
   }
 
   @Test
-  fun `settings font picker modal updates bangla and english font preferences`() = runBlocking {
+  fun `single permanent app typography uses poppins and hind siliguri with no bold weights and no font picker in settings`() {
     val context = ApplicationProvider.getApplicationContext<Context>()
-    val prefs = PreferencesRepository(context)
+    val styles = listOf(
+      AppTypography.displayLarge,
+      AppTypography.displayMedium,
+      AppTypography.displaySmall,
+      AppTypography.headlineLarge,
+      AppTypography.headlineMedium,
+      AppTypography.headlineSmall,
+      AppTypography.titleLarge,
+      AppTypography.titleMedium,
+      AppTypography.titleSmall,
+      AppTypography.bodyLarge,
+      AppTypography.bodyMedium,
+      AppTypography.bodySmall,
+      AppTypography.labelLarge,
+      AppTypography.labelMedium,
+      AppTypography.labelSmall
+    )
+    assertTrue(styles.all { it.fontFamily == AppFontFamily })
+    assertTrue(styles.all { it.fontWeight == androidx.compose.ui.text.font.FontWeight.Normal })
+    assertTrue(styles.all { it.fontSynthesis == androidx.compose.ui.text.font.FontSynthesis.None })
+
+    val dualTypeface = com.example.ui.theme.buildAppDualScriptTypeface(context)
+    assertNotNull(dualTypeface)
+    assertFalse(dualTypeface!!.isBold)
+
+    val resolver = androidx.compose.ui.text.font.createFontFamilyResolver(context)
+    val resolvedNormal = resolver.resolve(
+      fontFamily = AppFontFamily,
+      fontWeight = androidx.compose.ui.text.font.FontWeight.Normal
+    ).value as? android.graphics.Typeface
+    val resolvedBold = resolver.resolve(
+      fontFamily = AppFontFamily,
+      fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+    ).value as? android.graphics.Typeface
+    assertNotNull(resolvedNormal)
+    assertNotNull(resolvedBold)
+    assertFalse(resolvedNormal!!.isBold)
+    assertFalse(resolvedBold!!.isBold)
+    assertTrue(resolvedNormal === resolvedBold)
+
+    listOf(R.font.poppins, R.font.hind_siliguri).forEach { fontRes ->
+      val header = context.resources.openRawResource(fontRes).use { input ->
+        ByteArray(4).also { input.read(it) }
+      }
+      assertEquals(0x00.toByte(), header[0])
+      assertEquals(0x01.toByte(), header[1])
+      assertEquals(0x00.toByte(), header[2])
+      assertEquals(0x00.toByte(), header[3])
+    }
+
     waitForHomeReady()
 
     composeTestRule.onNodeWithTag("top_settings_button").performClick()
     composeTestRule.waitForIdle()
 
-    composeTestRule.onNodeWithTag("settings_list")
-      .performScrollToNode(hasTestTag("settings_font_picker_row"))
-    composeTestRule.onNodeWithTag("settings_font_picker_row").performClick()
-    composeTestRule.waitForIdle()
-
-    composeTestRule.onNodeWithTag("font_bn_hind_siliguri").performScrollTo().performClick()
-    composeTestRule.waitForIdle()
-    composeTestRule.onNodeWithTag("font_en_roboto").performScrollTo().performClick()
-    composeTestRule.waitForIdle()
-
-    composeTestRule.waitUntil(timeoutMillis = 5000L) {
-      runBlocking {
-        prefs.selectedBanglaFontFlow.first() == "hind_siliguri" &&
-          prefs.selectedEnglishFontFlow.first() == "roboto"
-      }
-    }
-    assertEquals("hind_siliguri", prefs.selectedBanglaFontFlow.first())
-    assertEquals("roboto", prefs.selectedEnglishFontFlow.first())
+    composeTestRule.onNodeWithTag("settings_list").assertIsDisplayed()
+    composeTestRule.onAllNodesWithTag("settings_font_picker_row").assertCountEquals(0)
   }
 
   @Test
@@ -977,7 +1015,12 @@ class ExampleRobolectricTest {
       assertTrue(dlConn.getHeaderField("Content-Disposition").orEmpty().contains("attachment"))
       dlConn.disconnect()
 
-      // Login & save banglaFontKey + englishFontKey
+      assertFalse(adminHtml.contains("b_banglaFont"))
+      assertFalse(adminHtml.contains("b_englishFont"))
+      assertFalse(cloudHtml.contains("c_bnFont"))
+      assertFalse(cloudHtml.contains("c_enFont"))
+
+      // Login & verify branding update preserves permanent Hind Siliguri + Poppins
       val loginResp = httpPostJson(
         "http://127.0.0.1:$port/api/login",
         JSONObject().put("userId", PreferencesRepository.DEFAULT_ADMIN_USER_ID).put("password", "123456").toString()
@@ -987,13 +1030,12 @@ class ExampleRobolectricTest {
       val fontResp = httpPostJson(
         "http://127.0.0.1:$port/api/branding",
         JSONObject()
-          .put("banglaFontKey", "baloo_da_2")
-          .put("englishFontKey", "poppins")
+          .put("appNameEn", "Smart Seba BD")
           .toString(),
         token = token
       )
       assertTrue(fontResp.getBoolean("ok"))
-      assertEquals("baloo_da_2", prefs.appBrandingPatchFlow.first().banglaFontKey)
+      assertEquals("hind_siliguri", prefs.appBrandingPatchFlow.first().banglaFontKey)
       assertEquals("poppins", prefs.appBrandingPatchFlow.first().englishFontKey)
     } finally {
       server.stop()
@@ -1702,6 +1744,12 @@ class ExampleRobolectricTest {
     assertTrue(allUnivs.any { it.shortName == "DU" && it.website == "https://www.du.ac.bd" })
     assertTrue(allUnivs.any { it.shortName == "BUET" && it.website == "https://www.buet.ac.bd" })
     assertTrue(allUnivs.any { it.shortName == "MIST" && it.categoryId == "specialized_university" })
+    assertTrue(allUnivs.any { it.numericId == 18 && it.website == "https://kiu.ac.bd" })
+    assertTrue(allUnivs.any { it.numericId == 32 && it.website == "https://jstu.ac.bd" })
+    assertTrue(allUnivs.any { it.numericId == 37 && it.website == "https://www.ugc.gov.bd/en/university/detail/147" })
+    assertTrue(allUnivs.any { it.numericId == 38 && it.website == "https://www.ugc.gov.bd/en/university/detail/148" })
+    assertTrue(allUnivs.any { it.numericId == 55 && it.website == "https://smu.edu.bd/" })
+    assertTrue(allUnivs.any { it.numericId == 56 && it.website == "https://kmu.ac.bd/" })
 
     // UI Verification: Bottom Tab "অন্যান্য" -> "পাবলিক বিশ্ববিদ্যালয়" -> 6 Categories -> Filter & Search -> Portal Launch
     waitForHomeReady()
@@ -1728,6 +1776,7 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("category_detail_list")
       .performScrollToNode(hasTestTag("pub_univ_card_pub_univ_39"))
     composeTestRule.onNodeWithTag("pub_univ_card_pub_univ_39").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("pub_univ_serial_pub_univ_39", useUnmergedTree = true).assertIsDisplayed()
 
     composeTestRule.onNodeWithTag("category_detail_list").performScrollToIndex(0)
     composeTestRule.waitForIdle()
@@ -1764,6 +1813,12 @@ class ExampleRobolectricTest {
     assertTrue(allUnivs.all { it.logoUrl.startsWith("https://") })
     assertTrue(allUnivs.none { it.logoUrl.contains("partner/logokkbau", ignoreCase = true) })
     assertTrue(allUnivs.any { it.nameEn == "North South University" && it.website == "https://www.northsouth.edu/" })
+    assertTrue(allUnivs.any { it.id == "priv_univ_2" && it.website == "https://ustc.ac.bd/" })
+    assertTrue(allUnivs.any { it.id == "priv_univ_3" && it.website == "https://iub.ac.bd/" })
+    assertTrue(allUnivs.any { it.id == "priv_univ_30" && it.website == "https://southern.ac.bd/" })
+    assertTrue(allUnivs.any { it.id == "priv_univ_52" && it.website == "https://eub.edu.bd/" })
+    assertTrue(allUnivs.any { it.id == "priv_univ_103" && it.website == "https://www.microlanduniversity.com/" })
+    assertTrue(allUnivs.any { it.id == "priv_univ_104" && it.website == "https://www.rtm-aktu.ac.bd/" })
     assertTrue(allUnivs.any { it.nameEn == "Asian University for Women" && it.categoryId == "international_universities" })
 
     // UI Verification: Bottom Tab "অন্যান্য" -> "প্রাইভেট ও আন্তর্জাতিক বিশ্ববিদ্যালয়" -> 2 Categories -> Filter & Search -> Portal Launch
@@ -1837,6 +1892,9 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("bottom_tab_private").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("private_directory_screen").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("private_directory_list")
+      .performScrollToNode(hasTestTag("private_filter_row"))
+    composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("private_filter_private_banks").performScrollTo().performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("private_search_input").performTextInput("BRAC")
@@ -1854,6 +1912,1138 @@ class ExampleRobolectricTest {
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("helpline_card_999").assertIsDisplayed()
   }
+
+  @Test
+  fun `mfs services repository loads all 4 providers and other hub opens bkash full details`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val repo = GovDirectoryRepository(context)
+    val providers = runBlocking { repo.loadMfsServices() }
+
+    assertEquals(4, providers.size)
+    assertEquals(
+      listOf("mfs_bkash_001", "mfs_nagad_002", "mfs_rocket_003", "mfs_upay_004"),
+      providers.map { it.serviceId }
+    )
+    assertEquals(listOf("*247#", "*167#", "*322#", "*268#"), providers.map { it.ussdCode })
+    assertEquals(listOf("16247", "16167", "16216", "16268"), providers.map { it.contacts.hotline })
+    assertEquals(listOf(8, 11, 10, 6), providers.map { it.quickLinks.size })
+
+    val bkash = providers.first { it.serviceId == "mfs_bkash_001" }
+    assertTrue(bkash.chargesSummaryBn.any { it.valueBn.contains("১৩.৯৫ টাকা") })
+    assertTrue(bkash.limitsSummaryBn.isNotEmpty())
+    assertTrue(bkash.quickGuidesBn.any { it.title == "ভুল নম্বরে টাকা গেলে কী করবেন" })
+    assertTrue(bkash.disclaimerBn.isNotBlank())
+    assertTrue(bkash.tags.contains("bkash"))
+
+    waitForHomeReady()
+    composeTestRule.onNodeWithTag("bottom_tab_other").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("other_hub_list")
+      .performScrollToNode(hasTestTag("hub_mfs_services"))
+    composeTestRule.onNodeWithTag("hub_mfs_services").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("mfs_overview_banner").assertIsDisplayed()
+    providers.forEach { p ->
+      composeTestRule.onNodeWithTag("category_detail_list")
+        .performScrollToNode(hasTestTag("mfs_provider_card_${p.serviceId}"))
+      composeTestRule.onNodeWithTag("mfs_provider_card_${p.serviceId}").assertIsDisplayed()
+    }
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("mfs_open_services_mfs_bkash_001"))
+    composeTestRule.onNodeWithTag("mfs_open_services_mfs_bkash_001", useUnmergedTree = true)
+      .performScrollTo()
+      .performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("mfs_detail_hero_mfs_bkash_001").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("mfs_quick_link_bk_link_01"))
+    composeTestRule.onNodeWithText("চার্জ ক্যালকুলেটর", useUnmergedTree = true).assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("mfs_charges_card_mfs_bkash_001"))
+    composeTestRule.onNodeWithText("১৩.৯৫ টাকা (মাসে ৫০,০০০ টাকা পর্যন্ত, ২টি প্রিয় এজেন্টে)", useUnmergedTree = true)
+      .assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("mfs_guide_mfs_bkash_001_0"))
+    composeTestRule.onNodeWithText("ভুল নম্বরে টাকা গেলে কী করবেন", useUnmergedTree = true).assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("mfs_disclaimer_mfs_bkash_001"))
+    composeTestRule.onNodeWithTag("mfs_disclaimer_mfs_bkash_001").assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("mfs_quick_link_bk_link_01"))
+    composeTestRule.onNodeWithTag("mfs_quick_link_bk_link_01", useUnmergedTree = true)
+      .performScrollTo()
+      .performClick()
+    composeTestRule.waitForIdle()
+
+    val app = ApplicationProvider.getApplicationContext<Application>()
+    val intent = Shadows.shadowOf(app).nextStartedActivity
+    assertEquals(Intent.ACTION_VIEW, intent?.action)
+    assertEquals("https://www.bkash.com/en/customer-service/charge-calculator", intent?.dataString)
+  }
+
+  @Test
+  fun `private tab filters mfs services searches ussd and opens rocket provider detail`() {
+    waitForHomeReady()
+    composeTestRule.onNodeWithTag("bottom_tab_private").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("private_directory_list")
+      .performScrollToNode(hasTestTag("private_filter_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("private_filter_mfs_services").performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    listOf("mfs_bkash_001", "mfs_nagad_002", "mfs_rocket_003", "mfs_upay_004").forEach { id ->
+      composeTestRule.onNodeWithTag("private_directory_list")
+        .performScrollToNode(hasTestTag("priv_mfs_card_$id"))
+      composeTestRule.onNodeWithTag("priv_mfs_card_$id").assertIsDisplayed()
+    }
+
+    composeTestRule.onNodeWithTag("private_directory_list").performScrollToIndex(0)
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("private_search_input").performTextInput("*322#")
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("private_directory_list")
+      .performScrollToNode(hasTestTag("priv_mfs_card_mfs_rocket_003"))
+    composeTestRule.onNodeWithTag("priv_mfs_open_mfs_rocket_003", useUnmergedTree = true)
+      .performScrollTo()
+      .performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("mfs_detail_hero_mfs_rocket_003").assertIsDisplayed()
+    composeTestRule.onNodeWithText("কল 16216", useUnmergedTree = true)
+      .performScrollTo()
+      .assertIsDisplayed()
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("mfs_quick_link_rk_link_01"))
+    composeTestRule.onNodeWithText("১০টি", useUnmergedTree = true)
+      .performScrollTo()
+      .assertIsDisplayed()
+    composeTestRule.onNodeWithTag("mfs_quick_link_rk_link_01").assertIsDisplayed()
+  }
+
+  @Test
+  fun `helplines tab displays cards and interactive detail panel cleanly`() {
+    waitForHomeReady()
+    composeTestRule.onNodeWithTag("bottom_tab_helplines").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("helplines_lazy_list")
+      .performScrollToNode(hasTestTag("helpline_card_999"))
+    composeTestRule.onNodeWithTag("helpline_card_999").assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag("helplines_lazy_list")
+      .performScrollToNode(hasTestTag("helpline_card_102"))
+    composeTestRule.onNodeWithTag("helpline_card_102").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("helpline_details_102", useUnmergedTree = true).assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag("helplines_lazy_list")
+      .performScrollToNode(hasTestTag("helpline_card_333"))
+    composeTestRule.onNodeWithTag("helpline_card_333").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("helpline_details_333", useUnmergedTree = true).assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag("helplines_lazy_list")
+      .performScrollToNode(hasTestTag("helpline_card_102"))
+    composeTestRule.onNodeWithTag("call_102_button", useUnmergedTree = true)
+      .performScrollTo()
+      .performClick()
+    composeTestRule.waitForIdle()
+
+    val app = ApplicationProvider.getApplicationContext<Application>()
+    val dialIntent = Shadows.shadowOf(app).nextStartedActivity
+    assertEquals(Intent.ACTION_DIAL, dialIntent?.action)
+    assertEquals("tel:102", dialIntent?.dataString)
+  }
+
+  @Test
+  fun `mfs official bundled logos and warning banner display on list and detail screens`() {
+    assertEquals(R.drawable.logo_mfs_bkash, resolveBundledLogoRes("mfs_bkash_001", "https://www.bkash.com"))
+    assertEquals(R.drawable.logo_mfs_nagad, resolveBundledLogoRes("mfs_nagad_002", "https://nagad.com.bd"))
+    assertEquals(
+      R.drawable.logo_mfs_rocket,
+      resolveBundledLogoRes("mfs_rocket_003", "https://www.dutchbanglabank.com/rocket/rocket.html")
+    )
+    assertFalse(
+      resolveBundledLogoRes("bank_dbbl", "https://www.dutchbanglabank.com") == R.drawable.logo_mfs_rocket
+    )
+    assertEquals(R.drawable.logo_mfs_upay, resolveBundledLogoRes("mfs_upay_004", "https://www.upaybd.com"))
+
+    waitForHomeReady()
+    composeTestRule.onNodeWithTag("bottom_tab_other").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("other_hub_list")
+      .performScrollToNode(hasTestTag("hub_mfs_services"))
+    composeTestRule.onNodeWithTag("hub_mfs_services").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("mfs_official_warning_banner"))
+    composeTestRule.onNodeWithTag("mfs_official_warning_banner").assertIsDisplayed()
+    composeTestRule.onNodeWithText(
+      "সংশ্লিষ্ট কোম্পানির",
+      substring = true,
+      useUnmergedTree = true
+    ).assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("mfs_open_services_mfs_nagad_002"))
+    composeTestRule.onNodeWithTag("mfs_open_services_mfs_nagad_002", useUnmergedTree = true)
+      .performScrollTo()
+      .performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("mfs_detail_hero_mfs_nagad_002").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("mfs_detail_warning_mfs_nagad_002"))
+    composeTestRule.onNodeWithTag("mfs_detail_warning_mfs_nagad_002").assertIsDisplayed()
+  }
+
+  @Test
+  fun `mobile operators repository and ui integrate across other hub and private tab`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val repo = GovDirectoryRepository(context)
+    val telecom = runBlocking { repo.loadMobileOperators() }
+
+    assertEquals(5, telecom.operators.size)
+    assertEquals(
+      listOf("tel_gp_001", "tel_robi_002", "tel_cirkle_003", "tel_bl_004", "tel_tt_005"),
+      telecom.operators.map { it.serviceId }
+    )
+    assertEquals(R.drawable.logo_tel_gp, resolveBundledLogoRes("tel_gp_001", "https://www.grameenphone.com"))
+    assertEquals(R.drawable.logo_tel_robi, resolveBundledLogoRes("tel_robi_002", "https://www.robi.com.bd"))
+    assertEquals(R.drawable.logo_tel_cirkle, resolveBundledLogoRes("tel_cirkle_003", "https://www.cirkle.com.bd"))
+    assertEquals(R.drawable.logo_tel_bl, resolveBundledLogoRes("tel_bl_004", "https://www.banglalink.net"))
+    assertEquals(R.drawable.logo_tel_tt, resolveBundledLogoRes("tel_tt_005", "https://www.teletalk.com.bd"))
+
+    val cirkle = telecom.operators.first { it.serviceId == "tel_cirkle_003" }
+    assertTrue(cirkle.noteBn.contains("Cirkle") && cirkle.noteBn.contains("০১৬"))
+    assertEquals(7, cirkle.ussdCodesBn.size)
+    assertTrue(telecom.commonGuidesBn.any { g -> g.steps.any { it.contains("*16001#") } })
+    assertTrue(telecom.disclaimerBn.contains("অপারেটরের"))
+
+    waitForHomeReady()
+    composeTestRule.onNodeWithTag("bottom_tab_other").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("other_hub_list")
+      .performScrollToNode(hasTestTag("hub_mobile_operators"))
+    composeTestRule.onNodeWithTag("hub_mobile_operators").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("tel_overview_banner").assertIsDisplayed()
+    telecom.operators.forEach { op ->
+      composeTestRule.onNodeWithTag("category_detail_list")
+        .performScrollToNode(hasTestTag("tel_operator_card_${op.serviceId}"))
+      composeTestRule.onNodeWithTag("tel_operator_card_${op.serviceId}").assertIsDisplayed()
+    }
+
+    composeTestRule.onNodeWithTag("category_detail_list").performScrollToIndex(0)
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("category_detail_back_btn").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("bottom_tab_private").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("private_directory_list")
+      .performScrollToNode(hasTestTag("private_filter_row"))
+    composeTestRule.onNodeWithTag("private_filter_mobile_operators").performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("private_directory_list")
+      .performScrollToNode(hasTestTag("priv_tel_open_tel_cirkle_003"))
+    composeTestRule.onNodeWithTag("priv_tel_open_tel_cirkle_003", useUnmergedTree = true)
+      .performScrollTo()
+      .performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("tel_detail_hero_tel_cirkle_003").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("tel_note_tel_cirkle_003"))
+    composeTestRule.onNodeWithTag("tel_note_tel_cirkle_003").assertIsDisplayed()
+  }
+
+  @Test
+  fun `universities are rank ordered with top institutions first`() = runTest {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val repo = GovDirectoryRepository(context)
+
+    val pubDir = repo.loadPublicUniversityDirectory()
+    val general = pubDir.categories.first { it.categoryId == "general_university" }
+    val sciTech = pubDir.categories.first { it.categoryId == "science_and_technology" }
+    val eng = pubDir.categories.first { it.categoryId == "engineering_and_technology" }
+    val agri = pubDir.categories.first { it.categoryId == "agricultural_and_veterinary" }
+
+    assertEquals("DU", general.items.first().shortName)
+    assertEquals("JU", general.items[1].shortName)
+    assertEquals("RU", general.items[2].shortName)
+    assertEquals("SUST", sciTech.items.first().shortName)
+    assertEquals("BUET", eng.items.first().shortName)
+    assertEquals("BAU", agri.items.first().shortName)
+
+    val privDir = repo.loadPrivateInternationalUniversityDirectory()
+    val privateCat = privDir.categories.first { it.categoryId == "private_universities" }
+    val topFive = privateCat.items.take(5).map { it.nameEn }
+    assertEquals("BRAC University", topFive[0])
+    assertEquals("North South University", topFive[1])
+    assertEquals("Independent University, Bangladesh", topFive[2])
+    assertEquals("East West University", topFive[3])
+    assertEquals("Ahsanullah University of Science and Technology", topFive[4])
+  }
+
+  @Test
+  fun `home global search finds universities thana postcode mfs and mobile operators`() {
+    waitForHomeReady()
+
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val repo = GovDirectoryRepository(context)
+    val pubDir = runBlocking { repo.loadPublicUniversityDirectory() }
+    val buetId = pubDir.categories.flatMap { it.items }.first { it.shortName == "BUET" }.id
+    val thanaDir = runBlocking { repo.loadThanaDirectory() }
+    val gulshanThanaId = GovDirectoryRepository.searchGlobalThanas(thanaDir, "Gulshan").first().id
+    val postDir = runBlocking { repo.loadPostOfficeDirectory() }
+    val post1000Id = GovDirectoryRepository.searchGlobalPostOffices(postDir, "1000").first().id
+
+    composeTestRule.onNodeWithTag("home_search_input").performTextReplacement("BUET")
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("home_list")
+      .performScrollToNode(hasTestTag("search_pub_univ_card_$buetId"))
+    composeTestRule.onNodeWithTag("search_pub_univ_card_$buetId").assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag("home_search_input").performTextReplacement("Gulshan")
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("home_list")
+      .performScrollToNode(hasTestTag("search_thana_card_$gulshanThanaId"))
+    composeTestRule.onNodeWithTag("search_thana_card_$gulshanThanaId").assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag("home_search_input").performTextReplacement("1000")
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("home_list")
+      .performScrollToNode(hasTestTag("search_post_card_$post1000Id"))
+    composeTestRule.onNodeWithTag("search_post_card_$post1000Id").assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag("home_search_input").performTextReplacement("grameenphone")
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("home_list")
+      .performScrollToNode(hasTestTag("search_tel_card_tel_gp_001"))
+    composeTestRule.onNodeWithTag("search_tel_card_tel_gp_001").assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag("home_search_input").performTextReplacement("133329")
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("home_list")
+      .performScrollToNode(hasTestTag("search_prof_card_133329"))
+    composeTestRule.onNodeWithTag("search_prof_card_133329").assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag("home_search_input").performTextReplacement("132843")
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("home_list")
+      .performScrollToNode(hasTestTag("search_tech_card_132843"))
+    composeTestRule.onNodeWithTag("search_tech_card_132843").assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag("home_search_input").performTextReplacement("139384")
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("home_list")
+      .performScrollToNode(hasTestTag("search_govt_tech_card_139384"))
+    composeTestRule.onNodeWithTag("search_govt_tech_card_139384").assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag("home_search_input").performTextReplacement("100112")
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("home_list")
+      .performScrollToNode(hasTestTag("search_college_school_card_100112"))
+    composeTestRule.onNodeWithTag("search_college_school_card_100112").assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag("home_search_input").performTextReplacement("100108")
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("home_list")
+      .performScrollToNode(hasTestTag("search_madrasah_card_100108"))
+    composeTestRule.onNodeWithTag("search_madrasah_card_100108").assertIsDisplayed()
+  }
+
+  @Test
+  fun `professional institutes repository loads all 173 csv records cleanly without survey year and resolves official emblems`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val rawJson = context.assets.open("professional_institutes.json").bufferedReader().use { it.readText() }
+    assertFalse(rawJson.contains("BANBEIS_SURVEY_YEAR", ignoreCase = true))
+
+    val repo = GovDirectoryRepository(context)
+    val institutes = runBlocking { repo.loadProfessionalInstitutes() }
+
+    assertEquals(173, institutes.size)
+    assertEquals(173, institutes.map { it.eiinNo }.distinct().size)
+    assertEquals(
+      listOf("Barishal", "Chattogram", "Dhaka", "Khulna", "Mymensingh", "Rajshahi", "Rangpur", "Sylhet"),
+      institutes.map { it.divisionName }.distinct().sorted()
+    )
+
+    val barishalNursing = institutes.first { it.eiinNo == "133575" }
+    assertEquals("BARISAL NURSING COLLEGE, BARISAL", barishalNursing.instituteName)
+    assertEquals("NOT_APPLICABLE", barishalNursing.isMpo)
+    assertEquals("None", barishalNursing.areaStatusName)
+
+    assertEquals(R.drawable.logo_prof_hamdard_133329, resolveBundledLogoRes("prof_133329"))
+    assertEquals(R.drawable.logo_prof_kyanc_133566, resolveBundledLogoRes("prof_133566"))
+    assertEquals(R.drawable.logo_prof_ghmc_133536, resolveBundledLogoRes("prof_133536"))
+    assertNull(resolveBundledLogoRes("prof_133575"))
+  }
+
+  @Test
+  fun `other hub opens professional institutes directory applies cascading filters and displays all 14 detail fields`() {
+    waitForHomeReady()
+
+    composeTestRule.onNodeWithTag("bottom_tab_other").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("other_hub_list")
+      .performScrollToNode(hasTestTag("hub_professional_institutes"))
+    composeTestRule.onNodeWithTag("hub_professional_institutes").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("prof_overview_banner").assertIsDisplayed()
+
+    // Cascading filter: Division = Dhaka -> District = Tangail -> Thana = Mirzapur -> Level = Degree (Honors)
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("prof_filter_division_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("prof_div_Dhaka", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("prof_filter_district_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("prof_dist_Tangail", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("prof_filter_thana_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("prof_thana_Mirzapur", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("prof_filter_level_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("prof_level_Degree (Honors)", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("prof_card_134422"))
+    composeTestRule.onNodeWithTag("prof_card_134422").assertIsDisplayed()
+
+    // Reset filters, search by EIIN 133329, and open Institute Details view
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("prof_filter_reset_btn"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("prof_filter_reset_btn", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list").performScrollToIndex(0)
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("category_detail_search").performTextInput("133329")
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("prof_card_133329"))
+    composeTestRule.onNodeWithTag("prof_serial_133329", useUnmergedTree = true).assertIsDisplayed()
+    composeTestRule.onNodeWithTag("prof_card_133329").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("prof_detail_hero_133329").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("prof_detail_fields_133329"))
+    composeTestRule.onNodeWithTag("prof_detail_fields_133329").assertIsDisplayed()
+
+    // Assert all 14 CSV fields appear in the Institute Details view and survey year does not
+    listOf(
+      "HAMDARD UNANI MEDICAL COLLEGE & HOSPITAL",
+      "Rajshahi",
+      "Bogura",
+      "Shajahanpur",
+      "Bogura Sadar",
+      "PROFESSIONAL",
+      "Degree (Honors)",
+      "133329",
+      "HUMCH@HAMDARD.COM.BD",
+      "NON-GOVERNMENT",
+      "NO",
+      "CO-EDUCATION",
+      "PLAIN LAND",
+      "DISTRICT SADAR POURA"
+    ).forEach { expectedField ->
+      composeTestRule.onNode(
+        hasAnyAncestor(hasTestTag("prof_detail_fields_133329")).and(hasText(expectedField)),
+        useUnmergedTree = true
+      ).performScrollTo().assertIsDisplayed()
+    }
+    composeTestRule.onAllNodesWithText("BANBEIS_SURVEY_YEAR", substring = true, ignoreCase = true, useUnmergedTree = true)
+      .assertCountEquals(0)
+  }
+
+  @Test
+  fun `technical institutes repository loads all 2353 csv records cleanly without survey year`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val rawJson = context.assets.open("technical_institutes.json").bufferedReader().use { it.readText() }
+    assertFalse(rawJson.contains("BANBEIS_SURVEY_YEAR", ignoreCase = true))
+
+    val repo = GovDirectoryRepository(context)
+    val institutes = runBlocking { repo.loadTechnicalInstitutes() }
+
+    assertEquals(2353, institutes.size)
+    assertEquals(2353, institutes.map { it.eiinNo }.distinct().size)
+    assertEquals(
+      listOf("Barishal", "Chattogram", "Dhaka", "Khulna", "Mymensingh", "Rajshahi", "Rangpur", "Sylhet"),
+      institutes.map { it.divisionName }.distinct().sorted()
+    )
+    assertEquals(64, institutes.map { it.districtName }.distinct().size)
+
+    val chawra = institutes.first { it.eiinNo == "132843" }
+    assertEquals("CHAWRA KARIGARI AND KRISHI COLLEGE", chawra.instituteName)
+    assertEquals("Barishal", chawra.divisionName)
+    assertEquals("Barguna", chawra.districtName)
+    assertEquals("Amtali", chawra.thanaName)
+    assertEquals("TECHNICAL INSTITUTION", chawra.instituteTypeName)
+    assertEquals("DIPLOMA", chawra.educationLevelName)
+    assertEquals("Amtali", chawra.postOfficeName)
+    assertEquals("CHAWRACOLLEGE@GMAIL.COM", chawra.email)
+    assertEquals("NON-GOVERNMENT", chawra.managementName)
+    assertEquals("YES", chawra.isMpo)
+    assertEquals("CO-EDUCATION", chawra.instituteForWhom)
+    assertEquals("COASTAL AREA (INSIDE EMBANKMENT)", chawra.geographicalPositionName)
+    assertEquals("RURAL", chawra.areaStatusName)
+  }
+
+  @Test
+  fun `other hub opens technical institutes directory displays serial numbers filters cascades and shows all 14 detail fields`() {
+    waitForHomeReady()
+
+    composeTestRule.onNodeWithTag("bottom_tab_other").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("other_hub_list")
+      .performScrollToNode(hasTestTag("hub_technical_institutes"))
+    composeTestRule.onNodeWithTag("hub_technical_institutes").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("tech_overview_banner").assertIsDisplayed()
+
+    // Serial badge is rendered beside institute card
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("tech_card_132843"))
+    composeTestRule.onNodeWithTag("tech_serial_132843", useUnmergedTree = true).assertIsDisplayed()
+
+    // Cascading filter: Division = Barishal -> District = Barguna -> Thana = Amtali -> Level = DIPLOMA
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("tech_filter_division_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("tech_div_Barishal", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("tech_filter_district_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("tech_dist_Barguna", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("tech_filter_thana_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("tech_thana_Amtali", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("tech_filter_level_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("tech_level_DIPLOMA", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("tech_card_132843"))
+    composeTestRule.onNodeWithTag("tech_card_132843").assertIsDisplayed()
+
+    // Open Institute Details and verify all 14 CSV fields (and zero BANBEIS_SURVEY_YEAR)
+    composeTestRule.onNodeWithTag("tech_card_132843").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("tech_detail_hero_132843").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("tech_detail_fields_132843"))
+    composeTestRule.onNodeWithTag("tech_detail_fields_132843").assertIsDisplayed()
+
+    listOf(
+      "CHAWRA KARIGARI AND KRISHI COLLEGE",
+      "Barishal",
+      "Barguna",
+      "Amtali",
+      "TECHNICAL INSTITUTION",
+      "DIPLOMA",
+      "132843",
+      "CHAWRACOLLEGE@GMAIL.COM",
+      "NON-GOVERNMENT",
+      "YES",
+      "CO-EDUCATION",
+      "COASTAL AREA (INSIDE EMBANKMENT)",
+      "RURAL"
+    ).forEach { expectedField ->
+      composeTestRule.onAllNodes(
+        hasAnyAncestor(hasTestTag("tech_detail_fields_132843")).and(hasText(expectedField)),
+        useUnmergedTree = true
+      ).onFirst().performScrollTo().assertIsDisplayed()
+    }
+    composeTestRule.onAllNodes(
+      hasAnyAncestor(hasTestTag("tech_detail_fields_132843")).and(hasText("Amtali")),
+      useUnmergedTree = true
+    ).assertCountEquals(2)
+    composeTestRule.onAllNodesWithText("BANBEIS_SURVEY_YEAR", substring = true, ignoreCase = true, useUnmergedTree = true)
+      .assertCountEquals(0)
+  }
+
+  @Test
+  fun `govt technical institutes repository loads all 328 csv records cleanly without survey year`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val rawJson = context.assets.open("govt_technical_institutes.json").bufferedReader().use { it.readText() }
+    assertFalse(rawJson.contains("BANBEIS_SURVEY_YEAR", ignoreCase = true))
+
+    val repo = GovDirectoryRepository(context)
+    val institutes = runBlocking { repo.loadGovtTechnicalInstitutes() }
+
+    assertEquals(328, institutes.size)
+    assertEquals(328, institutes.map { it.eiinNo }.distinct().size)
+    assertEquals(
+      listOf("Barishal", "Chattogram", "Dhaka", "Khulna", "Mymensingh", "Rajshahi", "Rangpur", "Sylhet"),
+      institutes.map { it.divisionName }.distinct().sorted()
+    )
+    assertEquals(64, institutes.map { it.districtName }.distinct().size)
+
+    val tsc = institutes.first { it.eiinNo == "139384" }
+    assertEquals("SHEIKH HASINA TECHNICAL SCHOOL AND COLLEGE", tsc.instituteName)
+    assertEquals("Barishal", tsc.divisionName)
+    assertEquals("Barguna", tsc.districtName)
+    assertEquals("Amtali", tsc.thanaName)
+    assertEquals("TECHNICAL INSTITUTION", tsc.instituteTypeName)
+    assertEquals("TECHNICAL SCHOOL AND COLLEGE", tsc.educationLevelName)
+    assertEquals("Amtali", tsc.postOfficeName)
+    assertEquals("SHEIKHHASINATSC2021@GMAIL.COM", tsc.email)
+    assertEquals("GOVERNMENT", tsc.managementName)
+    assertEquals("NOT_APPLICABLE", tsc.isMpo)
+    assertEquals("CO-EDUCATION", tsc.instituteForWhom)
+    assertEquals("COASTAL AREA (INSIDE EMBANKMENT)", tsc.geographicalPositionName)
+    assertEquals("UPAZILA SADAR NOT POURA", tsc.areaStatusName)
+  }
+
+  @Test
+  fun `other hub opens govt technical institutes directory displays serial numbers filters cascades and shows all 14 detail fields`() {
+    waitForHomeReady()
+
+    composeTestRule.onNodeWithTag("bottom_tab_other").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("other_hub_list")
+      .performScrollToNode(hasTestTag("hub_govt_technical_institutes"))
+    composeTestRule.onNodeWithTag("hub_govt_technical_institutes").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("govt_tech_overview_banner").assertIsDisplayed()
+
+    // Serial badge is rendered beside institute card
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("govt_tech_card_139384"))
+    composeTestRule.onNodeWithTag("govt_tech_serial_139384", useUnmergedTree = true).assertIsDisplayed()
+
+    // Cascading filter: Division = Barishal -> District = Barguna -> Thana = Amtali -> Level = TECHNICAL SCHOOL AND COLLEGE
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("govt_tech_filter_division_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("govt_tech_div_Barishal", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("govt_tech_filter_district_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("govt_tech_dist_Barguna", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("govt_tech_filter_thana_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("govt_tech_thana_Amtali", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("govt_tech_filter_level_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("govt_tech_level_TECHNICAL SCHOOL AND COLLEGE", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("govt_tech_card_139384"))
+    composeTestRule.onNodeWithTag("govt_tech_card_139384").assertIsDisplayed()
+
+    // Open Institute Details and verify all 14 CSV fields (and zero BANBEIS_SURVEY_YEAR)
+    composeTestRule.onNodeWithTag("govt_tech_card_139384").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("govt_tech_detail_hero_139384").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("govt_tech_detail_fields_139384"))
+    composeTestRule.onNodeWithTag("govt_tech_detail_fields_139384").assertIsDisplayed()
+
+    listOf(
+      "SHEIKH HASINA TECHNICAL SCHOOL AND COLLEGE",
+      "Barishal",
+      "Barguna",
+      "Amtali",
+      "TECHNICAL INSTITUTION",
+      "TECHNICAL SCHOOL AND COLLEGE",
+      "139384",
+      "SHEIKHHASINATSC2021@GMAIL.COM",
+      "GOVERNMENT",
+      "NOT_APPLICABLE",
+      "CO-EDUCATION",
+      "COASTAL AREA (INSIDE EMBANKMENT)",
+      "UPAZILA SADAR NOT POURA"
+    ).forEach { expectedField ->
+      composeTestRule.onAllNodes(
+        hasAnyAncestor(hasTestTag("govt_tech_detail_fields_139384")).and(hasText(expectedField)),
+        useUnmergedTree = true
+      ).onFirst().performScrollTo().assertIsDisplayed()
+    }
+    composeTestRule.onAllNodes(
+      hasAnyAncestor(hasTestTag("govt_tech_detail_fields_139384")).and(hasText("Amtali")),
+      useUnmergedTree = true
+    ).assertCountEquals(2)
+    composeTestRule.onAllNodesWithText("BANBEIS_SURVEY_YEAR", substring = true, ignoreCase = true, useUnmergedTree = true)
+      .assertCountEquals(0)
+  }
+
+  @Test
+  fun `college and school institutes repository loads all 4876 csv records cleanly without survey year`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val rawJson = context.assets.open("college_school_institutes.json").bufferedReader().use { it.readText() }
+    assertFalse(rawJson.contains("BANBEIS_SURVEY_YEAR", ignoreCase = true))
+
+    val repo = GovDirectoryRepository(context)
+    val institutes = runBlocking { repo.loadCollegeSchoolInstitutes() }
+
+    assertEquals(4876, institutes.size)
+    assertEquals(4876, institutes.map { it.eiinNo }.distinct().size)
+    assertEquals(
+      listOf("Barishal", "Chattogram", "Dhaka", "Khulna", "Mymensingh", "Rajshahi", "Rangpur", "Sylhet"),
+      institutes.map { it.divisionName }.distinct().sorted()
+    )
+    assertEquals(64, institutes.map { it.districtName }.distinct().size)
+    assertEquals(
+      listOf("COLLEGE", "SCHOOL & COLLEGE"),
+      institutes.map { it.instituteTypeName }.distinct().sorted()
+    )
+
+    val amtali = institutes.first { it.eiinNo == "100112" }
+    assertEquals("GOVT. AMTALI  DEGREE  COLLEGE", amtali.instituteName)
+    assertEquals("Barishal", amtali.divisionName)
+    assertEquals("Barguna", amtali.districtName)
+    assertEquals("Amtali", amtali.thanaName)
+    assertEquals("COLLEGE", amtali.instituteTypeName)
+    assertEquals("Degree (Pass)", amtali.educationLevelName)
+    assertEquals("Amtali", amtali.postOfficeName)
+    assertEquals("amtalicollege@ymai.com", amtali.email)
+    assertEquals("GOVERNMENT", amtali.managementName)
+    assertEquals("YES", amtali.isMpo)
+    assertEquals("CO-EDUCATION", amtali.instituteForWhom)
+    assertEquals("RIVER SIDE", amtali.geographicalPositionName)
+    assertEquals("UPAZILA SADAR POURA", amtali.areaStatusName)
+  }
+
+  @Test
+  fun `other hub opens college and school institutes directory displays serial numbers filters cascades and shows all 14 detail fields`() {
+    waitForHomeReady()
+
+    composeTestRule.onNodeWithTag("bottom_tab_other").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("other_hub_list")
+      .performScrollToNode(hasTestTag("hub_college_school_institutes"))
+    composeTestRule.onNodeWithTag("hub_college_school_institutes").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("college_school_overview_banner").assertIsDisplayed()
+
+    // Serial badge is rendered beside institute card
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("college_school_card_100112"))
+    composeTestRule.onNodeWithTag("college_school_serial_100112", useUnmergedTree = true).assertIsDisplayed()
+
+    // Cascading filter: Division = Barishal -> District = Barguna -> Thana = Amtali -> Level = Degree (Pass)
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("college_school_filter_division_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("college_school_div_Barishal", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("college_school_filter_district_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("college_school_dist_Barguna", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("college_school_filter_thana_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("college_school_thana_Amtali", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("college_school_filter_level_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("college_school_level_Degree (Pass)", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("college_school_card_100112"))
+    composeTestRule.onNodeWithTag("college_school_card_100112").assertIsDisplayed()
+
+    // Open Institute Details and verify all 14 CSV fields (and zero BANBEIS_SURVEY_YEAR)
+    composeTestRule.onNodeWithTag("college_school_card_100112").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("college_school_detail_hero_100112").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("college_school_detail_fields_100112"))
+    composeTestRule.onNodeWithTag("college_school_detail_fields_100112").assertIsDisplayed()
+
+    listOf(
+      "GOVT. AMTALI  DEGREE  COLLEGE",
+      "Barishal",
+      "Barguna",
+      "Amtali",
+      "COLLEGE",
+      "Degree (Pass)",
+      "100112",
+      "amtalicollege@ymai.com",
+      "GOVERNMENT",
+      "YES",
+      "CO-EDUCATION",
+      "RIVER SIDE",
+      "UPAZILA SADAR POURA"
+    ).forEach { expectedField ->
+      composeTestRule.onAllNodes(
+        hasAnyAncestor(hasTestTag("college_school_detail_fields_100112")).and(hasText(expectedField)),
+        useUnmergedTree = true
+      ).onFirst().performScrollTo().assertIsDisplayed()
+    }
+    composeTestRule.onAllNodes(
+      hasAnyAncestor(hasTestTag("college_school_detail_fields_100112")).and(hasText("Amtali")),
+      useUnmergedTree = true
+    ).assertCountEquals(2)
+    composeTestRule.onAllNodesWithText("BANBEIS_SURVEY_YEAR", substring = true, ignoreCase = true, useUnmergedTree = true)
+      .assertCountEquals(0)
+  }
+
+  @Test
+  fun `madrasah institutes repository loads all 9259 csv records cleanly without survey year`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val rawJson = context.assets.open("madrasah_institutes.json").bufferedReader().use { it.readText() }
+    assertFalse(rawJson.contains("BANBEIS_SURVEY_YEAR", ignoreCase = true))
+
+    val repo = GovDirectoryRepository(context)
+    val institutes = runBlocking { repo.loadMadrasahInstitutes() }
+
+    assertEquals(9259, institutes.size)
+    assertEquals(9259, institutes.map { it.eiinNo }.distinct().size)
+    assertEquals(
+      listOf("Barishal", "Chattogram", "Dhaka", "Khulna", "Mymensingh", "Rajshahi", "Rangpur", "Sylhet"),
+      institutes.map { it.divisionName }.distinct().sorted()
+    )
+    assertEquals(64, institutes.map { it.districtName }.distinct().size)
+    assertEquals(listOf("MADRASHA"), institutes.map { it.instituteTypeName }.distinct())
+
+    val chawra = institutes.first { it.eiinNo == "100108" }
+    assertEquals("CHAWRA NESARIA SENIOR ALIM MADRASAH", chawra.instituteName)
+    assertEquals("Barishal", chawra.divisionName)
+    assertEquals("Barguna", chawra.districtName)
+    assertEquals("Amtali", chawra.thanaName)
+    assertEquals("MADRASHA", chawra.instituteTypeName)
+    assertEquals("Alim", chawra.educationLevelName)
+    assertEquals("Amtali", chawra.postOfficeName)
+    assertEquals("info@banbeis.gov.bd", chawra.email)
+    assertEquals("NON-GOVERNMENT", chawra.managementName)
+    assertEquals("YES", chawra.isMpo)
+    assertEquals("CO-EDUCATION", chawra.instituteForWhom)
+    assertEquals("PLAIN LAND", chawra.geographicalPositionName)
+    assertEquals("RURAL", chawra.areaStatusName)
+  }
+
+  @Test
+  fun `other hub opens madrasah directory displays serial numbers filters cascades and shows all 14 detail fields`() {
+    waitForHomeReady()
+
+    composeTestRule.onNodeWithTag("bottom_tab_other").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("other_hub_list")
+      .performScrollToNode(hasTestTag("hub_madrasah_institutes"))
+    composeTestRule.onNodeWithTag("hub_madrasah_institutes").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("madrasah_overview_banner").assertIsDisplayed()
+
+    // Serial badge is rendered beside institute card
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("madrasah_card_100108"))
+    composeTestRule.onNodeWithTag("madrasah_serial_100108", useUnmergedTree = true).assertIsDisplayed()
+
+    // Cascading filter: Division = Barishal -> District = Barguna -> Thana = Amtali -> Level = Alim
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("madrasah_filter_division_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("madrasah_div_Barishal", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("madrasah_filter_district_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("madrasah_dist_Barguna", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("madrasah_filter_thana_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("madrasah_thana_Amtali", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("madrasah_filter_level_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("madrasah_level_Alim", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("madrasah_card_100108"))
+    composeTestRule.onNodeWithTag("madrasah_card_100108").assertIsDisplayed()
+
+    // Open Institute Details and verify all 14 CSV fields (and zero BANBEIS_SURVEY_YEAR)
+    composeTestRule.onNodeWithTag("madrasah_card_100108").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("madrasah_detail_hero_100108").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("madrasah_detail_fields_100108"))
+    composeTestRule.onNodeWithTag("madrasah_detail_fields_100108").assertIsDisplayed()
+
+    listOf(
+      "CHAWRA NESARIA SENIOR ALIM MADRASAH",
+      "Barishal",
+      "Barguna",
+      "Amtali",
+      "MADRASHA",
+      "Alim",
+      "100108",
+      "info@banbeis.gov.bd",
+      "NON-GOVERNMENT",
+      "YES",
+      "CO-EDUCATION",
+      "PLAIN LAND",
+      "RURAL"
+    ).forEach { expectedField ->
+      composeTestRule.onAllNodes(
+        hasAnyAncestor(hasTestTag("madrasah_detail_fields_100108")).and(hasText(expectedField)),
+        useUnmergedTree = true
+      ).onFirst().performScrollTo().assertIsDisplayed()
+    }
+    composeTestRule.onAllNodes(
+      hasAnyAncestor(hasTestTag("madrasah_detail_fields_100108")).and(hasText("Amtali")),
+      useUnmergedTree = true
+    ).assertCountEquals(2)
+    composeTestRule.onAllNodesWithText("BANBEIS_SURVEY_YEAR", substring = true, ignoreCase = true, useUnmergedTree = true)
+      .assertCountEquals(0)
+  }
+
+  @Test
+  fun `school institutes repository loads all 19718 csv records cleanly with quoted fields`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val repo = GovDirectoryRepository(context)
+    val institutes = runBlocking { repo.loadSchoolInstitutes() }
+
+    assertEquals(19718, institutes.size)
+    assertEquals(19718, institutes.map { it.eiinNo }.distinct().size)
+    assertEquals(
+      listOf("Barishal", "Chattogram", "Dhaka", "Khulna", "Mymensingh", "Rajshahi", "Rangpur", "Sylhet"),
+      institutes.map { it.divisionName }.distinct().sorted()
+    )
+    assertEquals(64, institutes.map { it.districtName }.distinct().size)
+
+    val shakhria = institutes.first { it.eiinNo == "100014" }
+    assertEquals("SHAKHRIA HIGH SCHOOL", shakhria.instituteName)
+    assertEquals("Barishal", shakhria.divisionName)
+    assertEquals("Barguna", shakhria.districtName)
+    assertEquals("Amtali", shakhria.thanaName)
+    assertEquals("SCHOOL", shakhria.instituteTypeName)
+    assertEquals("Secondary", shakhria.educationLevelName)
+    assertEquals("Amtali", shakhria.postOfficeName)
+    assertEquals("shakhariahs@gmail.com", shakhria.email)
+    assertEquals("NON-GOVERNMENT", shakhria.managementName)
+    assertEquals("YES", shakhria.isMpo)
+    assertEquals("CO-EDUCATION", shakhria.instituteForWhom)
+    assertEquals("PLAIN LAND", shakhria.geographicalPositionName)
+    assertEquals("RURAL", shakhria.areaStatusName)
+
+    val commaNameSchool = institutes.first { it.eiinNo == "136738" }
+    assertEquals(
+      "BANGLADESH KRIRA SHIKKHA PROTISHTAN, ANCHOLIC PROSHIKKHON KENDR BARISAL",
+      commaNameSchool.instituteName
+    )
+    assertEquals("CITY CORPORATION", commaNameSchool.areaStatusName)
+  }
+
+  @Test
+  fun `other hub opens school directory filters cascades paginates and shows all 14 detail fields`() {
+    waitForHomeReady()
+
+    composeTestRule.onNodeWithTag("bottom_tab_other").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("other_hub_list")
+      .performScrollToNode(hasTestTag("hub_school_institutes"))
+    composeTestRule.onNodeWithTag("hub_school_institutes").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("school_overview_banner").assertIsDisplayed()
+
+    // Pagination load more button appears when > 80 schools match
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("school_load_more_btn"))
+    composeTestRule.onNodeWithTag("school_load_more_btn").assertIsDisplayed()
+
+    // Cascading filter: Division = Barishal -> District = Barguna -> Thana = Amtali -> Search = 100014
+    composeTestRule.onNodeWithTag("category_detail_list").performScrollToIndex(0)
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("school_filter_division_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("school_div_Barishal", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("school_filter_district_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("school_dist_Barguna", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("school_filter_thana_row"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("school_thana_Amtali", useUnmergedTree = true).performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list").performScrollToIndex(0)
+    composeTestRule.onNodeWithTag("category_detail_search").performTextInput("100014")
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("school_card_100014"))
+    composeTestRule.onNodeWithTag("school_card_100014").assertIsDisplayed()
+
+    // Open Institute Details and verify all 14 CSV fields
+    composeTestRule.onNodeWithTag("school_card_100014").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("school_detail_hero_100014").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("category_detail_list")
+      .performScrollToNode(hasTestTag("school_detail_fields_100014"))
+    composeTestRule.onNodeWithTag("school_detail_fields_100014").assertIsDisplayed()
+
+    listOf(
+      "SHAKHRIA HIGH SCHOOL",
+      "Barishal",
+      "Barguna",
+      "SCHOOL",
+      "Secondary",
+      "100014",
+      "shakhariahs@gmail.com",
+      "NON-GOVERNMENT",
+      "YES",
+      "CO-EDUCATION",
+      "PLAIN LAND",
+      "RURAL"
+    ).forEach { expectedField ->
+      composeTestRule.onAllNodes(
+        hasAnyAncestor(hasTestTag("school_detail_fields_100014")).and(hasText(expectedField)),
+        useUnmergedTree = true
+      ).onFirst().performScrollTo().assertIsDisplayed()
+    }
+    composeTestRule.onAllNodes(
+      hasAnyAncestor(hasTestTag("school_detail_fields_100014")).and(hasText("Amtali")),
+      useUnmergedTree = true
+    ).assertCountEquals(2)
+  }
+
+  @Test
+  fun `home education boards surokkha bfidc bjmc and cached org logos resolve permanently without network dependency`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+
+    // 1. All Home education board tiles & result portals resolve consistently to Dhaka Education Board logo
+    listOf(
+      "home_edu_boards_highlight_card" to "https://dhakaeducationboard.gov.bd",
+      "eb_dhaka" to "https://dhakaeducationboard.gov.bd",
+      "cit_results" to "https://eboardresults.com",
+      "pop_result" to "https://educationboardresults.gov.bd",
+      "citsvc_education_boards_results_2" to "https://xiclassadmission.gov.bd"
+    ).forEach { (id, url) ->
+      assertEquals(
+        "Expected Dhaka Education Board logo for $id ($url)",
+        R.drawable.logo_eb_dhaka,
+        resolveBundledLogoRes(id = id, url = url)
+      )
+    }
+
+    // 2. Surokkha Vaccine Portal resolves to bundled updated logo
+    listOf(
+      "home_tile_hlt_vac" to "https://surokkha.gov.bd",
+      "surokkha" to "https://surokkha.gov.bd",
+      "ns_surokkha" to "https://surokkha.gov.bd",
+      "citsvc_health_services_1" to "https://surokkha.gov.bd"
+    ).forEach { (id, url) ->
+      assertEquals(
+        "Expected Surokkha logo for $id ($url)",
+        R.drawable.logo_org_surokkha,
+        resolveBundledLogoRes(id = id, url = url)
+      )
+    }
+
+    // 3. BFIDC & BJMC resolve to bundled permanent logos
+    assertEquals(R.drawable.logo_org_bfidc, resolveBundledLogoRes(id = "corp_bfidc", url = "https://bfidc.gov.bd"))
+    assertEquals(R.drawable.logo_org_bfidc, resolveBundledLogoRes(url = "https://bfidc.teletalk.com.bd"))
+    assertEquals(R.drawable.logo_org_bjmc, resolveBundledLogoRes(id = "corp_bjmc", url = "https://bjmc.gov.bd"))
+
+    // 4. Erroneous BFDC film seal no longer leaks to Fisheries BFDC
+    assertNull(resolveOfficialLogoUrl(id = "corp_bfdc", url = "https://bfdc.gov.bd"))
+    assertNull(resolveOfficialLogoUrl(id = "dept_5", url = "https://bfdc.gov.bd"))
+
+    // 5. Verified organization & hospital logos resolve to existing compressed local WebP asset files
+    listOf(
+      "corp_bsec" to "https://bsec.gov.bd",
+      "corp_bsfic" to "https://bsfic.gov.bd",
+      "comm_berc" to "https://berc.org.bd",
+      "auth_cpa" to "https://cpa.gov.bd",
+      "mus_nmst" to "https://nmst.gov.bd",
+      "dept_doe" to "https://doe.gov.bd",
+      "dept_dls" to "https://dls.gov.bd",
+      "hosp_spec_nins" to "https://nins.gov.bd"
+    ).forEach { (id, url) ->
+      val assetUri = resolveCachedAssetLogoUri(id = id, url = url)
+      assertNotNull("Expected local cached asset URI for $id ($url)", assetUri)
+      assertTrue(assetUri!!.startsWith("file:///android_asset/logos/"))
+      val assetRelPath = assetUri.removePrefix("file:///android_asset/")
+      context.assets.open(assetRelPath).use { stream ->
+        assertTrue("Cached asset $assetRelPath must be non-empty", stream.readBytes().isNotEmpty())
+      }
+    }
+  }
 }
+
 
 

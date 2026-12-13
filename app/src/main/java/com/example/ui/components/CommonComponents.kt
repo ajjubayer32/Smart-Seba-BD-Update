@@ -17,10 +17,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -72,9 +75,11 @@ import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material.icons.rounded.AccountBalance
 import androidx.compose.material.icons.rounded.AccountBalanceWallet
 import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Badge
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.ChildCare
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentCopy
@@ -90,11 +95,15 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Landscape
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.LocalHospital
 import androidx.compose.material.icons.rounded.LocalPhone
+import androidx.compose.material.icons.rounded.LocalPolice
 import androidx.compose.material.icons.rounded.LocalPostOffice
 import androidx.compose.material.icons.rounded.LocationCity
+import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.MedicalServices
+import androidx.compose.material.icons.rounded.NearMe
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Search
@@ -131,7 +140,10 @@ import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -152,24 +164,24 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.R
 import com.example.model.CitizenTip
 import com.example.model.GovWebsite
+import com.example.model.RelatedServiceItem
 import com.example.model.SearchSuggestion
+import com.example.model.SearchSuggestionTarget
 import com.example.ui.theme.LocalGovBdColors
 import java.io.File
-
-import androidx.compose.runtime.getValue
-import androidx.compose.ui.unit.IntOffset
 import kotlin.math.roundToInt
 
 enum class MainTab {
@@ -344,6 +356,26 @@ fun GovBdTopAppBar(
     appTagline: String = if (isBangla) "সকল সরকারি সেবা, হাতের মুঠোয়" else "All Govt Services at Your Fingertips"
 ) {
     val ext = LocalGovBdColors.current
+    val headerBrush = remember(ext.headerStart, ext.headerMid, ext.headerEnd) {
+        Brush.linearGradient(
+            colors = listOf(
+                ext.headerStart,
+                ext.headerMid,
+                ext.headerEnd
+            ),
+            start = Offset.Zero,
+            end = Offset(1200f, 320f)
+        )
+    }
+    val bottomLineBrush = remember(ext.yellowAccent) {
+        Brush.horizontalGradient(
+            colors = listOf(
+                ext.yellowAccent.copy(alpha = 0.65f),
+                Color.White.copy(alpha = 0.25f),
+                Color(0xFF34D399).copy(alpha = 0.65f)
+            )
+        )
+    }
     Surface(
         shape = RoundedCornerShape(0.dp),
         color = Color.Transparent,
@@ -355,17 +387,7 @@ fun GovBdTopAppBar(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.linearGradient(
-                        colors = listOf(
-                            ext.headerStart,
-                            ext.headerMid,
-                            ext.headerEnd
-                        ),
-                        start = Offset.Zero,
-                        end = Offset(1200f, 320f)
-                    )
-                )
+                .background(headerBrush)
                 .drawBehind {
                     drawCircle(
                         color = Color.White.copy(alpha = 0.07f),
@@ -422,7 +444,7 @@ fun GovBdTopAppBar(
                         Text(
                             text = annotatedTitle,
                             style = MaterialTheme.typography.titleMedium.copy(
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Normal,
                                 fontSize = 17.sp
                             ),
                             color = Color.White,
@@ -433,7 +455,7 @@ fun GovBdTopAppBar(
                             text = appTagline,
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontSize = 11.sp,
-                                fontWeight = FontWeight.Medium
+                                fontWeight = FontWeight.Normal
                             ),
                             color = Color.White.copy(alpha = 0.88f),
                             maxLines = 1,
@@ -478,15 +500,7 @@ fun GovBdTopAppBar(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(2.dp)
-                    .background(
-                        Brush.horizontalGradient(
-                            colors = listOf(
-                                ext.yellowAccent.copy(alpha = 0.65f),
-                                Color.White.copy(alpha = 0.25f),
-                                Color(0xFF34D399).copy(alpha = 0.65f)
-                            )
-                        )
-                    )
+                    .background(bottomLineBrush)
             )
         }
     }
@@ -537,7 +551,7 @@ private fun TopHeaderCircleButton(
                     text = if (badgeCount > 99) "99+" else badgeCount.toString(),
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontSize = 8.5.sp,
-                        fontWeight = FontWeight.ExtraBold
+                        fontWeight = FontWeight.Normal
                     ),
                     color = Color(0xFF0A2458),
                     modifier = Modifier.padding(horizontal = 4.dp, vertical = 0.5.dp)
@@ -577,8 +591,8 @@ private fun helplineWaveIcon(): ImageVector {
     val phonePath = PathParser().parsePathString(
         "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
     ).toNodes()
-    val waveOuter = PathParser().parsePathString("M14.5 4.5a5 5 0 0 1 5 5").toNodes()
-    val waveInner = PathParser().parsePathString("M14.5 8a1.5 1.5 0 0 1 1.5 1.5").toNodes()
+    val waveOuter = PathParser().parsePathString("M14.5 4.2a5.3 5.3 0 0 1 5.3 5.3").toNodes()
+    val waveInner = PathParser().parsePathString("M14.5 7.7a1.8 1.8 0 0 1 1.8 1.8").toNodes()
     return ImageVector.Builder(
         name = "HelplineWave",
         defaultWidth = 24.dp,
@@ -586,12 +600,17 @@ private fun helplineWaveIcon(): ImageVector {
         viewportWidth = 24f,
         viewportHeight = 24f
     ).apply {
-        listOf(phonePath, waveOuter, waveInner).forEach { nodes ->
+        addPath(
+            pathData = phonePath,
+            fill = SolidColor(Color.Black),
+            stroke = null
+        )
+        listOf(waveOuter, waveInner).forEach { nodes ->
             addPath(
                 pathData = nodes,
                 fill = null,
                 stroke = SolidColor(Color.Black),
-                strokeLineWidth = 2f,
+                strokeLineWidth = 2.15f,
                 strokeLineCap = StrokeCap.Round,
                 strokeLineJoin = StrokeJoin.Round
             )
@@ -664,53 +683,89 @@ fun GovBdBottomBar(
     val ext = LocalGovBdColors.current
     val navIcons = rememberBottomNavIcons()
     val outerBg = MaterialTheme.colorScheme.background
-    val barBg = if (ext.isDark) MaterialTheme.colorScheme.surface else Color.White
-    val barBorderColor = if (ext.isDark) ext.cardBorder else Color(0xFF0F172A).copy(alpha = 0.06f)
-    val activeColor = if (ext.isDark) Color(0xFF34D399) else Color(0xFF057A55)
-    val inactiveColor = if (ext.isDark) MaterialTheme.colorScheme.onSurfaceVariant else Color(0xFF94A3B8)
-    val centerIdleLabelColor = if (ext.isDark) MaterialTheme.colorScheme.onSurface else Color(0xFF334155)
-    val barShape = RoundedCornerShape(
-        topStart = 26.dp,
-        topEnd = 26.dp,
-        bottomStart = 20.dp,
-        bottomEnd = 20.dp
-    )
-    val barHeight = 58.dp
-    val fabOverhang = 18.dp
-    val totalHeight = barHeight + fabOverhang
+    val barBg = if (ext.isDark) Color(0xFF0F172A) else Color.White
+    val barBorderColor = if (ext.isDark) {
+        Color(0xFF334155).copy(alpha = 0.72f)
+    } else {
+        Color(0xFF0F172A).copy(alpha = 0.08f)
+    }
+    val activeColor = if (ext.isDark) Color(0xFF34D399) else Color(0xFF047857)
+    val activePillBg = if (ext.isDark) Color(0xFF064E3B).copy(alpha = 0.55f) else Color(0xFFD1FAE5).copy(alpha = 0.78f)
+    val inactiveColor = if (ext.isDark) Color(0xFF94A3B8) else Color(0xFF64748B)
+    val centerIdleLabelColor = if (ext.isDark) MaterialTheme.colorScheme.onSurface else Color(0xFF1E293B)
 
-    Box(
+    val dockBrush = remember(ext.isDark) {
+        Brush.verticalGradient(
+            colors = if (ext.isDark) {
+                listOf(
+                    Color(0xFF1E293B).copy(alpha = 0.55f),
+                    Color(0xFF0F172A)
+                )
+            } else {
+                listOf(
+                    Color(0xFFFFFFFF),
+                    Color(0xFFF8FAFC)
+                )
+            }
+        )
+    }
+    val fabSelectedBrush = remember {
+        Brush.linearGradient(colors = listOf(Color(0xFF10B981), Color(0xFF047857)))
+    }
+    val fabIdleBrush = remember {
+        Brush.linearGradient(colors = listOf(Color(0xFF098B61), Color(0xFF046847)))
+    }
+
+    BoxWithConstraints(
+        contentAlignment = Alignment.Center,
         modifier = modifier
             .fillMaxWidth()
             .background(outerBg)
             .navigationBarsPadding()
-            .padding(start = 10.dp, end = 10.dp, bottom = 4.dp)
             .testTag("gov_bd_bottom_bar")
     ) {
+        val isWide = maxWidth >= 600.dp
+        val barHeight = if (isWide) 64.dp else 62.dp
+        val fabOverhang = if (isWide) 14.dp else 18.dp
+        val totalHeight = barHeight + fabOverhang
+        val barShape = RoundedCornerShape(if (isWide) 32.dp else 26.dp)
+
         Box(
             modifier = Modifier
+                .then(if (isWide) Modifier.widthIn(max = 720.dp) else Modifier)
                 .fillMaxWidth()
+                .padding(
+                    start = if (isWide) 24.dp else 10.dp,
+                    end = if (isWide) 24.dp else 10.dp,
+                    bottom = if (isWide) 10.dp else 6.dp
+                )
                 .height(totalHeight)
         ) {
-            // Floating white rounded container card anchored to bottom (unclipped sibling for center FAB)
+            // Elevated glass-like floating dock card
             Surface(
                 shape = barShape,
                 color = barBg,
                 border = BorderStroke(1.dp, barBorderColor),
-                shadowElevation = if (ext.isDark) 6.dp else 10.dp,
+                shadowElevation = if (ext.isDark) 10.dp else 12.dp,
                 tonalElevation = 0.dp,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
                     .height(barHeight)
-            ) {}
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(dockBrush)
+                )
+            }
 
-            // 5 equal-width columns; center column fills full height so FAB clicks & semantics stay cleanly in-bounds
             Row(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 6.dp),
-                verticalAlignment = Alignment.Bottom
+                    .padding(horizontal = if (isWide) 14.dp else 6.dp),
+                verticalAlignment = Alignment.Bottom,
+                horizontalArrangement = Arrangement.spacedBy(if (isWide) 6.dp else 2.dp)
             ) {
                 BOTTOM_NAV_SPECS.forEach { spec ->
                     val label = if (isBangla) spec.labelBn else spec.labelEn
@@ -724,7 +779,7 @@ fun GovBdBottomBar(
                             label = "center_label_color"
                         )
                         val fabScale by animateFloatAsState(
-                            targetValue = if (isSelected) 1.04f else 1f,
+                            targetValue = if (isSelected) 1.06f else 1f,
                             animationSpec = spring(
                                 dampingRatio = Spring.DampingRatioMediumBouncy,
                                 stiffness = Spring.StiffnessMediumLow
@@ -735,7 +790,7 @@ fun GovBdBottomBar(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Bottom,
                             modifier = Modifier
-                                .weight(1f)
+                                .weight(if (isWide) 1.15f else 1f)
                                 .fillMaxHeight()
                                 .clickable(
                                     interactionSource = itemInteraction,
@@ -744,37 +799,33 @@ fun GovBdBottomBar(
                                     onClick = { onSelectTab(spec.tab) }
                                 )
                                 .semantics { selected = isSelected }
-                                .padding(bottom = 8.dp)
+                                .padding(bottom = if (isWide) 8.dp else 7.dp)
                                 .testTag("bottom_tab_${spec.tab.name.lowercase()}")
                         ) {
                             Box(
                                 contentAlignment = Alignment.Center,
                                 modifier = Modifier
-                                    .size(52.dp)
+                                    .size(if (isWide) 54.dp else 52.dp)
                                     .graphicsLayer {
                                         scaleX = fabScale
                                         scaleY = fabScale
                                     }
                                     .shadow(
-                                        elevation = if (isSelected) 12.dp else 8.dp,
+                                        elevation = if (isSelected) 14.dp else 8.dp,
                                         shape = CircleShape,
-                                        ambientColor = Color(0xFF057A55).copy(alpha = if (isSelected) 0.55f else 0.40f),
-                                        spotColor = Color(0xFF057A55).copy(alpha = if (isSelected) 0.55f else 0.40f)
+                                        ambientColor = Color(0xFF057A55).copy(alpha = if (isSelected) 0.55f else 0.35f),
+                                        spotColor = Color(0xFF057A55).copy(alpha = if (isSelected) 0.55f else 0.35f)
                                     )
                                     .clip(CircleShape)
                                     .background(outerBg)
                                     .padding(3.dp)
                                     .clip(CircleShape)
-                                    .background(
-                                        Brush.linearGradient(
-                                            colors = listOf(Color(0xFF098B61), Color(0xFF046847))
-                                        )
-                                    )
+                                    .background(if (isSelected) fabSelectedBrush else fabIdleBrush)
                                     .then(
                                         if (isSelected) {
                                             Modifier.border(
                                                 width = 1.5.dp,
-                                                color = Color.White.copy(alpha = 0.45f),
+                                                color = Color.White.copy(alpha = 0.6f),
                                                 shape = CircleShape
                                             )
                                         } else {
@@ -788,9 +839,9 @@ fun GovBdBottomBar(
                             Text(
                                 text = label,
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontSize = 11.sp,
+                                    fontSize = if (isWide) 11.5.sp else 11.sp,
                                     lineHeight = 14.sp,
-                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
+                                    fontWeight = FontWeight.Normal,
                                     letterSpacing = (-0.01).sp
                                 ),
                                 color = fabColor,
@@ -800,13 +851,43 @@ fun GovBdBottomBar(
                             )
                         }
                     } else {
+                        val isHelpline = spec.tab == MainTab.HELPLINES
+                        val targetTint = when {
+                            isHelpline && isSelected -> ext.emergencyAccent
+                            isHelpline -> ext.emergencyAccent.copy(alpha = 0.88f)
+                            isSelected -> activeColor
+                            else -> inactiveColor
+                        }
+                        val targetPillBg = when {
+                            isHelpline && isSelected -> ext.emergencyBg
+                            isHelpline -> ext.emergencyBg.copy(alpha = if (ext.isDark) 0.45f else 0.72f)
+                            isSelected -> activePillBg
+                            else -> Color.Transparent
+                        }
+                        val targetBorderColor = when {
+                            isHelpline && isSelected -> ext.emergencyAccent.copy(alpha = 0.65f)
+                            isHelpline -> ext.emergencyBorder.copy(alpha = if (ext.isDark) 0.7f else 0.85f)
+                            isSelected && isWide -> activeColor.copy(alpha = 0.25f)
+                            else -> Color.Transparent
+                        }
+
                         val tint by animateColorAsState(
-                            targetValue = if (isSelected) activeColor else inactiveColor,
+                            targetValue = targetTint,
                             animationSpec = tween(220),
                             label = "tab_tint_${spec.tab.name}"
                         )
+                        val pillBg by animateColorAsState(
+                            targetValue = targetPillBg,
+                            animationSpec = tween(220),
+                            label = "tab_pill_${spec.tab.name}"
+                        )
+                        val pillBorderColor by animateColorAsState(
+                            targetValue = targetBorderColor,
+                            animationSpec = tween(220),
+                            label = "tab_border_${spec.tab.name}"
+                        )
                         val iconScale by animateFloatAsState(
-                            targetValue = if (isSelected) 1.06f else 1f,
+                            targetValue = if (isSelected) 1.07f else 1f,
                             animationSpec = spring(
                                 dampingRatio = Spring.DampingRatioMediumBouncy,
                                 stiffness = Spring.StiffnessMediumLow
@@ -814,61 +895,159 @@ fun GovBdBottomBar(
                             label = "tab_scale_${spec.tab.name}"
                         )
                         val iconLiftPx by animateDpAsState(
-                            targetValue = if (isSelected) (-1).dp else 0.dp,
+                            targetValue = if (isSelected && !isWide) (-1).dp else 0.dp,
                             animationSpec = spring(
                                 dampingRatio = Spring.DampingRatioMediumBouncy,
                                 stiffness = Spring.StiffnessMediumLow
                             ),
                             label = "tab_lift_${spec.tab.name}"
                         )
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Bottom,
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(barHeight)
-                                .clip(RoundedCornerShape(16.dp))
-                                .clickable(
-                                    interactionSource = itemInteraction,
-                                    indication = null,
-                                    role = Role.Tab,
-                                    onClick = { onSelectTab(spec.tab) }
-                                )
-                                .semantics { selected = isSelected }
-                                .padding(horizontal = 2.dp, vertical = 8.dp)
-                                .testTag("bottom_tab_${spec.tab.name.lowercase()}")
-                        ) {
+
+                        if (isWide) {
+                            // Roomy desktop/tablet horizontal pill dock item
                             Box(
                                 contentAlignment = Alignment.Center,
                                 modifier = Modifier
-                                    .size(width = 26.dp, height = 24.dp)
-                                    .offset { IntOffset(0, iconLiftPx.roundToPx()) }
-                                    .graphicsLayer {
-                                        scaleX = iconScale
-                                        scaleY = iconScale
-                                    }
+                                    .weight(1f)
+                                    .height(barHeight)
+                                    .padding(vertical = 8.dp, horizontal = 2.dp)
+                                    .clip(RoundedCornerShape(50))
+                                    .background(pillBg)
+                                    .then(
+                                        if (isHelpline || isSelected) {
+                                            Modifier.border(
+                                                width = if (isHelpline && isSelected) 1.2.dp else 1.dp,
+                                                color = pillBorderColor,
+                                                shape = RoundedCornerShape(50)
+                                            )
+                                        } else {
+                                            Modifier
+                                        }
+                                    )
+                                    .clickable(
+                                        interactionSource = itemInteraction,
+                                        indication = null,
+                                        role = Role.Tab,
+                                        onClick = { onSelectTab(spec.tab) }
+                                    )
+                                    .semantics { selected = isSelected }
+                                    .testTag("bottom_tab_${spec.tab.name.lowercase()}")
                             ) {
-                                Icon(
-                                    imageVector = navIcons.getValue(spec.tab),
-                                    contentDescription = label,
-                                    tint = tint,
-                                    modifier = Modifier.size(21.dp)
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(7.dp),
+                                    modifier = Modifier.padding(horizontal = 10.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = navIcons.getValue(spec.tab),
+                                        contentDescription = label,
+                                        tint = tint,
+                                        modifier = Modifier
+                                            .size(20.dp)
+                                            .graphicsLayer {
+                                                scaleX = iconScale
+                                                scaleY = iconScale
+                                            }
+                                    )
+                                    Text(
+                                        text = label,
+                                        style = MaterialTheme.typography.labelMedium.copy(
+                                            fontSize = 12.5.sp,
+                                            lineHeight = 16.sp,
+                                            fontWeight = FontWeight.Normal
+                                        ),
+                                        color = tint,
+                                        maxLines = 1,
+                                        softWrap = false,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                    if (isHelpline) {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(6.dp)
+                                                .clip(CircleShape)
+                                                .background(ext.emergencyAccent)
+                                        )
+                                    }
+                                }
+                            }
+                        } else {
+                            // Crisp mobile dock item with active capsule pill behind icon
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.Center,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(barHeight)
+                                    .clip(RoundedCornerShape(18.dp))
+                                    .clickable(
+                                        interactionSource = itemInteraction,
+                                        indication = null,
+                                        role = Role.Tab,
+                                        onClick = { onSelectTab(spec.tab) }
+                                    )
+                                    .semantics { selected = isSelected }
+                                    .padding(horizontal = 2.dp, vertical = 5.dp)
+                                    .testTag("bottom_tab_${spec.tab.name.lowercase()}")
+                            ) {
+                                Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier = Modifier
+                                        .size(
+                                            width = if (isHelpline) 50.dp else 46.dp,
+                                            height = if (isHelpline) 28.dp else 27.dp
+                                        )
+                                        .offset { IntOffset(0, iconLiftPx.roundToPx()) }
+                                        .clip(RoundedCornerShape(50))
+                                        .background(pillBg)
+                                        .then(
+                                            if (isHelpline) {
+                                                Modifier.border(
+                                                    width = if (isSelected) 1.2.dp else 0.9.dp,
+                                                    color = pillBorderColor,
+                                                    shape = RoundedCornerShape(50)
+                                                )
+                                            } else {
+                                                Modifier
+                                            }
+                                        )
+                                        .graphicsLayer {
+                                            scaleX = iconScale
+                                            scaleY = iconScale
+                                        }
+                                ) {
+                                    Icon(
+                                        imageVector = navIcons.getValue(spec.tab),
+                                        contentDescription = label,
+                                        tint = tint,
+                                        modifier = Modifier.size(if (isHelpline) 19.dp else 20.dp)
+                                    )
+                                    if (isHelpline) {
+                                        Box(
+                                            modifier = Modifier
+                                                .align(Alignment.TopEnd)
+                                                .padding(top = 5.dp, end = 6.dp)
+                                                .size(5.dp)
+                                                .clip(CircleShape)
+                                                .background(ext.emergencyAccent)
+                                        )
+                                    }
+                                }
+                                Spacer(modifier = Modifier.height(3.dp))
+                                Text(
+                                    text = label,
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontSize = 11.sp,
+                                        lineHeight = 14.sp,
+                                        fontWeight = FontWeight.Normal,
+                                        letterSpacing = (-0.01).sp
+                                    ),
+                                    color = tint,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Ellipsis
                                 )
                             }
-                            Spacer(modifier = Modifier.height(2.dp))
-                            Text(
-                                text = label,
-                                style = MaterialTheme.typography.labelSmall.copy(
-                                    fontSize = 11.sp,
-                                    lineHeight = 14.sp,
-                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                    letterSpacing = (-0.01).sp
-                                ),
-                                color = tint,
-                                maxLines = 1,
-                                softWrap = false,
-                                overflow = TextOverflow.Ellipsis
-                            )
                         }
                     }
                 }
@@ -951,12 +1130,18 @@ fun SearchPillBar(
     val internalFocusRequester = remember { FocusRequester() }
     val focusRequester = externalFocusRequester ?: internalFocusRequester
     val barInteractionSource = remember { MutableInteractionSource() }
+    var isFocused by remember { mutableStateOf(false) }
+    val animatedBorderColor by animateColorAsState(
+        targetValue = if (isFocused) ext.brandPrimary else ext.cardBorder,
+        animationSpec = tween(180),
+        label = "pill_search_border"
+    )
 
     Surface(
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(26.dp),
         color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, ext.cardBorder),
-        shadowElevation = 1.dp,
+        border = BorderStroke(if (isFocused) 1.5.dp else 1.dp, animatedBorderColor),
+        shadowElevation = if (ext.isDark) 0.dp else 1.dp,
         modifier = modifier
             .fillMaxWidth()
             .height(54.dp)
@@ -970,16 +1155,24 @@ fun SearchPillBar(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp),
+                .padding(start = 10.dp, end = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                imageVector = Icons.Rounded.Search,
-                contentDescription = "Search",
-                tint = ext.brandPrimary,
-                modifier = Modifier.size(22.dp)
-            )
-            Spacer(modifier = Modifier.width(12.dp))
+            Surface(
+                shape = CircleShape,
+                color = ext.softMintBg,
+                modifier = Modifier.size(34.dp)
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = Icons.Rounded.Search,
+                        contentDescription = "Search",
+                        tint = ext.brandPrimary,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.width(10.dp))
             Box(
                 modifier = Modifier.weight(1f),
                 contentAlignment = Alignment.CenterStart
@@ -1011,7 +1204,10 @@ fun SearchPillBar(
                     modifier = Modifier
                         .fillMaxWidth()
                         .focusRequester(focusRequester)
-                        .onFocusChanged { onFocusChanged?.invoke(it.isFocused) }
+                        .onFocusChanged {
+                            isFocused = it.isFocused
+                            onFocusChanged?.invoke(it.isFocused)
+                        }
                         .testTag(testTag)
                 )
             }
@@ -1020,12 +1216,20 @@ fun SearchPillBar(
                     onClick = { onQueryChange("") },
                     modifier = Modifier.testTag("${testTag}_clear")
                 ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Close,
-                        contentDescription = "Clear search",
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(20.dp)
-                    )
+                    Surface(
+                        shape = CircleShape,
+                        color = ext.cardBorder.copy(alpha = 0.45f),
+                        modifier = Modifier.size(24.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = Icons.Rounded.Close,
+                                contentDescription = "Clear search",
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(15.dp)
+                            )
+                        }
+                    }
                 }
             } else if (trailingIcon != null) {
                 trailingIcon()
@@ -1079,14 +1283,14 @@ fun RecentSearchesPanel(
                     )
                     Text(
                         text = if (isBangla) "সাম্প্রতিক সার্চ" else "Recent Searches",
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal),
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.testTag("recent_searches_title")
                     )
                 }
                 Text(
                     text = if (isBangla) "সব মুছুন" else "Clear",
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                     color = ext.emergencyAccent,
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))
@@ -1154,94 +1358,340 @@ fun RecentSearchesPanel(
     }
 }
 
+private fun suggestionVisualSpec(item: SearchSuggestion): Pair<ImageVector, String> {
+    val badgeLower = item.badge.lowercase()
+    return when (item.target) {
+        is SearchSuggestionTarget.OpenHelpline -> Icons.Rounded.LocalPhone to "red"
+        is SearchSuggestionTarget.OpenAdminLocation -> Icons.Rounded.LocationOn to "teal"
+        is SearchSuggestionTarget.OpenCategory -> when {
+            item.id.contains("school") -> Icons.Rounded.School to "indigo"
+            item.id.contains("hosp") -> Icons.Rounded.LocalHospital to "pink"
+            item.id.contains("thana") -> Icons.Rounded.LocalPolice to "cyan"
+            else -> Icons.Rounded.Apps to "blue"
+        }
+        else -> when {
+            badgeLower.contains("স্কুল") || badgeLower.contains("school") ||
+                badgeLower.contains("কলেজ") || badgeLower.contains("college") ||
+                badgeLower.contains("বিশ্ববিদ্যালয়") || badgeLower.contains("univ") ||
+                badgeLower.contains("মাদ্রাসা") || badgeLower.contains("কারিগরি") ||
+                badgeLower.contains("পেশাভিত্তিক") -> Icons.Rounded.School to "indigo"
+            badgeLower.contains("থানা") || badgeLower.contains("thana") ||
+                badgeLower.contains("বাহিনী") || badgeLower.contains("force") -> Icons.Rounded.LocalPolice to "cyan"
+            badgeLower.contains("পোস্ট") || badgeLower.contains("post") -> Icons.Rounded.LocalPostOffice to "orange"
+            badgeLower.contains("জেলা") || badgeLower.contains("district") ||
+                badgeLower.contains("বিভাগ") || badgeLower.contains("division") ||
+                badgeLower.contains("উপজেলা") -> Icons.Rounded.LocationCity to "teal"
+            badgeLower.contains("মন্ত্রণালয়") || badgeLower.contains("ministry") ||
+                badgeLower.contains("ব্যাংক") || badgeLower.contains("mfs") -> Icons.Rounded.AccountBalance to "amber"
+            badgeLower.contains("মোবাইল") || badgeLower.contains("telecom") -> Icons.Rounded.LocalPhone to "teal"
+            else -> Icons.Rounded.Public to "green"
+        }
+    }
+}
+
 @Composable
 fun SearchSuggestionsPanel(
     suggestions: List<SearchSuggestion>,
     isBangla: Boolean,
     onSuggestionClick: (SearchSuggestion) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    relatedServices: List<RelatedServiceItem> = emptyList(),
+    onRelatedClick: ((RelatedServiceItem) -> Unit)? = null
 ) {
-    if (suggestions.isEmpty()) return
+    if (suggestions.isEmpty() && relatedServices.isEmpty()) return
     val ext = LocalGovBdColors.current
     Card(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(1.dp, ext.cardBorder),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         modifier = modifier
             .fillMaxWidth()
             .testTag("search_suggestions_panel")
     ) {
-        Column(modifier = Modifier.padding(vertical = 6.dp)) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 14.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Bolt,
-                    contentDescription = null,
-                    tint = ext.brandPrimary,
-                    modifier = Modifier.size(15.dp)
-                )
-                Text(
-                    text = if (isBangla) "তাৎক্ষণিক সাজেশন (বিস্তারিত দেখতে ট্যাপ করুন)" else "Instant Suggestions (Tap for details)",
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = ext.brandPrimary
-                )
-            }
-
-            suggestions.forEach { item ->
+        Column(modifier = Modifier.padding(vertical = 8.dp)) {
+            if (suggestions.isNotEmpty()) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable { onSuggestionClick(item) }
-                        .padding(horizontal = 14.dp, vertical = 9.dp)
-                        .testTag("suggestion_${item.id}"),
-                    verticalAlignment = Alignment.CenterVertically
+                        .padding(horizontal = 14.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Search,
-                        contentDescription = null,
-                        tint = ext.textMuted,
-                        modifier = Modifier.size(17.dp)
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Column(modifier = Modifier.weight(1f)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Surface(
+                            shape = CircleShape,
+                            color = ext.softMintBg,
+                            modifier = Modifier.size(22.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Bolt,
+                                    contentDescription = null,
+                                    tint = ext.brandPrimary,
+                                    modifier = Modifier.size(14.dp)
+                                )
+                            }
+                        }
                         Text(
-                            text = item.title,
-                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                            color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Text(
-                            text = item.subtitle,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            text = if (isBangla) "তাৎক্ষণিক সাজেশন" else "Instant Suggestions",
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal),
+                            color = ext.brandPrimary
                         )
                     }
-                    Spacer(modifier = Modifier.width(8.dp))
                     Surface(
                         shape = RoundedCornerShape(50),
                         color = ext.softMintBg
                     ) {
                         Text(
-                            text = item.badge,
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                            text = if (isBangla) "${formatStatCount(suggestions.size, true)}টি" else "${suggestions.size}",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                             color = ext.softMintText,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                        )
+                    }
+                }
+
+                suggestions.forEachIndexed { idx, item ->
+                    val (icon, colorKey) = suggestionVisualSpec(item)
+                    val style = categoryColorStyle(colorKey)
+                    if (idx > 0) {
+                        HorizontalDivider(
+                            color = ext.cardBorder.copy(alpha = 0.5f),
+                            thickness = 0.6.dp,
+                            modifier = Modifier.padding(horizontal = 14.dp)
+                        )
+                    }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onSuggestionClick(item) }
+                            .padding(horizontal = 14.dp, vertical = 9.dp)
+                            .testTag("suggestion_${item.id}"),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = style.circleBg,
+                            modifier = Modifier.size(34.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = icon,
+                                    contentDescription = null,
+                                    tint = style.iconTint,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = item.title,
+                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Normal),
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                text = item.subtitle,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = style.chipBg
+                        ) {
+                            Text(
+                                text = item.badge,
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
+                                color = style.iconTint,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Icon(
+                            imageVector = Icons.Rounded.ChevronRight,
+                            contentDescription = null,
+                            tint = ext.textMuted,
+                            modifier = Modifier.size(16.dp)
                         )
                     }
                 }
             }
+
+            if (relatedServices.isNotEmpty() && onRelatedClick != null) {
+                if (suggestions.isNotEmpty()) {
+                    HorizontalDivider(
+                        color = ext.cardBorder.copy(alpha = 0.7f),
+                        thickness = 0.8.dp,
+                        modifier = Modifier.padding(vertical = 6.dp)
+                    )
+                }
+                RelatedServicesInlineBlock(
+                    relatedServices = relatedServices,
+                    isBangla = isBangla,
+                    onRelatedClick = onRelatedClick,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp)
+                )
+            }
         }
+    }
+}
+
+private fun relatedServiceIcon(iconKey: String): ImageVector = when (iconKey) {
+    "phone" -> Icons.Rounded.LocalPhone
+    "location" -> Icons.Rounded.LocationOn
+    "health" -> Icons.Rounded.LocalHospital
+    "school" -> Icons.Rounded.School
+    "police" -> Icons.Rounded.LocalPolice
+    "fire" -> Icons.Rounded.LocalFireDepartment
+    "post" -> Icons.Rounded.LocalPostOffice
+    "finance" -> Icons.Rounded.AccountBalance
+    "transport" -> Icons.Rounded.DirectionsCar
+    "badge" -> Icons.Rounded.Badge
+    else -> Icons.Rounded.Public
+}
+
+@Composable
+fun RelatedServicesInlineBlock(
+    relatedServices: List<RelatedServiceItem>,
+    isBangla: Boolean,
+    onRelatedClick: (RelatedServiceItem) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    if (relatedServices.isEmpty()) return
+    val ext = LocalGovBdColors.current
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("related_services_strip"),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.NearMe,
+                contentDescription = null,
+                tint = ext.brandPrimary,
+                modifier = Modifier.size(15.dp)
+            )
+            Text(
+                text = if (isBangla) {
+                    "সম্পর্কিত ও কাছাকাছি সেবা"
+                } else {
+                    "Related & Nearby Services"
+                },
+                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal),
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            relatedServices.forEach { item ->
+                val style = categoryColorStyle(item.colorKey)
+                Surface(
+                    onClick = { onRelatedClick(item) },
+                    shape = RoundedCornerShape(14.dp),
+                    color = if (item.isNearbyLocation) ext.softMintBg.copy(alpha = 0.55f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.42f),
+                    border = BorderStroke(
+                        width = 1.dp,
+                        color = if (item.isNearbyLocation) ext.brandPrimary.copy(alpha = 0.28f) else ext.cardBorder
+                    ),
+                    modifier = Modifier
+                        .widthIn(min = 172.dp, max = 232.dp)
+                        .testTag("related_service_${item.id}")
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 9.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(9.dp)
+                    ) {
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = style.circleBg,
+                            modifier = Modifier.size(34.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = relatedServiceIcon(item.iconKey),
+                                    contentDescription = null,
+                                    tint = style.iconTint,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            Text(
+                                text = item.title,
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Normal
+                                ),
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                text = item.badge,
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontSize = 10.5.sp,
+                                    fontWeight = FontWeight.Normal
+                                ),
+                                color = style.iconTint,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun RelatedServicesSectionCard(
+    relatedServices: List<RelatedServiceItem>,
+    isBangla: Boolean,
+    onRelatedClick: (RelatedServiceItem) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    if (relatedServices.isEmpty()) return
+    val ext = LocalGovBdColors.current
+    Card(
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, ext.cardBorder),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+        modifier = modifier.fillMaxWidth()
+    ) {
+        RelatedServicesInlineBlock(
+            relatedServices = relatedServices,
+            isBangla = isBangla,
+            onRelatedClick = onRelatedClick,
+            modifier = Modifier.padding(14.dp)
+        )
     }
 }
 
@@ -1263,7 +1713,7 @@ fun PopularServiceCard(
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(1.dp, ext.cardBorder),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.5.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = modifier
             .fillMaxWidth()
             .testTag("popular_card_${website.id}")
@@ -1306,7 +1756,7 @@ fun PopularServiceCard(
                     ) {
                         Text(
                             text = if (isBangla) website.badgeTextBn else website.badgeText,
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                             color = badgeTextColor,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                             maxLines = 1,
@@ -1326,7 +1776,8 @@ fun PopularServiceCard(
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Justify
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
@@ -1376,7 +1827,7 @@ fun PopularServiceCard(
                     ) {
                         Text(
                             text = if (isBangla) "ভিজিট করুন" else "Open Portal",
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                             color = ext.brandPrimary,
                             maxLines = 1,
                             softWrap = false
@@ -1416,12 +1867,15 @@ fun CompactPortalCard(
     val haptic = LocalHapticFeedback.current
     val style = categoryColorStyle(portalColorKey(website.categoryId))
     val categoryLabel = if (isBangla) website.categoryNameBn else website.categoryNameEn
+    val cardBgBrush = remember(style.cardBgStart, style.cardBgEnd) {
+        Brush.linearGradient(colors = listOf(style.cardBgStart, style.cardBgEnd))
+    }
 
     Surface(
         shape = RoundedCornerShape(16.dp),
         color = Color.Transparent,
         border = BorderStroke(if (isPinned) 1.4.dp else 1.dp, if (isPinned) ext.amberText.copy(alpha = 0.65f) else style.cardBorder),
-        shadowElevation = 1.dp,
+        shadowElevation = 0.dp,
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
@@ -1439,7 +1893,7 @@ fun CompactPortalCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Brush.linearGradient(colors = listOf(style.cardBgStart, style.cardBgEnd)))
+                .background(cardBgBrush)
                 .padding(horizontal = 14.dp, vertical = 12.dp)
         ) {
             Row(
@@ -1462,7 +1916,7 @@ fun CompactPortalCard(
                         text = if (isBangla) website.titleBn else website.titleEn,
                         style = MaterialTheme.typography.titleSmall.copy(
                             fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Normal
                         ),
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 2,
@@ -1476,7 +1930,8 @@ fun CompactPortalCard(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Justify
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
@@ -1492,7 +1947,7 @@ fun CompactPortalCard(
                             Text(
                                 text = categoryLabel,
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontWeight = FontWeight.SemiBold,
+                                    fontWeight = FontWeight.Normal,
                                     fontSize = 10.5.sp
                                 ),
                                 color = style.iconTint,
@@ -1523,7 +1978,7 @@ fun CompactPortalCard(
                                 Text(
                                     text = if (isBangla) "অফিসিয়াল ওয়েবসাইট" else "Official Website",
                                     style = MaterialTheme.typography.labelSmall.copy(
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.Normal,
                                         fontSize = 10.5.sp
                                     ),
                                     color = ext.verifiedText,
@@ -1554,7 +2009,7 @@ fun CompactPortalCard(
                                     Text(
                                         text = if (isBangla) "পিন করা" else "Pinned",
                                         style = MaterialTheme.typography.labelSmall.copy(
-                                            fontWeight = FontWeight.Bold,
+                                            fontWeight = FontWeight.Normal,
                                             fontSize = 10.sp
                                         ),
                                         color = ext.amberText,
@@ -1591,9 +2046,8 @@ fun CompactPortalCard(
                     Text(
                         text = website.domainDisplay,
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontFamily = FontFamily.Monospace,
                             fontSize = 11.5.sp,
-                            fontWeight = FontWeight.Medium
+                            fontWeight = FontWeight.Normal
                         ),
                         color = ext.verifiedText,
                         maxLines = 1,
@@ -1640,7 +2094,7 @@ fun CompactPortalCard(
                         ) {
                             Text(
                                 text = if (isBangla) "খুলুন" else "Open",
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                 color = Color.White,
                                 maxLines = 1,
                                 softWrap = false
@@ -1713,7 +2167,7 @@ fun PortalDetailBottomSheet(
                     Text(
                         text = title,
                         style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.Normal,
                             fontSize = 17.sp
                         ),
                         color = MaterialTheme.colorScheme.onSurface
@@ -1726,7 +2180,7 @@ fun PortalDetailBottomSheet(
                         ) {
                             Text(
                                 text = categoryLabel,
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                 color = ext.softMintText,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                             )
@@ -1748,7 +2202,8 @@ fun PortalDetailBottomSheet(
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Justify
                 )
             }
 
@@ -1783,12 +2238,12 @@ fun PortalDetailBottomSheet(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = if (isBangla) "অফিসিয়াল ওয়েবসাইট • .gov.bd" else "Official Website • .gov.bd",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                             color = ext.verifiedText
                         )
                         Text(
                             text = url,
-                            style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
+                            style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -1871,7 +2326,7 @@ fun PortalDetailBottomSheet(
             ) {
                 Text(
                     text = if (isBangla) "$domain ব্রাউজারে খুলুন" else "Open $domain in Browser",
-                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -1919,7 +2374,7 @@ fun DidYouKnowCard(
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = if (isBangla) "আপনি কি জানেন?" else "Did You Know?",
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                         color = MaterialTheme.colorScheme.onSurface
                     )
                 }
@@ -1933,7 +2388,7 @@ fun DidYouKnowCard(
                 ) {
                     Text(
                         text = if (isBangla) "পরবর্তী টিপস →" else "Citizen Guide ↻",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                         color = ext.softMintText,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
@@ -1956,7 +2411,7 @@ fun DidYouKnowCard(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = if (isBangla) tip.titleBn else tip.titleEn,
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -1967,7 +2422,8 @@ fun DidYouKnowCard(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 3,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Justify
                     )
                 }
             }

@@ -50,6 +50,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -67,11 +68,11 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.model.RelatedServiceItem
 import com.example.model.SearchSuggestion
 import com.example.model.SearchSuggestionTarget
 import com.example.ui.components.CustomLogoPaths
 import com.example.ui.components.GovBdBottomBar
-import com.example.ui.components.GovBdNavRail
 import com.example.ui.components.GovBdTopAppBar
 import com.example.ui.components.LocalCustomLogos
 import com.example.ui.components.MainTab
@@ -128,10 +129,7 @@ fun GovBdApp(
     }
 
     GovBdTheme(
-        darkTheme = uiState.isDarkMode,
-        isBangla = uiState.isBangla,
-        banglaFontKey = uiState.effectiveBanglaFontKey,
-        englishFontKey = uiState.effectiveEnglishFontKey
+        darkTheme = uiState.isDarkMode
     ) {
         CompositionLocalProvider(
             LocalCustomLogos provides CustomLogoPaths(
@@ -189,33 +187,41 @@ fun GovBdApp(
                 viewModel.clearCloudSyncMessage()
             }
 
-            val openExternalBrowser: (String) -> Unit = { rawUrl ->
-                val trimmed = rawUrl.trim()
-                val normalizedUrl = if (
-                    trimmed.startsWith("http://", ignoreCase = true) ||
-                    trimmed.startsWith("https://", ignoreCase = true)
-                ) {
-                    trimmed
-                } else {
-                    "https://$trimmed"
-                }
-                runCatching {
-                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(normalizedUrl)).apply {
-                        addCategory(Intent.CATEGORY_BROWSABLE)
-                        if (context !is Activity) {
-                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        }
+            val currentUiState by rememberUpdatedState(uiState)
+            val currentTabState by rememberUpdatedState(currentTab)
+            val currentSecondaryStack by rememberUpdatedState(secondaryStack)
+
+            val openExternalBrowser: (String) -> Unit = remember(context, scope, snackbarHostState) {
+                { rawUrl ->
+                    val trimmed = rawUrl.trim()
+                    val normalizedUrl = if (
+                        trimmed.startsWith("http://", ignoreCase = true) ||
+                        trimmed.startsWith("https://", ignoreCase = true) ||
+                        trimmed.startsWith("mailto:", ignoreCase = true) ||
+                        trimmed.startsWith("tel:", ignoreCase = true)
+                    ) {
+                        trimmed
+                    } else {
+                        "https://$trimmed"
                     }
-                    context.startActivity(intent)
-                }.onFailure {
-                    scope.launch {
-                        snackbarHostState.showSnackbar(
-                            if (uiState.isBangla) {
-                                "এক্সটার্নাল ব্রাউজারে লিংকটি খোলা যায়নি"
-                            } else {
-                                "Unable to open link in external browser"
+                    runCatching {
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(normalizedUrl)).apply {
+                            addCategory(Intent.CATEGORY_BROWSABLE)
+                            if (context !is Activity) {
+                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                             }
-                        )
+                        }
+                        context.startActivity(intent)
+                    }.onFailure {
+                        scope.launch {
+                            snackbarHostState.showSnackbar(
+                                if (currentUiState.isBangla) {
+                                    "এক্সটার্নাল ব্রাউজারে লিংকটি খোলা যায়নি"
+                                } else {
+                                    "Unable to open link in external browser"
+                                }
+                            )
+                        }
                     }
                 }
             }
@@ -223,202 +229,266 @@ fun GovBdApp(
             var inAppWebTitle by rememberSaveable { mutableStateOf("Smart Seba BD Admin Portal") }
             var inAppWebUrl by rememberSaveable { mutableStateOf("") }
 
-            val openInAppWebView: (title: String, url: String) -> Unit = { title, url ->
-                val trimmed = url.trim()
-                val normalizedUrl = if (
-                    trimmed.startsWith("http://", ignoreCase = true) ||
-                    trimmed.startsWith("https://", ignoreCase = true)
-                ) {
-                    trimmed
-                } else {
-                    "https://$trimmed"
-                }
-                inAppWebTitle = title.ifBlank {
-                    if (uiState.isBangla) "সরকারি স্বাস্থ্য পোর্টাল" else "Govt Health Portal"
-                }
-                inAppWebUrl = normalizedUrl
-                navController.navigate(GovBdRoutes.ADMIN_WEBVIEW) { launchSingleTop = true }
-            }
-
-            val openPortal: (title: String, url: String, itemId: String?) -> Unit = { title, url, _ ->
-                val trimmed = url.trim()
-                val isLocalAdminTarget = (
-                    trimmed.contains("://127.0.0.1", ignoreCase = true) ||
-                        trimmed.contains("://localhost", ignoreCase = true) ||
-                        trimmed.contains("://10.0.2.", ignoreCase = true)
-                    ) && !trimmed.contains("/api/download-cloud-portal", ignoreCase = true)
-                if (isLocalAdminTarget) {
-                    val normalizedLocal = trimmed.replace(
-                        Regex("https?://10\\.0\\.2\\.\\d+"),
-                        "http://127.0.0.1"
-                    )
+            val openInAppWebView: (title: String, url: String) -> Unit = remember(navController) {
+                { title, url ->
+                    val trimmed = url.trim()
+                    val normalizedUrl = if (
+                        trimmed.startsWith("http://", ignoreCase = true) ||
+                        trimmed.startsWith("https://", ignoreCase = true)
+                    ) {
+                        trimmed
+                    } else {
+                        "https://$trimmed"
+                    }
                     inAppWebTitle = title.ifBlank {
-                        if (uiState.isBangla) "ব্রাউজার অ্যাডমিন পোর্টাল" else "Browser Admin Portal"
+                        if (currentUiState.isBangla) "সরকারি স্বাস্থ্য পোর্টাল" else "Govt Health Portal"
                     }
-                    inAppWebUrl = normalizedLocal
+                    inAppWebUrl = normalizedUrl
                     navController.navigate(GovBdRoutes.ADMIN_WEBVIEW) { launchSingleTop = true }
-                } else {
-                    openExternalBrowser(url)
                 }
             }
 
-            val handleTogglePin: (String, String?) -> Unit = { id, label ->
-                val willPin = id !in uiState.pinnedIdsSet
-                viewModel.togglePinItem(id)
-                scope.launch {
-                    snackbarHostState.currentSnackbarData?.dismiss()
-                    val msg = if (uiState.isBangla) {
-                        if (willPin) {
-                            if (!label.isNullOrBlank()) "★ \"$label\" পিন করা হয়েছে" else "★ সেভড তালিকায় পিন করা হয়েছে"
+            val openPortal: (title: String, url: String, itemId: String?) -> Unit = remember(navController, openExternalBrowser) {
+                { title, url, _ ->
+                    val trimmed = url.trim()
+                    val isLocalAdminTarget = (
+                        trimmed.contains("://127.0.0.1", ignoreCase = true) ||
+                            trimmed.contains("://localhost", ignoreCase = true) ||
+                            trimmed.contains("://10.0.2.", ignoreCase = true)
+                        ) && !trimmed.contains("/api/download-cloud-portal", ignoreCase = true)
+                    if (isLocalAdminTarget) {
+                        val normalizedLocal = trimmed.replace(
+                            Regex("https?://10\\.0\\.2\\.\\d+"),
+                            "http://127.0.0.1"
+                        )
+                        inAppWebTitle = title.ifBlank {
+                            if (currentUiState.isBangla) "ব্রাউজার অ্যাডমিন পোর্টাল" else "Browser Admin Portal"
+                        }
+                        inAppWebUrl = normalizedLocal
+                        navController.navigate(GovBdRoutes.ADMIN_WEBVIEW) { launchSingleTop = true }
+                    } else {
+                        openExternalBrowser(url)
+                    }
+                }
+            }
+
+            val handleTogglePin: (String, String?) -> Unit = remember(viewModel, scope, snackbarHostState) {
+                { id, label ->
+                    val stateSnapshot = currentUiState
+                    val willPin = id !in stateSnapshot.pinnedIdsSet
+                    viewModel.togglePinItem(id)
+                    scope.launch {
+                        snackbarHostState.currentSnackbarData?.dismiss()
+                        val msg = if (stateSnapshot.isBangla) {
+                            if (willPin) {
+                                if (!label.isNullOrBlank()) "★ \"$label\" পিন করা হয়েছে" else "★ সেভড তালিকায় পিন করা হয়েছে"
+                            } else {
+                                if (!label.isNullOrBlank()) "\"$label\" আনপিন করা হয়েছে" else "পিন সরানো হয়েছে"
+                            }
                         } else {
-                            if (!label.isNullOrBlank()) "\"$label\" আনপিন করা হয়েছে" else "পিন সরানো হয়েছে"
+                            if (willPin) {
+                                if (!label.isNullOrBlank()) "★ Pinned \"$label\"" else "★ Pinned to Saved"
+                            } else {
+                                if (!label.isNullOrBlank()) "Unpinned \"$label\"" else "Removed from Pinned"
+                            }
+                        }
+                        snackbarHostState.showSnackbar(msg, duration = SnackbarDuration.Short)
+                    }
+                }
+            }
+
+            val copyText: (String, String) -> Unit = remember(context, scope, snackbarHostState) {
+                { label, text ->
+                    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                    clipboard.setPrimaryClip(ClipData.newPlainText(label, text))
+                    scope.launch {
+                        snackbarHostState.currentSnackbarData?.dismiss()
+                        val isBanglaNow = currentUiState.isBangla
+                        val msg = when {
+                            label.equals("SWIFT", ignoreCase = true) && isBanglaNow ->
+                                "SWIFT কোড $text কপি হয়েছে — ব্যবহারের আগে ব্যাংকের শাখায় নিশ্চিত হয়ে নিন"
+                            label.equals("SWIFT", ignoreCase = true) ->
+                                "SWIFT $text copied — confirm exact branch SWIFT with your bank before transfer"
+                            isBanglaNow -> "$text কপি করা হয়েছে"
+                            else -> "Copied $text to clipboard"
+                        }
+                        snackbarHostState.showSnackbar(msg, duration = SnackbarDuration.Short)
+                    }
+                }
+            }
+
+            val handleSuggestionTarget: (SearchSuggestionTarget) -> Unit = remember(viewModel, detailQueries) {
+                { target ->
+                    val stateSnapshot = currentUiState
+                    val activeTab = currentTabState
+                    val activeQuery = if (activeTab == MainTab.HOME) {
+                        stateSnapshot.homeSearchQuery
+                    } else {
+                        stateSnapshot.directorySearchQuery
+                    }
+                    if (activeQuery.isNotBlank()) {
+                        viewModel.recordSearchQuery(activeQuery)
+                    }
+                    when (target) {
+                        is SearchSuggestionTarget.OpenPortal -> {
+                            activeSuggestionDetail = target
+                        }
+                        is SearchSuggestionTarget.ApplyQuery -> {
+                            if (activeTab == MainTab.HOME) {
+                                viewModel.setHomeSearchQuery(target.query)
+                            } else {
+                                viewModel.setDirectorySearchQuery(target.query)
+                            }
+                        }
+                        is SearchSuggestionTarget.OpenHelpline -> {
+                            viewModel.setHelplineSearchQuery(target.number)
+                            secondaryStack = listOf(SecondaryDestination.Helplines)
+                        }
+                        is SearchSuggestionTarget.OpenAdminLocation -> {
+                            secondaryStack = listOf(SecondaryDestination.Bangladesh)
+                            when {
+                                target.upazilaId != null && target.districtId != null -> {
+                                    viewModel.selectAdminUpazila(target.divisionId, target.districtId, target.upazilaId)
+                                }
+                                target.districtId != null -> {
+                                    viewModel.selectAdminDistrict(target.divisionId, target.districtId)
+                                }
+                                else -> {
+                                    viewModel.selectAdminDivision(target.divisionId)
+                                }
+                            }
+                        }
+                        is SearchSuggestionTarget.OpenCategory -> {
+                            if (target.categoryKey == "bangladesh") {
+                                secondaryStack = listOf(SecondaryDestination.Bangladesh)
+                            } else {
+                                val detailTarget = when (target.categoryKey) {
+                                    "nagorik_seba" -> CategoryDetailTarget.NagorikSeba
+                                    "school" -> CategoryDetailTarget.SchoolInstitutes
+                                    "college_school" -> CategoryDetailTarget.CollegeSchoolInstitutes
+                                    "technical" -> CategoryDetailTarget.TechnicalInstitutes
+                                    "govt_technical" -> CategoryDetailTarget.GovtTechnicalInstitutes
+                                    "madrasah" -> CategoryDetailTarget.MadrasahInstitutes
+                                    "professional" -> CategoryDetailTarget.ProfessionalInstitutes
+                                    "public_univ" -> CategoryDetailTarget.PublicUniversities
+                                    "priv_univ" -> CategoryDetailTarget.PrivateInternationalUniversities
+                                    "hospitals" -> CategoryDetailTarget.GovernmentHospitals
+                                    "thana" -> CategoryDetailTarget.ThanaDirectory
+                                    "post_office" -> CategoryDetailTarget.PostOfficeDirectory
+                                    "fire_station" -> CategoryDetailTarget.FireStationDirectory
+                                    "mfs" -> CategoryDetailTarget.MfsServices
+                                    "telecom" -> CategoryDetailTarget.MobileOperators
+                                    "govt_banks" -> CategoryDetailTarget.AllGovtBanks
+                                    else -> CategoryDetailTarget.AllOrgCategories
+                                }
+                                if (!target.initialQuery.isNullOrBlank()) {
+                                    detailQueries[detailTarget.stateKey] = target.initialQuery
+                                }
+                                secondaryStack = listOf(SecondaryDestination.CategoryDetail(detailTarget))
+                            }
+                        }
+                    }
+                }
+            }
+
+            val handleSuggestionClick: (SearchSuggestion) -> Unit = remember(handleSuggestionTarget) {
+                { suggestion -> handleSuggestionTarget(suggestion.target) }
+            }
+
+            val handleRelatedClick: (RelatedServiceItem) -> Unit = remember(handleSuggestionTarget) {
+                { item -> handleSuggestionTarget(item.target) }
+            }
+
+            val dialNumber: (String) -> Unit = remember(context, scope, snackbarHostState) {
+                { number ->
+                    runCatching {
+                        val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$number"))
+                        context.startActivity(intent)
+                    }.onFailure {
+                        scope.launch {
+                            snackbarHostState.showSnackbar(
+                                if (currentUiState.isBangla) "ডায়ালার খোলা যায়নি" else "Unable to open phone dialer"
+                            )
+                        }
+                    }
+                }
+            }
+
+            val sendEmail: (String) -> Unit = remember(context, scope, snackbarHostState) {
+                { emailAddress ->
+                    runCatching {
+                        val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$emailAddress")).apply {
+                            putExtra(Intent.EXTRA_EMAIL, arrayOf(emailAddress))
+                            if (context !is Activity) {
+                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            }
+                        }
+                        context.startActivity(intent)
+                    }.onFailure {
+                        scope.launch {
+                            snackbarHostState.showSnackbar(
+                                if (currentUiState.isBangla) "ইমেইল অ্যাপ খোলা যায়নি" else "Unable to open email app"
+                            )
+                        }
+                    }
+                }
+            }
+
+            val shareText: (String, String) -> Unit = remember(context) {
+                { subject, body ->
+                    runCatching {
+                        val intent = Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(Intent.EXTRA_SUBJECT, subject)
+                            putExtra(Intent.EXTRA_TEXT, body)
+                        }
+                        context.startActivity(Intent.createChooser(intent, subject))
+                    }
+                }
+            }
+
+            val openBangladeshLocation: (String?, String?, String?) -> Unit = remember(viewModel) {
+                { divId, distId, upzId ->
+                    secondaryStack = currentSecondaryStack + SecondaryDestination.Bangladesh
+                    when {
+                        upzId != null && distId != null && divId != null -> viewModel.selectAdminUpazila(divId, distId, upzId)
+                        distId != null && divId != null -> viewModel.selectAdminDistrict(divId, distId)
+                        divId != null -> viewModel.selectAdminDivision(divId)
+                        else -> viewModel.resetAdminExplorer()
+                    }
+                }
+            }
+
+            val popSecondary: () -> Unit = remember(viewModel) {
+                {
+                    val stack = currentSecondaryStack
+                    if (stack.isNotEmpty()) {
+                        val currentTop = stack.last()
+                        if (currentTop == SecondaryDestination.Bangladesh && currentUiState.selectedAdminDivision != null) {
+                            viewModel.navigateAdminUp()
+                        } else {
+                            secondaryStack = stack.dropLast(1)
+                        }
+                    }
+                }
+            }
+
+            val selectBottomTab: (MainTab) -> Unit = remember(scope, homeListState, citizenListState, otherHubListState, privateListState, helplinesListState) {
+                { tab ->
+                    if (tab == currentTabState && currentSecondaryStack.isEmpty()) {
+                        scope.launch {
+                            when (tab) {
+                                MainTab.HOME -> homeListState.animateScrollToItem(0)
+                                MainTab.CITIZEN_SERVICES -> citizenListState.animateScrollToItem(0)
+                                MainTab.OTHER -> otherHubListState.animateScrollToItem(0)
+                                MainTab.PRIVATE -> privateListState.animateScrollToItem(0)
+                                MainTab.HELPLINES -> helplinesListState.animateScrollToItem(0)
+                            }
                         }
                     } else {
-                        if (willPin) {
-                            if (!label.isNullOrBlank()) "★ Pinned \"$label\"" else "★ Pinned to Saved"
-                        } else {
-                            if (!label.isNullOrBlank()) "Unpinned \"$label\"" else "Removed from Pinned"
-                        }
+                        secondaryStack = emptyList()
+                        currentTab = tab
                     }
-                    snackbarHostState.showSnackbar(msg, duration = SnackbarDuration.Short)
-                }
-            }
-
-            val copyText: (String, String) -> Unit = { label, text ->
-                val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                clipboard.setPrimaryClip(ClipData.newPlainText(label, text))
-                scope.launch {
-                    snackbarHostState.currentSnackbarData?.dismiss()
-                    val msg = when {
-                        label.equals("SWIFT", ignoreCase = true) && uiState.isBangla ->
-                            "SWIFT কোড $text কপি হয়েছে — ব্যবহারের আগে ব্যাংকের শাখায় নিশ্চিত হয়ে নিন"
-                        label.equals("SWIFT", ignoreCase = true) ->
-                            "SWIFT $text copied — confirm exact branch SWIFT with your bank before transfer"
-                        uiState.isBangla -> "$text কপি করা হয়েছে"
-                        else -> "Copied $text to clipboard"
-                    }
-                    snackbarHostState.showSnackbar(msg, duration = SnackbarDuration.Short)
-                }
-            }
-
-            val handleSuggestionClick: (SearchSuggestion) -> Unit = { suggestion ->
-                val activeQuery = if (currentTab == MainTab.HOME) {
-                    uiState.homeSearchQuery
-                } else {
-                    uiState.directorySearchQuery
-                }
-                if (activeQuery.isNotBlank()) {
-                    viewModel.recordSearchQuery(activeQuery)
-                }
-                when (val target = suggestion.target) {
-                    is SearchSuggestionTarget.OpenPortal -> {
-                        activeSuggestionDetail = target
-                    }
-                    is SearchSuggestionTarget.ApplyQuery -> {
-                        if (currentTab == MainTab.HOME) {
-                            viewModel.setHomeSearchQuery(target.query)
-                        } else {
-                            viewModel.setDirectorySearchQuery(target.query)
-                        }
-                    }
-                    is SearchSuggestionTarget.OpenHelpline -> {
-                        viewModel.setHelplineSearchQuery(target.number)
-                        secondaryStack = listOf(SecondaryDestination.Helplines)
-                    }
-                    is SearchSuggestionTarget.OpenAdminLocation -> {
-                        secondaryStack = listOf(SecondaryDestination.Bangladesh)
-                        when {
-                            target.upazilaId != null && target.districtId != null -> {
-                                viewModel.selectAdminUpazila(target.divisionId, target.districtId, target.upazilaId)
-                            }
-                            target.districtId != null -> {
-                                viewModel.selectAdminDistrict(target.divisionId, target.districtId)
-                            }
-                            else -> {
-                                viewModel.selectAdminDivision(target.divisionId)
-                            }
-                        }
-                    }
-                }
-            }
-
-            val dialNumber: (String) -> Unit = { number ->
-                runCatching {
-                    val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$number"))
-                    context.startActivity(intent)
-                }.onFailure {
-                    scope.launch {
-                        snackbarHostState.showSnackbar(
-                            if (uiState.isBangla) "ডায়ালার খোলা যায়নি" else "Unable to open phone dialer"
-                        )
-                    }
-                }
-            }
-
-            val sendEmail: (String) -> Unit = { emailAddress ->
-                runCatching {
-                    val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$emailAddress")).apply {
-                        putExtra(Intent.EXTRA_EMAIL, arrayOf(emailAddress))
-                        if (context !is Activity) {
-                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        }
-                    }
-                    context.startActivity(intent)
-                }.onFailure {
-                    scope.launch {
-                        snackbarHostState.showSnackbar(
-                            if (uiState.isBangla) "ইমেইল অ্যাপ খোলা যায়নি" else "Unable to open email app"
-                        )
-                    }
-                }
-            }
-
-            val shareText: (String, String) -> Unit = { subject, body ->
-                runCatching {
-                    val intent = Intent(Intent.ACTION_SEND).apply {
-                        type = "text/plain"
-                        putExtra(Intent.EXTRA_SUBJECT, subject)
-                        putExtra(Intent.EXTRA_TEXT, body)
-                    }
-                    context.startActivity(Intent.createChooser(intent, subject))
-                }
-            }
-
-            val openBangladeshLocation: (String?, String?, String?) -> Unit = { divId, distId, upzId ->
-                secondaryStack = secondaryStack + SecondaryDestination.Bangladesh
-                when {
-                    upzId != null && distId != null && divId != null -> viewModel.selectAdminUpazila(divId, distId, upzId)
-                    distId != null && divId != null -> viewModel.selectAdminDistrict(divId, distId)
-                    divId != null -> viewModel.selectAdminDivision(divId)
-                    else -> viewModel.resetAdminExplorer()
-                }
-            }
-
-            val popSecondary: () -> Unit = {
-                if (secondaryStack.isNotEmpty()) {
-                    val currentTop = secondaryStack.last()
-                    if (currentTop == SecondaryDestination.Bangladesh && uiState.selectedAdminDivision != null) {
-                        viewModel.navigateAdminUp()
-                    } else {
-                        secondaryStack = secondaryStack.dropLast(1)
-                    }
-                }
-            }
-
-            val selectBottomTab: (MainTab) -> Unit = { tab ->
-                if (tab == currentTab && secondaryStack.isEmpty()) {
-                    scope.launch {
-                        when (tab) {
-                            MainTab.HOME -> homeListState.animateScrollToItem(0)
-                            MainTab.CITIZEN_SERVICES -> citizenListState.animateScrollToItem(0)
-                            MainTab.OTHER -> otherHubListState.animateScrollToItem(0)
-                            MainTab.PRIVATE -> privateListState.animateScrollToItem(0)
-                            MainTab.HELPLINES -> helplinesListState.animateScrollToItem(0)
-                        }
-                    }
-                } else {
-                    secondaryStack = emptyList()
-                    currentTab = tab
                 }
             }
 
@@ -436,9 +506,7 @@ fun GovBdApp(
                             }
                         }
 
-                        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-                            val useNavRail = maxWidth >= 600.dp
-
+                        Box(modifier = Modifier.fillMaxSize()) {
                             Scaffold(
                                 contentWindowInsets = WindowInsets(0, 0, 0, 0),
                                 snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
@@ -462,29 +530,19 @@ fun GovBdApp(
                                     )
                                 },
                                 bottomBar = {
-                                    if (!useNavRail) {
-                                        GovBdBottomBar(
-                                            currentTab = currentTab,
-                                            isBangla = uiState.isBangla,
-                                            onSelectTab = selectBottomTab
-                                        )
-                                    }
+                                    GovBdBottomBar(
+                                        currentTab = currentTab,
+                                        isBangla = uiState.isBangla,
+                                        onSelectTab = selectBottomTab
+                                    )
                                 }
                             ) { innerPadding ->
-                                Row(
+                                Box(
                                     modifier = Modifier
                                         .fillMaxSize()
                                         .padding(innerPadding)
                                 ) {
-                                    if (useNavRail) {
-                                        GovBdNavRail(
-                                            currentTab = currentTab,
-                                            isBangla = uiState.isBangla,
-                                            onSelectTab = selectBottomTab
-                                        )
-                                    }
-
-                                    Box(modifier = Modifier.weight(1f).fillMaxSize()) {
+                                    Box(modifier = Modifier.fillMaxSize()) {
                                         when {
                                             uiState.isLoading -> {
                                                 Box(
@@ -574,6 +632,7 @@ fun GovBdApp(
                                                                 onSelectRecentSearch = viewModel::recordSearchQuery,
                                                                 onRemoveRecentSearch = viewModel::removeRecentSearchQuery,
                                                                 onClearRecentSearches = viewModel::clearRecentSearchQueries,
+                                                                onRelatedClick = handleRelatedClick,
                                                                 modifier = Modifier.weight(1f)
                                                             )
                                                         }
@@ -646,12 +705,14 @@ fun GovBdApp(
                                                             secondaryStack = listOf(SecondaryDestination.Helplines)
                                                         },
                                                         onDialNumber = dialNumber,
+                                                        onCopyText = copyText,
                                                         searchFocusRequester = searchFocusRequester,
                                                         listState = homeListState,
                                                         onSearchSubmit = viewModel::recordSearchQuery,
                                                         onSelectRecentSearch = viewModel::recordSearchQuery,
                                                         onRemoveRecentSearch = viewModel::removeRecentSearchQuery,
-                                                        onClearRecentSearches = viewModel::clearRecentSearchQueries
+                                                        onClearRecentSearches = viewModel::clearRecentSearchQueries,
+                                                        onRelatedClick = handleRelatedClick
                                                     )
 
                                                     MainTab.CITIZEN_SERVICES -> CitizenServicesScreen(
@@ -681,6 +742,10 @@ fun GovBdApp(
                                                             secondaryStack = listOf(SecondaryDestination.CategoryDetail(target))
                                                         },
                                                         onOpenUrl = { title, url -> openPortal(title, url, null) },
+                                                        onOpenNagorikSeba = { initialQuery ->
+                                                            detailQueries[CategoryDetailTarget.NagorikSeba.stateKey] = initialQuery.orEmpty()
+                                                            secondaryStack = listOf(SecondaryDestination.CategoryDetail(CategoryDetailTarget.NagorikSeba))
+                                                        },
                                                         listState = otherHubListState
                                                     )
 
@@ -826,8 +891,6 @@ fun GovBdApp(
                                     }
                                 },
                                 onToggleAdminServer = viewModel::toggleAdminServer,
-                                onSelectBanglaFont = viewModel::setBanglaFont,
-                                onSelectEnglishFont = viewModel::setEnglishFont,
                                 onGoogleSignInResult = viewModel::onCloudUserSignedIn,
                                 onGoogleSignOut = viewModel::signOutCloud,
                                 onPushCloudSync = viewModel::pushLocalAdminToCloud,
@@ -971,7 +1034,7 @@ private fun SecondaryTopStrip(
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal),
                     color = MaterialTheme.colorScheme.onBackground
                 )
             }

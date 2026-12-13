@@ -122,7 +122,7 @@ fun GovBdSplashScreen(
                         text = "একটি স্বতন্ত্র ও বেসরকারি তথ্য সহায়িকা উদ্যোগ",
                         style = MaterialTheme.typography.labelMedium.copy(
                             fontSize = 11.5.sp,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.Normal
                         ),
                         color = ext.brandPrimary,
                         textAlign = TextAlign.Center
@@ -159,7 +159,7 @@ fun GovBdSplashScreen(
                     text = "স্মার্ট সেবা বিডি",
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Normal
                     ),
                     color = MaterialTheme.colorScheme.onBackground,
                     textAlign = TextAlign.Center
@@ -171,7 +171,7 @@ fun GovBdSplashScreen(
                     text = "স্মার্ট সেবা বাংলাদেশ",
                     style = MaterialTheme.typography.headlineSmall.copy(
                         fontSize = 24.sp,
-                        fontWeight = FontWeight.ExtraBold,
+                        fontWeight = FontWeight.Normal,
                         lineHeight = 30.sp
                     ),
                     color = ext.brandPrimary,
@@ -184,7 +184,7 @@ fun GovBdSplashScreen(
                     text = "সকল ই-সেবা ও তথ্য বাতায়ন",
                     style = MaterialTheme.typography.titleSmall.copy(
                         fontSize = 14.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Normal,
                         letterSpacing = 0.4.sp
                     ),
                     color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.85f),
@@ -197,7 +197,7 @@ fun GovBdSplashScreen(
                     text = "সকল সরকারি ও জরুরি নাগরিক সেবা এক ঠিকানায়",
                     style = MaterialTheme.typography.bodyMedium.copy(
                         fontSize = 12.5.sp,
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.Normal
                     ),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -228,7 +228,7 @@ fun GovBdSplashScreen(
                     text = "Powered by Jubayer App Studio",
                     style = MaterialTheme.typography.labelLarge.copy(
                         fontSize = 12.5.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Normal
                     ),
                     color = ext.brandPrimary,
                     textAlign = TextAlign.Center
@@ -238,7 +238,7 @@ fun GovBdSplashScreen(
                     append("তথ্যসূত্র: ")
                     withStyle(
                         SpanStyle(
-                            fontWeight = FontWeight.SemiBold,
+                            fontWeight = FontWeight.Normal,
                             color = MaterialTheme.colorScheme.onBackground
                         )
                     ) {
@@ -251,7 +251,7 @@ fun GovBdSplashScreen(
                     text = attributionText,
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontSize = 11.sp,
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.Normal
                     ),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center

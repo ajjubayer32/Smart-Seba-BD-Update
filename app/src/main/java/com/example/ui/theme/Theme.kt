@@ -143,23 +143,15 @@ val GovBdShapes = Shapes(
 @Composable
 fun GovBdTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    isBangla: Boolean = false,
-    banglaFontKey: String? = null,
-    englishFontKey: String? = null,
     content: @Composable () -> Unit
 ) {
     val colorScheme = if (darkTheme) GovBdDarkColorScheme else GovBdLightColorScheme
     val extendedColors = if (darkTheme) DarkExtendedColors else LightExtendedColors
-    val typography = govBdTypographyFor(
-        isBangla = isBangla,
-        banglaFontKey = banglaFontKey,
-        englishFontKey = englishFontKey
-    )
 
     CompositionLocalProvider(LocalGovBdColors provides extendedColors) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = typography,
+            typography = AppTypography,
             shapes = GovBdShapes,
             content = content
         )

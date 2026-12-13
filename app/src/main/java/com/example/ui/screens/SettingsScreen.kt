@@ -73,7 +73,6 @@ import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.StarRate
 import androidx.compose.material.icons.rounded.SupportAgent
-import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material.icons.rounded.VerifiedUser
@@ -120,7 +119,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
@@ -137,18 +135,12 @@ import com.example.ui.GovBdUiState
 import com.example.ui.components.CustomOrBundledLogoImage
 import com.example.ui.components.categoryColorStyle
 import com.example.ui.components.formatStatCount
-import com.example.ui.theme.BanglaFontOption
-import com.example.ui.theme.EnglishFontOption
 import com.example.ui.theme.LocalGovBdColors
-import com.example.ui.theme.banglaFontFamilyFor
-import com.example.ui.theme.englishFontFamilyFor
-import com.example.ui.theme.fontFamilyForRes
 import kotlinx.coroutines.launch
 import java.util.Calendar
 import java.util.Locale
 
 private enum class SettingsModalType {
-    FONTS,
     SEARCH_PREFERENCES,
     STATISTICS,
     SECURITY,
@@ -182,8 +174,6 @@ fun SettingsScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     listState: LazyListState = rememberLazyListState(),
-    onSelectBanglaFont: (String) -> Unit = {},
-    onSelectEnglishFont: (String) -> Unit = {},
     onGoogleSignInResult: (CloudAuthUser) -> Unit = {},
     onGoogleSignOut: () -> Unit = {},
     onPushCloudSync: () -> Unit = {},
@@ -218,7 +208,7 @@ fun SettingsScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // Top Bar Header
-            item(key = "settings_header") {
+            item(key = "settings_header", contentType = "settings_header") {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
@@ -252,7 +242,7 @@ fun SettingsScreen(
                         Text(
                             text = if (isBangla) "সেটিংস ও তথ্যসূত্র" else "Settings & Preferences",
                             style = MaterialTheme.typography.titleLarge.copy(
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Normal,
                                 fontSize = 19.sp
                             ),
                             color = MaterialTheme.colorScheme.onBackground
@@ -271,26 +261,27 @@ fun SettingsScreen(
             }
 
             // Atmospheric Summary Card
-            item(key = "settings_summary_banner") {
+            item(key = "settings_summary_banner", contentType = "settings_summary_banner") {
+                val summaryBrush = remember(ext.isDark) {
+                    Brush.linearGradient(
+                        colors = if (ext.isDark) {
+                            listOf(Color(0xFF0A2454), Color(0xFF0A3D31), Color(0xFF105542))
+                        } else {
+                            listOf(Color(0xFF0A3A84), Color(0xFF006A4E), Color(0xFF0D8B6A))
+                        }
+                    )
+                }
                 Card(
                     shape = RoundedCornerShape(20.dp),
                     colors = CardDefaults.cardColors(containerColor = Color.Transparent),
                     border = BorderStroke(1.dp, Color.White.copy(alpha = 0.16f)),
-                    elevation = CardDefaults.cardElevation(defaultElevation = if (ext.isDark) 0.dp else 2.dp),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(
-                                Brush.linearGradient(
-                                    colors = if (ext.isDark) {
-                                        listOf(Color(0xFF0A2454), Color(0xFF0A3D31), Color(0xFF105542))
-                                    } else {
-                                        listOf(Color(0xFF0A3A84), Color(0xFF006A4E), Color(0xFF0D8B6A))
-                                    }
-                                )
-                            )
+                            .background(summaryBrush)
                             .drawBehind {
                                 drawCircle(
                                     color = Color.White.copy(alpha = 0.08f),
@@ -328,7 +319,7 @@ fun SettingsScreen(
                                 Text(
                                     text = if (isBangla) uiState.effectiveAppNameBn else uiState.effectiveAppNameEn,
                                     style = MaterialTheme.typography.titleMedium.copy(
-                                        fontWeight = FontWeight.ExtraBold,
+                                        fontWeight = FontWeight.Normal,
                                         fontSize = 16.5.sp
                                     ),
                                     color = Color.White
@@ -349,7 +340,7 @@ fun SettingsScreen(
                             ) {
                                 Text(
                                     text = if (isBangla) "ফ্রি" else "FREE",
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.ExtraBold),
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                     color = Color(0xFF0A2458),
                                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                                 )
@@ -360,7 +351,7 @@ fun SettingsScreen(
             }
 
             // SECTION 1: APPEARANCE
-            item(key = "section_appearance") {
+            item(key = "section_appearance", contentType = "settings_section") {
                 val purpleStyle = categoryColorStyle("purple")
                 val indigoStyle = categoryColorStyle("indigo")
                 val greenStyle = categoryColorStyle("green")
@@ -377,7 +368,7 @@ fun SettingsScreen(
                 Card(
                     shape = RoundedCornerShape(20.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    elevation = CardDefaults.cardElevation(defaultElevation = if (ext.isDark) 0.dp else 1.5.dp),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     border = BorderStroke(1.dp, purpleStyle.iconTint.copy(alpha = if (ext.isDark) 0.28f else 0.18f)),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -416,15 +407,16 @@ fun SettingsScreen(
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
+                                val langBrush = remember(greenStyle.iconGradStart, greenStyle.iconGradEnd) {
+                                    Brush.linearGradient(
+                                        colors = listOf(greenStyle.iconGradStart, greenStyle.iconGradEnd)
+                                    )
+                                }
                                 Box(
                                     modifier = Modifier
                                         .size(40.dp)
                                         .clip(RoundedCornerShape(12.dp))
-                                        .background(
-                                            Brush.linearGradient(
-                                                colors = listOf(greenStyle.iconGradStart, greenStyle.iconGradEnd)
-                                            )
-                                        ),
+                                        .background(langBrush),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Icon(
@@ -438,7 +430,7 @@ fun SettingsScreen(
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
                                         text = if (isBangla) "অ্যাপের ভাষা" else "App Language",
-                                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
                                     Text(
@@ -473,27 +465,6 @@ fun SettingsScreen(
                                 )
                             }
                         }
-
-                        HorizontalDivider(
-                            modifier = Modifier.padding(horizontal = 16.dp),
-                            color = ext.cardBorder.copy(alpha = 0.7f),
-                            thickness = 0.8.dp
-                        )
-
-                        SettingsActionRow(
-                            icon = Icons.Rounded.TextFields,
-                            iconTint = purpleStyle.iconTint,
-                            iconBg = purpleStyle.circleBg,
-                            colorKey = "purple",
-                            title = if (isBangla) "ফন্ট ও টাইপোগ্রাফি (বাংলা ও ইংরেজি)" else "App Fonts & Typography",
-                            subtitle = if (isBangla) {
-                                "আপনার পছন্দের বাংলা ও ইংরেজি ফন্ট পরিবর্তন করুন"
-                            } else {
-                                "Customize Bangla and English typography"
-                            },
-                            onClick = { activeModal = SettingsModalType.FONTS },
-                            testTag = "settings_font_picker_row"
-                        )
 
                         HorizontalDivider(
                             modifier = Modifier.padding(horizontal = 16.dp),
@@ -540,7 +511,7 @@ fun SettingsScreen(
             }
 
             // SECTION 2: ACCOUNT & DIRECTORY MANAGEMENT
-            item(key = "section_account") {
+            item(key = "section_account", contentType = "settings_section") {
                 val blueStyle = categoryColorStyle("blue")
                 val amberStyle = categoryColorStyle("amber")
                 val tealStyle = categoryColorStyle("teal")
@@ -557,7 +528,7 @@ fun SettingsScreen(
                 Card(
                     shape = RoundedCornerShape(20.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    elevation = CardDefaults.cardElevation(defaultElevation = if (ext.isDark) 0.dp else 1.5.dp),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     border = BorderStroke(1.dp, blueStyle.iconTint.copy(alpha = if (ext.isDark) 0.28f else 0.18f)),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -734,7 +705,7 @@ fun SettingsScreen(
             }
 
             // SECTION 3: INFORMATION (with Expandable Source Information Card)
-            item(key = "section_information") {
+            item(key = "section_information", contentType = "settings_section") {
                 val tealStyle = categoryColorStyle("teal")
                 val amberStyle = categoryColorStyle("amber")
                 val blueStyle = categoryColorStyle("blue")
@@ -767,7 +738,7 @@ fun SettingsScreen(
                 Card(
                     shape = RoundedCornerShape(20.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    elevation = CardDefaults.cardElevation(defaultElevation = if (ext.isDark) 0.dp else 1.5.dp),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     border = BorderStroke(1.dp, tealStyle.iconTint.copy(alpha = if (ext.isDark) 0.28f else 0.18f)),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -874,7 +845,7 @@ fun SettingsScreen(
             }
 
             // Version Meta Chip between Information and Developer Studio
-            item(key = "settings_footer") {
+            item(key = "settings_footer", contentType = "settings_footer") {
                 Surface(
                     shape = RoundedCornerShape(16.dp),
                     color = ext.softMintBg.copy(alpha = if (ext.isDark) 0.35f else 0.55f),
@@ -889,7 +860,7 @@ fun SettingsScreen(
                     ) {
                         Text(
                             text = "● ${if (isBangla) uiState.effectiveAppNameBn else uiState.effectiveAppNameEn} • v1.0",
-                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal),
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Spacer(modifier = Modifier.height(2.dp))
@@ -908,7 +879,7 @@ fun SettingsScreen(
             }
 
             // SECTION 4: DEVELOPER & STUDIO CARD (Last Card in Settings, unified header + card spacing)
-            item(key = "section_developer") {
+            item(key = "section_developer", contentType = "settings_developer") {
                 SettingsSectionHeader(
                     icon = Icons.Rounded.Code,
                     colorKey = "amber",
@@ -930,7 +901,7 @@ fun SettingsScreen(
                 )
             }
 
-            item(key = "settings_bottom_spacer") {
+            item(key = "settings_bottom_spacer", contentType = "bottom_spacer") {
                 Spacer(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -948,7 +919,7 @@ fun SettingsScreen(
             title = {
                 Text(
                     text = if (isBangla) "ক্যাশ ও ডাটা পরিষ্কার করুন" else "Clear Cache or Saved Data",
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal)
                 )
             },
             text = {
@@ -959,7 +930,8 @@ fun SettingsScreen(
                         } else {
                             "Choose whether to clear temporary app cache or remove your ${uiState.totalSavedCount} saved bookmarks."
                         },
-                        style = MaterialTheme.typography.bodySmall
+                        style = MaterialTheme.typography.bodySmall,
+                        textAlign = TextAlign.Justify
                     )
                     OutlinedButton(
                         onClick = {
@@ -1006,7 +978,7 @@ fun SettingsScreen(
             title = {
                 Text(
                     text = if (isBangla) "Smart Seba BD রেটিং দিন" else "Rate Smart Seba BD",
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal)
                 )
             },
             text = {
@@ -1075,8 +1047,6 @@ fun SettingsScreen(
                 modalType = currentModal,
                 uiState = uiState,
                 portalCount = portalCount,
-                onSelectBanglaFont = onSelectBanglaFont,
-                onSelectEnglishFont = onSelectEnglishFont,
                 onSetEnableLiveSuggestions = onSetEnableLiveSuggestions,
                 onSetEnableTypoTolerantSearch = onSetEnableTypoTolerantSearch,
                 onSetShowQuickHelplines = onSetShowQuickHelplines,
@@ -1114,12 +1084,13 @@ private fun ExpandableSourceInformationCard(
     )
 
     val tealStyle = categoryColorStyle("teal")
+    val tealIconBrush = remember(tealStyle.iconGradStart, tealStyle.iconGradEnd) {
+        Brush.linearGradient(colors = listOf(tealStyle.iconGradStart, tealStyle.iconGradEnd))
+    }
     Card(
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(
-            defaultElevation = if (ext.isDark) 0.dp else if (expanded) 2.dp else 1.5.dp
-        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         border = BorderStroke(
             width = if (expanded) 1.5.dp else 1.dp,
             color = if (expanded) {
@@ -1142,16 +1113,11 @@ private fun ExpandableSourceInformationCard(
                     .testTag("settings_info_sources"),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                val tealStyle = categoryColorStyle("teal")
                 Box(
                     modifier = Modifier
                         .size(40.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(
-                            Brush.linearGradient(
-                                colors = listOf(tealStyle.iconGradStart, tealStyle.iconGradEnd)
-                            )
-                        ),
+                        .background(tealIconBrush),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -1165,7 +1131,7 @@ private fun ExpandableSourceInformationCard(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = if (isBangla) "তথ্যের উৎস ও অফিসিয়াল পোর্টাল" else "Source Information",
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
@@ -1175,7 +1141,8 @@ private fun ExpandableSourceInformationCard(
                             if (expanded) "Tap to collapse official source details" else "Tap to expand bangladesh.gov.bd & data reference"
                         },
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Justify
                     )
                 }
                 Spacer(modifier = Modifier.width(8.dp))
@@ -1225,7 +1192,7 @@ private fun ExpandableSourceInformationCard(
                         ) {
                             Text(
                                 text = if (isBangla) "সরকারি তথ্যের উৎস" else "Government Data Source",
-                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal),
                                 color = ext.brandPrimary
                             )
                             Text(
@@ -1237,7 +1204,8 @@ private fun ExpandableSourceInformationCard(
                                         ?: "Directory data is curated from publicly available official Bangladesh government ministries, directorates, divisions, and institutional portals."
                                 },
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurface
+                                color = MaterialTheme.colorScheme.onSurface,
+                                textAlign = TextAlign.Justify
                             )
                         }
                     }
@@ -1267,7 +1235,7 @@ private fun ExpandableSourceInformationCard(
                                 )
                                 Text(
                                     text = primarySourceUrl,
-                                    style = MaterialTheme.typography.labelLarge.copy(fontFamily = FontFamily.Monospace),
+                                    style = MaterialTheme.typography.labelLarge,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                             }
@@ -1307,7 +1275,7 @@ private fun ExpandableSourceInformationCard(
                         ) {
                             Text(
                                 text = if (isBangla) "ডাটা রেফারেন্স" else "Data Reference",
-                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal),
                                 color = ext.softMintText
                             )
                             Text(
@@ -1319,7 +1287,8 @@ private fun ExpandableSourceInformationCard(
                                         ?: "Official government websites and national portals serve as the primary reference for all departments, upazilas, and civic service updates."
                                 },
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurface
+                                color = MaterialTheme.colorScheme.onSurface,
+                                textAlign = TextAlign.Justify
                             )
                         }
                     }
@@ -1337,6 +1306,9 @@ private fun SettingsSectionHeader(
     subtitle: String
 ) {
     val style = categoryColorStyle(colorKey)
+    val iconBrush = remember(style.iconGradStart, style.iconGradEnd) {
+        Brush.linearGradient(colors = listOf(style.iconGradStart, style.iconGradEnd))
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth(),
@@ -1347,11 +1319,7 @@ private fun SettingsSectionHeader(
             modifier = Modifier
                 .size(34.dp)
                 .clip(RoundedCornerShape(10.dp))
-                .background(
-                    Brush.linearGradient(
-                        colors = listOf(style.iconGradStart, style.iconGradEnd)
-                    )
-                ),
+                .background(iconBrush),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -1365,7 +1333,7 @@ private fun SettingsSectionHeader(
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleSmall.copy(
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Normal,
                     fontSize = 15.sp,
                     letterSpacing = 0.2.sp
                 ),
@@ -1414,7 +1382,7 @@ private fun LanguageOptionPill(
             }
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal),
                 color = if (selected) ext.brandOnPrimary else ext.brandPrimary
             )
         }
@@ -1433,6 +1401,9 @@ private fun SettingsSwitchRow(
 ) {
     val ext = LocalGovBdColors.current
     val style = categoryColorStyle(colorKey)
+    val iconBrush = remember(style.iconGradStart, style.iconGradEnd) {
+        Brush.linearGradient(colors = listOf(style.iconGradStart, style.iconGradEnd))
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -1445,11 +1416,7 @@ private fun SettingsSwitchRow(
             modifier = Modifier
                 .size(40.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(
-                    Brush.linearGradient(
-                        colors = listOf(style.iconGradStart, style.iconGradEnd)
-                    )
-                ),
+                .background(iconBrush),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -1463,7 +1430,7 @@ private fun SettingsSwitchRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
@@ -1497,6 +1464,11 @@ private fun SettingsActionRow(
     testTag: String
 ) {
     val gradStyle = colorKey?.let { categoryColorStyle(it) }
+    val gradBrush = remember(gradStyle?.iconGradStart, gradStyle?.iconGradEnd) {
+        gradStyle?.let {
+            Brush.linearGradient(colors = listOf(it.iconGradStart, it.iconGradEnd))
+        }
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -1511,12 +1483,8 @@ private fun SettingsActionRow(
                 .size(40.dp)
                 .clip(RoundedCornerShape(12.dp))
                 .let { base ->
-                    if (gradStyle != null) {
-                        base.background(
-                            Brush.linearGradient(
-                                colors = listOf(gradStyle.iconGradStart, gradStyle.iconGradEnd)
-                            )
-                        )
+                    if (gradBrush != null) {
+                        base.background(gradBrush)
                     } else {
                         base.background(iconBg)
                     }
@@ -1534,7 +1502,7 @@ private fun SettingsActionRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
@@ -1565,8 +1533,6 @@ private fun SettingsModalContent(
     modalType: SettingsModalType,
     uiState: GovBdUiState,
     portalCount: Int,
-    onSelectBanglaFont: (String) -> Unit,
-    onSelectEnglishFont: (String) -> Unit,
     onSetEnableLiveSuggestions: (Boolean) -> Unit,
     onSetEnableTypoTolerantSearch: (Boolean) -> Unit,
     onSetShowQuickHelplines: (Boolean) -> Unit,
@@ -1593,7 +1559,6 @@ private fun SettingsModalContent(
         ) {
             Text(
                 text = when (modalType) {
-                    SettingsModalType.FONTS -> if (isBangla) "ফন্ট ও টাইপোগ্রাফি (বাংলা ও ইংরেজি)" else "App Fonts & Typography"
                     SettingsModalType.SEARCH_PREFERENCES -> if (isBangla) "সার্চ ও ব্রাউজার সেটিংস" else "Search & Browser Preferences"
                     SettingsModalType.STATISTICS -> if (isBangla) "ক্যাটাগরি ও তথ্য পরিসংখ্যান" else "Data Categories & Statistics"
                     SettingsModalType.SECURITY -> if (isBangla) "নিরাপত্তা ও তথ্য সুরক্ষা" else "Security & Data Safety"
@@ -1602,7 +1567,7 @@ private fun SettingsModalContent(
                     SettingsModalType.PRIVACY_POLICY -> if (isBangla) "গোপনীয়তা নীতি (Privacy Policy)" else "Privacy Policy"
                     SettingsModalType.TERMS -> if (isBangla) "ব্যবহারের শর্তাবলি" else "Terms & Conditions"
                 },
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal),
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f)
             )
@@ -1618,153 +1583,6 @@ private fun SettingsModalContent(
         }
 
         when (modalType) {
-            SettingsModalType.FONTS -> {
-                val activeBn = uiState.effectiveBanglaFontKey
-                val activeEn = uiState.effectiveEnglishFontKey
-
-                Text(
-                    text = if (isBangla) "বাংলা ফন্ট নির্বাচন করুন" else "Select Bangla Font",
-                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = ext.brandPrimary
-                )
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    BanglaFontOption.entries.forEach { opt ->
-                        val selected = activeBn == opt.key
-                        val optFamily = fontFamilyForRes(opt.fontRes)
-                        Surface(
-                            onClick = { onSelectBanglaFont(opt.key) },
-                            shape = RoundedCornerShape(14.dp),
-                            color = if (selected) ext.softMintBg else MaterialTheme.colorScheme.background,
-                            border = BorderStroke(
-                                width = if (selected) 1.6.dp else 1.dp,
-                                color = if (selected) ext.brandPrimary else ext.cardBorder
-                            ),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .minimumInteractiveComponentSize()
-                                .testTag("font_bn_${opt.key}")
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = if (isBangla) "${opt.labelBn} (${opt.labelEn})" else "${opt.labelEn} (${opt.labelBn})",
-                                        style = MaterialTheme.typography.titleSmall.copy(
-                                            fontWeight = FontWeight.Bold,
-                                            fontFamily = optFamily
-                                        ),
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                    Text(
-                                        text = opt.sampleBn,
-                                        style = MaterialTheme.typography.bodySmall.copy(fontFamily = optFamily),
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                                if (selected) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.CheckCircle,
-                                        contentDescription = null,
-                                        tint = ext.brandPrimary,
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = if (isBangla) "ইংরেজি ফন্ট নির্বাচন করুন" else "Select English Font",
-                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = ext.brandPrimary
-                )
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    EnglishFontOption.entries.forEach { opt ->
-                        val selected = activeEn == opt.key
-                        val optFamily = fontFamilyForRes(opt.fontRes)
-                        Surface(
-                            onClick = { onSelectEnglishFont(opt.key) },
-                            shape = RoundedCornerShape(14.dp),
-                            color = if (selected) ext.softMintBg else MaterialTheme.colorScheme.background,
-                            border = BorderStroke(
-                                width = if (selected) 1.6.dp else 1.dp,
-                                color = if (selected) ext.brandPrimary else ext.cardBorder
-                            ),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .minimumInteractiveComponentSize()
-                                .testTag("font_en_${opt.key}")
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = opt.labelEn,
-                                        style = MaterialTheme.typography.titleSmall.copy(
-                                            fontWeight = FontWeight.Bold,
-                                            fontFamily = optFamily
-                                        ),
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                    Text(
-                                        text = opt.sampleEn,
-                                        style = MaterialTheme.typography.bodySmall.copy(fontFamily = optFamily),
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                                if (selected) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.CheckCircle,
-                                        contentDescription = null,
-                                        tint = ext.brandPrimary,
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-
-                Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = ext.softMintBg.copy(alpha = 0.65f),
-                    border = BorderStroke(1.dp, ext.cardBorder),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Text(
-                            text = if (isBangla) "লাইভ ফন্ট প্রিভিউ" else "Live Typography Preview",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = ext.softMintText
-                        )
-                        Text(
-                            text = "স্মার্ট সেবা বিডি — সকল সরকারি সেবা হাতের মুঠোয়",
-                            style = MaterialTheme.typography.titleSmall.copy(
-                                fontWeight = FontWeight.Bold,
-                                fontFamily = banglaFontFamilyFor(activeBn)
-                            ),
-                            color = ext.brandPrimary
-                        )
-                        Text(
-                            text = "Smart Seba BD — Verified Bangladesh Civic Directory",
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                fontWeight = FontWeight.SemiBold,
-                                fontFamily = englishFontFamilyFor(activeEn)
-                            ),
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                }
-            }
             SettingsModalType.SEARCH_PREFERENCES -> {
                 Card(
                     shape = RoundedCornerShape(14.dp),
@@ -1825,7 +1643,7 @@ private fun SettingsModalContent(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = if (isBangla) "এক্সটার্নাল ব্রাউজার মোড" else "External Browser Mode",
-                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
@@ -1835,7 +1653,8 @@ private fun SettingsModalContent(
                                         "All portal links open directly in your device's external browser"
                                     },
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    textAlign = TextAlign.Justify
                                 )
                             }
                             Spacer(modifier = Modifier.width(8.dp))
@@ -1845,7 +1664,7 @@ private fun SettingsModalContent(
                             ) {
                                 Text(
                                     text = if (isBangla) "সক্রিয়" else "Active",
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                     color = ext.softMintText,
                                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                                 )
@@ -1857,18 +1676,29 @@ private fun SettingsModalContent(
 
             SettingsModalType.STATISTICS -> {
                 val bdDir = uiState.bdAdminDirectory
-                val rows = listOf(
-                    (if (isBangla) "নাগরিক সেবা (সিটি কর্পোরেশনসহ)" else "Citizen Services (incl. City Corps)") to uiState.allCitizenServices.size.toString(),
-                    (if (isBangla) "মোট ভেরিফাইড পোর্টাল ও জেলা লিংক" else "Total Verified Portals & Districts") to portalCount.toString(),
-                    (if (isBangla) "সরকারি দপ্তরসমূহ (অফিস ডিরেক্টরি)" else "Official Govt Offices Directory") to uiState.officeDirectoryPortalsCount.toString(),
-                    (if (isBangla) "মোট সেবা ও দপ্তর ক্যাটাগরি" else "Service & Office Categories") to uiState.categories.size.toString(),
-                    (if (isBangla) "বিভাগ (Divisions)" else "Divisions") to (bdDir?.totalDivisions ?: 8).toString(),
-                    (if (isBangla) "জেলা (Districts)" else "Districts") to (bdDir?.totalDistricts ?: 64).toString(),
-                    (if (isBangla) "উপজেলা (Upazilas)" else "Upazilas") to (bdDir?.totalUpazilas ?: 502).toString(),
-                    (if (isBangla) "জাতীয় ইউনিয়ন (Unions)" else "National Unions") to (bdDir?.totalUnionsNational ?: 4568).toString(),
-                    (if (isBangla) "জরুরি হেল্পলাইন নম্বর" else "Emergency & Civic Helplines") to uiState.helplines.size.toString(),
-                    (if (isBangla) "ডিভাইসে সংরক্ষিত বুকমার্ক" else "Saved Bookmarks on Device") to uiState.totalSavedCount.toString()
-                )
+                val rows = remember(
+                    isBangla,
+                    uiState.allCitizenServices.size,
+                    portalCount,
+                    uiState.officeDirectoryPortalsCount,
+                    uiState.categories.size,
+                    bdDir,
+                    uiState.helplines.size,
+                    uiState.totalSavedCount
+                ) {
+                    listOf(
+                        (if (isBangla) "নাগরিক সেবা (সিটি কর্পোরেশনসহ)" else "Citizen Services (incl. City Corps)") to uiState.allCitizenServices.size.toString(),
+                        (if (isBangla) "মোট ভেরিফাইড পোর্টাল ও জেলা লিংক" else "Total Verified Portals & Districts") to portalCount.toString(),
+                        (if (isBangla) "সরকারি দপ্তরসমূহ (অফিস ডিরেক্টরি)" else "Official Govt Offices Directory") to uiState.officeDirectoryPortalsCount.toString(),
+                        (if (isBangla) "মোট সেবা ও দপ্তর ক্যাটাগরি" else "Service & Office Categories") to uiState.categories.size.toString(),
+                        (if (isBangla) "বিভাগ (Divisions)" else "Divisions") to (bdDir?.totalDivisions ?: 8).toString(),
+                        (if (isBangla) "জেলা (Districts)" else "Districts") to (bdDir?.totalDistricts ?: 64).toString(),
+                        (if (isBangla) "উপজেলা (Upazilas)" else "Upazilas") to (bdDir?.totalUpazilas ?: 502).toString(),
+                        (if (isBangla) "জাতীয় ইউনিয়ন (Unions)" else "National Unions") to (bdDir?.totalUnionsNational ?: 4568).toString(),
+                        (if (isBangla) "জরুরি হেল্পলাইন নম্বর" else "Emergency & Civic Helplines") to uiState.helplines.size.toString(),
+                        (if (isBangla) "ডিভাইসে সংরক্ষিত বুকমার্ক" else "Saved Bookmarks on Device") to uiState.totalSavedCount.toString()
+                    )
+                }
                 Surface(
                     shape = RoundedCornerShape(14.dp),
                     color = MaterialTheme.colorScheme.background,
@@ -1891,7 +1721,7 @@ private fun SettingsModalContent(
                                 Surface(shape = RoundedCornerShape(8.dp), color = ext.softMintBg) {
                                     Text(
                                         text = value,
-                                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                                         color = ext.softMintText,
                                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                                     )
@@ -1919,7 +1749,7 @@ private fun SettingsModalContent(
                                 withStyle(
                                     SpanStyle(
                                         color = ext.emergencyAccent,
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.Normal,
                                         textDecoration = TextDecoration.Underline
                                     )
                                 ) {
@@ -1929,26 +1759,30 @@ private fun SettingsModalContent(
                                 append("All government website links, logos, and public service information provided in this app are publicly available on the official Bangladesh National Portal (bangladesh.gov.bd) and respective .gov.bd domains. This app simply organizes these publicly accessible links in one place for the convenience of users. We do not claim ownership of any government content or data, nor do we represent any government entity.")
                             },
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = MaterialTheme.colorScheme.onSurface,
+                            textAlign = TextAlign.Justify
                         )
                         HorizontalDivider(color = ext.cardBorder, thickness = 0.8.dp)
                         Text(
                             text = appInfo?.disclaimerBn
                                 ?: "Smart Seba BD একটি স্বাধীন ও বেসরকারিভাবে তৈরি মোবাইল অ্যাপ্লিকেশন। এই অ্যাপটির সাথে বাংলাদেশ সরকার কিংবা সরকারের কোনো মন্ত্রণালয়, বিভাগ, অধিদপ্তর বা সরকারি সংস্থার কোনো ধরনের প্রাতিষ্ঠানিক সম্পর্ক, অনুমোদন বা সংযুক্তি নেই।\n\nঅ্যাপটিতে প্রদত্ত সকল সরকারি ওয়েবসাইটের লিংক, লোগো এবং জনসেবামূলক তথ্য বাংলাদেশ সরকারের অফিসিয়াল জাতীয় তথ্য বাতায়ন (bangladesh.gov.bd) এবং সংশ্লিষ্ট .gov.bd ডোমেইনগুলোতে সর্বসাধারণের জন্য উন্মুক্তভাবে উপলব্ধ। আমরা কেবল ব্যবহারকারীদের সুবিধার্থে এই উন্মুক্ত সরকারি লিংকগুলো এক জায়গায় সাজিয়ে উপস্থাপন করেছি। আমরা কোনো সরকারি তথ্য বা কনটেন্টের মালিকানা দাবি করি না এবং কোনো সরকারি সংস্থার প্রতিনিধিত্বও করি না।",
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Justify
                         )
                     }
                 }
             }
 
             SettingsModalType.SECURITY -> {
-                val points = listOf(
-                    if (isBangla) "নাগরিকদের জন্য কোনো অ্যাকাউন্ট, লগইন বা নিবন্ধন প্রয়োজন নেই।" else "Zero citizen accounts, login, or registration required.",
-                    if (isBangla) "কোনো বিজ্ঞাপন, পেমেন্ট বা ট্র্যাকিং নেই — ১০০% ফ্রি।" else "No advertisements, no in-app payments, and zero tracking.",
-                    if (isBangla) "আপনার সংরক্ষিত বুকমার্ক শুধু আপনার ডিভাইসেই নিরাপদে থাকে।" else "All bookmarks and preferences stay strictly private on your device.",
-                    if (isBangla) "সকল সরকারি ওয়েবসাইট সরাসরি আপনার নিরাপদ ব্রাউজারে ওপেন হয়।" else "External portals open directly in your device's browser over HTTPS."
-                )
+                val points = remember(isBangla) {
+                    listOf(
+                        if (isBangla) "নাগরিকদের জন্য কোনো অ্যাকাউন্ট, লগইন বা নিবন্ধন প্রয়োজন নেই।" else "Zero citizen accounts, login, or registration required.",
+                        if (isBangla) "কোনো বিজ্ঞাপন, পেমেন্ট বা ট্র্যাকিং নেই — ১০০% ফ্রি।" else "No advertisements, no in-app payments, and zero tracking.",
+                        if (isBangla) "আপনার সংরক্ষিত বুকমার্ক শুধু আপনার ডিভাইসেই নিরাপদে থাকে।" else "All bookmarks and preferences stay strictly private on your device.",
+                        if (isBangla) "সকল সরকারি ওয়েবসাইট সরাসরি আপনার নিরাপদ ব্রাউজারে ওপেন হয়।" else "External portals open directly in your device's browser over HTTPS."
+                    )
+                }
                 Surface(
                     shape = RoundedCornerShape(14.dp),
                     color = MaterialTheme.colorScheme.background,
@@ -1959,7 +1793,12 @@ private fun SettingsModalContent(
                         points.forEach { pt ->
                             Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Icon(Icons.Rounded.VerifiedUser, contentDescription = null, tint = ext.verifiedText, modifier = Modifier.size(17.dp))
-                                Text(text = pt, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
+                                Text(
+                                    text = pt,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    textAlign = TextAlign.Justify
+                                )
                             }
                         }
                     }
@@ -1986,7 +1825,8 @@ private fun SettingsModalContent(
                                 "Smart Seba BD is an independent, privately developed public directory app built to help citizens, students, businesses, and expats quickly reach official Bangladesh portals, ministries, directorates, and division-to-union administrative websites in one clean place."
                             },
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = MaterialTheme.colorScheme.onSurface,
+                            textAlign = TextAlign.Justify
                         )
                         HorizontalDivider(color = ext.cardBorder, thickness = 0.8.dp)
                         Text(
@@ -2030,7 +1870,8 @@ private fun SettingsModalContent(
                                 "1. Smart Seba BD does not collect, store, or transmit personal user profiles, location history, or credentials.\n2. Your bookmarks, dark/light theme, and language settings remain locally on your device.\n3. Opening any portal takes you directly to that government institution's external website subject to its own privacy notice."
                             },
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = MaterialTheme.colorScheme.onSurface,
+                            textAlign = TextAlign.Justify
                         )
                         HorizontalDivider(color = ext.cardBorder, thickness = 0.8.dp)
                         Text(
@@ -2040,7 +1881,8 @@ private fun SettingsModalContent(
                                 "Disclaimer: Smart Seba BD is not affiliated with or endorsed by the Government of Bangladesh. All portal links originate from publicly available bangladesh.gov.bd and .gov.bd domains."
                             },
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Justify
                         )
                     }
                 }
@@ -2070,7 +1912,7 @@ private fun SettingsModalContent(
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = if (isBangla) "অনলাইন প্রাইভেসি পলিসি পড়ুন" else "Read Full Privacy Policy Online",
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Icon(
@@ -2089,7 +1931,8 @@ private fun SettingsModalContent(
                         "1. Smart Seba BD is provided free of charge as a public informational directory to help locate official portals.\n2. All official applications, fees, and service rules are governed exclusively by the respective government authority.\n3. Portal URLs and directory details may be updated over time."
                     },
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = MaterialTheme.colorScheme.onSurface,
+                    textAlign = TextAlign.Justify
                 )
             }
         }
@@ -2119,53 +1962,97 @@ internal fun DeveloperShowcaseCard(
 ) {
     val ext = LocalGovBdColors.current
     val developerName = if (isBangla) "আবদুল্লাহ আল জুবায়ের" else "ABDULLAH AL JUBAYER"
-    val developerRole = if (isBangla) "ডেভেলপার ও ডিজাইনার" else "Developer & Designer"
+    val developerRole = if (isBangla) "ফাউন্ডার, ডেভেলপার ও ডিজাইনার" else "Founder, Developer & Designer"
     val copyrightYears = remember { formatDeveloperCopyrightYears() }
 
-    val amberStyle = categoryColorStyle("amber")
+    val cardBorderColor = if (ext.isDark) {
+        ext.brandPrimary.copy(alpha = 0.34f)
+    } else {
+        ext.brandPrimary.copy(alpha = 0.22f)
+    }
+    val headerBrush = remember(ext.isDark) {
+        if (ext.isDark) {
+            Brush.linearGradient(
+                colors = listOf(Color(0xFF0B2922), Color(0xFF103E32), Color(0xFF15325B))
+            )
+        } else {
+            Brush.linearGradient(
+                colors = listOf(Color(0xFF005B44), Color(0xFF006E53), Color(0xFF12416C))
+            )
+        }
+    }
+
     Card(
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(22.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = if (ext.isDark) 0.dp else 1.5.dp),
-        border = BorderStroke(1.dp, amberStyle.iconTint.copy(alpha = if (ext.isDark) 0.28f else 0.18f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+        border = BorderStroke(1.1.dp, cardBorderColor),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("settings_developer_card")
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            // Atmospheric Header Banner inside Developer Card
+            // Premium Atmospheric Studio Banner
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(
-                        Brush.linearGradient(
-                            colors = listOf(
-                                ext.brandPrimary.copy(alpha = 0.13f),
-                                ext.softMintBg.copy(alpha = 0.72f)
-                            )
+                    .background(headerBrush)
+                    .drawBehind {
+                        drawCircle(
+                            color = Color.White.copy(alpha = 0.08f),
+                            radius = size.height * 0.72f,
+                            center = Offset(size.width * 0.94f, size.height * 0.10f)
                         )
-                    )
-                    .padding(horizontal = 16.dp, vertical = 14.dp)
+                        drawCircle(
+                            color = Color(0xFFFFD54F).copy(alpha = 0.14f),
+                            radius = size.height * 0.44f,
+                            center = Offset(size.width * 0.84f, size.height * 0.86f)
+                        )
+                        drawCircle(
+                            color = Color.White.copy(alpha = 0.05f),
+                            radius = size.height * 0.28f,
+                            center = Offset(size.width * 0.12f, size.height * 0.92f)
+                        )
+                    }
+                    .padding(horizontal = 18.dp, vertical = 16.dp)
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            text = if (isBangla) "অ্যাপ স্টুডিও" else "APP STUDIO",
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.Bold,
-                                letterSpacing = 0.8.sp
-                            ),
-                            color = ext.softMintText
-                        )
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = Color.White.copy(alpha = 0.14f),
+                            border = BorderStroke(0.8.dp, Color.White.copy(alpha = 0.26f))
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(5.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Code,
+                                    contentDescription = null,
+                                    tint = Color(0xFFFFE082),
+                                    modifier = Modifier.size(13.dp)
+                                )
+                                Text(
+                                    text = if (isBangla) "অ্যাপ স্টুডিও" else "APP STUDIO",
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontWeight = FontWeight.Normal,
+                                        letterSpacing = 0.9.sp
+                                    ),
+                                    color = Color.White
+                                )
+                            }
+                        }
 
                         Surface(
                             shape = RoundedCornerShape(50),
-                            color = MaterialTheme.colorScheme.surface,
-                            border = BorderStroke(0.8.dp, ext.verifiedText.copy(alpha = 0.28f))
+                            color = Color.White.copy(alpha = 0.16f),
+                            border = BorderStroke(0.8.dp, Color(0xFF86EFAC).copy(alpha = 0.55f))
                         ) {
                             Row(
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
@@ -2175,13 +2062,13 @@ internal fun DeveloperShowcaseCard(
                                 Icon(
                                     imageVector = Icons.Rounded.Verified,
                                     contentDescription = null,
-                                    tint = ext.verifiedText,
+                                    tint = Color(0xFF86EFAC),
                                     modifier = Modifier.size(13.dp)
                                 )
                                 Text(
                                     text = if (isBangla) "ভেরিফাইড ডেভেলপার" else "Verified Developer",
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = ext.softMintText,
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
+                                    color = Color.White,
                                     maxLines = 1,
                                     softWrap = false
                                 )
@@ -2194,11 +2081,11 @@ internal fun DeveloperShowcaseCard(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Surface(
-                            shape = RoundedCornerShape(14.dp),
+                            shape = RoundedCornerShape(16.dp),
                             color = Color.White,
-                            border = BorderStroke(1.dp, ext.cardBorder),
-                            shadowElevation = 2.dp,
-                            modifier = Modifier.size(width = 74.dp, height = 54.dp)
+                            border = BorderStroke(1.2.dp, Color.White.copy(alpha = 0.85f)),
+                            shadowElevation = 4.dp,
+                            modifier = Modifier.size(width = 76.dp, height = 56.dp)
                         ) {
                             Image(
                                 painter = painterResource(id = R.drawable.logo_jubayer_app_studio),
@@ -2206,43 +2093,53 @@ internal fun DeveloperShowcaseCard(
                                 contentScale = ContentScale.Fit,
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .padding(5.dp)
+                                    .padding(6.dp)
                             )
                         }
 
-                        Spacer(modifier = Modifier.width(12.dp))
+                        Spacer(modifier = Modifier.width(14.dp))
 
                         Column(
                             modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             Text(
                                 text = "JUBAYER APP STUDIO",
                                 style = MaterialTheme.typography.titleMedium.copy(
-                                    fontWeight = FontWeight.ExtraBold,
-                                    fontSize = 16.sp,
-                                    letterSpacing = 0.2.sp
+                                    fontWeight = FontWeight.Normal,
+                                    fontSize = 17.sp,
+                                    letterSpacing = 0.35.sp
                                 ),
-                                color = MaterialTheme.colorScheme.onSurface
+                                color = Color.White
                             )
 
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            Surface(
+                                shape = RoundedCornerShape(50),
+                                color = Color(0xFFFFD54F).copy(alpha = 0.18f),
+                                border = BorderStroke(0.7.dp, Color(0xFFFFE082).copy(alpha = 0.45f))
                             ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(7.dp)
-                                        .clip(CircleShape)
-                                        .background(ext.brandPrimary)
-                                )
-                                Text(
-                                    text = "Innovate. Create. Inspire",
-                                    style = MaterialTheme.typography.labelMedium.copy(
-                                        fontWeight = FontWeight.SemiBold
-                                    ),
-                                    color = ext.brandPrimary
-                                )
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 2.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(6.dp)
+                                            .clip(CircleShape)
+                                            .background(Color(0xFFFFE082))
+                                    )
+                                    Text(
+                                        text = "Innovate. Create. Inspire",
+                                        style = MaterialTheme.typography.labelSmall.copy(
+                                            fontWeight = FontWeight.Normal,
+                                            fontSize = 11.sp
+                                        ),
+                                        color = Color(0xFFFFF8E1),
+                                        maxLines = 1,
+                                        softWrap = false
+                                    )
+                                }
                             }
 
                             Text(
@@ -2251,8 +2148,11 @@ internal fun DeveloperShowcaseCard(
                                 } else {
                                     "Mobile Apps & Digital Civic Solutions"
                                 },
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    fontWeight = FontWeight.Normal,
+                                    fontSize = 11.5.sp
+                                ),
+                                color = Color.White.copy(alpha = 0.88f)
                             )
                         }
                     }
@@ -2265,47 +2165,70 @@ internal fun DeveloperShowcaseCard(
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                // Developer & Designer Name Highlight (Language-sensitive ONLY here)
+                // Lead Architect & Designer Spotlight Box
                 Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = ext.softMintBg.copy(alpha = 0.65f),
-                    border = BorderStroke(1.dp, ext.brandPrimary.copy(alpha = 0.16f)),
+                    shape = RoundedCornerShape(16.dp),
+                    color = ext.softMintBg.copy(alpha = if (ext.isDark) 0.55f else 0.72f),
+                    border = BorderStroke(1.dp, ext.brandPrimary.copy(alpha = 0.20f)),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("developer_designer_name_box")
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 11.dp),
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = MaterialTheme.colorScheme.surface,
-                            modifier = Modifier.size(36.dp)
+                            shape = RoundedCornerShape(12.dp),
+                            color = ext.brandPrimary,
+                            modifier = Modifier.size(40.dp)
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     imageVector = Icons.Rounded.Person,
                                     contentDescription = null,
-                                    tint = ext.brandPrimary,
-                                    modifier = Modifier.size(19.dp)
+                                    tint = ext.brandOnPrimary,
+                                    modifier = Modifier.size(21.dp)
                                 )
                             }
                         }
-                        Spacer(modifier = Modifier.width(11.dp))
-                        Column(modifier = Modifier.weight(1f)) {
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
                             Text(
                                 text = developerRole,
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontWeight = FontWeight.Normal,
+                                    fontSize = 11.sp
+                                ),
                                 color = ext.softMintText
                             )
                             Text(
                                 text = developerName,
                                 style = MaterialTheme.typography.titleSmall.copy(
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 15.sp
+                                    fontWeight = FontWeight.Normal,
+                                    fontSize = 15.5.sp
                                 ),
                                 color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(0.8.dp, ext.cardBorder)
+                        ) {
+                            Text(
+                                text = if (isBangla) "অ্যান্ড্রয়েড" else "Android",
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontWeight = FontWeight.Normal,
+                                    fontSize = 10.5.sp
+                                ),
+                                color = ext.brandPrimary,
+                                maxLines = 1,
+                                softWrap = false,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                             )
                         }
                     }
@@ -2327,8 +2250,8 @@ internal fun DeveloperShowcaseCard(
 
                     DeveloperInfoPillRow(
                         icon = Icons.Rounded.Email,
-                        iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        iconBg = MaterialTheme.colorScheme.surfaceVariant,
+                        iconTint = ext.brandPrimary,
+                        iconBg = ext.softMintBg,
                         trailingIcon = Icons.Rounded.MailOutline,
                         label = if (isBangla) "অফিসিয়াল ইমেইল" else "OFFICIAL MAIL",
                         value = DEVELOPER_OFFICIAL_EMAIL,
@@ -2365,7 +2288,7 @@ internal fun DeveloperShowcaseCard(
                         Text(
                             text = if (isBangla) "ওয়েবসাইট দেখুন" else "Visit Website",
                             style = MaterialTheme.typography.labelLarge.copy(
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.Normal,
                                 fontSize = 12.5.sp
                             ),
                             maxLines = 1,
@@ -2376,9 +2299,9 @@ internal fun DeveloperShowcaseCard(
                     OutlinedButton(
                         onClick = onSendEmail,
                         shape = RoundedCornerShape(14.dp),
-                        border = BorderStroke(1.dp, ext.cardBorder),
+                        border = BorderStroke(1.dp, ext.brandPrimary.copy(alpha = 0.35f)),
                         colors = ButtonDefaults.outlinedButtonColors(
-                            containerColor = ext.softMintBg.copy(alpha = 0.45f),
+                            containerColor = ext.softMintBg.copy(alpha = 0.48f),
                             contentColor = ext.brandPrimary
                         ),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
@@ -2396,7 +2319,7 @@ internal fun DeveloperShowcaseCard(
                         Text(
                             text = if (isBangla) "ইমেইল পাঠান" else "Send Email",
                             style = MaterialTheme.typography.labelLarge.copy(
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.Normal,
                                 fontSize = 12.5.sp
                             ),
                             maxLines = 1,
@@ -2415,7 +2338,7 @@ internal fun DeveloperShowcaseCard(
                         "© $copyrightYears JUBAYER APP STUDIO • All rights reserved."
                     },
                     style = MaterialTheme.typography.bodySmall.copy(
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.Normal
                     ),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -2477,7 +2400,7 @@ private fun DeveloperInfoPillRow(
                     text = label,
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontSize = 10.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Normal,
                         letterSpacing = 0.4.sp
                     ),
                     color = ext.textMuted
@@ -2485,7 +2408,7 @@ private fun DeveloperInfoPillRow(
                 Text(
                     text = value,
                     style = MaterialTheme.typography.bodySmall.copy(
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Normal,
                         fontSize = 13.sp
                     ),
                     color = MaterialTheme.colorScheme.onSurface,
@@ -2570,7 +2493,7 @@ private fun BrowserAdminPortalPanel(
                 ) {
                     Text(
                         text = if (isBangla) "ব্রাউজার অ্যাডমিন পোর্টাল (IP)" else "Browser Admin Portal (IP)",
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -2586,7 +2509,7 @@ private fun BrowserAdminPortalPanel(
                             } else {
                                 if (isBangla) "বন্ধ" else "Stopped"
                             },
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                             color = if (isRunning) ext.softMintText else ext.emergencyAccent,
                             maxLines = 1,
                             softWrap = false,
@@ -2601,7 +2524,8 @@ private fun BrowserAdminPortalPanel(
                         "Manage logos, fonts, citizen services & links directly from any browser"
                     },
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Justify
                 )
             }
             Switch(
@@ -2632,14 +2556,13 @@ private fun BrowserAdminPortalPanel(
                         } else {
                             if (isBangla) "অ্যাডমিন ওয়েব ঠিকানা (Network IP):" else "Admin Web Address (Network IP):"
                         },
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                         color = ext.softMintText
                     )
                     Text(
                         text = primaryAdminUrl,
                         style = MaterialTheme.typography.titleSmall.copy(
-                            fontFamily = FontFamily.Monospace,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Normal
                         ),
                         color = ext.brandPrimary,
                         modifier = Modifier.testTag("browser_admin_ip_text")
@@ -2647,7 +2570,7 @@ private fun BrowserAdminPortalPanel(
                     if (!isEmulatorIp && workingLocal.isNotBlank() && workingLocal != primaryUrl) {
                         Text(
                             text = if (isBangla) "এই ডিভাইসে খুলুন: ${workingLocal.trimEnd('/')}/admin" else "On this device: ${workingLocal.trimEnd('/')}/admin",
-                            style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
+                            style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
@@ -2676,6 +2599,7 @@ private fun BrowserAdminPortalPanel(
                     },
                     style = MaterialTheme.typography.labelSmall,
                     color = ext.amberText,
+                    textAlign = TextAlign.Justify,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
                 )
             }
@@ -2834,7 +2758,7 @@ private fun BrowserAdminPortalPanel(
                         )
                         Text(
                             text = if (isBangla) "ক্লাউড লাইভ সিংক (Firebase)" else "Cloud Live Sync (Firebase)",
-                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal),
                             color = MaterialTheme.colorScheme.onSurface
                         )
                     }
@@ -2845,7 +2769,7 @@ private fun BrowserAdminPortalPanel(
                         ) {
                             Text(
                                 text = if (cloudVersion > 0L) "v$cloudVersion" else if (isBangla) "লাইভ" else "Live",
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                 color = ext.softMintText,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                             )
@@ -2861,7 +2785,8 @@ private fun BrowserAdminPortalPanel(
                             "Sign in with Google Admin account to push live cloud updates across all devices."
                         },
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Justify
                     )
                     GoogleSignInButton(
                         label = if (isBangla) "গুগল দিয়ে অ্যাডমিন সাইন ইন" else "Sign in with Google",
@@ -2902,7 +2827,7 @@ private fun BrowserAdminPortalPanel(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = cloudUser.email ?: cloudUser.displayName ?: cloudUser.uid,
-                                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Normal),
                                 color = MaterialTheme.colorScheme.onSurface,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
@@ -2956,7 +2881,7 @@ private fun BrowserAdminPortalPanel(
                             }
                             Text(
                                 text = if (isBangla) "ক্লাউডে লাইভ আপডেট পুশ করুন" else "Push Changes to Cloud Live",
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Normal
                             )
                         }
                     }

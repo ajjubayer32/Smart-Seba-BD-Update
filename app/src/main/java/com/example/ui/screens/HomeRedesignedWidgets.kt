@@ -39,6 +39,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,7 +49,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -120,7 +120,7 @@ fun HomeQuickAccessStrip(
                     Text(
                         text = if (isBangla) entry.labelBn else entry.labelEn,
                         style = MaterialTheme.typography.labelMedium.copy(
-                            fontWeight = FontWeight.SemiBold,
+                            fontWeight = FontWeight.Normal,
                             fontSize = 12.sp
                         ),
                         color = MaterialTheme.colorScheme.onSurface,
@@ -144,7 +144,7 @@ fun HomeUnifiedListPanel(
         shape = RoundedCornerShape(14.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, borderColor ?: ext.cardBorder),
-        shadowElevation = if (ext.isDark) 0.dp else 1.5.dp,
+        shadowElevation = 0.dp,
         modifier = modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.fillMaxWidth(), content = content)
@@ -171,6 +171,13 @@ fun HomePopularHorizontalStrip(
             val desc = if (isBangla) portal.descBn else portal.descEn
             val style = categoryColorStyle(portal.colorKey)
             val topTint = if (ext.isDark) style.circleBg else style.chipBg
+            val surfaceColor = MaterialTheme.colorScheme.surface
+            val cardGradient = remember(topTint, surfaceColor) {
+                Brush.verticalGradient(colors = listOf(topTint, surfaceColor))
+            }
+            val barGradient = remember(style.iconGradStart, style.iconGradEnd) {
+                Brush.horizontalGradient(colors = listOf(style.iconGradStart, style.iconGradEnd))
+            }
             Surface(
                 onClick = { onOpenUrl(title, portal.url) },
                 shape = RoundedCornerShape(14.dp),
@@ -179,7 +186,7 @@ fun HomePopularHorizontalStrip(
                     1.dp,
                     style.iconTint.copy(alpha = if (ext.isDark) 0.36f else 0.26f)
                 ),
-                shadowElevation = if (ext.isDark) 0.dp else 2.dp,
+                shadowElevation = 0.dp,
                 modifier = Modifier
                     .width(204.dp)
                     .minimumInteractiveComponentSize()
@@ -188,21 +195,13 @@ fun HomePopularHorizontalStrip(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(
-                            Brush.verticalGradient(
-                                colors = listOf(topTint, MaterialTheme.colorScheme.surface)
-                            )
-                        )
+                        .background(cardGradient)
                 ) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(3.5.dp)
-                            .background(
-                                Brush.horizontalGradient(
-                                    colors = listOf(style.iconGradStart, style.iconGradEnd)
-                                )
-                            )
+                            .background(barGradient)
                     )
                     Column(
                         modifier = Modifier.padding(11.dp),
@@ -226,7 +225,7 @@ fun HomePopularHorizontalStrip(
                                 Text(
                                     text = title,
                                     style = MaterialTheme.typography.labelLarge.copy(
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.Normal,
                                         fontSize = 12.5.sp,
                                         lineHeight = 16.sp
                                     ),
@@ -241,9 +240,8 @@ fun HomePopularHorizontalStrip(
                                     Text(
                                         text = portal.domainDisplay,
                                         style = MaterialTheme.typography.labelSmall.copy(
-                                            fontFamily = FontFamily.Monospace,
                                             fontSize = 9.5.sp,
-                                            fontWeight = FontWeight.SemiBold
+                                            fontWeight = FontWeight.Normal
                                         ),
                                         color = ext.verifiedText,
                                         maxLines = 1,
@@ -261,7 +259,8 @@ fun HomePopularHorizontalStrip(
                             ),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
+                            textAlign = TextAlign.Justify
                         )
                     }
                 }
@@ -279,7 +278,7 @@ fun HomeCitizenCompactPanel(
 ) {
     val ext = LocalGovBdColors.current
     val greenAccent = categoryColorStyle("green").iconTint
-    val rows = items.chunked(gridCols)
+    val rows = remember(items, gridCols) { items.chunked(gridCols) }
     HomeUnifiedListPanel(
         modifier = modifier.testTag("home_citizen_compact_panel"),
         borderColor = greenAccent.copy(alpha = if (ext.isDark) 0.32f else 0.24f)
@@ -331,15 +330,16 @@ fun HomeCitizenCompactPanel(
                                 portalUrl = cellUrl
                             )
                         } else {
+                            val iconBrush = remember(style.iconGradStart, style.iconGradEnd) {
+                                Brush.linearGradient(
+                                    colors = listOf(style.iconGradStart, style.iconGradEnd)
+                                )
+                            }
                             Box(
                                 modifier = Modifier
                                     .size(36.dp)
                                     .clip(RoundedCornerShape(10.dp))
-                                    .background(
-                                        Brush.linearGradient(
-                                            colors = listOf(style.iconGradStart, style.iconGradEnd)
-                                        )
-                                    ),
+                                    .background(iconBrush),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
@@ -354,7 +354,7 @@ fun HomeCitizenCompactPanel(
                             Text(
                                 text = title,
                                 style = MaterialTheme.typography.labelLarge.copy(
-                                    fontWeight = FontWeight.SemiBold,
+                                    fontWeight = FontWeight.Normal,
                                     fontSize = 12.5.sp,
                                     lineHeight = 16.sp
                                 ),
@@ -395,7 +395,7 @@ fun HomeForcesPreviewGrid(
     val haptic = LocalHapticFeedback.current
     val indigoStyle = categoryColorStyle("indigo")
     val cols = if (gridCols >= 3) 4 else 2
-    val rows = forces.chunked(cols)
+    val rows = remember(forces, cols) { forces.chunked(cols) }
 
     HomeUnifiedListPanel(
         modifier = modifier.testTag("home_forces_preview_panel"),
@@ -432,15 +432,16 @@ fun HomeForcesPreviewGrid(
                     }
                     val topTint = if (ext.isDark) indigoStyle.circleBg.copy(alpha = 0.55f) else indigoStyle.chipBg
 
+                    val surfaceColor = MaterialTheme.colorScheme.surface
+                    val forceCardBrush = remember(topTint, surfaceColor) {
+                        Brush.verticalGradient(colors = listOf(topTint, surfaceColor))
+                    }
+
                     Column(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .background(
-                                Brush.verticalGradient(
-                                    colors = listOf(topTint, MaterialTheme.colorScheme.surface)
-                                )
-                            )
+                            .background(forceCardBrush)
                             .combinedClickable(
                                 onClick = { onOpenDetail(force) },
                                 onLongClick = {
@@ -457,7 +458,7 @@ fun HomeForcesPreviewGrid(
                             shape = CircleShape,
                             color = MaterialTheme.colorScheme.surface,
                             border = BorderStroke(1.dp, indigoStyle.iconTint.copy(alpha = 0.22f)),
-                            shadowElevation = if (ext.isDark) 0.dp else 1.5.dp,
+                            shadowElevation = 0.dp,
                             modifier = Modifier.size(56.dp)
                         ) {
                             Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(4.dp)) {
@@ -476,7 +477,7 @@ fun HomeForcesPreviewGrid(
                         Text(
                             text = title,
                             style = MaterialTheme.typography.labelLarge.copy(
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.Normal,
                                 fontSize = 12.5.sp,
                                 lineHeight = 16.sp
                             ),
@@ -494,7 +495,7 @@ fun HomeForcesPreviewGrid(
                                 text = metaText,
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontSize = 10.sp,
-                                    fontWeight = FontWeight.Bold
+                                    fontWeight = FontWeight.Normal
                                 ),
                                 color = indigoStyle.iconTint,
                                 maxLines = 1,
@@ -569,7 +570,7 @@ fun HomeBankUnifiedRow(
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleSmall.copy(
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Normal,
                     fontSize = 13.5.sp
                 ),
                 color = MaterialTheme.colorScheme.onSurface,
@@ -579,7 +580,6 @@ fun HomeBankUnifiedRow(
             Text(
                 text = item.domainDisplay,
                 style = MaterialTheme.typography.labelSmall.copy(
-                    fontFamily = FontFamily.Monospace,
                     fontSize = 10.5.sp
                 ),
                 color = ext.verifiedText,
@@ -668,7 +668,7 @@ fun HomePoliceUnitsChipsStrip(
                         Text(
                             text = title,
                             style = MaterialTheme.typography.labelLarge.copy(
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = FontWeight.Normal,
                                 fontSize = 12.sp
                             ),
                             color = MaterialTheme.colorScheme.onSurface,
@@ -678,7 +678,6 @@ fun HomePoliceUnitsChipsStrip(
                         Text(
                             text = unit.domainDisplay,
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontFamily = FontFamily.Monospace,
                                 fontSize = 9.5.sp
                             ),
                             color = ext.verifiedText,
@@ -731,15 +730,16 @@ fun HomeDirectoryListRow(
                 portalUrl = portalUrl
             )
         } else {
+            val iconBrush = remember(style.iconGradStart, style.iconGradEnd) {
+                Brush.linearGradient(
+                    colors = listOf(style.iconGradStart, style.iconGradEnd)
+                )
+            }
             Box(
                 modifier = Modifier
                     .size(36.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(
-                        Brush.linearGradient(
-                            colors = listOf(style.iconGradStart, style.iconGradEnd)
-                        )
-                    ),
+                    .background(iconBrush),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -760,7 +760,7 @@ fun HomeDirectoryListRow(
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleSmall.copy(
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Normal,
                     fontSize = 13.sp,
                     lineHeight = 17.sp
                 ),
@@ -801,7 +801,7 @@ fun HomeDirectoryListRow(
                     Text(
                         text = badgeText,
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.Normal,
                             fontSize = 10.5.sp
                         ),
                         color = if (isPhoneAction) ext.emergencyAccent else style.iconTint,
@@ -885,7 +885,7 @@ fun HomeForceDirectoryRow(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Normal,
                         fontSize = 14.sp
                     ),
                     color = MaterialTheme.colorScheme.onSurface,
@@ -906,7 +906,6 @@ fun HomeForceDirectoryRow(
                     Text(
                         text = force.domainDisplay,
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontFamily = FontFamily.Monospace,
                             fontSize = 10.5.sp
                         ),
                         color = ext.verifiedText,
@@ -921,7 +920,7 @@ fun HomeForceDirectoryRow(
                                 "• $unitsCount units"
                             },
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = FontWeight.Normal,
                                 fontSize = 10.5.sp
                             ),
                             color = style.iconTint,
@@ -936,7 +935,7 @@ fun HomeForceDirectoryRow(
                                 "• $linksCount links"
                             },
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = FontWeight.Normal,
                                 fontSize = 10.5.sp
                             ),
                             color = style.iconTint,
@@ -1029,7 +1028,7 @@ fun HomeCompactServiceRow(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Normal,
                         fontSize = 13.5.sp
                     ),
                     color = MaterialTheme.colorScheme.onSurface,
@@ -1047,7 +1046,6 @@ fun HomeCompactServiceRow(
                     Text(
                         text = domain,
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontFamily = FontFamily.Monospace,
                             fontSize = 10.5.sp
                         ),
                         color = if (isPhoneAction) style.iconTint else ext.verifiedText,
@@ -1080,7 +1078,7 @@ fun HomeCompactServiceRow(
                     Text(
                         text = actionLabel,
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.Normal,
                             fontSize = 11.sp
                         ),
                         color = if (isPhoneAction) ext.emergencyAccent else ext.brandPrimary,
@@ -1125,7 +1123,7 @@ fun HomeMinimalSourceFooter(
                         "Sources: bangladesh.gov.bd & official govt portals"
                     },
                     style = MaterialTheme.typography.labelMedium.copy(
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Normal,
                         fontSize = 11.5.sp
                     ),
                     color = MaterialTheme.colorScheme.onSurface,

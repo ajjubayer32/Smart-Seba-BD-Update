@@ -53,6 +53,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -64,6 +65,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -108,6 +110,14 @@ fun CitizenServicesScreen(
         contentAlignment = Alignment.TopCenter
     ) {
         val columns = if (maxWidth >= 600.dp) 2 else 1
+        val sectionedCategories = remember(filteredCategories, uiState.citizenServiceCategories, columns) {
+            filteredCategories.mapIndexed { catIndex, category ->
+                val globalCatIdx = uiState.citizenServiceCategories.indexOfFirst { it.id == category.id }
+                    .takeIf { it >= 0 } ?: catIndex
+                val colorKey = citizenCategoryColorKey(category, globalCatIdx)
+                Triple(category, colorKey, category.services.chunked(columns))
+            }
+        }
 
         LazyColumn(
             state = listState,
@@ -118,7 +128,16 @@ fun CitizenServicesScreen(
             contentPadding = PaddingValues(bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            item(key = "citizen_hero") {
+            item(key = "citizen_hero", contentType = "citizen_hero") {
+                val heroBrush = remember(ext.isDark) {
+                    Brush.linearGradient(
+                        colors = if (ext.isDark) {
+                            listOf(Color(0xFF0A2A4A), Color(0xFF0A4738), Color(0xFF0E5E4B))
+                        } else {
+                            listOf(Color(0xFF0A3A84), Color(0xFF006A4E), Color(0xFF0C8A68))
+                        }
+                    )
+                }
                 Card(
                     shape = RoundedCornerShape(20.dp),
                     colors = CardDefaults.cardColors(containerColor = Color.Transparent),
@@ -131,15 +150,7 @@ fun CitizenServicesScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(
-                                brush = Brush.linearGradient(
-                                    colors = if (ext.isDark) {
-                                        listOf(Color(0xFF0A2A4A), Color(0xFF0A4738), Color(0xFF0E5E4B))
-                                    } else {
-                                        listOf(Color(0xFF0A3A84), Color(0xFF006A4E), Color(0xFF0C8A68))
-                                    }
-                                )
-                            )
+                            .background(brush = heroBrush)
                             .drawBehind {
                                 drawCircle(
                                     color = Color.White.copy(alpha = 0.08f),
@@ -178,7 +189,7 @@ fun CitizenServicesScreen(
                                     Text(
                                         text = if (isBangla) "নাগরিক সেবা ও সিটি কর্পোরেশন" else "Citizen Services & City Corps",
                                         style = MaterialTheme.typography.titleMedium.copy(
-                                            fontWeight = FontWeight.ExtraBold,
+                                            fontWeight = FontWeight.Normal,
                                             fontSize = 16.5.sp
                                         ),
                                         color = Color.White
@@ -190,7 +201,8 @@ fun CitizenServicesScreen(
                                             "Essential public portals & all 12 City Corporations"
                                         },
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = Color.White.copy(alpha = 0.88f)
+                                        color = Color.White.copy(alpha = 0.88f),
+                                        textAlign = TextAlign.Justify
                                     )
                                 }
                             }
@@ -209,7 +221,7 @@ fun CitizenServicesScreen(
                                         } else {
                                             "$totalServices Citizen Services"
                                         },
-                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                         color = Color(0xFF0A2458),
                                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                                     )
@@ -225,7 +237,7 @@ fun CitizenServicesScreen(
                                         } else {
                                             "${uiState.citizenServiceCategories.size} Categories"
                                         },
-                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                         color = Color.White,
                                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                                     )
@@ -236,7 +248,7 @@ fun CitizenServicesScreen(
                 }
             }
 
-            item(key = "citizen_search") {
+            item(key = "citizen_search", contentType = "search_bar") {
                 SearchPillBar(
                     query = uiState.citizenSearchQuery,
                     onQueryChange = onSearchQueryChange,
@@ -262,13 +274,13 @@ fun CitizenServicesScreen(
                 )
             }
 
-            item(key = "citizen_filters") {
+            item(key = "citizen_filters", contentType = "filter_row") {
                 LazyRow(
                     modifier = Modifier.testTag("citizen_filters_row"),
                     contentPadding = PaddingValues(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    item(key = "filter_all") {
+                    item(key = "filter_all", contentType = "citizen_filter_chip") {
                         val selected = uiState.selectedCitizenCategoryId == GovBdUiState.CATEGORY_ALL
                         val greenStyle = categoryColorStyle("green")
                         FilterChip(
@@ -281,7 +293,7 @@ fun CitizenServicesScreen(
                                     } else {
                                         "All (${uiState.allCitizenServices.size})"
                                     },
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                                    fontWeight = FontWeight.Normal
                                 )
                             },
                             border = FilterChipDefaults.filterChipBorder(
@@ -298,7 +310,7 @@ fun CitizenServicesScreen(
                             modifier = Modifier.testTag("citizen_filter_all")
                         )
                     }
-                    item(key = "filter_urgent") {
+                    item(key = "filter_urgent", contentType = "citizen_filter_chip") {
                         val selected = uiState.selectedCitizenCategoryId == GovBdUiState.CATEGORY_CITIZEN_URGENT
                         val redStyle = categoryColorStyle("red")
                         FilterChip(
@@ -314,7 +326,7 @@ fun CitizenServicesScreen(
                             label = {
                                 Text(
                                     text = if (isBangla) "অতি জরুরি সেবা" else "Urgent Services",
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                                    fontWeight = FontWeight.Normal
                                 )
                             },
                             border = FilterChipDefaults.filterChipBorder(
@@ -333,7 +345,11 @@ fun CitizenServicesScreen(
                             modifier = Modifier.testTag("citizen_filter_urgent")
                         )
                     }
-                    itemsIndexed(uiState.citizenServiceCategories, key = { _, cat -> "chip_${cat.id}" }) { index, cat ->
+                    itemsIndexed(
+                        items = uiState.citizenServiceCategories,
+                        key = { _, cat -> "chip_${cat.id}" },
+                        contentType = { _, _ -> "citizen_filter_chip" }
+                    ) { index, cat ->
                         val selected = uiState.selectedCitizenCategoryId == cat.id
                         val chipStyle = categoryColorStyle(citizenCategoryColorKey(cat, index))
                         FilterChip(
@@ -344,7 +360,7 @@ fun CitizenServicesScreen(
                                     text = if (isBangla) cat.categoryBn else cat.categoryEn,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                                    fontWeight = FontWeight.Normal
                                 )
                             },
                             border = FilterChipDefaults.filterChipBorder(
@@ -364,8 +380,8 @@ fun CitizenServicesScreen(
                 }
             }
 
-            if (filteredCategories.isEmpty()) {
-                item(key = "citizen_empty") {
+            if (sectionedCategories.isEmpty()) {
+                item(key = "citizen_empty", contentType = "citizen_empty") {
                     Card(
                         shape = RoundedCornerShape(18.dp),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -381,7 +397,7 @@ fun CitizenServicesScreen(
                         ) {
                             Text(
                                 text = if (isBangla) "কোনো নাগরিক সেবা পাওয়া যায়নি" else "No matching citizen services found",
-                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold)
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal)
                             )
                             OutlinedButton(onClick = {
                                 onSearchQueryChange("")
@@ -393,20 +409,19 @@ fun CitizenServicesScreen(
                     }
                 }
             } else {
-                filteredCategories.forEachIndexed { catIndex, category ->
-                    val globalCatIdx = uiState.citizenServiceCategories.indexOfFirst { it.id == category.id }
-                        .takeIf { it >= 0 } ?: catIndex
-                    val colorKey = citizenCategoryColorKey(category, globalCatIdx)
-
-                    item(key = "header_${category.id}") {
+                sectionedCategories.forEach { (category, colorKey, chunkedServices) ->
+                    item(key = "header_${category.id}", contentType = "citizen_category_header") {
                         CitizenCategoryHeader(
                             category = category,
                             colorKey = colorKey,
                             isBangla = isBangla
                         )
                     }
-                    val chunkedServices = category.services.chunked(columns)
-                    items(chunkedServices, key = { row -> "row_${category.id}_${row.first().id}" }) { rowItems ->
+                    items(
+                        items = chunkedServices,
+                        key = { row -> "row_${category.id}_${row.first().id}" },
+                        contentType = { "citizen_service_row" }
+                    ) { rowItems ->
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -445,6 +460,9 @@ private fun CitizenCategoryHeader(
 ) {
     val style = categoryColorStyle(colorKey)
     val isCityCorp = category.id == "city_corporations"
+    val iconBrush = remember(style.iconGradStart, style.iconGradEnd) {
+        Brush.linearGradient(colors = listOf(style.iconGradStart, style.iconGradEnd))
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -461,11 +479,7 @@ private fun CitizenCategoryHeader(
                 modifier = Modifier
                     .size(34.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(
-                        Brush.linearGradient(
-                            colors = listOf(style.iconGradStart, style.iconGradEnd)
-                        )
-                    ),
+                    .background(iconBrush),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -482,7 +496,7 @@ private fun CitizenCategoryHeader(
             Text(
                 text = if (isBangla) category.categoryBn else category.categoryEn,
                 style = MaterialTheme.typography.titleSmall.copy(
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Normal,
                     fontSize = 15.sp
                 ),
                 color = MaterialTheme.colorScheme.onBackground,
@@ -503,7 +517,7 @@ private fun CitizenCategoryHeader(
                 } else {
                     if (category.urgent) "Urgent • ${category.services.size}" else "${category.services.size}"
                 },
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                 color = style.iconTint,
                 maxLines = 1,
                 softWrap = false,
@@ -530,6 +544,12 @@ private fun CitizenServiceCard(
     val style = categoryColorStyle(colorKey)
     val surfaceColor = MaterialTheme.colorScheme.surface
     val cardWash = if (ext.isDark) style.chipBg.copy(alpha = 0.55f) else style.chipBg
+    val cardBgBrush = remember(cardWash, surfaceColor) {
+        Brush.verticalGradient(colors = listOf(cardWash, surfaceColor))
+    }
+    val topBarBrush = remember(style.iconGradStart, style.iconGradEnd) {
+        Brush.horizontalGradient(colors = listOf(style.iconGradStart, style.iconGradEnd))
+    }
 
     val title = if (isBangla) service.nameBn else service.nameEn
     val department = if (isBangla) service.departmentBn else service.departmentEn
@@ -562,17 +582,13 @@ private fun CitizenServiceCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Brush.verticalGradient(colors = listOf(cardWash, surfaceColor)))
+                .background(cardBgBrush)
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(3.dp)
-                    .background(
-                        Brush.horizontalGradient(
-                            colors = listOf(style.iconGradStart, style.iconGradEnd)
-                        )
-                    )
+                    .background(topBarBrush)
             )
 
             Column(
@@ -599,7 +615,7 @@ private fun CitizenServiceCard(
                         Text(
                             text = title,
                             style = MaterialTheme.typography.titleSmall.copy(
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.Normal,
                                 fontSize = 14.sp
                             ),
                             color = MaterialTheme.colorScheme.onSurface,
@@ -654,7 +670,7 @@ private fun CitizenServiceCard(
                             text = if (isBangla) "অফিসিয়াল ওয়েবসাইট" else "Official Website",
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontSize = 10.sp,
-                                fontWeight = FontWeight.SemiBold
+                                fontWeight = FontWeight.Normal
                             ),
                             color = style.iconTint,
                             maxLines = 1,
@@ -696,7 +712,7 @@ private fun CitizenServiceCard(
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = service.hotline,
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                                 maxLines = 1,
                                 softWrap = false
                             )
@@ -717,7 +733,7 @@ private fun CitizenServiceCard(
                     ) {
                         Text(
                             text = buttonLabel,
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )

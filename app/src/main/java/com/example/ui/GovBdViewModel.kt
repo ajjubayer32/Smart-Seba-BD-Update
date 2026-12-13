@@ -22,50 +22,77 @@ import com.example.model.BdUpazilaAdmin
 import com.example.model.CitizenServiceCategory
 import com.example.model.CitizenServiceItem
 import com.example.model.CitizenTip
+import com.example.model.CollegeSchoolInstituteItem
 import com.example.model.CustomSearchSuggestion
 import com.example.model.DepartmentUnit
 import com.example.model.DistrictPortal
 import com.example.model.DivisionGroup
+import com.example.model.FireStationDirectoryData
+import com.example.model.FireStationItem
 import com.example.model.ForceAgencyItem
 import com.example.model.GlobalAdminSearchMatch
 import com.example.model.GovCategory
 import com.example.model.GovDirectoryData
 import com.example.model.GovWebsite
+import com.example.model.GovtTechnicalInstituteItem
 import com.example.model.HelplineFilter
 import com.example.model.HelplineItem
 import com.example.model.HomeDirectoryCatalog
 import com.example.model.HomeOrgCategory
 import com.example.model.HomeOrgItem
+import com.example.model.MadrasahInstituteItem
 import com.example.model.MedicalHospitalItem
+import com.example.model.MfsServiceProvider
 import com.example.model.MinistriesDirectoryData
 import com.example.model.MinistryDepartmentGroup
 import com.example.model.MinistryDirectoryItem
+import com.example.model.MobileOperatorItem
+import com.example.model.MobileOperatorsData
+import com.example.model.NagorikSebaItem
 import com.example.model.OfficesDirectoryData
 import com.example.model.PinnedServiceEntry
 import com.example.model.PostOfficeDirectoryData
+import com.example.model.PostOfficeItem
 import com.example.model.PrivateInternationalUniversityDirectoryData
+import com.example.model.PrivateInternationalUniversityItem
+import com.example.model.ProfessionalInstituteItem
 import com.example.model.PublicUniversityDirectoryData
+import com.example.model.PublicUniversityItem
+import com.example.model.RelatedServiceItem
+import com.example.model.SchoolInstituteItem
 import com.example.model.SearchSuggestion
+import com.example.model.TechnicalInstituteItem
 import com.example.model.ThanaDirectoryData
+import com.example.model.ThanaGlobalSearchMatch
+import androidx.compose.runtime.Immutable
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
+@Immutable
 enum class PortalSortOrder {
     DEFAULT,
     POPULAR_FIRST,
     ALPHABETICAL
 }
 
+@Immutable
 enum class SavedFilter {
     ALL,
     PORTALS,
@@ -85,8 +112,17 @@ private data class BaseDirectoryBundle(
     val tips: List<CitizenTip>,
     val thanaDirectory: ThanaDirectoryData? = null,
     val postOfficeDirectory: PostOfficeDirectoryData? = null,
+    val fireStationDirectory: FireStationDirectoryData? = null,
     val publicUniversityDirectory: PublicUniversityDirectoryData? = null,
     val privateInternationalUniversityDirectory: PrivateInternationalUniversityDirectoryData? = null,
+    val mfsServices: List<MfsServiceProvider> = emptyList(),
+    val mobileOperatorsData: MobileOperatorsData? = null,
+    val professionalInstitutes: List<ProfessionalInstituteItem> = emptyList(),
+    val technicalInstitutes: List<TechnicalInstituteItem> = emptyList(),
+    val govtTechnicalInstitutes: List<GovtTechnicalInstituteItem> = emptyList(),
+    val collegeSchoolInstitutes: List<CollegeSchoolInstituteItem> = emptyList(),
+    val madrasahInstitutes: List<MadrasahInstituteItem> = emptyList(),
+    val schoolInstitutes: List<SchoolInstituteItem> = emptyList(),
     val loadedAtMillis: Long = System.currentTimeMillis()
 )
 
@@ -100,9 +136,7 @@ private data class PrefsSummary(
     val notificationsEnabled: Boolean,
     val enableLiveSuggestions: Boolean,
     val enableTypoTolerantSearch: Boolean,
-    val recentSearchQueries: List<String> = emptyList(),
-    val selectedBanglaFontKey: String = "",
-    val selectedEnglishFontKey: String = ""
+    val recentSearchQueries: List<String> = emptyList()
 )
 
 private data class AdminCustomizationBundle(
@@ -122,6 +156,53 @@ private data class AdminCustomizationBundle(
     val deletedKeys: Set<String> = emptySet()
 )
 
+private data class HomeSearchResultBundle(
+    val query: String,
+    val websites: List<GovWebsite> = emptyList(),
+    val forces: List<ForceAgencyItem> = emptyList(),
+    val ministries: List<MinistryDirectoryItem> = emptyList(),
+    val departmentUnits: List<DepartmentUnit> = emptyList(),
+    val districts: List<DistrictPortal> = emptyList(),
+    val adminUnits: List<GlobalAdminSearchMatch> = emptyList(),
+    val citizenServices: List<CitizenServiceItem> = emptyList(),
+    val nagorikSeba: List<NagorikSebaItem> = emptyList(),
+    val helplines: List<HelplineItem> = emptyList(),
+    val orgItems: List<HomeOrgItem> = emptyList(),
+    val hospitals: List<MedicalHospitalItem> = emptyList(),
+    val mfsServices: List<MfsServiceProvider> = emptyList(),
+    val mobileOperators: List<MobileOperatorItem> = emptyList(),
+    val professionalInstitutes: List<ProfessionalInstituteItem> = emptyList(),
+    val technicalInstitutes: List<TechnicalInstituteItem> = emptyList(),
+    val govtTechnicalInstitutes: List<GovtTechnicalInstituteItem> = emptyList(),
+    val collegeSchoolInstitutes: List<CollegeSchoolInstituteItem> = emptyList(),
+    val madrasahInstitutes: List<MadrasahInstituteItem> = emptyList(),
+    val schoolInstitutes: List<SchoolInstituteItem> = emptyList(),
+    val publicUniversities: List<PublicUniversityItem> = emptyList(),
+    val privIntlUniversities: List<PrivateInternationalUniversityItem> = emptyList(),
+    val thanas: List<ThanaGlobalSearchMatch> = emptyList(),
+    val postOffices: List<PostOfficeItem> = emptyList(),
+    val fireStations: List<FireStationItem> = emptyList(),
+    val suggestions: List<SearchSuggestion> = emptyList(),
+    val relatedServices: List<RelatedServiceItem> = emptyList()
+)
+
+private data class DirectoryFilterKey(
+    val query: String = "",
+    val categoryId: String = GovBdUiState.CATEGORY_ALL,
+    val sortOrder: PortalSortOrder = PortalSortOrder.DEFAULT
+)
+
+private data class DirectorySearchResultBundle(
+    val key: DirectoryFilterKey,
+    val suggestions: List<SearchSuggestion> = emptyList(),
+    val relatedServices: List<RelatedServiceItem> = emptyList(),
+    val departmentGroups: List<MinistryDepartmentGroup> = emptyList(),
+    val ministries: List<MinistryDirectoryItem> = emptyList(),
+    val websites: List<GovWebsite> = emptyList(),
+    val divisions: List<DivisionGroup> = emptyList()
+)
+
+@Immutable
 data class GovBdUiState(
     val isLoading: Boolean = true,
     val errorMessage: String? = null,
@@ -175,27 +256,78 @@ data class GovBdUiState(
     val bdAdminDirectory: BdAdminDirectory? = null,
     val thanaDirectory: ThanaDirectoryData? = null,
     val postOfficeDirectory: PostOfficeDirectoryData? = null,
+    val fireStationDirectory: FireStationDirectoryData? = null,
     val publicUniversityDirectory: PublicUniversityDirectoryData? = null,
     val privateInternationalUniversityDirectory: PrivateInternationalUniversityDirectoryData? = null,
+    val mfsServices: List<MfsServiceProvider> = emptyList(),
+    val mobileOperatorsData: MobileOperatorsData? = null,
+    val professionalInstitutes: List<ProfessionalInstituteItem> = emptyList(),
+    val technicalInstitutes: List<TechnicalInstituteItem> = emptyList(),
+    val govtTechnicalInstitutes: List<GovtTechnicalInstituteItem> = emptyList(),
+    val collegeSchoolInstitutes: List<CollegeSchoolInstituteItem> = emptyList(),
+    val madrasahInstitutes: List<MadrasahInstituteItem> = emptyList(),
+    val schoolInstitutes: List<SchoolInstituteItem> = emptyList(),
     val adminSearchQuery: String = "",
     val adminSelectedDivisionId: String? = null,
     val adminSelectedDistrictId: String? = null,
     val adminSelectedUpazilaId: String? = null,
     val hasAdminCustomizations: Boolean = false,
     val recentSearchQueries: List<String> = emptyList(),
-    val selectedBanglaFontKey: String = "",
-    val selectedEnglishFontKey: String = "",
     val cloudUser: CloudAuthUser? = null,
     val cloudSyncActive: Boolean = false,
     val cloudSyncBusy: Boolean = false,
     val cloudSyncMessage: String? = null,
-    val cloudVersion: Long = 0L
+    val cloudVersion: Long = 0L,
+    // Precomputed background-derived collections (populated off UI thread)
+    val popularWebsites: List<GovWebsite> = emptyList(),
+    val allHomeOrgItems: List<HomeOrgItem> = emptyList(),
+    val educationBoards: List<HomeOrgItem> = emptyList(),
+    val pinnedIdsSet: Set<String> = emptySet(),
+    val pinnedServiceEntries: List<PinnedServiceEntry> = emptyList(),
+    val totalSavedCount: Int = 0,
+    val totalPinnedAndSavedCount: Int = 0,
+    val homeFilteredWebsites: List<GovWebsite> = emptyList(),
+    val homeFilteredForces: List<ForceAgencyItem> = emptyList(),
+    val homeFilteredMinistries: List<MinistryDirectoryItem> = emptyList(),
+    val homeFilteredDepartmentUnits: List<DepartmentUnit> = emptyList(),
+    val homeFilteredDistricts: List<DistrictPortal> = emptyList(),
+    val homeFilteredAdminUnits: List<GlobalAdminSearchMatch> = emptyList(),
+    val homeFilteredCitizenServices: List<CitizenServiceItem> = emptyList(),
+    val homeFilteredNagorikSeba: List<NagorikSebaItem> = emptyList(),
+    val filteredCitizenCategories: List<CitizenServiceCategory> = emptyList(),
+    val homeFilteredHelplines: List<HelplineItem> = emptyList(),
+    val homeFilteredOrgItems: List<HomeOrgItem> = emptyList(),
+    val homeFilteredHospitals: List<MedicalHospitalItem> = emptyList(),
+    val homeFilteredMfsServices: List<MfsServiceProvider> = emptyList(),
+    val homeFilteredMobileOperators: List<MobileOperatorItem> = emptyList(),
+    val homeFilteredProfessionalInstitutes: List<ProfessionalInstituteItem> = emptyList(),
+    val homeFilteredTechnicalInstitutes: List<TechnicalInstituteItem> = emptyList(),
+    val homeFilteredGovtTechnicalInstitutes: List<GovtTechnicalInstituteItem> = emptyList(),
+    val homeFilteredCollegeSchoolInstitutes: List<CollegeSchoolInstituteItem> = emptyList(),
+    val homeFilteredMadrasahInstitutes: List<MadrasahInstituteItem> = emptyList(),
+    val homeFilteredSchoolInstitutes: List<SchoolInstituteItem> = emptyList(),
+    val homeFilteredPublicUniversities: List<PublicUniversityItem> = emptyList(),
+    val homeFilteredPrivIntlUniversities: List<PrivateInternationalUniversityItem> = emptyList(),
+    val homeFilteredThanas: List<ThanaGlobalSearchMatch> = emptyList(),
+    val homeFilteredPostOffices: List<PostOfficeItem> = emptyList(),
+    val homeFilteredFireStations: List<FireStationItem> = emptyList(),
+    val homeSearchSuggestions: List<SearchSuggestion> = emptyList(),
+    val homeRelatedServices: List<RelatedServiceItem> = emptyList(),
+    val directorySearchSuggestions: List<SearchSuggestion> = emptyList(),
+    val directoryRelatedServices: List<RelatedServiceItem> = emptyList(),
+    val directoryFilteredDepartmentGroups: List<MinistryDepartmentGroup> = emptyList(),
+    val directoryFilteredMinistries: List<MinistryDirectoryItem> = emptyList(),
+    val directoryFilteredWebsites: List<GovWebsite> = emptyList(),
+    val directoryFilteredDivisions: List<DivisionGroup> = emptyList(),
+    val savedWebsites: List<GovWebsite> = emptyList(),
+    val savedDistricts: List<DistrictPortal> = emptyList(),
+    val filteredHelplines: List<HelplineItem> = emptyList()
 ) {
     val effectiveBanglaFontKey: String
-        get() = selectedBanglaFontKey.ifBlank { brandingPatch.banglaFontKey ?: "noto_sans_bengali" }
+        get() = "hind_siliguri"
 
     val effectiveEnglishFontKey: String
-        get() = selectedEnglishFontKey.ifBlank { brandingPatch.englishFontKey ?: "plus_jakarta_sans" }
+        get() = "poppins"
 
     val effectiveAppNameEn: String
         get() = brandingPatch.appNameEn?.takeIf { it.isNotBlank() } ?: (appInfo?.appName ?: "Smart Seba BD")
@@ -218,438 +350,6 @@ data class GovBdUiState(
     val selectedAdminUpazila: BdUpazilaAdmin?
         get() = selectedAdminDistrict?.upazilas?.firstOrNull { it.id == adminSelectedUpazilaId }
 
-    val popularWebsites: List<GovWebsite>
-        get() = allWebsites.filter { it.popular }
-
-    val homeFilteredWebsites: List<GovWebsite>
-        get() = if (homeSearchQuery.isBlank()) emptyList()
-        else GovDirectoryRepository.rankSearchWebsites(allWebsites, homeSearchQuery, enableTypoTolerantSearch)
-
-    val homeFilteredForces: List<ForceAgencyItem>
-        get() = if (homeSearchQuery.isBlank()) emptyList()
-        else forcesAgencies.filter {
-            GovDirectoryRepository.matchesForceSearch(it, homeSearchQuery, enableTypoTolerantSearch)
-        }
-
-    val homeFilteredMinistries: List<MinistryDirectoryItem>
-        get() = if (homeSearchQuery.isBlank()) emptyList()
-        else ministriesDirectory.filter {
-            GovDirectoryRepository.matchesMinistrySearch(it, homeSearchQuery)
-        }
-
-    val homeFilteredDepartmentUnits: List<DepartmentUnit>
-        get() = if (homeSearchQuery.isBlank()) emptyList()
-        else ministryDepartmentGroups.flatMap { it.departments }.filter {
-            GovDirectoryRepository.matchesDepartmentUnitSearch(it, homeSearchQuery)
-        }
-
-    val homeFilteredDistricts: List<DistrictPortal>
-        get() = if (homeSearchQuery.isBlank()) emptyList()
-        else allDistricts.filter {
-            GovDirectoryRepository.matchesDistrictSearch(it, homeSearchQuery, enableTypoTolerantSearch)
-        }
-
-    val homeFilteredAdminUnits: List<GlobalAdminSearchMatch>
-        get() = if (homeSearchQuery.isBlank()) emptyList()
-        else GovDirectoryRepository.searchGlobalAdminUnits(bdAdminDirectory, homeSearchQuery, limit = 36)
-
-    val homeFilteredCitizenServices: List<CitizenServiceItem>
-        get() = if (homeSearchQuery.isBlank()) emptyList()
-        else allCitizenServices.filter {
-            GovDirectoryRepository.matchesCitizenServiceSearch(it, homeSearchQuery, enableTypoTolerantSearch)
-        }
-
-    val filteredCitizenCategories: List<CitizenServiceCategory>
-        get() {
-            val baseCats = when (selectedCitizenCategoryId) {
-                CATEGORY_ALL -> citizenServiceCategories
-                CATEGORY_CITIZEN_URGENT -> citizenServiceCategories.filter { it.urgent }
-                else -> citizenServiceCategories.filter { it.id == selectedCitizenCategoryId }
-            }
-            if (citizenSearchQuery.isBlank()) return baseCats
-            return baseCats.mapNotNull { cat ->
-                val catMatches = cat.categoryBn.contains(citizenSearchQuery, ignoreCase = true) ||
-                    cat.categoryEn.contains(citizenSearchQuery, ignoreCase = true)
-                val matchingServices = if (catMatches) cat.services
-                else cat.services.filter {
-                    GovDirectoryRepository.matchesCitizenServiceSearch(it, citizenSearchQuery, enableTypoTolerantSearch)
-                }
-                if (matchingServices.isNotEmpty()) cat.copy(services = matchingServices) else null
-            }
-        }
-
-    val homeFilteredHelplines: List<HelplineItem>
-        get() = if (homeSearchQuery.isBlank()) emptyList()
-        else helplines.filter { GovDirectoryRepository.matchesHelplineSearch(it, homeSearchQuery) }
-
-    val allHomeOrgItems: List<HomeOrgItem>
-        get() = (homeOrgCategories.flatMap { it.items } + govtBanks + lawJusticeGroups.flatMap { it.items })
-            .distinctBy { it.id }
-
-    val educationBoards: List<HomeOrgItem>
-        get() = homeOrgCategories.firstOrNull { it.id == "org_education_board" }?.items.orEmpty()
-
-    val homeFilteredOrgItems: List<HomeOrgItem>
-        get() = if (homeSearchQuery.isBlank()) emptyList()
-        else GovDirectoryRepository.rankSearchHomeOrgItems(allHomeOrgItems, homeSearchQuery, enableTypoTolerantSearch)
-
-    val homeFilteredHospitals: List<MedicalHospitalItem>
-        get() = if (homeSearchQuery.isBlank()) emptyList()
-        else medicalHospitals.filter {
-            GovDirectoryRepository.matchesHospitalSearch(it, homeSearchQuery, enableTypoTolerantSearch)
-        }
-
-    val pinnedIdsSet: Set<String>
-        get() = orderedPinnedIds.toSet()
-
-    val pinnedServiceEntries: List<PinnedServiceEntry>
-        get() {
-            if (orderedPinnedIds.isEmpty()) return emptyList()
-            val orgMap = allHomeOrgItems.associateBy { it.id }
-            val hospMap = medicalHospitals.associateBy { it.id }
-            val pubUnivMap = publicUniversityDirectory?.categories
-                ?.flatMap { it.items }
-                ?.associateBy { it.id }
-                .orEmpty()
-            val privIntlUnivMap = privateInternationalUniversityDirectory?.categories
-                ?.flatMap { it.items }
-                ?.associateBy { it.id }
-                .orEmpty()
-            val siteMap = allEditableWebsites.associateBy { it.id }
-            val citMap = allCitizenServices.associateBy { it.id }
-            val forceMap = forcesAgencies.associateBy { "force_${it.id}" }
-            val minMap = ministriesDirectory.associateBy { it.id }
-            val mgroupMap = ministryDepartmentGroups.associateBy { it.id }
-            val deptMap = ministryDepartmentGroups.flatMap { it.departments }.associateBy { it.id }
-            val distMap = allDistricts.associateBy { it.id }
-            val admDivMap = bdAdminDirectory?.divisions?.associateBy { "adm_div_${it.id}" }.orEmpty()
-            val admDistMap = bdAdminDirectory?.divisions
-                ?.flatMap { div -> div.districts.map { d -> "adm_dist_${d.id}" to (div to d) } }
-                ?.toMap().orEmpty()
-            val admUpzMap = bdAdminDirectory?.divisions
-                ?.flatMap { div ->
-                    div.districts.flatMap { d ->
-                        d.upazilas.map { upz -> upz.id to Triple(div, d, upz) }
-                    }
-                }?.toMap().orEmpty()
-
-            return orderedPinnedIds.mapNotNull { id ->
-                orgMap[id]?.let {
-                    PinnedServiceEntry(
-                        id = it.id,
-                        titleBn = it.nameBn,
-                        titleEn = it.nameEn,
-                        subtitleBn = it.descBn.ifBlank { it.domainDisplay },
-                        subtitleEn = it.descEn.ifBlank { it.domainDisplay },
-                        url = it.url,
-                        logoUrl = it.logoUrl,
-                        iconKey = "verified",
-                        colorKey = "blue",
-                        categoryId = it.categoryId
-                    )
-                } ?: siteMap[id]?.let {
-                    PinnedServiceEntry(
-                        id = it.id,
-                        titleBn = it.titleBn,
-                        titleEn = it.titleEn,
-                        subtitleBn = it.descriptionBn.ifBlank { it.domainDisplay },
-                        subtitleEn = it.description.ifBlank { it.domainDisplay },
-                        url = it.url,
-                        iconKey = "public",
-                        colorKey = "blue",
-                        categoryId = it.categoryId
-                    )
-                } ?: citMap[id]?.let {
-                    PinnedServiceEntry(
-                        id = it.id,
-                        titleBn = it.nameBn,
-                        titleEn = it.nameEn,
-                        subtitleBn = it.categoryBn,
-                        subtitleEn = it.categoryEn,
-                        url = it.url,
-                        iconKey = "citizen",
-                        colorKey = "green",
-                        categoryId = it.categoryId
-                    )
-                } ?: forceMap[id]?.let {
-                    PinnedServiceEntry(
-                        id = "force_${it.id}",
-                        titleBn = it.nameBn,
-                        titleEn = it.nameEn,
-                        subtitleBn = it.categoryBn,
-                        subtitleEn = it.categoryEn,
-                        url = it.website,
-                        logoUrl = it.logoUrl,
-                        iconKey = "shield",
-                        colorKey = "indigo"
-                    )
-                } ?: minMap[id]?.let {
-                    PinnedServiceEntry(
-                        id = it.id,
-                        titleBn = it.nameBn,
-                        titleEn = it.nameEn,
-                        subtitleBn = it.domainDisplay,
-                        subtitleEn = it.domainDisplay,
-                        url = it.url,
-                        iconKey = "account_balance",
-                        colorKey = "amber"
-                    )
-                } ?: mgroupMap[id]?.let {
-                    PinnedServiceEntry(
-                        id = it.id,
-                        titleBn = it.ministryBn,
-                        titleEn = it.ministryEn,
-                        subtitleBn = it.domainDisplay,
-                        subtitleEn = it.domainDisplay,
-                        url = it.url,
-                        iconKey = "account_balance",
-                        colorKey = "amber"
-                    )
-                } ?: deptMap[id]?.let {
-                    PinnedServiceEntry(
-                        id = it.id,
-                        titleBn = it.nameBn,
-                        titleEn = it.nameEn,
-                        subtitleBn = it.parentMinistryBn,
-                        subtitleEn = it.parentMinistryEn,
-                        url = it.url,
-                        iconKey = "account_balance",
-                        colorKey = "blue"
-                    )
-                } ?: distMap[id]?.let {
-                    PinnedServiceEntry(
-                        id = it.id,
-                        titleBn = "${it.nameBn} জেলা পোর্টাল",
-                        titleEn = "${it.nameEn} District Portal",
-                        subtitleBn = it.divisionBn,
-                        subtitleEn = it.divisionEn,
-                        url = it.url,
-                        iconKey = "location",
-                        colorKey = "teal"
-                    )
-                } ?: admUpzMap[id]?.let { (div, d, upz) ->
-                    PinnedServiceEntry(
-                        id = upz.id,
-                        titleBn = "${upz.nameBn} উপজেলা",
-                        titleEn = "${upz.nameEn} Upazila",
-                        subtitleBn = "${d.nameBn} জেলা • ${div.nameBn} বিভাগ",
-                        subtitleEn = "${d.nameEn} District • ${div.nameEn} Division",
-                        url = upz.url,
-                        iconKey = "location",
-                        colorKey = "teal"
-                    )
-                } ?: admDistMap[id]?.let { (div, d) ->
-                    PinnedServiceEntry(
-                        id = "adm_dist_${d.id}",
-                        titleBn = "${d.nameBn} জেলা",
-                        titleEn = "${d.nameEn} District",
-                        subtitleBn = "${div.nameBn} বিভাগ",
-                        subtitleEn = "${div.nameEn} Division",
-                        url = d.upazilas.firstOrNull { it.url.isNotBlank() }?.url ?: "https://bangladesh.gov.bd",
-                        iconKey = "location",
-                        colorKey = "teal"
-                    )
-                } ?: admDivMap[id]?.let { div ->
-                    PinnedServiceEntry(
-                        id = "adm_div_${div.id}",
-                        titleBn = "${div.nameBn} বিভাগ",
-                        titleEn = "${div.nameEn} Division",
-                        subtitleBn = "${div.districtCount}টি জেলা • বাংলাদেশ",
-                        subtitleEn = "${div.districtCount} Districts • Bangladesh",
-                        url = div.districts.flatMap { it.upazilas }.firstOrNull { it.url.isNotBlank() }?.url
-                            ?: "https://bangladesh.gov.bd",
-                        iconKey = "location",
-                        colorKey = "teal"
-                    )
-                } ?: hospMap[id]?.let { hosp ->
-                    PinnedServiceEntry(
-                        id = hosp.id,
-                        titleBn = hosp.nameBn,
-                        titleEn = hosp.nameEn,
-                        subtitleBn = hosp.areaBn.ifBlank { hosp.domainDisplay },
-                        subtitleEn = hosp.areaEn.ifBlank { hosp.domainDisplay },
-                        url = hosp.websiteUrl,
-                        logoUrl = hosp.logoUrl,
-                        iconKey = "health",
-                        colorKey = "pink"
-                    )
-                } ?: pubUnivMap[id]?.let { univ ->
-                    PinnedServiceEntry(
-                        id = univ.id,
-                        titleBn = univ.nameBn,
-                        titleEn = univ.nameEn,
-                        subtitleBn = "${univ.shortName} • ${univ.location}",
-                        subtitleEn = "${univ.shortName} • ${univ.location}",
-                        url = univ.website,
-                        iconKey = "school",
-                        colorKey = "green"
-                    )
-                } ?: privIntlUnivMap[id]?.let { univ ->
-                    PinnedServiceEntry(
-                        id = univ.id,
-                        titleBn = univ.nameBn.ifBlank { univ.nameEn },
-                        titleEn = univ.nameEn,
-                        subtitleBn = univ.categoryBn,
-                        subtitleEn = univ.categoryEn,
-                        url = univ.website,
-                        logoUrl = univ.logoUrl,
-                        iconKey = "school",
-                        colorKey = "indigo"
-                    )
-                }
-            }
-        }
-
-    val homeSearchSuggestions: List<SearchSuggestion>
-        get() = if (!enableLiveSuggestions) emptyList() else GovDirectoryRepository.buildSearchSuggestions(
-            rawQuery = homeSearchQuery,
-            websites = allWebsites,
-            districts = allDistricts,
-            helplines = helplines,
-            adminDirectory = bdAdminDirectory,
-            customSuggestions = customSuggestions,
-            forcesAgencies = forcesAgencies,
-            ministries = ministriesDirectory,
-            departmentGroups = ministryDepartmentGroups,
-            citizenServices = allCitizenServices,
-            homeOrgItems = allHomeOrgItems,
-            isBangla = isBangla,
-            enableTypoTolerance = enableTypoTolerantSearch,
-            limit = 8
-        )
-
-    val directorySearchSuggestions: List<SearchSuggestion>
-        get() = if (!enableLiveSuggestions) emptyList() else GovDirectoryRepository.buildSearchSuggestions(
-            rawQuery = directorySearchQuery,
-            websites = allWebsites,
-            districts = allDistricts,
-            helplines = emptyList(),
-            adminDirectory = null,
-            customSuggestions = customSuggestions,
-            forcesAgencies = forcesAgencies,
-            ministries = ministriesDirectory,
-            departmentGroups = ministryDepartmentGroups,
-            citizenServices = allCitizenServices,
-            isBangla = isBangla,
-            enableTypoTolerance = enableTypoTolerantSearch,
-            limit = 6
-        )
-
-    val directoryFilteredDepartmentGroups: List<MinistryDepartmentGroup>
-        get() {
-            val showMinistries = selectedCategoryId == CATEGORY_ALL ||
-                selectedCategoryId == CATEGORY_MINISTRIES_DIVISIONS ||
-                directorySearchQuery.isNotBlank()
-            if (!showMinistries) return emptyList()
-            if (directorySearchQuery.isBlank()) return ministryDepartmentGroups
-            return ministryDepartmentGroups.mapNotNull { group ->
-                val parentMatches = group.ministryBn.contains(directorySearchQuery, ignoreCase = true) ||
-                    group.ministryEn.contains(directorySearchQuery, ignoreCase = true) ||
-                    group.url.contains(directorySearchQuery, ignoreCase = true)
-                val matchingDepts = if (parentMatches) group.departments
-                else group.departments.filter {
-                    GovDirectoryRepository.matchesDepartmentUnitSearch(it, directorySearchQuery)
-                }
-                if (parentMatches || matchingDepts.isNotEmpty()) {
-                    group.copy(departments = matchingDepts)
-                } else null
-            }
-        }
-
-    val directoryFilteredMinistries: List<MinistryDirectoryItem>
-        get() {
-            val showMinistries = selectedCategoryId == CATEGORY_ALL ||
-                selectedCategoryId == CATEGORY_MINISTRIES_DIVISIONS ||
-                directorySearchQuery.isNotBlank()
-            if (!showMinistries) return emptyList()
-            val base = if (directorySearchQuery.isBlank()) ministriesDirectory
-            else ministriesDirectory.filter {
-                GovDirectoryRepository.matchesMinistrySearch(it, directorySearchQuery)
-            }
-            return when (sortOrder) {
-                PortalSortOrder.ALPHABETICAL -> base.sortedBy { if (isBangla) it.nameBn else it.nameEn }
-                else -> base
-            }
-        }
-
-    val directoryFilteredWebsites: List<GovWebsite>
-        get() {
-            if (selectedCategoryId == CATEGORY_DIVISIONS || selectedCategoryId == CATEGORY_MINISTRIES_DIVISIONS) {
-                return emptyList()
-            }
-            val base = when (selectedCategoryId) {
-                CATEGORY_ALL -> allWebsites
-                CATEGORY_OFFICES_ONLY -> categories.filter { it.isOfficeDirectory }.flatMap { it.websites }
-                else -> categories.firstOrNull { it.id == selectedCategoryId }?.websites
-                    ?: allWebsites.filter { it.categoryId == selectedCategoryId }
-            }
-            val searched = if (directorySearchQuery.isBlank()) base
-            else GovDirectoryRepository.rankSearchWebsites(base, directorySearchQuery, enableTypoTolerantSearch)
-
-            return when (sortOrder) {
-                PortalSortOrder.DEFAULT -> searched
-                PortalSortOrder.POPULAR_FIRST -> searched.sortedByDescending { it.popular }
-                PortalSortOrder.ALPHABETICAL -> searched.sortedBy {
-                    if (isBangla) it.titleBn else it.titleEn
-                }
-            }
-        }
-
-    val directoryFilteredDivisions: List<DivisionGroup>
-        get() {
-            val showDivisions = selectedCategoryId == CATEGORY_DIVISIONS ||
-                (selectedCategoryId == CATEGORY_ALL && directorySearchQuery.isNotBlank())
-            if (!showDivisions) return emptyList()
-            if (directorySearchQuery.isBlank()) return divisions
-            return divisions.mapNotNull { div ->
-                val divMatches = div.divisionEn.contains(directorySearchQuery, ignoreCase = true) ||
-                    div.divisionBn.contains(directorySearchQuery, ignoreCase = true)
-                val matchingDistricts = if (divMatches) div.districts
-                else div.districts.filter {
-                    GovDirectoryRepository.matchesDistrictSearch(it, directorySearchQuery, enableTypoTolerantSearch)
-                }
-                if (divMatches || matchingDistricts.isNotEmpty()) {
-                    div.copy(districts = matchingDistricts)
-                } else null
-            }
-        }
-
-    val savedWebsites: List<GovWebsite>
-        get() {
-            val saved = allEditableWebsites.filter { it.id in bookmarkedIds }
-                .distinctBy { GovDirectoryRepository.normalizeUrlKey(it.url) }
-            if (savedSearchQuery.isBlank()) return saved
-            return saved.filter {
-                GovDirectoryRepository.matchesSearch(it, savedSearchQuery, enableTypoTolerantSearch)
-            }
-        }
-
-    val savedDistricts: List<DistrictPortal>
-        get() {
-            val saved = allDistricts.filter { it.id in bookmarkedIds }
-            if (savedSearchQuery.isBlank()) return saved
-            return saved.filter {
-                GovDirectoryRepository.matchesDistrictSearch(it, savedSearchQuery, enableTypoTolerantSearch)
-            }
-        }
-
-    val totalSavedCount: Int
-        get() = allEditableWebsites
-            .filter { it.id in bookmarkedIds }
-            .distinctBy { GovDirectoryRepository.normalizeUrlKey(it.url) }
-            .size + allDistricts.count { it.id in bookmarkedIds }
-
-    val totalPinnedAndSavedCount: Int
-        get() = pinnedServiceEntries.size + totalSavedCount
-
-    val filteredHelplines: List<HelplineItem>
-        get() = helplines.filter { item ->
-            val groupMatch = selectedHelplineFilter == HelplineFilter.ALL ||
-                item.filterGroup == selectedHelplineFilter
-            val queryMatch = GovDirectoryRepository.matchesHelplineSearch(item, helplineSearchQuery)
-            groupMatch && queryMatch
-        }
-
     companion object {
         const val CATEGORY_ALL = "all"
         const val CATEGORY_CITIZEN_URGENT = "urgent_only"
@@ -659,6 +359,7 @@ data class GovBdUiState(
     }
 }
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class GovBdViewModel(application: Application) : AndroidViewModel(application) {
 
     private val directoryRepository = GovDirectoryRepository(application)
@@ -666,6 +367,13 @@ class GovBdViewModel(application: Application) : AndroidViewModel(application) {
     private val cloudAdminRepo = CloudAdminRepository(application)
 
     private val baseDataFlow = MutableStateFlow<BaseDirectoryBundle?>(null)
+    private val mergedBaseFlow = MutableStateFlow<GovBdUiState?>(null)
+    private val homeSearchQueryFlow = MutableStateFlow("")
+    private val citizenFilterFlow = MutableStateFlow("" to GovBdUiState.CATEGORY_ALL)
+    private val helplineFilterFlow = MutableStateFlow("" to HelplineFilter.ALL)
+    private val savedSearchQueryFlow = MutableStateFlow("")
+    private val directoryFilterFlow = MutableStateFlow(DirectoryFilterKey())
+
     private val _uiState = MutableStateFlow(GovBdUiState())
     val uiState: StateFlow<GovBdUiState> = _uiState.asStateFlow()
     private var homeSearchSaveJob: Job? = null
@@ -687,6 +395,7 @@ class GovBdViewModel(application: Application) : AndroidViewModel(application) {
     init {
         loadData()
         observeState()
+        observeSearchAndFilterPipelines()
         observeCloudLayer()
         startAdminServer()
     }
@@ -726,38 +435,60 @@ class GovBdViewModel(application: Application) : AndroidViewModel(application) {
     private fun loadData() {
         viewModelScope.launch {
             runCatching {
-                val data = directoryRepository.loadDirectoryData()
-                val officesData = directoryRepository.loadOfficesDirectory()
-                val citizenCategories = directoryRepository.loadCitizenServices()
-                val adminDirectory = directoryRepository.loadBdAdminDirectory()
-                val forcesAgencies = directoryRepository.loadForcesAgencies()
-                val ministriesData = directoryRepository.loadMinistriesDirectory()
-                val homeCatalog = directoryRepository.loadHomeDirectoryCatalog()
-                val medicalHospitals = directoryRepository.loadMedicalHospitals()
-                val thanaDirectory = directoryRepository.loadThanaDirectory()
-                val postOfficeDirectory = directoryRepository.loadPostOfficeDirectory()
-                val publicUniversityDirectory = directoryRepository.loadPublicUniversityDirectory()
-                val privateInternationalUniversityDirectory =
-                    directoryRepository.loadPrivateInternationalUniversityDirectory()
-                val helplines = directoryRepository.getHelplines()
-                val tips = directoryRepository.getCitizenTips()
-                baseDataFlow.value = BaseDirectoryBundle(
-                    directoryData = data,
-                    officesData = officesData,
-                    citizenCategories = citizenCategories,
-                    adminDirectory = adminDirectory,
-                    forcesAgencies = forcesAgencies,
-                    ministriesData = ministriesData,
-                    homeCatalog = homeCatalog,
-                    medicalHospitals = medicalHospitals,
-                    helplines = helplines,
-                    tips = tips,
-                    thanaDirectory = thanaDirectory,
-                    postOfficeDirectory = postOfficeDirectory,
-                    publicUniversityDirectory = publicUniversityDirectory,
-                    privateInternationalUniversityDirectory = privateInternationalUniversityDirectory,
-                    loadedAtMillis = System.currentTimeMillis()
-                )
+                coroutineScope {
+                    val schoolDeferred = async(Dispatchers.IO) { directoryRepository.loadSchoolInstitutes() }
+                    val dataDeferred = async(Dispatchers.IO) { directoryRepository.loadDirectoryData() }
+                    val officesDeferred = async(Dispatchers.IO) { directoryRepository.loadOfficesDirectory() }
+                    val citizenDeferred = async(Dispatchers.IO) { directoryRepository.loadCitizenServices() }
+                    val adminDeferred = async(Dispatchers.IO) { directoryRepository.loadBdAdminDirectory() }
+                    val forcesDeferred = async(Dispatchers.IO) { directoryRepository.loadForcesAgencies() }
+                    val ministriesDeferred = async(Dispatchers.IO) { directoryRepository.loadMinistriesDirectory() }
+                    val homeCatalogDeferred = async(Dispatchers.IO) { directoryRepository.loadHomeDirectoryCatalog() }
+                    val hospitalsDeferred = async(Dispatchers.IO) { directoryRepository.loadMedicalHospitals() }
+                    val thanaDeferred = async(Dispatchers.IO) { directoryRepository.loadThanaDirectory() }
+                    val postOfficeDeferred = async(Dispatchers.IO) { directoryRepository.loadPostOfficeDirectory() }
+                    val fireStationDeferred = async(Dispatchers.IO) { directoryRepository.loadFireStationDirectory() }
+                    val publicUnivDeferred = async(Dispatchers.IO) { directoryRepository.loadPublicUniversityDirectory() }
+                    val privIntlUnivDeferred = async(Dispatchers.IO) {
+                        directoryRepository.loadPrivateInternationalUniversityDirectory()
+                    }
+                    val mfsDeferred = async(Dispatchers.IO) { directoryRepository.loadMfsServices() }
+                    val mobileOpsDeferred = async(Dispatchers.IO) { directoryRepository.loadMobileOperators() }
+                    val profDeferred = async(Dispatchers.IO) { directoryRepository.loadProfessionalInstitutes() }
+                    val techDeferred = async(Dispatchers.IO) { directoryRepository.loadTechnicalInstitutes() }
+                    val govtTechDeferred = async(Dispatchers.IO) { directoryRepository.loadGovtTechnicalInstitutes() }
+                    val collegeSchoolDeferred = async(Dispatchers.IO) { directoryRepository.loadCollegeSchoolInstitutes() }
+                    val madrasahDeferred = async(Dispatchers.IO) { directoryRepository.loadMadrasahInstitutes() }
+                    val helplines = directoryRepository.getHelplines()
+                    val tips = directoryRepository.getCitizenTips()
+
+                    baseDataFlow.value = BaseDirectoryBundle(
+                        directoryData = dataDeferred.await(),
+                        officesData = officesDeferred.await(),
+                        citizenCategories = citizenDeferred.await(),
+                        adminDirectory = adminDeferred.await(),
+                        forcesAgencies = forcesDeferred.await(),
+                        ministriesData = ministriesDeferred.await(),
+                        homeCatalog = homeCatalogDeferred.await(),
+                        medicalHospitals = hospitalsDeferred.await(),
+                        helplines = helplines,
+                        tips = tips,
+                        thanaDirectory = thanaDeferred.await(),
+                        postOfficeDirectory = postOfficeDeferred.await(),
+                        fireStationDirectory = fireStationDeferred.await(),
+                        publicUniversityDirectory = publicUnivDeferred.await(),
+                        privateInternationalUniversityDirectory = privIntlUnivDeferred.await(),
+                        mfsServices = mfsDeferred.await(),
+                        mobileOperatorsData = mobileOpsDeferred.await(),
+                        professionalInstitutes = profDeferred.await(),
+                        technicalInstitutes = techDeferred.await(),
+                        govtTechnicalInstitutes = govtTechDeferred.await(),
+                        collegeSchoolInstitutes = collegeSchoolDeferred.await(),
+                        madrasahInstitutes = madrasahDeferred.await(),
+                        schoolInstitutes = schoolDeferred.await(),
+                        loadedAtMillis = System.currentTimeMillis()
+                    )
+                }
             }.onFailure { err ->
                 _uiState.update {
                     it.copy(
@@ -784,9 +515,7 @@ class GovBdViewModel(application: Application) : AndroidViewModel(application) {
             preferencesRepository.notificationsEnabledFlow,
             preferencesRepository.enableLiveSuggestionsFlow,
             preferencesRepository.enableTypoTolerantSearchFlow,
-            preferencesRepository.recentSearchQueriesFlow,
-            preferencesRepository.selectedBanglaFontFlow,
-            preferencesRepository.selectedEnglishFontFlow
+            preferencesRepository.recentSearchQueriesFlow
         ) { values ->
             @Suppress("UNCHECKED_CAST")
             PrefsSummary(
@@ -799,9 +528,7 @@ class GovBdViewModel(application: Application) : AndroidViewModel(application) {
                 notificationsEnabled = values[6] as Boolean,
                 enableLiveSuggestions = values[7] as Boolean,
                 enableTypoTolerantSearch = values[8] as Boolean,
-                recentSearchQueries = values[9] as List<String>,
-                selectedBanglaFontKey = values[10] as String,
-                selectedEnglishFontKey = values[11] as String
+                recentSearchQueries = values[9] as List<String>
             )
         }
 
@@ -877,10 +604,8 @@ class GovBdViewModel(application: Application) : AndroidViewModel(application) {
                         adminUserId = adminUserId,
                         bookmarkedIds = prefs.bookmarks,
                         orderedPinnedIds = prefs.orderedPinnedIds,
-                        recentSearchQueries = prefs.recentSearchQueries,
-                        selectedBanglaFontKey = prefs.selectedBanglaFontKey,
-                        selectedEnglishFontKey = prefs.selectedEnglishFontKey
-                    )
+                        recentSearchQueries = prefs.recentSearchQueries
+                    ) to false
                 } else {
                     mergeBundleIntoState(
                         current = _uiState.value,
@@ -888,11 +613,225 @@ class GovBdViewModel(application: Application) : AndroidViewModel(application) {
                         custom = custom,
                         prefs = prefs,
                         adminUserId = adminUserId
-                    )
+                    ) to true
                 }
-            }.collect { merged ->
-                _uiState.value = merged
             }
+                .flowOn(Dispatchers.Default)
+                .collect { (merged, hasBase) ->
+                    _uiState.update { latest ->
+                        // Preserve any concurrent transient UI state updated while background merge ran
+                        val keepHomeResults = latest.homeSearchQuery.isNotBlank()
+                        merged.copy(
+                            homeSearchQuery = latest.homeSearchQuery,
+                            citizenSearchQuery = latest.citizenSearchQuery,
+                            directorySearchQuery = latest.directorySearchQuery,
+                            savedSearchQuery = latest.savedSearchQuery,
+                            helplineSearchQuery = latest.helplineSearchQuery,
+                            selectedCategoryId = latest.selectedCategoryId,
+                            selectedCitizenCategoryId = latest.selectedCitizenCategoryId,
+                            selectedSavedFilter = latest.selectedSavedFilter,
+                            selectedHelplineFilter = latest.selectedHelplineFilter,
+                            sortOrder = latest.sortOrder,
+                            expandedDivisionIds = latest.expandedDivisionIds,
+                            activeTipIndex = latest.activeTipIndex,
+                            adminSearchQuery = latest.adminSearchQuery,
+                            adminSelectedDivisionId = latest.adminSelectedDivisionId,
+                            adminSelectedDistrictId = latest.adminSelectedDistrictId,
+                            adminSelectedUpazilaId = latest.adminSelectedUpazilaId,
+                            adminServerRunning = latest.adminServerRunning,
+                            adminServerUrl = latest.adminServerUrl,
+                            adminLocalUrl = latest.adminLocalUrl,
+                            cloudUser = latest.cloudUser,
+                            cloudSyncActive = latest.cloudSyncActive,
+                            cloudSyncBusy = latest.cloudSyncBusy,
+                            cloudSyncMessage = latest.cloudSyncMessage,
+                            cloudVersion = latest.cloudVersion,
+                            homeFilteredWebsites = if (keepHomeResults) latest.homeFilteredWebsites else emptyList(),
+                            homeFilteredForces = if (keepHomeResults) latest.homeFilteredForces else emptyList(),
+                            homeFilteredMinistries = if (keepHomeResults) latest.homeFilteredMinistries else emptyList(),
+                            homeFilteredDepartmentUnits = if (keepHomeResults) latest.homeFilteredDepartmentUnits else emptyList(),
+                            homeFilteredDistricts = if (keepHomeResults) latest.homeFilteredDistricts else emptyList(),
+                            homeFilteredAdminUnits = if (keepHomeResults) latest.homeFilteredAdminUnits else emptyList(),
+                            homeFilteredCitizenServices = if (keepHomeResults) latest.homeFilteredCitizenServices else emptyList(),
+                            homeFilteredNagorikSeba = if (keepHomeResults) latest.homeFilteredNagorikSeba else emptyList(),
+                            homeFilteredHelplines = if (keepHomeResults) latest.homeFilteredHelplines else emptyList(),
+                            homeFilteredOrgItems = if (keepHomeResults) latest.homeFilteredOrgItems else emptyList(),
+                            homeFilteredHospitals = if (keepHomeResults) latest.homeFilteredHospitals else emptyList(),
+                            homeFilteredMfsServices = if (keepHomeResults) latest.homeFilteredMfsServices else emptyList(),
+                            homeFilteredMobileOperators = if (keepHomeResults) latest.homeFilteredMobileOperators else emptyList(),
+                            homeFilteredProfessionalInstitutes = if (keepHomeResults) latest.homeFilteredProfessionalInstitutes else emptyList(),
+                            homeFilteredTechnicalInstitutes = if (keepHomeResults) latest.homeFilteredTechnicalInstitutes else emptyList(),
+                            homeFilteredGovtTechnicalInstitutes = if (keepHomeResults) latest.homeFilteredGovtTechnicalInstitutes else emptyList(),
+                            homeFilteredCollegeSchoolInstitutes = if (keepHomeResults) latest.homeFilteredCollegeSchoolInstitutes else emptyList(),
+                            homeFilteredMadrasahInstitutes = if (keepHomeResults) latest.homeFilteredMadrasahInstitutes else emptyList(),
+                            homeFilteredSchoolInstitutes = if (keepHomeResults) latest.homeFilteredSchoolInstitutes else emptyList(),
+                            homeFilteredPublicUniversities = if (keepHomeResults) latest.homeFilteredPublicUniversities else emptyList(),
+                            homeFilteredPrivIntlUniversities = if (keepHomeResults) latest.homeFilteredPrivIntlUniversities else emptyList(),
+                            homeFilteredThanas = if (keepHomeResults) latest.homeFilteredThanas else emptyList(),
+                            homeFilteredPostOffices = if (keepHomeResults) latest.homeFilteredPostOffices else emptyList(),
+                            homeFilteredFireStations = if (keepHomeResults) latest.homeFilteredFireStations else emptyList(),
+                            homeSearchSuggestions = if (keepHomeResults) latest.homeSearchSuggestions else emptyList(),
+                            homeRelatedServices = if (keepHomeResults) latest.homeRelatedServices else emptyList()
+                        )
+                    }
+                    if (hasBase) {
+                        mergedBaseFlow.value = merged
+                    }
+                }
+        }
+    }
+
+    private fun observeSearchAndFilterPipelines() {
+        // 1. Home global search pipeline (cancellable on Dispatchers.Default)
+        viewModelScope.launch {
+            combine(
+                mergedBaseFlow.filterNotNull(),
+                homeSearchQueryFlow
+            ) { base, query -> base to query }
+                .mapLatest { (base, query) ->
+                    if (query.isBlank()) {
+                        HomeSearchResultBundle(query = query)
+                    } else {
+                        withContext(Dispatchers.Default) {
+                            computeHomeSearchResults(base, query)
+                        }
+                    }
+                }
+                .collect { result ->
+                    _uiState.update { state ->
+                        if (state.homeSearchQuery != result.query) state
+                        else state.copy(
+                            homeFilteredWebsites = result.websites,
+                            homeFilteredForces = result.forces,
+                            homeFilteredMinistries = result.ministries,
+                            homeFilteredDepartmentUnits = result.departmentUnits,
+                            homeFilteredDistricts = result.districts,
+                            homeFilteredAdminUnits = result.adminUnits,
+                            homeFilteredCitizenServices = result.citizenServices,
+                            homeFilteredNagorikSeba = result.nagorikSeba,
+                            homeFilteredHelplines = result.helplines,
+                            homeFilteredOrgItems = result.orgItems,
+                            homeFilteredHospitals = result.hospitals,
+                            homeFilteredMfsServices = result.mfsServices,
+                            homeFilteredMobileOperators = result.mobileOperators,
+                            homeFilteredProfessionalInstitutes = result.professionalInstitutes,
+                            homeFilteredTechnicalInstitutes = result.technicalInstitutes,
+                            homeFilteredGovtTechnicalInstitutes = result.govtTechnicalInstitutes,
+                            homeFilteredCollegeSchoolInstitutes = result.collegeSchoolInstitutes,
+                            homeFilteredMadrasahInstitutes = result.madrasahInstitutes,
+                            homeFilteredSchoolInstitutes = result.schoolInstitutes,
+                            homeFilteredPublicUniversities = result.publicUniversities,
+                            homeFilteredPrivIntlUniversities = result.privIntlUniversities,
+                            homeFilteredThanas = result.thanas,
+                            homeFilteredPostOffices = result.postOffices,
+                            homeFilteredFireStations = result.fireStations,
+                            homeSearchSuggestions = result.suggestions,
+                            homeRelatedServices = result.relatedServices
+                        )
+                    }
+                }
+        }
+
+        // 2. Directory / Offices filter pipeline
+        viewModelScope.launch {
+            combine(
+                mergedBaseFlow.filterNotNull(),
+                directoryFilterFlow
+            ) { base, filterKey -> base to filterKey }
+                .mapLatest { (base, filterKey) ->
+                    withContext(Dispatchers.Default) {
+                        computeDirectoryResults(base, filterKey)
+                    }
+                }
+                .collect { result ->
+                    _uiState.update { state ->
+                        if (state.directorySearchQuery != result.key.query ||
+                            state.selectedCategoryId != result.key.categoryId ||
+                            state.sortOrder != result.key.sortOrder
+                        ) {
+                            state
+                        } else {
+                            state.copy(
+                                directorySearchSuggestions = result.suggestions,
+                                directoryRelatedServices = result.relatedServices,
+                                directoryFilteredDepartmentGroups = result.departmentGroups,
+                                directoryFilteredMinistries = result.ministries,
+                                directoryFilteredWebsites = result.websites,
+                                directoryFilteredDivisions = result.divisions
+                            )
+                        }
+                    }
+                }
+        }
+
+        // 3. Citizen services filter pipeline
+        viewModelScope.launch {
+            combine(
+                mergedBaseFlow.filterNotNull(),
+                citizenFilterFlow
+            ) { base, (query, catId) -> Triple(base, query, catId) }
+                .mapLatest { (base, query, catId) ->
+                    withContext(Dispatchers.Default) {
+                        Triple(query, catId, computeFilteredCitizenCategories(base, query, catId))
+                    }
+                }
+                .collect { (query, catId, categories) ->
+                    _uiState.update { state ->
+                        if (state.citizenSearchQuery != query || state.selectedCitizenCategoryId != catId) {
+                            state
+                        } else {
+                            state.copy(filteredCitizenCategories = categories)
+                        }
+                    }
+                }
+        }
+
+        // 4. Helplines filter pipeline
+        viewModelScope.launch {
+            combine(
+                mergedBaseFlow.filterNotNull(),
+                helplineFilterFlow
+            ) { base, (query, filter) -> Triple(base, query, filter) }
+                .mapLatest { (base, query, filter) ->
+                    withContext(Dispatchers.Default) {
+                        Triple(query, filter, computeFilteredHelplines(base.helplines, query, filter))
+                    }
+                }
+                .collect { (query, filter, helplines) ->
+                    _uiState.update { state ->
+                        if (state.helplineSearchQuery != query || state.selectedHelplineFilter != filter) {
+                            state
+                        } else {
+                            state.copy(filteredHelplines = helplines)
+                        }
+                    }
+                }
+        }
+
+        // 5. Saved search filter pipeline
+        viewModelScope.launch {
+            combine(
+                mergedBaseFlow.filterNotNull(),
+                savedSearchQueryFlow
+            ) { base, query -> base to query }
+                .mapLatest { (base, query) ->
+                    withContext(Dispatchers.Default) {
+                        Triple(
+                            query,
+                            computeSavedWebsites(base, query),
+                            computeSavedDistricts(base, query)
+                        )
+                    }
+                }
+                .collect { (query, websites, districts) ->
+                    _uiState.update { state ->
+                        if (state.savedSearchQuery != query) state
+                        else state.copy(
+                            savedWebsites = websites,
+                            savedDistricts = districts
+                        )
+                    }
+                }
         }
     }
 
@@ -1155,7 +1094,17 @@ class GovBdViewModel(application: Application) : AndroidViewModel(application) {
             branding != AppBrandingPatch() ||
             patch != AdminUnitPatch()
 
-        return current.copy(
+        val popularWebsites = orderedSearchableWebsites.filter { it.popular }
+        val allHomeOrgItems = (base.homeCatalog.orgCategories.flatMap { it.items } +
+            base.homeCatalog.govtBanks +
+            base.homeCatalog.lawJusticeGroups.flatMap { it.items }).distinctBy { it.id }
+        val educationBoards = base.homeCatalog.orgCategories
+            .firstOrNull { it.id == "org_education_board" }
+            ?.items
+            .orEmpty()
+        val pinnedIdsSet = prefs.orderedPinnedIds.toSet()
+
+        val initialState = current.copy(
             isLoading = false,
             errorMessage = null,
             appInfo = effectiveAppInfo,
@@ -1182,8 +1131,17 @@ class GovBdViewModel(application: Application) : AndroidViewModel(application) {
             bdAdminDirectory = mergedAdminDir,
             thanaDirectory = base.thanaDirectory,
             postOfficeDirectory = base.postOfficeDirectory,
+            fireStationDirectory = base.fireStationDirectory,
             publicUniversityDirectory = base.publicUniversityDirectory,
             privateInternationalUniversityDirectory = base.privateInternationalUniversityDirectory,
+            mfsServices = base.mfsServices,
+            mobileOperatorsData = base.mobileOperatorsData,
+            professionalInstitutes = base.professionalInstitutes,
+            technicalInstitutes = base.technicalInstitutes,
+            govtTechnicalInstitutes = base.govtTechnicalInstitutes,
+            collegeSchoolInstitutes = base.collegeSchoolInstitutes,
+            madrasahInstitutes = base.madrasahInstitutes,
+            schoolInstitutes = base.schoolInstitutes,
             bookmarkedIds = prefs.bookmarks,
             orderedPinnedIds = prefs.orderedPinnedIds,
             isBangla = prefs.isBangla,
@@ -1197,9 +1155,647 @@ class GovBdViewModel(application: Application) : AndroidViewModel(application) {
             adminUserId = adminUserId,
             hasAdminCustomizations = hasAnyCustom,
             recentSearchQueries = prefs.recentSearchQueries,
-            selectedBanglaFontKey = prefs.selectedBanglaFontKey,
-            selectedEnglishFontKey = prefs.selectedEnglishFontKey
+            popularWebsites = popularWebsites,
+            allHomeOrgItems = allHomeOrgItems,
+            educationBoards = educationBoards,
+            pinnedIdsSet = pinnedIdsSet
         )
+
+        val pinnedEntries = buildPinnedServiceEntries(initialState)
+        val totalSaved = allEditableWebsites
+            .filter { it.id in prefs.bookmarks }
+            .distinctBy { GovDirectoryRepository.normalizeUrlKey(it.url) }
+            .size + mergedAllDistricts.count { it.id in prefs.bookmarks }
+
+        val (citQuery, citCatId) = citizenFilterFlow.value
+        val (helpQuery, helpFilter) = helplineFilterFlow.value
+        val savedQuery = savedSearchQueryFlow.value
+        val dirKey = directoryFilterFlow.value
+        val dirResults = computeDirectoryResults(initialState, dirKey)
+
+        return initialState.copy(
+            pinnedServiceEntries = pinnedEntries,
+            totalSavedCount = totalSaved,
+            totalPinnedAndSavedCount = pinnedEntries.size + totalSaved,
+            filteredCitizenCategories = computeFilteredCitizenCategories(initialState, citQuery, citCatId),
+            filteredHelplines = computeFilteredHelplines(mergedHelplines, helpQuery, helpFilter),
+            savedWebsites = computeSavedWebsites(initialState, savedQuery),
+            savedDistricts = computeSavedDistricts(initialState, savedQuery),
+            directorySearchSuggestions = dirResults.suggestions,
+            directoryRelatedServices = dirResults.relatedServices,
+            directoryFilteredDepartmentGroups = dirResults.departmentGroups,
+            directoryFilteredMinistries = dirResults.ministries,
+            directoryFilteredWebsites = dirResults.websites,
+            directoryFilteredDivisions = dirResults.divisions
+        )
+    }
+
+    private fun buildPinnedServiceEntries(state: GovBdUiState): List<PinnedServiceEntry> {
+        val orderedPinnedIds = state.orderedPinnedIds
+        if (orderedPinnedIds.isEmpty()) return emptyList()
+        val orgMap = state.allHomeOrgItems.associateBy { it.id }
+        val hospMap = state.medicalHospitals.associateBy { it.id }
+        val pubUnivMap = state.publicUniversityDirectory?.categories
+            ?.flatMap { it.items }
+            ?.associateBy { it.id }
+            .orEmpty()
+        val privIntlUnivMap = state.privateInternationalUniversityDirectory?.categories
+            ?.flatMap { it.items }
+            ?.associateBy { it.id }
+            .orEmpty()
+        val mfsMap = state.mfsServices.associateBy { it.serviceId }
+        val mobileOpMap = state.mobileOperatorsData?.operators?.associateBy { it.serviceId }.orEmpty()
+        val profMap = state.professionalInstitutes.associateBy { it.id }
+        val techMap = state.technicalInstitutes.associateBy { it.id }
+        val govtTechMap = state.govtTechnicalInstitutes.associateBy { it.id }
+        val collegeSchoolMap = state.collegeSchoolInstitutes.associateBy { it.id }
+        val madrasahMap = state.madrasahInstitutes.associateBy { it.id }
+        val schoolMap = state.schoolInstitutes.associateBy { it.id }
+        val nagorikMap = GovDirectoryRepository.NAGORIK_SEBA_CATALOG.associateBy { it.id }
+        val siteMap = state.allEditableWebsites.associateBy { it.id }
+        val citMap = state.allCitizenServices.associateBy { it.id }
+        val forceMap = state.forcesAgencies.associateBy { "force_${it.id}" }
+        val minMap = state.ministriesDirectory.associateBy { it.id }
+        val mgroupMap = state.ministryDepartmentGroups.associateBy { it.id }
+        val deptMap = state.ministryDepartmentGroups.flatMap { it.departments }.associateBy { it.id }
+        val distMap = state.allDistricts.associateBy { it.id }
+        val admDivMap = state.bdAdminDirectory?.divisions?.associateBy { "adm_div_${it.id}" }.orEmpty()
+        val admDistMap = state.bdAdminDirectory?.divisions
+            ?.flatMap { div -> div.districts.map { d -> "adm_dist_${d.id}" to (div to d) } }
+            ?.toMap().orEmpty()
+        val admUpzMap = state.bdAdminDirectory?.divisions
+            ?.flatMap { div ->
+                div.districts.flatMap { d ->
+                    d.upazilas.map { upz -> upz.id to Triple(div, d, upz) }
+                }
+            }?.toMap().orEmpty()
+
+        return orderedPinnedIds.mapNotNull { id ->
+            orgMap[id]?.let {
+                PinnedServiceEntry(
+                    id = it.id,
+                    titleBn = it.nameBn,
+                    titleEn = it.nameEn,
+                    subtitleBn = it.descBn.ifBlank { it.domainDisplay },
+                    subtitleEn = it.descEn.ifBlank { it.domainDisplay },
+                    url = it.url,
+                    logoUrl = it.logoUrl,
+                    iconKey = "verified",
+                    colorKey = "blue",
+                    categoryId = it.categoryId
+                )
+            } ?: siteMap[id]?.let {
+                PinnedServiceEntry(
+                    id = it.id,
+                    titleBn = it.titleBn,
+                    titleEn = it.titleEn,
+                    subtitleBn = it.descriptionBn.ifBlank { it.domainDisplay },
+                    subtitleEn = it.description.ifBlank { it.domainDisplay },
+                    url = it.url,
+                    iconKey = "public",
+                    colorKey = "blue",
+                    categoryId = it.categoryId
+                )
+            } ?: citMap[id]?.let {
+                PinnedServiceEntry(
+                    id = it.id,
+                    titleBn = it.nameBn,
+                    titleEn = it.nameEn,
+                    subtitleBn = it.categoryBn,
+                    subtitleEn = it.categoryEn,
+                    url = it.url,
+                    iconKey = "citizen",
+                    colorKey = "green",
+                    categoryId = it.categoryId
+                )
+            } ?: forceMap[id]?.let {
+                PinnedServiceEntry(
+                    id = "force_${it.id}",
+                    titleBn = it.nameBn,
+                    titleEn = it.nameEn,
+                    subtitleBn = it.categoryBn,
+                    subtitleEn = it.categoryEn,
+                    url = it.website,
+                    logoUrl = it.logoUrl,
+                    iconKey = "shield",
+                    colorKey = "indigo"
+                )
+            } ?: minMap[id]?.let {
+                PinnedServiceEntry(
+                    id = it.id,
+                    titleBn = it.nameBn,
+                    titleEn = it.nameEn,
+                    subtitleBn = it.domainDisplay,
+                    subtitleEn = it.domainDisplay,
+                    url = it.url,
+                    iconKey = "account_balance",
+                    colorKey = "amber"
+                )
+            } ?: mgroupMap[id]?.let {
+                PinnedServiceEntry(
+                    id = it.id,
+                    titleBn = it.ministryBn,
+                    titleEn = it.ministryEn,
+                    subtitleBn = it.domainDisplay,
+                    subtitleEn = it.domainDisplay,
+                    url = it.url,
+                    iconKey = "account_balance",
+                    colorKey = "amber"
+                )
+            } ?: deptMap[id]?.let {
+                PinnedServiceEntry(
+                    id = it.id,
+                    titleBn = it.nameBn,
+                    titleEn = it.nameEn,
+                    subtitleBn = it.parentMinistryBn,
+                    subtitleEn = it.parentMinistryEn,
+                    url = it.url,
+                    iconKey = "account_balance",
+                    colorKey = "blue"
+                )
+            } ?: distMap[id]?.let {
+                PinnedServiceEntry(
+                    id = it.id,
+                    titleBn = "${it.nameBn} জেলা পোর্টাল",
+                    titleEn = "${it.nameEn} District Portal",
+                    subtitleBn = it.divisionBn,
+                    subtitleEn = it.divisionEn,
+                    url = it.url,
+                    iconKey = "location",
+                    colorKey = "teal"
+                )
+            } ?: admUpzMap[id]?.let { (div, d, upz) ->
+                PinnedServiceEntry(
+                    id = upz.id,
+                    titleBn = "${upz.nameBn} উপজেলা",
+                    titleEn = "${upz.nameEn} Upazila",
+                    subtitleBn = "${d.nameBn} জেলা • ${div.nameBn} বিভাগ",
+                    subtitleEn = "${d.nameEn} District • ${div.nameEn} Division",
+                    url = upz.url,
+                    iconKey = "location",
+                    colorKey = "teal"
+                )
+            } ?: admDistMap[id]?.let { (div, d) ->
+                PinnedServiceEntry(
+                    id = "adm_dist_${d.id}",
+                    titleBn = "${d.nameBn} জেলা",
+                    titleEn = "${d.nameEn} District",
+                    subtitleBn = "${div.nameBn} বিভাগ",
+                    subtitleEn = "${div.nameEn} Division",
+                    url = d.upazilas.firstOrNull { it.url.isNotBlank() }?.url ?: "https://bangladesh.gov.bd",
+                    iconKey = "location",
+                    colorKey = "teal"
+                )
+            } ?: admDivMap[id]?.let { div ->
+                PinnedServiceEntry(
+                    id = "adm_div_${div.id}",
+                    titleBn = "${div.nameBn} বিভাগ",
+                    titleEn = "${div.nameEn} Division",
+                    subtitleBn = "${div.districtCount}টি জেলা • বাংলাদেশ",
+                    subtitleEn = "${div.districtCount} Districts • Bangladesh",
+                    url = div.districts.flatMap { it.upazilas }.firstOrNull { it.url.isNotBlank() }?.url
+                        ?: "https://bangladesh.gov.bd",
+                    iconKey = "location",
+                    colorKey = "teal"
+                )
+            } ?: hospMap[id]?.let { hosp ->
+                PinnedServiceEntry(
+                    id = hosp.id,
+                    titleBn = hosp.nameBn,
+                    titleEn = hosp.nameEn,
+                    subtitleBn = hosp.areaBn.ifBlank { hosp.domainDisplay },
+                    subtitleEn = hosp.areaEn.ifBlank { hosp.domainDisplay },
+                    url = hosp.websiteUrl,
+                    logoUrl = hosp.logoUrl,
+                    iconKey = "health",
+                    colorKey = "pink"
+                )
+            } ?: pubUnivMap[id]?.let { univ ->
+                PinnedServiceEntry(
+                    id = univ.id,
+                    titleBn = univ.nameBn,
+                    titleEn = univ.nameEn,
+                    subtitleBn = "${univ.shortName} • ${univ.location}",
+                    subtitleEn = "${univ.shortName} • ${univ.location}",
+                    url = univ.website,
+                    iconKey = "school",
+                    colorKey = "green"
+                )
+            } ?: privIntlUnivMap[id]?.let { univ ->
+                PinnedServiceEntry(
+                    id = univ.id,
+                    titleBn = univ.nameBn.ifBlank { univ.nameEn },
+                    titleEn = univ.nameEn,
+                    subtitleBn = univ.categoryBn,
+                    subtitleEn = univ.categoryEn,
+                    url = univ.website,
+                    logoUrl = univ.logoUrl,
+                    iconKey = "school",
+                    colorKey = "indigo"
+                )
+            } ?: mfsMap[id]?.let { mfs ->
+                PinnedServiceEntry(
+                    id = mfs.serviceId,
+                    titleBn = mfs.nameBn,
+                    titleEn = mfs.nameEn,
+                    subtitleBn = "${mfs.ussdCode} • হটলাইন ${mfs.contacts.hotline}",
+                    subtitleEn = "${mfs.ussdCode} • Hotline ${mfs.contacts.hotline}",
+                    url = mfs.contacts.website,
+                    iconKey = "verified",
+                    colorKey = "pink"
+                )
+            } ?: mobileOpMap[id]?.let { op ->
+                PinnedServiceEntry(
+                    id = op.serviceId,
+                    titleBn = op.nameBn,
+                    titleEn = op.nameEn,
+                    subtitleBn = "${op.primaryUssd} • হটলাইন ${op.customerCare.hotline}",
+                    subtitleEn = "${op.primaryUssd} • Hotline ${op.customerCare.hotline}",
+                    url = op.primaryWebsite,
+                    iconKey = "phone",
+                    colorKey = "blue"
+                )
+            } ?: profMap[id]?.let { prof ->
+                PinnedServiceEntry(
+                    id = prof.id,
+                    titleBn = prof.instituteName,
+                    titleEn = prof.instituteName,
+                    subtitleBn = "${prof.districtName}, ${prof.divisionName} • EIIN ${prof.eiinNo}",
+                    subtitleEn = "${prof.districtName}, ${prof.divisionName} • EIIN ${prof.eiinNo}",
+                    url = if (prof.email.contains("@")) "mailto:${prof.email}" else "",
+                    iconKey = "school",
+                    colorKey = "teal"
+                )
+            } ?: techMap[id]?.let { tech ->
+                PinnedServiceEntry(
+                    id = tech.id,
+                    titleBn = tech.instituteName,
+                    titleEn = tech.instituteName,
+                    subtitleBn = "${tech.districtName}, ${tech.divisionName} • EIIN ${tech.eiinNo}",
+                    subtitleEn = "${tech.districtName}, ${tech.divisionName} • EIIN ${tech.eiinNo}",
+                    url = if (tech.email.contains("@")) "mailto:${tech.email}" else "",
+                    iconKey = "school",
+                    colorKey = "indigo"
+                )
+            } ?: govtTechMap[id]?.let { gtech ->
+                PinnedServiceEntry(
+                    id = gtech.id,
+                    titleBn = gtech.instituteName,
+                    titleEn = gtech.instituteName,
+                    subtitleBn = "${gtech.districtName}, ${gtech.divisionName} • EIIN ${gtech.eiinNo}",
+                    subtitleEn = "${gtech.districtName}, ${gtech.divisionName} • EIIN ${gtech.eiinNo}",
+                    url = if (gtech.email.contains("@")) "mailto:${gtech.email}" else "",
+                    iconKey = "school",
+                    colorKey = "green"
+                )
+            } ?: collegeSchoolMap[id]?.let { cs ->
+                PinnedServiceEntry(
+                    id = cs.id,
+                    titleBn = cs.instituteName,
+                    titleEn = cs.instituteName,
+                    subtitleBn = "${cs.districtName}, ${cs.divisionName} • EIIN ${cs.eiinNo}",
+                    subtitleEn = "${cs.districtName}, ${cs.divisionName} • EIIN ${cs.eiinNo}",
+                    url = if (cs.email.contains("@")) "mailto:${cs.email}" else "",
+                    iconKey = "school",
+                    colorKey = "blue"
+                )
+            } ?: madrasahMap[id]?.let { mad ->
+                PinnedServiceEntry(
+                    id = mad.id,
+                    titleBn = mad.instituteName,
+                    titleEn = mad.instituteName,
+                    subtitleBn = "${mad.districtName}, ${mad.divisionName} • EIIN ${mad.eiinNo}",
+                    subtitleEn = "${mad.districtName}, ${mad.divisionName} • EIIN ${mad.eiinNo}",
+                    url = if (mad.email.contains("@")) "mailto:${mad.email}" else "",
+                    iconKey = "school",
+                    colorKey = "amber"
+                )
+            } ?: schoolMap[id]?.let { sch ->
+                PinnedServiceEntry(
+                    id = sch.id,
+                    titleBn = sch.instituteName,
+                    titleEn = sch.instituteName,
+                    subtitleBn = "${sch.districtName}, ${sch.divisionName} • EIIN ${sch.eiinNo}",
+                    subtitleEn = "${sch.districtName}, ${sch.divisionName} • EIIN ${sch.eiinNo}",
+                    url = if (sch.email.contains("@")) "mailto:${sch.email}" else "",
+                    iconKey = "school",
+                    colorKey = "cyan"
+                )
+            } ?: nagorikMap[id]?.let { ns ->
+                PinnedServiceEntry(
+                    id = ns.id,
+                    titleBn = ns.nameBn,
+                    titleEn = ns.nameEn,
+                    subtitleBn = ns.providerBn.ifBlank { ns.domainDisplay },
+                    subtitleEn = ns.providerEn.ifBlank { ns.domainDisplay },
+                    url = ns.url,
+                    logoUrl = ns.logoUrl,
+                    iconKey = if (ns.isPrivate) "public" else "verified",
+                    colorKey = ns.topic.colorKey
+                )
+            }
+        }
+    }
+
+    private fun computeHomeSearchResults(base: GovBdUiState, query: String): HomeSearchResultBundle {
+        val typo = base.enableTypoTolerantSearch
+        return HomeSearchResultBundle(
+            query = query,
+            websites = GovDirectoryRepository.rankSearchWebsites(base.allWebsites, query, typo),
+            forces = base.forcesAgencies.filter {
+                GovDirectoryRepository.matchesForceSearch(it, query, typo)
+            },
+            ministries = base.ministriesDirectory.filter {
+                GovDirectoryRepository.matchesMinistrySearch(it, query)
+            },
+            departmentUnits = base.ministryDepartmentGroups.flatMap { it.departments }.filter {
+                GovDirectoryRepository.matchesDepartmentUnitSearch(it, query)
+            },
+            districts = base.allDistricts.filter {
+                GovDirectoryRepository.matchesDistrictSearch(it, query, typo)
+            },
+            adminUnits = GovDirectoryRepository.searchGlobalAdminUnits(base.bdAdminDirectory, query, limit = 36),
+            citizenServices = base.allCitizenServices.filter {
+                GovDirectoryRepository.matchesCitizenServiceSearch(it, query, typo)
+            },
+            nagorikSeba = GovDirectoryRepository.NAGORIK_SEBA_CATALOG.filter {
+                GovDirectoryRepository.matchesNagorikSebaSearch(it, query, typo)
+            },
+            helplines = base.helplines.filter { GovDirectoryRepository.matchesHelplineSearch(it, query) },
+            orgItems = GovDirectoryRepository.rankSearchHomeOrgItems(base.allHomeOrgItems, query, typo),
+            hospitals = base.medicalHospitals.filter {
+                GovDirectoryRepository.matchesHospitalSearch(it, query, typo)
+            },
+            mfsServices = base.mfsServices.filter {
+                GovDirectoryRepository.matchesMfsSearch(it, query, typo)
+            },
+            mobileOperators = base.mobileOperatorsData?.operators.orEmpty().filter {
+                GovDirectoryRepository.matchesMobileOperatorSearch(it, query, typo)
+            },
+            professionalInstitutes = base.professionalInstitutes.filter {
+                GovDirectoryRepository.matchesProfessionalInstituteSearch(it, query, typo)
+            },
+            technicalInstitutes = base.technicalInstitutes.filter {
+                GovDirectoryRepository.matchesTechnicalInstituteSearch(it, query, typo)
+            },
+            govtTechnicalInstitutes = base.govtTechnicalInstitutes.filter {
+                GovDirectoryRepository.matchesGovtTechnicalInstituteSearch(it, query, typo)
+            },
+            collegeSchoolInstitutes = base.collegeSchoolInstitutes.filter {
+                GovDirectoryRepository.matchesCollegeSchoolInstituteSearch(it, query, typo)
+            },
+            madrasahInstitutes = base.madrasahInstitutes.filter {
+                GovDirectoryRepository.matchesMadrasahInstituteSearch(it, query, typo)
+            },
+            schoolInstitutes = GovDirectoryRepository.searchSchoolInstitutes(
+                items = base.schoolInstitutes,
+                rawQuery = query,
+                enableTypoTolerance = typo
+            ),
+            publicUniversities = base.publicUniversityDirectory?.categories
+                ?.flatMap { it.items }
+                ?.filter {
+                    GovDirectoryRepository.matchesPublicUniversitySearch(it, query, typo)
+                }
+                .orEmpty(),
+            privIntlUniversities = base.privateInternationalUniversityDirectory?.categories
+                ?.flatMap { it.items }
+                ?.filter {
+                    GovDirectoryRepository.matchesPrivateInternationalUniversitySearch(it, query, typo)
+                }
+                .orEmpty(),
+            thanas = GovDirectoryRepository.searchGlobalThanas(base.thanaDirectory, query, limit = 30),
+            postOffices = GovDirectoryRepository.searchGlobalPostOffices(base.postOfficeDirectory, query, limit = 30),
+            fireStations = GovDirectoryRepository.searchGlobalFireStations(base.fireStationDirectory, query, limit = 30),
+            suggestions = if (!base.enableLiveSuggestions) emptyList() else GovDirectoryRepository.buildSearchSuggestions(
+                rawQuery = query,
+                websites = base.allWebsites,
+                districts = base.allDistricts,
+                helplines = base.helplines,
+                adminDirectory = base.bdAdminDirectory,
+                customSuggestions = base.customSuggestions,
+                forcesAgencies = base.forcesAgencies,
+                ministries = base.ministriesDirectory,
+                departmentGroups = base.ministryDepartmentGroups,
+                citizenServices = base.allCitizenServices,
+                homeOrgItems = base.allHomeOrgItems,
+                isBangla = base.isBangla,
+                enableTypoTolerance = typo,
+                limit = 8,
+                publicUniversityDirectory = base.publicUniversityDirectory,
+                privateInternationalUniversityDirectory = base.privateInternationalUniversityDirectory,
+                mfsServices = base.mfsServices,
+                mobileOperators = base.mobileOperatorsData?.operators.orEmpty(),
+                thanaDirectory = base.thanaDirectory,
+                postOfficeDirectory = base.postOfficeDirectory,
+                fireStationDirectory = base.fireStationDirectory,
+                professionalInstitutes = base.professionalInstitutes,
+                technicalInstitutes = base.technicalInstitutes,
+                govtTechnicalInstitutes = base.govtTechnicalInstitutes,
+                collegeSchoolInstitutes = base.collegeSchoolInstitutes,
+                madrasahInstitutes = base.madrasahInstitutes,
+                schoolInstitutes = base.schoolInstitutes
+            ),
+            relatedServices = GovDirectoryRepository.buildRelatedAndNearbyServices(
+                rawQuery = query,
+                websites = base.allWebsites,
+                districts = base.allDistricts,
+                helplines = base.helplines,
+                adminDirectory = base.bdAdminDirectory,
+                hospitals = base.medicalHospitals,
+                thanaDirectory = base.thanaDirectory,
+                postOfficeDirectory = base.postOfficeDirectory,
+                fireStationDirectory = base.fireStationDirectory,
+                schoolInstitutes = base.schoolInstitutes,
+                isBangla = base.isBangla,
+                limit = 8
+            )
+        )
+    }
+
+    private fun computeDirectoryResults(
+        base: GovBdUiState,
+        key: DirectoryFilterKey
+    ): DirectorySearchResultBundle {
+        val q = key.query
+        val catId = key.categoryId
+        val sort = key.sortOrder
+        val typo = base.enableTypoTolerantSearch
+
+        val suggestions = if (!base.enableLiveSuggestions || q.isBlank()) {
+            emptyList()
+        } else {
+            GovDirectoryRepository.buildSearchSuggestions(
+                rawQuery = q,
+                websites = base.allWebsites,
+                districts = base.allDistricts,
+                helplines = emptyList(),
+                adminDirectory = null,
+                customSuggestions = base.customSuggestions,
+                forcesAgencies = base.forcesAgencies,
+                ministries = base.ministriesDirectory,
+                departmentGroups = base.ministryDepartmentGroups,
+                citizenServices = base.allCitizenServices,
+                isBangla = base.isBangla,
+                enableTypoTolerance = typo,
+                limit = 6
+            )
+        }
+
+        val related = if (q.isBlank()) {
+            emptyList()
+        } else {
+            GovDirectoryRepository.buildRelatedAndNearbyServices(
+                rawQuery = q,
+                websites = base.allWebsites,
+                districts = base.allDistricts,
+                helplines = base.helplines,
+                adminDirectory = base.bdAdminDirectory,
+                hospitals = base.medicalHospitals,
+                thanaDirectory = base.thanaDirectory,
+                postOfficeDirectory = base.postOfficeDirectory,
+                fireStationDirectory = base.fireStationDirectory,
+                schoolInstitutes = base.schoolInstitutes,
+                isBangla = base.isBangla,
+                limit = 6
+            )
+        }
+
+        val showMinistries = catId == GovBdUiState.CATEGORY_ALL ||
+            catId == GovBdUiState.CATEGORY_MINISTRIES_DIVISIONS ||
+            q.isNotBlank()
+
+        val deptGroups = if (!showMinistries) {
+            emptyList()
+        } else if (q.isBlank()) {
+            base.ministryDepartmentGroups
+        } else {
+            base.ministryDepartmentGroups.mapNotNull { group ->
+                val parentMatches = group.ministryBn.contains(q, ignoreCase = true) ||
+                    group.ministryEn.contains(q, ignoreCase = true) ||
+                    group.url.contains(q, ignoreCase = true)
+                val matchingDepts = if (parentMatches) group.departments
+                else group.departments.filter {
+                    GovDirectoryRepository.matchesDepartmentUnitSearch(it, q)
+                }
+                if (parentMatches || matchingDepts.isNotEmpty()) {
+                    group.copy(departments = matchingDepts)
+                } else null
+            }
+        }
+
+        val ministries = if (!showMinistries) {
+            emptyList()
+        } else {
+            val searched = if (q.isBlank()) base.ministriesDirectory
+            else base.ministriesDirectory.filter { GovDirectoryRepository.matchesMinistrySearch(it, q) }
+            when (sort) {
+                PortalSortOrder.ALPHABETICAL -> searched.sortedBy { if (base.isBangla) it.nameBn else it.nameEn }
+                else -> searched
+            }
+        }
+
+        val websites = if (catId == GovBdUiState.CATEGORY_DIVISIONS || catId == GovBdUiState.CATEGORY_MINISTRIES_DIVISIONS) {
+            emptyList()
+        } else {
+            val baseSites = when (catId) {
+                GovBdUiState.CATEGORY_ALL -> base.allWebsites
+                GovBdUiState.CATEGORY_OFFICES_ONLY -> base.categories.filter { it.isOfficeDirectory }.flatMap { it.websites }
+                else -> base.categories.firstOrNull { it.id == catId }?.websites
+                    ?: base.allWebsites.filter { it.categoryId == catId }
+            }
+            val searched = if (q.isBlank()) baseSites
+            else GovDirectoryRepository.rankSearchWebsites(baseSites, q, typo)
+            when (sort) {
+                PortalSortOrder.DEFAULT -> searched
+                PortalSortOrder.POPULAR_FIRST -> searched.sortedByDescending { it.popular }
+                PortalSortOrder.ALPHABETICAL -> searched.sortedBy {
+                    if (base.isBangla) it.titleBn else it.titleEn
+                }
+            }
+        }
+
+        val showDivisions = catId == GovBdUiState.CATEGORY_DIVISIONS ||
+            (catId == GovBdUiState.CATEGORY_ALL && q.isNotBlank())
+        val divisions = if (!showDivisions) {
+            emptyList()
+        } else if (q.isBlank()) {
+            base.divisions
+        } else {
+            base.divisions.mapNotNull { div ->
+                val divMatches = div.divisionEn.contains(q, ignoreCase = true) ||
+                    div.divisionBn.contains(q, ignoreCase = true)
+                val matchingDistricts = if (divMatches) div.districts
+                else div.districts.filter {
+                    GovDirectoryRepository.matchesDistrictSearch(it, q, typo)
+                }
+                if (divMatches || matchingDistricts.isNotEmpty()) {
+                    div.copy(districts = matchingDistricts)
+                } else null
+            }
+        }
+
+        return DirectorySearchResultBundle(
+            key = key,
+            suggestions = suggestions,
+            relatedServices = related,
+            departmentGroups = deptGroups,
+            ministries = ministries,
+            websites = websites,
+            divisions = divisions
+        )
+    }
+
+    private fun computeFilteredCitizenCategories(
+        base: GovBdUiState,
+        query: String,
+        selectedCategoryId: String
+    ): List<CitizenServiceCategory> {
+        val baseCats = when (selectedCategoryId) {
+            GovBdUiState.CATEGORY_ALL -> base.citizenServiceCategories
+            GovBdUiState.CATEGORY_CITIZEN_URGENT -> base.citizenServiceCategories.filter { it.urgent }
+            else -> base.citizenServiceCategories.filter { it.id == selectedCategoryId }
+        }
+        if (query.isBlank()) return baseCats
+        return baseCats.mapNotNull { cat ->
+            val catMatches = cat.categoryBn.contains(query, ignoreCase = true) ||
+                cat.categoryEn.contains(query, ignoreCase = true)
+            val matchingServices = if (catMatches) cat.services
+            else cat.services.filter {
+                GovDirectoryRepository.matchesCitizenServiceSearch(it, query, base.enableTypoTolerantSearch)
+            }
+            if (matchingServices.isNotEmpty()) cat.copy(services = matchingServices) else null
+        }
+    }
+
+    private fun computeFilteredHelplines(
+        helplines: List<HelplineItem>,
+        query: String,
+        filter: HelplineFilter
+    ): List<HelplineItem> {
+        return helplines.filter { item ->
+            val groupMatch = filter == HelplineFilter.ALL || item.filterGroup == filter
+            val queryMatch = GovDirectoryRepository.matchesHelplineSearch(item, query)
+            groupMatch && queryMatch
+        }
+    }
+
+    private fun computeSavedWebsites(base: GovBdUiState, query: String): List<GovWebsite> {
+        val saved = base.allEditableWebsites
+            .filter { it.id in base.bookmarkedIds }
+            .distinctBy { GovDirectoryRepository.normalizeUrlKey(it.url) }
+        if (query.isBlank()) return saved
+        return saved.filter {
+            GovDirectoryRepository.matchesSearch(it, query, base.enableTypoTolerantSearch)
+        }
+    }
+
+    private fun computeSavedDistricts(base: GovBdUiState, query: String): List<DistrictPortal> {
+        val saved = base.allDistricts.filter { it.id in base.bookmarkedIds }
+        if (query.isBlank()) return saved
+        return saved.filter {
+            GovDirectoryRepository.matchesDistrictSearch(it, query, base.enableTypoTolerantSearch)
+        }
     }
 
     private fun <T> applyStringOrder(list: List<T>, order: List<String>, idSelector: (T) -> String): List<T> {
@@ -1215,7 +1811,42 @@ class GovBdViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun setHomeSearchQuery(query: String) {
-        _uiState.update { it.copy(homeSearchQuery = query) }
+        _uiState.update { state ->
+            if (query.isBlank()) {
+                state.copy(
+                    homeSearchQuery = query,
+                    homeFilteredWebsites = emptyList(),
+                    homeFilteredForces = emptyList(),
+                    homeFilteredMinistries = emptyList(),
+                    homeFilteredDepartmentUnits = emptyList(),
+                    homeFilteredDistricts = emptyList(),
+                    homeFilteredAdminUnits = emptyList(),
+                    homeFilteredCitizenServices = emptyList(),
+                    homeFilteredNagorikSeba = emptyList(),
+                    homeFilteredHelplines = emptyList(),
+                    homeFilteredOrgItems = emptyList(),
+                    homeFilteredHospitals = emptyList(),
+                    homeFilteredMfsServices = emptyList(),
+                    homeFilteredMobileOperators = emptyList(),
+                    homeFilteredProfessionalInstitutes = emptyList(),
+                    homeFilteredTechnicalInstitutes = emptyList(),
+                    homeFilteredGovtTechnicalInstitutes = emptyList(),
+                    homeFilteredCollegeSchoolInstitutes = emptyList(),
+                    homeFilteredMadrasahInstitutes = emptyList(),
+                    homeFilteredSchoolInstitutes = emptyList(),
+                    homeFilteredPublicUniversities = emptyList(),
+                    homeFilteredPrivIntlUniversities = emptyList(),
+                    homeFilteredThanas = emptyList(),
+                    homeFilteredPostOffices = emptyList(),
+                    homeFilteredFireStations = emptyList(),
+                    homeSearchSuggestions = emptyList(),
+                    homeRelatedServices = emptyList()
+                )
+            } else {
+                state.copy(homeSearchQuery = query)
+            }
+        }
+        homeSearchQueryFlow.value = query
         homeSearchSaveJob?.cancel()
         val trimmed = query.trim()
         if (trimmed.length >= 2) {
@@ -1228,6 +1859,7 @@ class GovBdViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setDirectorySearchQuery(query: String) {
         _uiState.update { it.copy(directorySearchQuery = query) }
+        directoryFilterFlow.update { it.copy(query = query) }
         directorySearchSaveJob?.cancel()
         val trimmed = query.trim()
         if (trimmed.length >= 2) {
@@ -1262,22 +1894,27 @@ class GovBdViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setCitizenSearchQuery(query: String) {
         _uiState.update { it.copy(citizenSearchQuery = query) }
+        citizenFilterFlow.update { query to it.second }
     }
 
     fun selectCitizenCategory(categoryId: String) {
         _uiState.update { it.copy(selectedCitizenCategoryId = categoryId) }
+        citizenFilterFlow.update { it.first to categoryId }
     }
 
     fun setSavedSearchQuery(query: String) {
         _uiState.update { it.copy(savedSearchQuery = query) }
+        savedSearchQueryFlow.value = query
     }
 
     fun setHelplineSearchQuery(query: String) {
         _uiState.update { it.copy(helplineSearchQuery = query) }
+        helplineFilterFlow.update { query to it.second }
     }
 
     fun selectCategory(categoryId: String) {
         _uiState.update { it.copy(selectedCategoryId = categoryId) }
+        directoryFilterFlow.update { it.copy(categoryId = categoryId) }
     }
 
     fun selectSavedFilter(filter: SavedFilter) {
@@ -1286,17 +1923,20 @@ class GovBdViewModel(application: Application) : AndroidViewModel(application) {
 
     fun selectHelplineFilter(filter: HelplineFilter) {
         _uiState.update { it.copy(selectedHelplineFilter = filter) }
+        helplineFilterFlow.update { it.first to filter }
     }
 
     fun cycleSortOrder() {
+        var nextOrder = PortalSortOrder.DEFAULT
         _uiState.update { state ->
-            val next = when (state.sortOrder) {
+            nextOrder = when (state.sortOrder) {
                 PortalSortOrder.DEFAULT -> PortalSortOrder.POPULAR_FIRST
                 PortalSortOrder.POPULAR_FIRST -> PortalSortOrder.ALPHABETICAL
                 PortalSortOrder.ALPHABETICAL -> PortalSortOrder.DEFAULT
             }
-            state.copy(sortOrder = next)
+            state.copy(sortOrder = nextOrder)
         }
+        directoryFilterFlow.update { it.copy(sortOrder = nextOrder) }
     }
 
     fun toggleDivisionExpanded(divisionId: String) {
@@ -1320,44 +1960,6 @@ class GovBdViewModel(application: Application) : AndroidViewModel(application) {
     fun toggleLanguage(bangla: Boolean) {
         viewModelScope.launch {
             preferencesRepository.setBanglaMode(bangla)
-        }
-    }
-
-    fun setBanglaFont(fontKey: String) {
-        viewModelScope.launch {
-            preferencesRepository.setSelectedBanglaFont(fontKey)
-            preferencesRepository.updateAppBrandingPatch { it.copy(banglaFontKey = fontKey) }
-            val user = _uiState.value.cloudUser
-            if (user != null) {
-                cloudAdminRepo.syncUserProfile(
-                    uid = user.uid,
-                    email = user.email,
-                    displayName = user.displayName,
-                    banglaFontKey = fontKey,
-                    englishFontKey = _uiState.value.effectiveEnglishFontKey,
-                    pinnedIds = _uiState.value.orderedPinnedIds,
-                    bookmarkedIds = _uiState.value.bookmarkedIds.toList()
-                )
-            }
-        }
-    }
-
-    fun setEnglishFont(fontKey: String) {
-        viewModelScope.launch {
-            preferencesRepository.setSelectedEnglishFont(fontKey)
-            preferencesRepository.updateAppBrandingPatch { it.copy(englishFontKey = fontKey) }
-            val user = _uiState.value.cloudUser
-            if (user != null) {
-                cloudAdminRepo.syncUserProfile(
-                    uid = user.uid,
-                    email = user.email,
-                    displayName = user.displayName,
-                    banglaFontKey = _uiState.value.effectiveBanglaFontKey,
-                    englishFontKey = fontKey,
-                    pinnedIds = _uiState.value.orderedPinnedIds,
-                    bookmarkedIds = _uiState.value.bookmarkedIds.toList()
-                )
-            }
         }
     }
 
@@ -1504,13 +2106,43 @@ class GovBdViewModel(application: Application) : AndroidViewModel(application) {
                 getApplication<Application>().cacheDir.deleteRecursively()
                 getApplication<Application>().cacheDir.mkdirs()
             }
+            homeSearchQueryFlow.value = ""
+            directoryFilterFlow.update { it.copy(query = "") }
+            savedSearchQueryFlow.value = ""
+            helplineFilterFlow.update { "" to it.second }
             _uiState.update {
                 it.copy(
                     homeSearchQuery = "",
                     directorySearchQuery = "",
                     savedSearchQuery = "",
                     helplineSearchQuery = "",
-                    adminSearchQuery = ""
+                    adminSearchQuery = "",
+                    homeFilteredWebsites = emptyList(),
+                    homeFilteredForces = emptyList(),
+                    homeFilteredMinistries = emptyList(),
+                    homeFilteredDepartmentUnits = emptyList(),
+                    homeFilteredDistricts = emptyList(),
+                    homeFilteredAdminUnits = emptyList(),
+                    homeFilteredCitizenServices = emptyList(),
+                    homeFilteredNagorikSeba = emptyList(),
+                    homeFilteredHelplines = emptyList(),
+                    homeFilteredOrgItems = emptyList(),
+                    homeFilteredHospitals = emptyList(),
+                    homeFilteredMfsServices = emptyList(),
+                    homeFilteredMobileOperators = emptyList(),
+                    homeFilteredProfessionalInstitutes = emptyList(),
+                    homeFilteredTechnicalInstitutes = emptyList(),
+                    homeFilteredGovtTechnicalInstitutes = emptyList(),
+                    homeFilteredCollegeSchoolInstitutes = emptyList(),
+                    homeFilteredMadrasahInstitutes = emptyList(),
+                    homeFilteredSchoolInstitutes = emptyList(),
+                    homeFilteredPublicUniversities = emptyList(),
+                    homeFilteredPrivIntlUniversities = emptyList(),
+                    homeFilteredThanas = emptyList(),
+                    homeFilteredPostOffices = emptyList(),
+                    homeFilteredFireStations = emptyList(),
+                    homeSearchSuggestions = emptyList(),
+                    homeRelatedServices = emptyList()
                 )
             }
         }

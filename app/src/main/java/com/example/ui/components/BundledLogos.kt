@@ -2,11 +2,50 @@ package com.example.ui.components
 
 import androidx.annotation.DrawableRes
 import com.example.R
+import java.util.concurrent.ConcurrentHashMap
 
-private fun matchesDomain(text: String, domain: String): Boolean {
-    if (text.isBlank()) return false
-    val escaped = Regex.escape(domain.lowercase())
-    return Regex("(?:^|[/@.])$escaped(?:/|\\?|#|$|\\s)").containsMatchIn(text.lowercase())
+private val DOMAIN_REGEX_CACHE = ConcurrentHashMap<String, Regex>()
+
+private val LOGO_BMEB_IDS = setOf("eb_madrasah", "bmeb", "citsvc_education_boards_results_5")
+private val LOGO_LAND_IDS = setOf("land", "minland", "home_tile_lnd_main", "cit_land", "pop_land")
+private val LOGO_ACC_IDS = setOf("comm_acc", "force_21")
+private val LOGO_MOHFW_IDS = setOf("mohfw", "min_mohfw", "ministry_health")
+private val LOGO_RAILWAY_IDS = setOf("pop_rail", "eticket_railway", "railway")
+private val LOGO_POLICE_CORE_IDS = setOf("pcc", "cit_pcc", "pop_police", "force_7")
+private val LOGO_POLICE_SPECIALIZED_EXCLUDED_IDS = setOf("force_13", "force_14", "force_15", "force_16", "force_17")
+private val LOGO_NID_IDS = setOf("nid", "cit_nid", "pop_nid", "ep_nid", "nidw", "ec", "citsvc_identity_registration_0")
+private val LOGO_PASSPORT_IDS = setOf("passport", "cit_passport", "pop_passport", "epassport", "dip", "citsvc_identity_registration_2")
+private val LOGO_BDRIS_IDS = setOf("bdris", "cit_bdris", "pop_bdris", "orgbdr", "citsvc_identity_registration_1")
+private val LOGO_DGHS_IDS = setOf("health", "cit_health", "home_tile_hlt_dghs", "dghs", "citsvc_health_services_0", "citsvc_health_services_2")
+private val LOGO_DPE_IDS = setOf("dpe", "dept_dpe", "citsvc_education_boards_results_4")
+private val LOGO_DSHE_IDS = setOf("dshe", "dept_dshe", "home_tile_edu_min", "citsvc_education_boards_results_3")
+private val LOGO_BTEB_IDS = setOf("eb_technical", "bteb", "citsvc_education_boards_results_6")
+private val LOGO_BPSC_IDS = setOf("comm_bpsc", "home_tile_job_bpsc")
+private val LOGO_DHAKA_EDU_BOARD_IDS = setOf(
+    "eb_dhaka",
+    "home_edu_boards_highlight_card",
+    "cit_results",
+    "pop_result",
+    "edu_board_results",
+    "eboard_web_result",
+    "citsvc_education_boards_results_0",
+    "citsvc_education_boards_results_1",
+    "citsvc_education_boards_results_2"
+)
+private val LOGO_SUROKKHA_IDS = setOf(
+    "surokkha",
+    "ns_surokkha",
+    "home_tile_hlt_vac",
+    "citsvc_health_services_1"
+)
+
+private fun matchesDomain(lowercaseText: String, domain: String): Boolean {
+    if (lowercaseText.isBlank()) return false
+    val regex = DOMAIN_REGEX_CACHE.computeIfAbsent(domain) { key ->
+        val escaped = Regex.escape(key.lowercase())
+        Regex("(?:^|[/@.])$escaped(?:/|\\?|#|$|\\s)")
+    }
+    return regex.containsMatchIn(lowercaseText)
 }
 
 @DrawableRes
@@ -16,7 +55,11 @@ fun resolveBundledLogoRes(
     logoUrl: String = ""
 ): Int? {
     val cleanId = id.trim().lowercase()
-    val urlBundle = "${url.trim().lowercase()} ${logoUrl.trim().lowercase()}"
+    val urlBundle = if (url.isBlank() && logoUrl.isBlank()) {
+        ""
+    } else {
+        "${url.trim().lowercase()} ${logoUrl.trim().lowercase()}"
+    }
 
     return when {
         // 12 Official City Corporations
@@ -102,16 +145,16 @@ fun resolveBundledLogoRes(
         cleanId == "brd_nbsb" ||
             matchesDomain(urlBundle, "scouts.gov.bd") ||
             matchesDomain(urlBundle, "air.scouts.gov.bd") -> R.drawable.logo_org_scouts
-        cleanId in setOf("eb_madrasah", "bmeb", "citsvc_education_boards_results_5") ||
+        cleanId in LOGO_BMEB_IDS ||
             matchesDomain(urlBundle, "bmeb.gov.bd") -> R.drawable.logo_org_bmeb
-        cleanId in setOf("land", "minland", "home_tile_lnd_main", "cit_land", "pop_land") ||
+        cleanId in LOGO_LAND_IDS ||
             matchesDomain(urlBundle, "land.gov.bd") ||
             matchesDomain(urlBundle, "minland.gov.bd") ||
             matchesDomain(urlBundle, "dlrms.land.gov.bd") ||
             matchesDomain(urlBundle, "ldtax.gov.bd") ||
             matchesDomain(urlBundle, "mutation.land.gov.bd") ||
             matchesDomain(urlBundle, "eporcha.gov.bd") -> R.drawable.logo_org_vumi
-        cleanId in setOf("helpline_1098") ||
+        cleanId == "helpline_1098" ||
             matchesDomain(urlBundle, "dss.gov.bd") ||
             matchesDomain(urlBundle, "dss.bhata.gov.bd") -> R.drawable.logo_org_dss
         cleanId == "force_17" ||
@@ -120,9 +163,10 @@ fun resolveBundledLogoRes(
         cleanId == "comp_14" ||
             matchesDomain(urlBundle, "boesl.gov.bd") -> R.drawable.logo_org_boesl
         cleanId == "force_23" ||
+            cleanId.startsWith("fire_") ||
             matchesDomain(urlBundle, "fireservice.gov.bd") ||
             matchesDomain(urlBundle, "fireservicetc.portal.gov.bd") -> R.drawable.logo_force_fire_service
-        cleanId in setOf("comm_acc", "force_21") ||
+        cleanId in LOGO_ACC_IDS ||
             matchesDomain(urlBundle, "acc.org.bd") -> R.drawable.logo_org_acc
         matchesDomain(urlBundle, "dncrp.gov.bd") -> R.drawable.logo_org_dncrp
         matchesDomain(urlBundle, "dgfp.gov.bd") -> R.drawable.logo_org_dgfp
@@ -133,11 +177,25 @@ fun resolveBundledLogoRes(
         cleanId == "helpline_333" ||
             matchesDomain(urlBundle, "333.gov.bd") -> R.drawable.logo_helpline_333
 
+        // Home Page Dhaka Education Board, Surokkha Vaccine Portal, BFIDC & BJMC Permanent Logos
+        cleanId in LOGO_DHAKA_EDU_BOARD_IDS ||
+            matchesDomain(urlBundle, "dhakaeducationboard.gov.bd") ||
+            matchesDomain(urlBundle, "educationboardresults.gov.bd") ||
+            matchesDomain(urlBundle, "eboardresults.com") ||
+            matchesDomain(urlBundle, "xiclassadmission.gov.bd") -> R.drawable.logo_eb_dhaka
+        cleanId in LOGO_SUROKKHA_IDS ||
+            matchesDomain(urlBundle, "surokkha.gov.bd") -> R.drawable.logo_org_surokkha
+        cleanId == "corp_bfidc" ||
+            matchesDomain(urlBundle, "bfidc.gov.bd") ||
+            matchesDomain(urlBundle, "bfidc.teletalk.com.bd") -> R.drawable.logo_org_bfidc
+        cleanId == "corp_bjmc" ||
+            matchesDomain(urlBundle, "bjmc.gov.bd") -> R.drawable.logo_org_bjmc
+
         // User-Provided Reference Logos: Ministry of Health & Family Welfare (MoHFW), Bangladesh Railway & Bangladesh Post
-        cleanId in setOf("mohfw", "min_mohfw", "ministry_health") ||
+        cleanId in LOGO_MOHFW_IDS ||
             matchesDomain(urlBundle, "mohfw.gov.bd") ||
             matchesDomain(urlBundle, "mohfw.portal.gov.bd") -> R.drawable.logo_org_mohfw
-        cleanId in setOf("pop_rail", "eticket_railway", "railway") ||
+        cleanId in LOGO_RAILWAY_IDS ||
             matchesDomain(urlBundle, "railway.gov.bd") ||
             matchesDomain(urlBundle, "eticket.railway.gov.bd") -> R.drawable.logo_org_railway
         cleanId == "bangladesh_post" ||
@@ -167,15 +225,42 @@ fun resolveBundledLogoRes(
         // District Police & Upazila Thanas + Bangladesh Police Core (excluding specialized units)
         cleanId.startsWith("thana_dist_") ||
             cleanId.startsWith("dist_police_") ||
-            cleanId in setOf("pcc", "cit_pcc", "pop_police", "force_7") ||
+            cleanId in LOGO_POLICE_CORE_IDS ||
             matchesDomain(urlBundle, "pcc.police.gov.bd") ||
             matchesDomain(urlBundle, "gd.police.gov.bd") ||
             matchesDomain(urlBundle, "police.teletalk.com.bd") ||
             matchesDomain(urlBundle, "sru.police.gov.bd") ||
             matchesDomain(urlBundle, "telecom-police.portal.gov.bd") ||
             (matchesDomain(urlBundle, "police.gov.bd") &&
-                cleanId !in setOf("force_13", "force_14", "force_15", "force_16", "force_17")) ->
+                cleanId !in LOGO_POLICE_SPECIALIZED_EXCLUDED_IDS) ->
             R.drawable.logo_police_bangladesh
+
+        // 4 Official MFS Providers (bKash, Nagad, Rocket, upay)
+        cleanId == "mfs_bkash_001" ||
+            matchesDomain(urlBundle, "bkash.com") -> R.drawable.logo_mfs_bkash
+        cleanId == "mfs_nagad_002" ||
+            matchesDomain(urlBundle, "nagad.com.bd") -> R.drawable.logo_mfs_nagad
+        cleanId == "mfs_rocket_003" ||
+            urlBundle.contains("dutchbanglabank.com/rocket") -> R.drawable.logo_mfs_rocket
+        cleanId == "mfs_upay_004" ||
+            matchesDomain(urlBundle, "upaybd.com") -> R.drawable.logo_mfs_upay
+
+        // 5 Official Mobile Operators (Grameenphone, Robi, Cirkle/Airtel, Banglalink, Teletalk)
+        cleanId == "tel_gp_001" ||
+            matchesDomain(urlBundle, "grameenphone.com") -> R.drawable.logo_tel_gp
+        cleanId == "tel_robi_002" ||
+            matchesDomain(urlBundle, "robi.com.bd") -> R.drawable.logo_tel_robi
+        cleanId == "tel_cirkle_003" ||
+            matchesDomain(urlBundle, "cirkle.digital") -> R.drawable.logo_tel_cirkle
+        cleanId == "tel_bl_004" ||
+            matchesDomain(urlBundle, "banglalink.net") -> R.drawable.logo_tel_bl
+        cleanId == "tel_tt_005" ||
+            matchesDomain(urlBundle, "teletalk.com.bd") -> R.drawable.logo_tel_tt
+
+        // Verified Official Logos for Professional Institutes
+        cleanId == "prof_133329" -> R.drawable.logo_prof_hamdard_133329
+        cleanId == "prof_133566" -> R.drawable.logo_prof_kyanc_133566
+        cleanId == "prof_133536" -> R.drawable.logo_prof_ghmc_133536
 
         else -> null
     }
@@ -216,30 +301,34 @@ fun resolveOfficialLogoUrl(
     }
     val lowerUrl = url.trim().lowercase()
     fun hasDomain(domain: String): Boolean = matchesDomain(lowerUrl, domain)
+    fun hasRootDomain(domain: String): Boolean {
+        val d = domain.lowercase()
+        return lowerUrl.contains("://$d") || lowerUrl.contains("://www.$d")
+    }
 
     val canonical: String? = when {
         // Bangladesh Election Commission / NID
-        cleanId in setOf("nid", "cit_nid", "pop_nid", "ep_nid", "nidw", "ec", "citsvc_identity_registration_0") ||
+        cleanId in LOGO_NID_IDS ||
             hasDomain("nidw.gov.bd") ||
             hasDomain("services.nidw.gov.bd") ||
             hasDomain("ecs.gov.bd") ->
             "https://commons.wikimedia.org/wiki/Special:FilePath/Election_Commission_Logo.svg?width=300"
 
         // Department of Immigration & Passports (DIP) / e-Passport
-        cleanId in setOf("passport", "cit_passport", "pop_passport", "epassport", "dip", "citsvc_identity_registration_2") ||
+        cleanId in LOGO_PASSPORT_IDS ||
             hasDomain("epassport.gov.bd") ||
             hasDomain("passport.gov.bd") ||
             hasDomain("dip.gov.bd") ->
             "https://commons.wikimedia.org/wiki/Special:FilePath/Department_of_Immigration_%26_Passports_Seal.svg?width=300"
 
         // Office of the Registrar General, Birth & Death Registration (BDRIS)
-        cleanId in setOf("bdris", "cit_bdris", "pop_bdris", "orgbdr", "citsvc_identity_registration_1") ||
+        cleanId in LOGO_BDRIS_IDS ||
             hasDomain("bdris.gov.bd") ||
             hasDomain("orgbdr.gov.bd") ->
             "https://en.wikipedia.org/wiki/Special:FilePath/Logo_of_Office_of_the_Registrar_General%2C_Birth_%26_Death_Registration.svg?width=300"
 
         // Directorate General of Health Services (DGHS)
-        cleanId in setOf("health", "cit_health", "home_tile_hlt_dghs", "dghs", "citsvc_health_services_0", "citsvc_health_services_2") ||
+        cleanId in LOGO_DGHS_IDS ||
             hasDomain("dghs.gov.bd") ||
             hasDomain("16263.dghs.gov.bd") ||
             hasDomain("pmr.dghs.gov.bd") ||
@@ -248,23 +337,23 @@ fun resolveOfficialLogoUrl(
             "https://commons.wikimedia.org/wiki/Special:FilePath/Directorate_General_of_Health_Services(DGHS).svg?width=300"
 
         // Directorate of Primary Education (DPE)
-        cleanId in setOf("dpe", "dept_dpe", "citsvc_education_boards_results_4") ||
+        cleanId in LOGO_DPE_IDS ||
             hasDomain("dpe.gov.bd") ||
             hasDomain("dpe.teletalk.com.bd") ->
             "https://en.wikipedia.org/wiki/Special:FilePath/Directorate_of_Primary_Education_logo.svg?width=300"
 
         // Directorate of Secondary & Higher Education (DSHE)
-        cleanId in setOf("dshe", "dept_dshe", "home_tile_edu_min", "citsvc_education_boards_results_3") ||
+        cleanId in LOGO_DSHE_IDS ||
             hasDomain("dshe.gov.bd") ->
             "https://en.wikipedia.org/wiki/Special:FilePath/Logo_of_Directorate_of_Secondary_and_Higher_Education.svg?width=300"
 
         // Bangladesh Technical Education Board (BTEB)
-        cleanId in setOf("eb_technical", "bteb", "citsvc_education_boards_results_6") ||
+        cleanId in LOGO_BTEB_IDS ||
             hasDomain("bteb.gov.bd") ->
             "https://en.wikipedia.org/wiki/Special:FilePath/Bangladesh_Technical_Education_Board_Emblem.svg?width=300"
 
         // Bangladesh Madrasah Education Board (BMEB) -> Handled via bundled drawable in UI; null keeps Seal contract for resolveOfficialLogoUrl
-        cleanId in setOf("eb_madrasah", "bmeb", "citsvc_education_boards_results_5") ||
+        cleanId in LOGO_BMEB_IDS ||
             hasDomain("bmeb.gov.bd") -> null
 
         // 9 General Education Boards
@@ -312,7 +401,7 @@ fun resolveOfficialLogoUrl(
         cleanId == "force_18" || hasDomain("specialbranch.gov.bd") ->
             "https://en.wikipedia.org/wiki/Special:FilePath/SpecialBranch.png?width=300"
 
-        cleanId in setOf("pcc", "cit_pcc", "pop_police", "force_7") ||
+        cleanId in LOGO_POLICE_CORE_IDS ||
             hasDomain("pcc.police.gov.bd") ||
             hasDomain("gd.police.gov.bd") ||
             hasDomain("police.teletalk.com.bd") ||
@@ -351,7 +440,7 @@ fun resolveOfficialLogoUrl(
         cleanId == "force_19" || hasDomain("ssf.portal.gov.bd") ->
             "https://commons.wikimedia.org/wiki/Special:FilePath/Seal_of_the_Special_Security_Force_(SSF).svg?width=300"
 
-        cleanId in setOf("comm_acc", "force_21") || hasDomain("acc.org.bd") ->
+        cleanId in LOGO_ACC_IDS || hasDomain("acc.org.bd") ->
             "https://en.wikipedia.org/wiki/Special:FilePath/Seal_of_the_Anti-Corruption_Commission_(Bangladesh).svg?width=300"
 
         cleanId == "force_22" || hasDomain("dnc.gov.bd") ->
@@ -551,13 +640,13 @@ fun resolveOfficialLogoUrl(
             "https://en.wikipedia.org/wiki/Special:FilePath/Islamic_Arabic_University.png?width=300"
 
         // Portals, Commissions, Authorities, Corporations & Research Institutes
-        cleanId in setOf("pop_mygov") || hasDomain("mygov.bd") ->
+        cleanId == "pop_mygov" || hasDomain("mygov.bd") ->
             "https://commons.wikimedia.org/wiki/Special:FilePath/MyGov_logo.svg?width=300"
 
         hasDomain("wewb.gov.bd") ->
             "https://en.wikipedia.org/wiki/Special:FilePath/WEWB.jpg?width=300"
 
-        cleanId in setOf("comm_bpsc", "home_tile_job_bpsc") ||
+        cleanId in LOGO_BPSC_IDS ||
             hasDomain("bpsc.gov.bd") ||
             hasDomain("bpsc.teletalk.com.bd") ->
             "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Public_Service_Commission_Word_Mark.svg?width=300"
@@ -616,8 +705,79 @@ fun resolveOfficialLogoUrl(
         cleanId == "corp_bscic" || hasDomain("bscic.gov.bd") ->
             "https://en.wikipedia.org/wiki/Special:FilePath/BSCIC_logo.svg?width=300"
 
-        cleanId == "corp_bfdc_film" || hasDomain("fdc.gov.bd") ->
+        cleanId == "corp_bfdc_film" || hasRootDomain("fdc.gov.bd") ->
             "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Film_Development_Corporation_Seal.svg?width=300"
+
+        cleanId == "corp_bfdc" || cleanId == "dept_5" || hasDomain("bfdc.gov.bd") -> null
+
+        cleanId == "corp_bfidc" || hasDomain("bfidc.gov.bd") || hasDomain("bfidc.teletalk.com.bd") ->
+            "https://bfidc.teletalk.com.bd/images/bfidc_logo.png"
+
+        cleanId == "corp_bjmc" || hasDomain("bjmc.gov.bd") ->
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8jaupXWPbECJZW5ztgmLNjvtBIUOMfQ_O4p2rtbtMqcYQ5zuflZSEPQvM&s=10"
+
+        cleanId == "corp_bsec" || hasRootDomain("bsec.gov.bd") ->
+            "https://en.wikipedia.org/wiki/Special:FilePath/Bangladesh_Steel_and_Engineering_Corporation_logo.png?width=300"
+
+        cleanId == "corp_bsfic" || hasRootDomain("bsfic.gov.bd") ->
+            "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%9A%E0%A6%BF%E0%A6%A8%E0%A6%BF_%E0%A6%93_%E0%A6%96%E0%A6%BE%E0%A6%A6%E0%A7%8D%E0%A6%AF_%E0%A6%B6%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%AA_%E0%A6%95%E0%A6%B0%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%87%E0%A6%B6%E0%A6%A8%E0%A7%87%E0%A6%B0_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.png?width=300"
+
+        cleanId == "corp_14" || hasRootDomain("bsc.portal.gov.bd") || hasRootDomain("bsc.gov.bd") ->
+            "https://en.wikipedia.org/wiki/Special:FilePath/Bangladesh_Shipping_Corporation_logo.svg?width=300"
+
+        cleanId == "comm_berc" || hasDomain("berc.org.bd") ->
+            "https://en.wikipedia.org/wiki/Special:FilePath/Bangladesh_Energy_Regulatory_Commission_logo.png?width=300"
+
+        cleanId == "auth_cpa" || hasDomain("cpa.gov.bd") ->
+            "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE_%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0_%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A7%83%E0%A6%AA%E0%A6%95%E0%A7%8D%E0%A6%B7_%E0%A6%AE%E0%A6%A8%E0%A7%8B%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE.jpg?width=300"
+
+        cleanId == "auth_28" || hasDomain("mpa.gov.bd") ->
+            "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%AE%E0%A7%8B%E0%A6%82%E0%A6%B2%E0%A6%BE_%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0_%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A7%83%E0%A6%AA%E0%A6%95%E0%A7%8D%E0%A6%B7_%E0%A6%8F%E0%A6%B0_%E0%A6%AE%E0%A6%A8%E0%A7%8B%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE.png?width=300"
+
+        cleanId == "auth_8" || hasDomain("blpa.gov.bd") ->
+            "https://en.wikipedia.org/wiki/Special:FilePath/Bangladesh_Land_Port_Authority_logo.jpeg?width=300"
+
+        cleanId == "auth_4" || hasDomain("beza.gov.bd") || hasDomain("beza.portal.gov.bd") ->
+            "https://en.wikipedia.org/wiki/Special:FilePath/Logo_of_Bangladesh_Economic_Zones_Authority.svg?width=300"
+
+        cleanId == "auth_5" || hasDomain("bfsa.gov.bd") ->
+            "https://en.wikipedia.org/wiki/Special:FilePath/Bangladesh_Food_Safety_Authority_logo.jpg?width=300"
+
+        cleanId == "auth_22" || hasDomain("idra.org.bd") || hasDomain("idra.portal.gov.bd") ->
+            "https://en.wikipedia.org/wiki/Special:FilePath/IDRA_logo.jpeg?width=300"
+
+        cleanId == "auth_27" || hasDomain("mra.gov.bd") ->
+            "https://en.wikipedia.org/wiki/Special:FilePath/Microcredit_Regulatory_Authority_logo.jpeg?width=300"
+
+        cleanId == "auth_nha" || hasDomain("nha.gov.bd") ->
+            "https://en.wikipedia.org/wiki/Special:FilePath/Logo_of_National_Housing_Authority_(Bangladesh).svg?width=300"
+
+        cleanId == "auth_36" || hasDomain("rdarajshahi.gov.bd") ->
+            "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20%E0%A6%89%E0%A6%A8%E0%A7%8D%E0%A6%A8%E0%A6%AF%E0%A6%BC%E0%A6%A8%20%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A7%83%E0%A6%AA%E0%A6%95%E0%A7%8D%E0%A6%B7-%E0%A6%8F%E0%A6%B0%20%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.svg?width=300"
+
+        cleanId == "inst_8" || hasRootDomain("bcsir.gov.bd") ->
+            "https://en.wikipedia.org/wiki/Special:FilePath/BCSIR_Logo.gif?width=300"
+
+        cleanId == "inst_brri" || hasDomain("brri.gov.bd") ->
+            "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%A7%E0%A6%BE%E0%A6%A8_%E0%A6%97%E0%A6%AC%E0%A7%87%E0%A6%B7%E0%A6%A3%E0%A6%BE_%E0%A6%87%E0%A6%A8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%9F%E0%A6%BF%E0%A6%89%E0%A6%9F%E0%A7%87%E0%A6%B0_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.jpg?width=300"
+
+        cleanId == "comp_apscl" || hasDomain("apscl.gov.bd") ->
+            "https://en.wikipedia.org/wiki/Special:FilePath/Ashuganj_Power_Station_Company_Limited_logo.jpg?width=300"
+
+        cleanId == "comp_bapex" || hasDomain("bapex.com.bd") ->
+            "https://en.wikipedia.org/wiki/Special:FilePath/Bangladesh_Petroleum_Exploration_and_Production_Company_(logo).png?width=300"
+
+        cleanId == "comp_21" || hasDomain("bscplc.gov.bd") ->
+            "https://en.wikipedia.org/wiki/Special:FilePath/BSCCL_-Logo.png?width=300"
+
+        hasRootDomain("doe.gov.bd") ->
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_Department_of_Environment_(Bangladesh).svg?width=300"
+
+        hasRootDomain("dls.gov.bd") ->
+            "https://en.wikipedia.org/wiki/Special:FilePath/Department_of_Livestock_Services_logo.svg?width=300"
+
+        cleanId == "mus_nmst" || hasRootDomain("nmst.gov.bd") ->
+            "https://en.wikipedia.org/wiki/Special:FilePath/National_Museum_of_Science_and_Technology_(Bangladesh)_logo.svg?width=300"
 
         cleanId == "corp_hbbfc" || hasDomain("bhbfc.gov.bd") ->
             "https://en.wikipedia.org/wiki/Special:FilePath/BHBFC-logo.jpg?width=300"
@@ -688,7 +848,7 @@ fun resolveOfficialLogoUrl(
         cleanId == "hosp_kmu" || hasDomain("kmu.ac.bd") || hasDomain("shmu.ac.bd") ->
             "https://en.wikipedia.org/wiki/Special:FilePath/Khulna_Medical_University_logo.png?width=300"
         cleanId == "hosp_spec_nins" || hasDomain("nins.gov.bd") ->
-            "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2_%E0%A6%87%E0%A6%A8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%9F%E0%A6%BF%E0%A6%89%E0%A6%9F_%E0%A6%85%E0%A6%AC_%E0%A6%A8%E0%A6%BF%E0%A6%89%E0%A6%B0%E0%A7%8B%E0%A6%B8%E0%A6%BE%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A7%87%E0%A6%B8_%E0%A6%93_%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%AA%E0%A6%BE%E0%A6%A4%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B0_%E0%A6%AE%E0%A6%A8%E0%A7%8B%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE.jpg?width=300"
+            "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2_%E0%A6%87%E0%A6%A8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%9F%E0%A6%BF%E0%A6%89%E0%A6%9F_%E0%A6%85%E0%A6%AC_%E0%A6%A8%E0%A6%BF%E0%A6%89%E0%A6%B0%E0%A7%8B%E0%A6%B8%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A7%87%E0%A6%B8_%E0%A6%93_%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%AA%E0%A6%BE%E0%A6%A4%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B0_%E0%A6%AE%E0%A6%A8%E0%A7%8B%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE.jpg?width=300"
         cleanId == "hosp_spec_nibps" || hasDomain("nibps.gov.bd") || hasDomain("shbni.gov.bd") ->
             "https://en.wikipedia.org/wiki/Special:FilePath/National_Institute_of_Burn_and_Plastic_Surgery_Logo.png?width=300"
         cleanId == "hosp_spec_nicrh" || hasDomain("nicrh.gov.bd") ->
@@ -851,11 +1011,33 @@ fun resolveOfficialLogoUrl(
         cleanId == "bank_union" || hasDomain("unionbank.com.bd") ->
             "https://en.wikipedia.org/wiki/Special:FilePath/Logo_of_Union_Bank_(Bangladesh).png?width=300"
 
+        cleanId == "mfs_bkash_001" || hasDomain("bkash.com") ->
+            "https://commons.wikimedia.org/wiki/Special:FilePath/BKash_Logo.svg?width=300"
+        cleanId == "mfs_nagad_002" || hasDomain("nagad.com.bd") ->
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Nagad_Logo.svg?width=300"
+        cleanId == "mfs_rocket_003" || lowerUrl.contains("dutchbanglabank.com/rocket") ->
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Rocket_mobile_banking_logo.svg?width=300"
+        cleanId == "mfs_upay_004" || hasDomain("upaybd.com") ->
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Upay_logo.svg?width=300"
+
+        cleanId == "tel_gp_001" || hasDomain("grameenphone.com") ->
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Grameenphone_Logo.svg?width=300"
+        cleanId == "tel_robi_002" || hasDomain("robi.com.bd") ->
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Robi_Logo.svg?width=300"
+        cleanId == "tel_cirkle_003" || hasDomain("cirkle.digital") ->
+            "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%E0%A6%B2-%E0%A6%8F%E0%A6%B0_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.svg?width=300"
+        cleanId == "tel_bl_004" || hasDomain("banglalink.net") ->
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Banglalink_logo_2024.svg?width=300"
+        cleanId == "tel_tt_005" || hasDomain("teletalk.com.bd") ->
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Teletalk_logo.svg?width=300"
+
         else -> null
     }
     if (canonical != null) return canonical
     // Explicitly return null for entities with intentional Govt Seal fallback
-    if (cleanId in setOf("eb_madrasah", "bmeb", "citsvc_education_boards_results_5") || hasDomain("bmeb.gov.bd")) {
+    if (cleanId in LOGO_BMEB_IDS || hasDomain("bmeb.gov.bd") ||
+        cleanId == "corp_bfdc" || cleanId == "dept_5" || hasDomain("bfdc.gov.bd")
+    ) {
         return null
     }
     return if (normalizedExplicit.isNotBlank() && !isGenericFaviconUrl(normalizedExplicit)) {
@@ -863,5 +1045,21 @@ fun resolveOfficialLogoUrl(
     } else {
         null
     }
+}
+
+fun resolveCachedAssetLogoUri(
+    id: String = "",
+    url: String = "",
+    logoUrl: String = ""
+): String? {
+    val official = resolveOfficialLogoUrl(id = id, url = url, logoUrl = logoUrl)
+    if (!official.isNullOrBlank()) {
+        resolveLocalAssetLogoUri(official)?.let { return it }
+    }
+    val normalizedExplicit = normalizeOfficialLogoUrl(logoUrl)
+    if (normalizedExplicit.isNotBlank() && !isGenericFaviconUrl(normalizedExplicit)) {
+        resolveLocalAssetLogoUri(normalizedExplicit)?.let { return it }
+    }
+    return null
 }
 

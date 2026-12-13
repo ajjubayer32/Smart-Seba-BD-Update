@@ -1,0 +1,216 @@
+{
+  "section": "mobile_operators",
+  "category": "telecom_services",
+  "operators": [
+    {
+      "service_id": "tel_gp_001",
+      "provider": "Grameenphone",
+      "name_bn": "গ্রামীণফোন (Grameenphone)",
+      "name_en": "Grameenphone Ltd.",
+      "is_24_7": true,
+      "customer_care": {
+        "hotline": "121",
+        "alt_phone": ["+8801711594594"],
+        "email": ["insta.service@grameenphone.com", "info@grameenphone.com"],
+        "care_info_bn": "গ্রামীণফোন নম্বর থেকে ১২১ ডায়াল করে অথবা যেকোনো অপারেটর থেকে +8801711594594 নম্বরে কল করে কাস্টমার কেয়ারে যোগাযোগ করুন।"
+      },
+      "ussd_codes_bn": [
+        { "title": "ব্যালেন্স চেক", "code": "*566#" },
+        { "title": "নিজের নম্বর দেখা", "code": "*2#" },
+        { "title": "ইন্টারনেট ও অফার মেন্যু", "code": "*121#" }
+      ],
+      "quick_links": [
+        {
+          "id": "gp_link_01",
+          "title_bn": "অফিশিয়াল ওয়েবসাইট",
+          "title_en": "Official Website",
+          "desc_bn": "গ্রামীণফোনের মূল ওয়েবসাইট ও প্যাক তথ্য",
+          "icon": "language",
+          "url": "https://www.grameenphone.com"
+        },
+        {
+          "id": "gp_link_02",
+          "title_bn": "কাস্টমার সাপোর্ট ও কেয়ার",
+          "title_en": "Customer Support",
+          "desc_bn": "হেল্পলাইন, সাপোর্ট ও সার্ভিস সেন্টার তথ্য",
+          "icon": "support_agent",
+          "url": "https://www.grameenphone.com/personal/customer-service"
+        }
+      ],
+      "tags": ["grameenphone", "gp", "গ্রামীণফোন", "customer care", "121", "*566#", "*121#", "telecom"]
+    },
+    {
+      "service_id": "tel_robi_002",
+      "provider": "Robi",
+      "name_bn": "রবি (Robi)",
+      "name_en": "Robi Axiata Limited",
+      "is_24_7": true,
+      "customer_care": {
+        "hotline": "123",
+        "alt_phone": ["+8801819400400"],
+        "email": ["123@robi.com.bd"],
+        "care_info_bn": "রবি নম্বর থেকে ১২৩ ডায়াল করে অথবা যেকোনো অপারেটর থেকে +8801819400400 নম্বরে কল করে কাস্টমার কেয়ারে যোগাযোগ করুন।"
+      },
+      "ussd_codes_bn": [
+        { "title": "ব্যালেন্স চেক", "code": "*222#" },
+        { "title": "নিজের নম্বর দেখা", "code": "*140*2*4#" },
+        { "title": "ইন্টারনেট ও অফার মেন্যু", "code": "*8444#" }
+      ],
+      "quick_links": [
+        {
+          "id": "rb_link_01",
+          "title_bn": "অফিশিয়াল ওয়েবসাইট",
+          "title_en": "Official Website",
+          "desc_bn": "রবির মূল ওয়েবসাইট ও অফার পরিচিতি",
+          "icon": "language",
+          "url": "https://www.robi.com.bd"
+        },
+        {
+          "id": "rb_link_02",
+          "title_bn": "কাস্টমার সাপোর্ট ও কেয়ার",
+          "title_en": "Customer Support",
+          "desc_bn": "সাপোর্ট সেন্টার ও যোগাযোগের তথ্য",
+          "icon": "support_agent",
+          "url": "https://www.robi.com.bd/en/support"
+        }
+      ],
+      "tags": ["robi", "রবি", "customer care", "123", "*222#", "*8444#", "telecom"]
+    },
+    {
+      "service_id": "tel_cirkle_003",
+      "provider": "Cirkle (formerly Airtel)",
+      "name_bn": "সার্কেল (সাবেক এয়ারটেল)",
+      "name_en": "Cirkle (formerly Airtel Bangladesh)",
+      "is_24_7": true,
+      "customer_care": {
+        "hotline": "121",
+        "alt_phone": ["+8801678600786"],
+        "email": ["123@robi.com.bd"],
+        "care_info_bn": "সার্কেল (সাবেক এয়ারটেল) নম্বর থেকে ১২১ ডায়াল করে অথবা +8801678600786 নম্বরে কল করে কাস্টমার কেয়ারে যোগাযোগ করুন।"
+      },
+      "ussd_codes_bn": [
+        { "title": "মেইন ব্যালেন্স চেক", "code": "*1#" },
+        { "title": "নিজের নম্বর দেখা", "code": "*2#" },
+        { "title": "ইন্টারনেট (MB) ব্যালেন্স চেক", "code": "*3#" },
+        { "title": "ইন্টারনেট ও অফার মেন্যু", "code": "*4#" },
+        { "title": "মিনিট ব্যালেন্স চেক", "code": "*778*0#" },
+        { "title": "এসএমএস ব্যালেন্স চেক", "code": "*778*2#" },
+        { "title": "ইমার্জেন্সি ব্যালেন্স", "code": "*141*10#" }
+      ],
+      "quick_links": [
+        {
+          "id": "crk_link_01",
+          "title_bn": "অফিশিয়াল ওয়েবসাইট (Cirkle)",
+          "title_en": "Official Website",
+          "desc_bn": "সার্কেল (সাবেক এয়ারটেল)-এর মূল ওয়েবসাইট ও প্যাক তথ্য",
+          "icon": "language",
+          "url": "https://cirkle.digital/en"
+        },
+        {
+          "id": "crk_link_02",
+          "title_bn": "কাস্টমার সাপোর্ট ও কেয়ার",
+          "title_en": "Customer Support",
+          "desc_bn": "সাপোর্ট সেন্টার ও কাস্টমার কেয়ার তথ্য",
+          "icon": "support_agent",
+          "url": "https://cirkle.digital/en/cirkle-care"
+        }
+      ],
+      "note_bn": "বাংলাদেশে এয়ারটেল ব্র্যান্ডটি 'সার্কেল (Cirkle)' নামে পরিচালিত হচ্ছে; তবে ০১৬ সিরিজের নম্বর ও হেল্পলাইন/ইউএসএসডি সেবা চালু রয়েছে।",
+      "tags": ["cirkle", "সার্কেল", "airtel", "এয়ারটেল", "customer care", "016", "121", "*1#", "*2#", "*3#", "*4#", "telecom"]
+    },
+    {
+      "service_id": "tel_bl_004",
+      "provider": "Banglalink",
+      "name_bn": "বাংলালিংক (Banglalink)",
+      "name_en": "Banglalink Digital Communications",
+      "is_24_7": true,
+      "customer_care": {
+        "hotline": "121",
+        "alt_phone": ["+8801911304121"],
+        "email": ["info@banglalink.net"],
+        "care_info_bn": "বাংলালিংক নম্বর থেকে ১২১ ডায়াল করে অথবা +8801911304121 নম্বরে কল করে কাস্টমার কেয়ারে যোগাযোগ করুন।"
+      },
+      "ussd_codes_bn": [
+        { "title": "ব্যালেন্স চেক", "code": "*500#" },
+        { "title": "নিজের নম্বর দেখা", "code": "*511#" },
+        { "title": "ইন্টারনেট ও অফার মেন্যু", "code": "*5000#" }
+      ],
+      "quick_links": [
+        {
+          "id": "bl_link_01",
+          "title_bn": "অফিশিয়াল ওয়েবসাইট",
+          "title_en": "Official Website",
+          "desc_bn": "বাংলালিংকের মূল ওয়েবসাইট ও সেবা পরিচিতি",
+          "icon": "language",
+          "url": "https://www.banglalink.net"
+        },
+        {
+          "id": "bl_link_02",
+          "title_bn": "কাস্টমার সাপোর্ট ও কেয়ার",
+          "title_en": "Customer Support",
+          "desc_bn": "হেল্পলাইন ও কাস্টমার কেয়ার তথ্য",
+          "icon": "support_agent",
+          "url": "https://www.banglalink.net/en/support"
+        }
+      ],
+      "tags": ["banglalink", "bl", "বাংলালিংক", "customer care", "121", "*500#", "*511#", "telecom"]
+    },
+    {
+      "service_id": "tel_tt_005",
+      "provider": "Teletalk",
+      "name_bn": "টেলিটক (Teletalk)",
+      "name_en": "Teletalk Bangladesh Limited",
+      "is_24_7": true,
+      "customer_care": {
+        "hotline": "121",
+        "alt_phone": ["+8801550154444"],
+        "email": ["info@teletalk.com.bd"],
+        "care_info_bn": "টেলিটক নম্বর থেকে ১২১ ডায়াল করে অথবা +8801550154444 নম্বরে কল করে কাস্টমার কেয়ারে যোগাযোগ করুন।"
+      },
+      "ussd_codes_bn": [
+        { "title": "ব্যালেন্স চেক", "code": "*152#" },
+        { "title": "নিজের নম্বর দেখা", "code": "*551#" },
+        { "title": "ইন্টারনেট ও অফার মেন্যু", "code": "*111#" }
+      ],
+      "quick_links": [
+        {
+          "id": "tt_link_01",
+          "title_bn": "অফিশিয়াল ওয়েবসাইট",
+          "title_en": "Official Website",
+          "desc_bn": "টেলিটকের মূল ওয়েবসাইট ও সরকারি/শিক্ষা সেবা",
+          "icon": "language",
+          "url": "https://www.teletalk.com.bd"
+        },
+        {
+          "id": "tt_link_02",
+          "title_bn": "কাস্টমার সাপোর্ট ও কল সেন্টার",
+          "title_en": "Customer Support & Call Center",
+          "desc_bn": "কল সেন্টার ও সাপোর্ট তথ্য",
+          "icon": "support_agent",
+          "url": "https://www.teletalk.com.bd/customer-care-center/call-center"
+        },
+        {
+          "id": "tt_link_03",
+          "title_bn": "কাস্টমার কেয়ার সেন্টার তালিকা",
+          "title_en": "Customer Care Center List",
+          "desc_bn": "সারা দেশের টেলিটক কাস্টমার কেয়ার সেন্টারের তালিকা",
+          "icon": "location_on",
+          "url": "https://www.teletalk.com.bd/customer-care-center"
+        }
+      ],
+      "tags": ["teletalk", "টেলিটক", "customer care", "121", "*152#", "*551#", "telecom"]
+    }
+  ],
+  "common_guides_bn": [
+    {
+      "title": "বায়োমেট্রিক সিম নিবন্ধন যাচাই",
+      "steps": [
+        "যেকোনো অপারেটরের সিম থেকে *16001# ডায়াল করুন।",
+        "নির্দেশনা অনুযায়ী আপনার জাতীয় পরিচয়পত্রের (NID) শেষ ৪ ডিজিট পাঠান।",
+        "ফিরতি SMS-এ আপনার NID-এর বিপরীতে নিবন্ধিত সিমের সংখ্যা ও তথ্য দেখতে পাবেন।"
+      ]
+    }
+  ],
+  "disclaimer_bn": "USSD কোড, হেল্পলাইন ও প্যাক সংক্রান্ত তথ্য অপারেটরের নীতিমালা অনুযায়ী পরিবর্তিত হতে পারে। ব্যবহারের আগে অফিশিয়াল সোর্স থেকে যাচাই করুন।",
+  "tags": ["mobile operators", "customer care", "sim", "ussd", "biometric", "121", "123", "*16001#"]
+}

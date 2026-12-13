@@ -18,6 +18,14 @@
           "website": "https://www.du.ac.bd"
         },
         {
+          "id": 4,
+          "name_bn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+          "name_en": "Jahangirnagar University",
+          "short_name": "JU",
+          "location": "সাভার, ঢাকা",
+          "website": "https://www.juniv.edu"
+        },
+        {
           "id": 2,
           "name_bn": "রাজশাহী বিশ্ববিদ্যালয়",
           "name_en": "University of Rajshahi",
@@ -34,12 +42,20 @@
           "website": "https://www.cu.ac.bd"
         },
         {
-          "id": 4,
-          "name_bn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
-          "name_en": "Jahangirnagar University",
-          "short_name": "JU",
-          "location": "সাভার, ঢাকা",
-          "website": "https://www.juniv.edu"
+          "id": 9,
+          "name_bn": "জগন্নাথ বিশ্ববিদ্যালয়",
+          "name_en": "Jagannath University",
+          "short_name": "JnU",
+          "location": "ঢাকা",
+          "website": "https://www.jnu.ac.bd"
+        },
+        {
+          "id": 6,
+          "name_bn": "খুলনা বিশ্ববিদ্যালয়",
+          "name_en": "Khulna University",
+          "short_name": "KU",
+          "location": "খুলনা",
+          "website": "https://www.ku.ac.bd"
         },
         {
           "id": 5,
@@ -50,12 +66,44 @@
           "website": "https://www.iu.ac.bd"
         },
         {
-          "id": 6,
-          "name_bn": "খুলনা বিশ্ববিদ্যালয়",
-          "name_en": "Khulna University",
-          "short_name": "KU",
-          "location": "খুলনা",
-          "website": "https://www.ku.ac.bd"
+          "id": 13,
+          "name_bn": "বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস",
+          "name_en": "Bangladesh University of Professionals",
+          "short_name": "BUP",
+          "location": "মিরপুর, ঢাকা",
+          "website": "https://www.bup.edu.bd"
+        },
+        {
+          "id": 10,
+          "name_bn": "কুমিল্লা বিশ্ববিদ্যালয়",
+          "name_en": "Comilla University",
+          "short_name": "CoU",
+          "location": "কুমিল্লা",
+          "website": "https://www.cou.ac.bd"
+        },
+        {
+          "id": 12,
+          "name_bn": "বেগম রোকেয়া বিশ্ববিদ্যালয়",
+          "name_en": "Begum Rokeya University, Rangpur",
+          "short_name": "BRUR",
+          "location": "রংপুর",
+          "website": "https://www.brur.ac.bd"
+        },
+        {
+          "id": 14,
+          "name_bn": "বরিশাল বিশ্ববিদ্যালয়",
+          "name_en": "University of Barishal",
+          "short_name": "BU",
+          "location": "বরিশাল",
+          "website": "https://www.bu.ac.bd"
+        },
+        {
+          "id": 11,
+          "name_bn": "জাতীয় কবি কাজী নজরুল ইসলাম বিশ্ববিদ্যালয়",
+          "name_en": "Jatiya Kabi Kazi Nazrul Islam University",
+          "short_name": "JKKNIU",
+          "location": "ত্রিশাল, ময়মনসিংহ",
+          "website": "https://www.jkkniu.edu.bd"
         },
         {
           "id": 7,
@@ -74,54 +122,6 @@
           "website": "https://www.bou.ac.bd"
         },
         {
-          "id": 9,
-          "name_bn": "জগন্নাথ বিশ্ববিদ্যালয়",
-          "name_en": "Jagannath University",
-          "short_name": "JnU",
-          "location": "ঢাকা",
-          "website": "https://www.jnu.ac.bd"
-        },
-        {
-          "id": 10,
-          "name_bn": "কুমিল্লা বিশ্ববিদ্যালয়",
-          "name_en": "Comilla University",
-          "short_name": "CoU",
-          "location": "কুমিল্লা",
-          "website": "https://www.cou.ac.bd"
-        },
-        {
-          "id": 11,
-          "name_bn": "জাতীয় কবি কাজী নজরুল ইসলাম বিশ্ববিদ্যালয়",
-          "name_en": "Jatiya Kabi Kazi Nazrul Islam University",
-          "short_name": "JKKNIU",
-          "location": "ত্রিশাল, ময়মনসিংহ",
-          "website": "https://www.jkkniu.edu.bd"
-        },
-        {
-          "id": 12,
-          "name_bn": "বেগম রোকেয়া বিশ্ববিদ্যালয়",
-          "name_en": "Begum Rokeya University, Rangpur",
-          "short_name": "BRUR",
-          "location": "রংপুর",
-          "website": "https://www.brur.ac.bd"
-        },
-        {
-          "id": 13,
-          "name_bn": "বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস",
-          "name_en": "Bangladesh University of Professionals",
-          "short_name": "BUP",
-          "location": "মিরপুর, ঢাকা",
-          "website": "https://www.bup.edu.bd"
-        },
-        {
-          "id": 14,
-          "name_bn": "বরিশাল বিশ্ববিদ্যালয়",
-          "name_en": "University of Barishal",
-          "short_name": "BU",
-          "location": "বরিশাল",
-          "website": "https://www.bu.ac.bd"
-        },
-        {
           "id": 15,
           "name_bn": "ইসলামি আরবি বিশ্ববিদ্যালয়",
           "name_en": "Islamic Arabic University",
@@ -138,6 +138,14 @@
           "website": "https://www.rub.ac.bd"
         },
         {
+          "id": 22,
+          "name_bn": "ঢাকা সেন্ট্রাল ইউনিভার্সিটি",
+          "name_en": "Dhaka Central University",
+          "short_name": "DCU",
+          "location": "ঢাকা",
+          "website": "https://dcu.ac.bd"
+        },
+        {
           "id": 17,
           "name_bn": "নেত্রকোণা বিশ্ববিদ্যালয়",
           "name_en": "Netrokona University",
@@ -151,7 +159,7 @@
           "name_en": "Kishoreganj University",
           "short_name": "KgU",
           "location": "কিশোরগঞ্জ",
-          "website": "https://www.bsmru.ac.bd"
+          "website": "https://kiu.ac.bd"
         },
         {
           "id": 19,
@@ -176,14 +184,6 @@
           "short_name": "TU",
           "location": "ঠাকুরগাঁও",
           "website": "https://www.ugc.gov.bd/university/thakurgaon-university"
-        },
-        {
-          "id": 22,
-          "name_bn": "ঢাকা সেন্ট্রাল ইউনিভার্সিটি",
-          "name_en": "Dhaka Central University",
-          "short_name": "DCU",
-          "location": "ঢাকা",
-          "website": "https://dcu.ac.bd"
         }
       ]
     },
@@ -202,28 +202,12 @@
           "website": "https://www.sust.edu"
         },
         {
-          "id": 24,
-          "name_bn": "হাজী মোহাম্মদ দানেশ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়",
-          "name_en": "Hajee Mohammad Danesh Science and Technology University",
-          "short_name": "HSTU",
-          "location": "দিনাজপুর",
-          "website": "https://www.hstu.ac.bd"
-        },
-        {
           "id": 25,
           "name_bn": "মাওলানা ভাসানী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়",
           "name_en": "Mawlana Bhashani Science and Technology University",
           "short_name": "MBSTU",
           "location": "টাঙ্গাইল",
           "website": "https://www.mbstu.ac.bd"
-        },
-        {
-          "id": 26,
-          "name_bn": "পটুয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়",
-          "name_en": "Patuakhali Science and Technology University",
-          "short_name": "PSTU",
-          "location": "পটুয়াখালী",
-          "website": "https://www.pstu.ac.bd"
         },
         {
           "id": 27,
@@ -240,6 +224,22 @@
           "short_name": "JUST",
           "location": "যশোর",
           "website": "https://www.just.edu.bd"
+        },
+        {
+          "id": 24,
+          "name_bn": "হাজী মোহাম্মদ দানেশ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়",
+          "name_en": "Hajee Mohammad Danesh Science and Technology University",
+          "short_name": "HSTU",
+          "location": "দিনাজপুর",
+          "website": "https://www.hstu.ac.bd"
+        },
+        {
+          "id": 26,
+          "name_bn": "পটুয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়",
+          "name_en": "Patuakhali Science and Technology University",
+          "short_name": "PSTU",
+          "location": "পটুয়াখালী",
+          "website": "https://www.pstu.ac.bd"
         },
         {
           "id": 29,
@@ -271,7 +271,7 @@
           "name_en": "Jamalpur Science and Technology University",
           "short_name": "JSTU",
           "location": "জামালপুর",
-          "website": "https://www.jstu.edu.bd"
+          "website": "https://jstu.ac.bd"
         },
         {
           "id": 33,
@@ -311,7 +311,7 @@
           "name_en": "Lakshmipur Science and Technology University",
           "short_name": "LSTU",
           "location": "লক্ষ্মীপুর",
-          "website": "http://www.ugc-universities.gov.bd/university-detail/247"
+          "website": "https://www.ugc.gov.bd/en/university/detail/147"
         },
         {
           "id": 38,
@@ -319,7 +319,7 @@
           "name_en": "Narayanganj Science and Technology University",
           "short_name": "NGSTU",
           "location": "নারায়ণগঞ্জ",
-          "website": "https://www.nstu.ac.bd/"
+          "website": "https://www.ugc.gov.bd/en/university/detail/148"
         }
       ]
     },
@@ -338,12 +338,12 @@
           "website": "https://www.buet.ac.bd"
         },
         {
-          "id": 40,
-          "name_bn": "চট্টগ্রাম প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়",
-          "name_en": "Chittagong University of Engineering and Technology",
-          "short_name": "CUET",
-          "location": "রাউজান, চট্টগ্রাম",
-          "website": "https://www.cuet.ac.bd"
+          "id": 42,
+          "name_bn": "খুলনা প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়",
+          "name_en": "Khulna University of Engineering and Technology",
+          "short_name": "KUET",
+          "location": "খুলনা",
+          "website": "https://www.kuet.ac.bd"
         },
         {
           "id": 41,
@@ -354,12 +354,12 @@
           "website": "https://www.ruet.ac.bd"
         },
         {
-          "id": 42,
-          "name_bn": "খুলনা প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়",
-          "name_en": "Khulna University of Engineering and Technology",
-          "short_name": "KUET",
-          "location": "খুলনা",
-          "website": "https://www.kuet.ac.bd"
+          "id": 40,
+          "name_bn": "চট্টগ্রাম প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়",
+          "name_en": "Chittagong University of Engineering and Technology",
+          "short_name": "CUET",
+          "location": "রাউজান, চট্টগ্রাম",
+          "website": "https://www.cuet.ac.bd"
         },
         {
           "id": 43,
@@ -479,7 +479,7 @@
           "name_en": "Sylhet Medical University",
           "short_name": "SMU",
           "location": "সিলেট",
-          "website": "https://www.bsfmmu.edu.bd"
+          "website": "https://smu.edu.bd/"
         },
         {
           "id": 56,
@@ -487,7 +487,7 @@
           "name_en": "Khulna Medical University",
           "short_name": "KMU",
           "location": "খুলনা",
-          "website": "https://www.shmu.ac.bd"
+          "website": "https://kmu.ac.bd/"
         }
       ]
     },
@@ -497,6 +497,14 @@
       "category_en": "Specialized University",
       "count": 5,
       "items": [
+        {
+          "id": 61,
+          "name_bn": "মিলিটারি ইনস্টিটিউট অব সায়েন্স অ্যান্ড টেকনোলজি",
+          "name_en": "Military Institute of Science and Technology",
+          "short_name": "MIST",
+          "location": "মিরপুর সেনানিবাস, ঢাকা",
+          "website": "https://www.mist.ac.bd"
+        },
         {
           "id": 57,
           "name_bn": "বাংলাদেশ টেক্সটাইল বিশ্ববিদ্যালয়",
@@ -528,14 +536,6 @@
           "short_name": "AAUB",
           "location": "লালমনিরহাট / ঢাকা",
           "website": "https://www.aaub.edu.bd"
-        },
-        {
-          "id": 61,
-          "name_bn": "মিলিটারি ইনস্টিটিউট অব সায়েন্স অ্যান্ড টেকনোলজি",
-          "name_en": "Military Institute of Science and Technology",
-          "short_name": "MIST",
-          "location": "মিরপুর সেনানিবাস, ঢাকা",
-          "website": "https://www.mist.ac.bd"
         }
       ]
     }

@@ -1,11 +1,15 @@
 package com.example.model
 
+import androidx.compose.runtime.Immutable
+
+@Immutable
 data class LogoPolicy(
     val ownLogoValue: String = "own_logo",
     val fallbackLogoValue: String = "bd_govt_logo",
     val rule: String = ""
 )
 
+@Immutable
 data class AppInfo(
     val appName: String,
     val appNameBn: String = "স্মার্ট সেবা বিডি",
@@ -114,6 +118,7 @@ data class OfficesDirectoryData(
     val totalOffices: Int
 )
 
+@Immutable
 enum class HelplineFilter {
     ALL,
     EMERGENCY,
@@ -698,3 +703,341 @@ data class PrivateInternationalUniversityDirectoryData(
     val totalCount: Int,
     val categories: List<PrivateInternationalUniversityCategoryGroup>
 )
+
+data class MfsQuickLink(
+    val id: String,
+    val titleBn: String,
+    val titleEn: String,
+    val descBn: String,
+    val icon: String,
+    val url: String
+) {
+    val domainDisplay: String
+        get() = url
+            .removePrefix("https://")
+            .removePrefix("http://")
+            .removePrefix("www.")
+            .substringBefore("/")
+            .trimEnd('/')
+}
+
+data class MfsContacts(
+    val hotline: String,
+    val altPhone: List<String>,
+    val email: String,
+    val website: String
+) {
+    val domainDisplay: String
+        get() = website
+            .removePrefix("https://")
+            .removePrefix("http://")
+            .removePrefix("www.")
+            .trimEnd('/')
+}
+
+data class MfsQuickGuide(
+    val title: String,
+    val steps: List<String>
+)
+
+data class MfsInfoEntry(
+    val key: String,
+    val labelBn: String,
+    val labelEn: String,
+    val valueBn: String
+)
+
+data class MfsServiceProvider(
+    val serviceId: String,
+    val provider: String,
+    val nameBn: String,
+    val nameEn: String,
+    val category: String,
+    val is247: Boolean,
+    val ussdCode: String,
+    val contacts: MfsContacts,
+    val quickLinks: List<MfsQuickLink>,
+    val chargesSummaryBn: List<MfsInfoEntry>,
+    val limitsSummaryBn: List<MfsInfoEntry>,
+    val quickGuidesBn: List<MfsQuickGuide>,
+    val disclaimerBn: String,
+    val tags: List<String>
+) {
+    val domainDisplay: String
+        get() = contacts.domainDisplay
+}
+
+data class MobileOperatorUssdCode(
+    val title: String,
+    val code: String
+)
+
+data class MobileOperatorCustomerCare(
+    val hotline: String,
+    val altPhone: List<String>,
+    val email: List<String>,
+    val careInfoBn: String
+)
+
+data class MobileOperatorItem(
+    val serviceId: String,
+    val provider: String,
+    val nameBn: String,
+    val nameEn: String,
+    val is247: Boolean,
+    val customerCare: MobileOperatorCustomerCare,
+    val ussdCodesBn: List<MobileOperatorUssdCode>,
+    val quickLinks: List<MfsQuickLink>,
+    val noteBn: String = "",
+    val tags: List<String> = emptyList()
+) {
+    val primaryWebsite: String
+        get() = quickLinks.firstOrNull()?.url.orEmpty()
+
+    val domainDisplay: String
+        get() = primaryWebsite
+            .removePrefix("https://")
+            .removePrefix("http://")
+            .removePrefix("www.")
+            .substringBefore("/")
+            .trimEnd('/')
+
+    val primaryUssd: String
+        get() = ussdCodesBn.firstOrNull()?.code.orEmpty()
+}
+
+data class MobileOperatorsData(
+    val section: String = "mobile_operators",
+    val category: String = "telecom_services",
+    val operators: List<MobileOperatorItem> = emptyList(),
+    val commonGuidesBn: List<MfsQuickGuide> = emptyList(),
+    val disclaimerBn: String = "",
+    val tags: List<String> = emptyList()
+)
+
+data class ThanaGlobalSearchMatch(
+    val id: String,
+    val nameBn: String,
+    val nameEn: String,
+    val subtitleBn: String,
+    val subtitleEn: String,
+    val website: String,
+    val isMetropolitan: Boolean,
+    val metroCode: String? = null
+) {
+    val domainDisplay: String
+        get() = website
+            .removePrefix("https://")
+            .removePrefix("http://")
+            .removePrefix("www.")
+            .trimEnd('/')
+}
+
+data class ProfessionalInstituteItem(
+    val eiinNo: String,
+    val instituteName: String,
+    val divisionName: String,
+    val districtName: String,
+    val thanaName: String,
+    val postOfficeName: String,
+    val instituteTypeName: String,
+    val educationLevelName: String,
+    val email: String,
+    val managementName: String,
+    val isMpo: String,
+    val instituteForWhom: String,
+    val geographicalPositionName: String,
+    val areaStatusName: String
+) {
+    val id: String
+        get() = "prof_$eiinNo"
+}
+
+data class TechnicalInstituteItem(
+    val eiinNo: String,
+    val instituteName: String,
+    val divisionName: String,
+    val districtName: String,
+    val thanaName: String,
+    val postOfficeName: String,
+    val instituteTypeName: String,
+    val educationLevelName: String,
+    val email: String,
+    val managementName: String,
+    val isMpo: String,
+    val instituteForWhom: String,
+    val geographicalPositionName: String,
+    val areaStatusName: String
+) {
+    val id: String
+        get() = "tech_$eiinNo"
+}
+
+data class GovtTechnicalInstituteItem(
+    val eiinNo: String,
+    val instituteName: String,
+    val divisionName: String,
+    val districtName: String,
+    val thanaName: String,
+    val postOfficeName: String,
+    val instituteTypeName: String,
+    val educationLevelName: String,
+    val email: String,
+    val managementName: String,
+    val isMpo: String,
+    val instituteForWhom: String,
+    val geographicalPositionName: String,
+    val areaStatusName: String
+) {
+    val id: String
+        get() = "govt_tech_$eiinNo"
+}
+
+data class CollegeSchoolInstituteItem(
+    val eiinNo: String,
+    val instituteName: String,
+    val divisionName: String,
+    val districtName: String,
+    val thanaName: String,
+    val postOfficeName: String,
+    val instituteTypeName: String,
+    val educationLevelName: String,
+    val email: String,
+    val managementName: String,
+    val isMpo: String,
+    val instituteForWhom: String,
+    val geographicalPositionName: String,
+    val areaStatusName: String
+) {
+    val id: String
+        get() = "college_school_$eiinNo"
+}
+
+data class MadrasahInstituteItem(
+    val eiinNo: String,
+    val instituteName: String,
+    val divisionName: String,
+    val districtName: String,
+    val thanaName: String,
+    val postOfficeName: String,
+    val instituteTypeName: String,
+    val educationLevelName: String,
+    val email: String,
+    val managementName: String,
+    val isMpo: String,
+    val instituteForWhom: String,
+    val geographicalPositionName: String,
+    val areaStatusName: String
+) {
+    val id: String
+        get() = "madrasah_$eiinNo"
+}
+
+data class SchoolInstituteItem(
+    val eiinNo: String,
+    val instituteName: String,
+    val divisionName: String,
+    val districtName: String,
+    val thanaName: String,
+    val postOfficeName: String,
+    val instituteTypeName: String,
+    val educationLevelName: String,
+    val email: String,
+    val managementName: String,
+    val isMpo: String,
+    val instituteForWhom: String,
+    val geographicalPositionName: String,
+    val areaStatusName: String
+) {
+    val id: String
+        get() = "school_$eiinNo"
+}
+
+enum class NagorikSebaTopic(
+    val id: String,
+    val labelBn: String,
+    val labelEn: String,
+    val colorKey: String
+) {
+    IDENTITY("identity", "পরিচয় ও নিবন্ধন", "Identity & Docs", "blue"),
+    LAND_TAX("land_tax", "ভূমি ও ট্যাক্স", "Land & Tax", "amber"),
+    UTILITY_TRANSPORT("utility_transport", "বিল ও যাতায়াত", "Bills & Travel", "teal"),
+    FINANCE_COURIER("finance_courier", "আর্থিক ও কুরিয়ার", "Finance & Courier", "pink"),
+    HEALTH_SOCIAL("health_social", "স্বাস্থ্য ও প্রবাসী", "Health & Expat", "green"),
+    EDUCATION_LEGAL("education_legal", "শিক্ষা, চাকরি ও আইন", "Edu, Jobs & Legal", "indigo")
+}
+
+data class NagorikSebaItem(
+    val id: String,
+    val nameBn: String,
+    val nameEn: String,
+    val providerBn: String,
+    val providerEn: String,
+    val descBn: String,
+    val descEn: String,
+    val topic: NagorikSebaTopic,
+    val isPrivate: Boolean,
+    val url: String,
+    val hotline: String = "",
+    val logoUrl: String = "",
+    val badgeBn: String = "",
+    val badgeEn: String = "",
+    val keywords: List<String> = emptyList()
+) {
+    val domainDisplay: String
+        get() = url
+            .removePrefix("https://")
+            .removePrefix("http://")
+            .removePrefix("www.")
+            .substringBefore("/")
+}
+
+data class FireStationItem(
+    val id: String,
+    val divisionBn: String,
+    val divisionEn: String,
+    val districtBn: String,
+    val districtEn: String,
+    val serial: String,
+    val stationName: String,
+    val phone: String
+) {
+    val isAdministrativeOfficer: Boolean
+        get() = stationName.contains("পরিচালক") || stationName.contains("অফিস")
+}
+
+data class FireDistrictGroup(
+    val id: String,
+    val divisionBn: String,
+    val divisionEn: String,
+    val districtBn: String,
+    val districtEn: String,
+    val stations: List<FireStationItem>
+) {
+    val totalStationsCount: Int
+        get() = stations.size
+}
+
+data class FireDivisionGroup(
+    val id: String,
+    val divisionBn: String,
+    val divisionEn: String,
+    val districts: List<FireDistrictGroup>
+) {
+    val totalDistrictsCount: Int
+        get() = districts.size
+
+    val totalStationsCount: Int
+        get() = districts.sumOf { it.totalStationsCount }
+}
+
+data class FireStationDirectoryData(
+    val totalDivisions: Int,
+    val totalDistricts: Int,
+    val totalStations: Int,
+    val officialWebsite: String = "https://fireservice.gov.bd/",
+    val hotline: String = "16163",
+    val divisions: List<FireDivisionGroup>,
+    val allStations: List<FireStationItem>
+)
+

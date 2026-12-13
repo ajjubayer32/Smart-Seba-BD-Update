@@ -1,6 +1,6 @@
 package com.example.ui.components
 
-import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -73,6 +73,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -116,6 +117,17 @@ fun SmartSebaHeroBanner(
     val deepNavySurface = Color(0xFF062347)
     val accentGold = Color(0xFFFACC15)
     val bodyTextColor = Color(0xFFE2ECF8)
+    val compactBgBrush = remember(deepNavyBase, deepNavySurface) {
+        Brush.horizontalGradient(colors = listOf(deepNavyBase, deepNavySurface))
+    }
+    val expandedBgBrush = remember(deepNavyBase) { SolidColor(deepNavyBase) }
+    val scrimBrush = remember(deepNavyBase) {
+        Brush.horizontalGradient(
+            0.00f to deepNavyBase.copy(alpha = 0.45f),
+            0.38f to deepNavyBase.copy(alpha = 0.22f),
+            0.60f to Color.Transparent
+        )
+    }
 
     Box(
         modifier = modifier
@@ -134,13 +146,7 @@ fun SmartSebaHeroBanner(
                         if (!compactMode) Modifier.heightIn(min = aspect16x9Height)
                         else Modifier
                     )
-                    .background(
-                        if (compactMode) {
-                            Brush.horizontalGradient(colors = listOf(deepNavyBase, deepNavySurface))
-                        } else {
-                            SolidColor(deepNavyBase)
-                        }
-                    )
+                    .background(if (compactMode) compactBgBrush else expandedBgBrush)
             ) {
                 if (!compactMode) {
                     Image(
@@ -161,13 +167,7 @@ fun SmartSebaHeroBanner(
                     Box(
                         modifier = Modifier
                             .matchParentSize()
-                            .background(
-                                Brush.horizontalGradient(
-                                    0.00f to deepNavyBase.copy(alpha = 0.45f),
-                                    0.38f to deepNavyBase.copy(alpha = 0.22f),
-                                    0.60f to Color.Transparent
-                                )
-                            )
+                            .background(scrimBrush)
                     )
                 }
 
@@ -211,6 +211,15 @@ fun SmartSebaHeroBanner(
                         focusRequester = searchFocusRequester
                     )
 
+                    if (isFocused && query.isEmpty()) {
+                        HeroBilingualQuickPromptsRow(
+                            isBangla = isBangla,
+                            onPromptClick = { prompt ->
+                                onQueryChange(prompt)
+                            }
+                        )
+                    }
+
                     if (!compactMode) {
                         HeroQuickCategoryRow(
                             isBangla = isBangla,
@@ -250,7 +259,7 @@ private fun HeroHeadingAndDescription(
                 }
             },
             style = MaterialTheme.typography.headlineSmall.copy(
-                fontWeight = FontWeight.ExtraBold,
+                fontWeight = FontWeight.Normal,
                 fontSize = if (isWide) 23.sp else 16.sp,
                 lineHeight = if (isWide) 29.sp else 20.sp
             ),
@@ -269,7 +278,8 @@ private fun HeroHeadingAndDescription(
             ),
             color = bodyTextColor,
             maxLines = 3,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Justify
         )
     }
 }
@@ -288,18 +298,17 @@ private fun HeroMainSearchBar(
     val ext = LocalGovBdColors.current
     val focusManager = LocalFocusManager.current
     val barInteraction = remember { MutableInteractionSource() }
-    val borderCol = if (isFocused) Color(0xFF10B981) else Color(0xFFE2E8F0)
-    val elevation by animateDpAsState(
-        targetValue = if (isFocused) 6.dp else 3.dp,
-        animationSpec = tween(durationMillis = 160),
-        label = "search_bar_elevation"
+    val borderCol by animateColorAsState(
+        targetValue = if (isFocused) Color(0xFF10B981) else Color(0xFFE2E8F0).copy(alpha = 0.92f),
+        animationSpec = tween(durationMillis = 180),
+        label = "search_bar_border"
     )
 
     Surface(
-        shape = RoundedCornerShape(50),
+        shape = RoundedCornerShape(28.dp),
         color = Color.White,
-        border = BorderStroke(if (isFocused) 1.5.dp else 1.dp, borderCol),
-        shadowElevation = elevation,
+        border = BorderStroke(if (isFocused) 1.8.dp else 1.dp, borderCol),
+        shadowElevation = 3.dp,
         modifier = Modifier
             .fillMaxWidth()
             .clickable(interactionSource = barInteraction, indication = null) {
@@ -310,20 +319,28 @@ private fun HeroMainSearchBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(
-                    start = if (isWide) 14.dp else 11.dp,
-                    end = 4.dp,
-                    top = 3.dp,
-                    bottom = 3.dp
+                    start = if (isWide) 8.dp else 7.dp,
+                    end = 5.dp,
+                    top = 4.dp,
+                    bottom = 4.dp
                 ),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                imageVector = Icons.Rounded.Search,
-                contentDescription = if (isBangla) "সার্চ" else "Search",
-                tint = Color(0xFF0A2458),
-                modifier = Modifier.size(if (isWide) 20.dp else 18.dp)
-            )
-            Spacer(modifier = Modifier.width(8.dp))
+            Surface(
+                shape = CircleShape,
+                color = if (isFocused) Color(0xFFD1FAE5) else Color(0xFFF1F5F9),
+                modifier = Modifier.size(if (isWide) 36.dp else 32.dp)
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = Icons.Rounded.Search,
+                        contentDescription = if (isBangla) "সার্চ" else "Search",
+                        tint = if (isFocused) Color(0xFF047857) else Color(0xFF0A2458),
+                        modifier = Modifier.size(if (isWide) 19.dp else 17.dp)
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.width(10.dp))
 
             Box(
                 modifier = Modifier.weight(1f),
@@ -332,14 +349,14 @@ private fun HeroMainSearchBar(
                 if (query.isEmpty()) {
                     Text(
                         text = if (isBangla) {
-                            "আপনি কোন সরকারি সেবা খুঁজছেন?"
+                            "বাংলা বা ইংরেজিতে সেবা, জেলা বা কোড খুঁজুন..."
                         } else {
-                            "Which government service are you looking for?"
+                            "Search in Bangla or English: service, district, EIIN..."
                         },
                         style = MaterialTheme.typography.bodyMedium.copy(
                             fontSize = if (isWide) 13.sp else 11.5.sp
                         ),
-                        color = Color(0xFF5D6F85),
+                        color = Color(0xFF64748B),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -350,8 +367,8 @@ private fun HeroMainSearchBar(
                     singleLine = true,
                     textStyle = MaterialTheme.typography.bodyMedium.copy(
                         color = Color(0xFF0F172A),
-                        fontWeight = FontWeight.Medium,
-                        fontSize = if (isWide) 13.5.sp else 12.5.sp
+                        fontWeight = FontWeight.Normal,
+                        fontSize = if (isWide) 14.sp else 13.sp
                     ),
                     cursorBrush = SolidColor(ext.brandPrimary),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
@@ -373,16 +390,25 @@ private fun HeroMainSearchBar(
                 IconButton(
                     onClick = { onQueryChange("") },
                     modifier = Modifier
-                        .size(32.dp)
+                        .size(34.dp)
                         .testTag("home_search_input_clear")
                 ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Close,
-                        contentDescription = if (isBangla) "মুছুন" else "Clear",
-                        tint = Color(0xFF475569),
-                        modifier = Modifier.size(16.dp)
-                    )
+                    Surface(
+                        shape = CircleShape,
+                        color = Color(0xFFF1F5F9),
+                        modifier = Modifier.size(24.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = Icons.Rounded.Close,
+                                contentDescription = if (isBangla) "মুছুন" else "Clear",
+                                tint = Color(0xFF475569),
+                                modifier = Modifier.size(14.dp)
+                            )
+                        }
+                    }
                 }
+                Spacer(modifier = Modifier.width(2.dp))
             }
 
             Surface(
@@ -390,24 +416,91 @@ private fun HeroMainSearchBar(
                     focusManager.clearFocus()
                     onSearchSubmit()
                 },
-                shape = CircleShape,
+                shape = RoundedCornerShape(50),
                 color = Color(0xFF006A4E),
                 modifier = Modifier
-                    .size(if (isWide) 38.dp else 32.dp)
+                    .height(if (isWide) 38.dp else 34.dp)
                     .testTag("hero_search_submit_btn")
             ) {
-                Box(contentAlignment = Alignment.Center) {
+                Row(
+                    modifier = Modifier.padding(horizontal = if (isWide) 14.dp else 11.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp)
+                ) {
+                    if (isWide) {
+                        Text(
+                            text = if (isBangla) "খুঁজুন" else "Search",
+                            style = MaterialTheme.typography.labelMedium.copy(
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Normal
+                            ),
+                            color = Color.White,
+                            maxLines = 1,
+                            softWrap = false
+                        )
+                    }
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
                         contentDescription = if (isBangla) "খুঁজুন" else "Search",
                         tint = Color.White,
-                        modifier = Modifier.size(if (isWide) 18.dp else 16.dp)
+                        modifier = Modifier.size(if (isWide) 16.dp else 17.dp)
                     )
                 }
             }
         }
     }
 }
+
+@Composable
+private fun HeroBilingualQuickPromptsRow(
+    isBangla: Boolean,
+    onPromptClick: (String) -> Unit
+) {
+    val prompts = remember(isBangla) {
+        if (isBangla) {
+            listOf("পাসপোর্ট", "NID", "হাসপাতাল", "স্কুল", "জমি ও পর্চা", "৯৯৯", "বিকাশ", "ঢাকা")
+        } else {
+            listOf("Passport", "এনআইডি", "Hospital", "School", "Land", "999", "bKash", "Dhaka")
+        }
+    }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        prompts.forEach { prompt ->
+            Surface(
+                onClick = { onPromptClick(prompt) },
+                shape = RoundedCornerShape(50),
+                color = Color(0xCC06283D),
+                border = BorderStroke(1.dp, Color(0x8834D399))
+            ) {
+                Text(
+                    text = prompt,
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Normal
+                    ),
+                    color = Color(0xFFECFDF5),
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                )
+            }
+        }
+    }
+}
+
+private data class HeroQuickPill(
+    val id: String,
+    val labelBn: String,
+    val labelEn: String,
+    val icon: ImageVector,
+    val iconTint: Color,
+    val onClick: () -> Unit
+)
 
 @Composable
 private fun HeroQuickCategoryRow(
@@ -418,21 +511,14 @@ private fun HeroQuickCategoryRow(
     onQuickForcesClick: () -> Unit,
     onQuickBanksClick: () -> Unit
 ) {
-    data class HeroQuickPill(
-        val id: String,
-        val labelBn: String,
-        val labelEn: String,
-        val icon: ImageVector,
-        val iconTint: Color,
-        val onClick: () -> Unit
-    )
-
-    val pills = listOf(
-        HeroQuickPill("popular", "জনপ্রিয় সেবা", "Popular", Icons.Rounded.Star, Color(0xFFFACC15), onQuickPopularClick),
-        HeroQuickPill("citizen", "নাগরিক সেবা", "Citizen", Icons.Rounded.Groups, Color(0xFF2DD4BF), onQuickCitizenClick),
-        HeroQuickPill("forces", "বাহিনী", "Forces", Icons.Rounded.Shield, Color(0xFF93C5FD), onQuickForcesClick),
-        HeroQuickPill("banks", "ব্যাংকসমূহ", "Banks", Icons.Rounded.AccountBalance, Color(0xFF5EEAD4), onQuickBanksClick)
-    )
+    val pills = remember(onQuickPopularClick, onQuickCitizenClick, onQuickForcesClick, onQuickBanksClick) {
+        listOf(
+            HeroQuickPill("popular", "জনপ্রিয় সেবা", "Popular", Icons.Rounded.Star, Color(0xFFFACC15), onQuickPopularClick),
+            HeroQuickPill("citizen", "নাগরিক সেবা", "Citizen", Icons.Rounded.Groups, Color(0xFF2DD4BF), onQuickCitizenClick),
+            HeroQuickPill("forces", "বাহিনী", "Forces", Icons.Rounded.Shield, Color(0xFF93C5FD), onQuickForcesClick),
+            HeroQuickPill("banks", "ব্যাংকসমূহ", "Banks", Icons.Rounded.AccountBalance, Color(0xFF5EEAD4), onQuickBanksClick)
+        )
+    }
 
     Row(
         modifier = Modifier
@@ -470,7 +556,7 @@ private fun HeroQuickCategoryRow(
                     Text(
                         text = if (isBangla) pill.labelBn else pill.labelEn,
                         style = MaterialTheme.typography.labelMedium.copy(
-                            fontWeight = FontWeight.SemiBold,
+                            fontWeight = FontWeight.Normal,
                             fontSize = if (isWide) 11.5.sp else 10.5.sp
                         ),
                         color = Color.White,
@@ -493,7 +579,10 @@ fun QuickAccessServiceGrid(
 ) {
     val ext = LocalGovBdColors.current
     val cols = if (isWideScreen) 4 else 2
-    val rows = shortcuts.chunked(cols)
+    val rows = remember(shortcuts, cols) { shortcuts.chunked(cols) }
+    val headerIconBrush = remember {
+        Brush.linearGradient(colors = listOf(Color(0xFF006A4E), Color(0xFF0EA5E9)))
+    }
 
     Column(
         modifier = modifier
@@ -516,11 +605,7 @@ fun QuickAccessServiceGrid(
                     modifier = Modifier
                         .size(28.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .background(
-                            Brush.linearGradient(
-                                colors = listOf(Color(0xFF006A4E), Color(0xFF0EA5E9))
-                            )
-                        ),
+                        .background(headerIconBrush),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -533,7 +618,7 @@ fun QuickAccessServiceGrid(
                 Text(
                     text = if (isBangla) "দ্রুত প্রবেশ করুন" else "Quick Access",
                     style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Normal,
                         fontSize = 15.sp
                     ),
                     color = MaterialTheme.colorScheme.onBackground
@@ -547,7 +632,7 @@ fun QuickAccessServiceGrid(
                 Text(
                     text = if (isBangla) "৮টি প্রধান সেবা" else "8 Shortcuts",
                     style = MaterialTheme.typography.labelSmall.copy(
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Normal,
                         fontSize = 10.5.sp
                     ),
                     color = ext.brandPrimary,
@@ -570,6 +655,13 @@ fun QuickAccessServiceGrid(
                         val style = categoryColorStyle(item.colorKey)
                         val title = if (isBangla) item.titleBn else item.titleEn
                         val cardTopTint = if (ext.isDark) style.circleBg else style.chipBg
+                        val surfaceColor = MaterialTheme.colorScheme.surface
+                        val tileBgBrush = remember(cardTopTint, surfaceColor) {
+                            Brush.linearGradient(colors = listOf(cardTopTint, surfaceColor))
+                        }
+                        val iconGradBrush = remember(style.iconGradStart, style.iconGradEnd) {
+                            Brush.linearGradient(colors = listOf(style.iconGradStart, style.iconGradEnd))
+                        }
                         Surface(
                             onClick = item.onClick,
                             shape = RoundedCornerShape(13.dp),
@@ -578,7 +670,7 @@ fun QuickAccessServiceGrid(
                                 1.dp,
                                 style.iconTint.copy(alpha = if (ext.isDark) 0.34f else 0.24f)
                             ),
-                            shadowElevation = if (ext.isDark) 0.dp else 1.5.dp,
+                            shadowElevation = 0.dp,
                             modifier = Modifier
                                 .weight(1f)
                                 .minimumInteractiveComponentSize()
@@ -587,11 +679,7 @@ fun QuickAccessServiceGrid(
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .background(
-                                        Brush.linearGradient(
-                                            colors = listOf(cardTopTint, MaterialTheme.colorScheme.surface)
-                                        )
-                                    )
+                                    .background(tileBgBrush)
                                     .padding(horizontal = 10.dp, vertical = 10.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(9.dp)
@@ -612,11 +700,7 @@ fun QuickAccessServiceGrid(
                                         modifier = Modifier
                                             .size(34.dp)
                                             .clip(RoundedCornerShape(10.dp))
-                                            .background(
-                                                Brush.linearGradient(
-                                                    colors = listOf(style.iconGradStart, style.iconGradEnd)
-                                                )
-                                            ),
+                                            .background(iconGradBrush),
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Icon(
@@ -630,7 +714,7 @@ fun QuickAccessServiceGrid(
                                 Text(
                                     text = title,
                                     style = MaterialTheme.typography.labelLarge.copy(
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.Normal,
                                         fontSize = 12.sp,
                                         lineHeight = 15.sp
                                     ),

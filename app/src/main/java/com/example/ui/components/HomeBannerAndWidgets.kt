@@ -45,6 +45,7 @@ import androidx.compose.material.icons.rounded.Emergency
 import androidx.compose.material.icons.rounded.Gavel
 import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.Handshake
+import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.LocalHospital
 import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.Museum
@@ -78,13 +79,15 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import kotlin.math.roundToInt
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
@@ -115,107 +118,109 @@ fun categoryColorStyle(colorKey: String): CategoryColorStyle {
     val isDark = ext.isDark
     val neutralSurface = MaterialTheme.colorScheme.surface
     val neutralBorder = ext.cardBorder
-    return when (colorKey.lowercase()) {
-        "amber" -> CategoryColorStyle(
-            circleBg = if (isDark) Color(0xFF2B2314) else Color(0xFFFEF6E7),
-            iconTint = if (isDark) Color(0xFFFBBF24) else Color(0xFF9A5B08),
-            chipBg = if (isDark) Color(0xFF231C10) else Color(0xFFFDF8EE),
-            cardBgStart = neutralSurface,
-            cardBgEnd = neutralSurface,
-            cardBorder = neutralBorder,
-            iconGradStart = Color(0xFFB45309),
-            iconGradEnd = Color(0xFF9A5006)
-        )
-        "indigo" -> CategoryColorStyle(
-            circleBg = if (isDark) Color(0xFF1B2142) else Color(0xFFEEF1FB),
-            iconTint = if (isDark) Color(0xFFA5B4FC) else Color(0xFF314299),
-            chipBg = if (isDark) Color(0xFF161B36) else Color(0xFFF4F6FC),
-            cardBgStart = neutralSurface,
-            cardBgEnd = neutralSurface,
-            cardBorder = neutralBorder,
-            iconGradStart = Color(0xFF3949AB),
-            iconGradEnd = Color(0xFF283593)
-        )
-        "green" -> CategoryColorStyle(
-            circleBg = if (isDark) Color(0xFF102E22) else Color(0xFFE9F7F1),
-            iconTint = if (isDark) Color(0xFF34D399) else Color(0xFF0A6B4D),
-            chipBg = if (isDark) Color(0xFF0D251B) else Color(0xFFF1FAF6),
-            cardBgStart = neutralSurface,
-            cardBgEnd = neutralSurface,
-            cardBorder = neutralBorder,
-            iconGradStart = Color(0xFF0E7C5B),
-            iconGradEnd = Color(0xFF095D44)
-        )
-        "teal" -> CategoryColorStyle(
-            circleBg = if (isDark) Color(0xFF102E31) else Color(0xFFE8F6F5),
-            iconTint = if (isDark) Color(0xFF2DD4BF) else Color(0xFF0D6962),
-            chipBg = if (isDark) Color(0xFF0D2427) else Color(0xFFF0F9F8),
-            cardBgStart = neutralSurface,
-            cardBgEnd = neutralSurface,
-            cardBorder = neutralBorder,
-            iconGradStart = Color(0xFF0F766E),
-            iconGradEnd = Color(0xFF0B5B55)
-        )
-        "purple" -> CategoryColorStyle(
-            circleBg = if (isDark) Color(0xFF251A3B) else Color(0xFFF3EEFC),
-            iconTint = if (isDark) Color(0xFFC084FC) else Color(0xFF6B21A8),
-            chipBg = if (isDark) Color(0xFF1E1530) else Color(0xFFF7F4FD),
-            cardBgStart = neutralSurface,
-            cardBgEnd = neutralSurface,
-            cardBorder = neutralBorder,
-            iconGradStart = Color(0xFF7E22CE),
-            iconGradEnd = Color(0xFF6319A3)
-        )
-        "cyan" -> CategoryColorStyle(
-            circleBg = if (isDark) Color(0xFF102B3B) else Color(0xFFEAF5FC),
-            iconTint = if (isDark) Color(0xFF38BDF8) else Color(0xFF036094),
-            chipBg = if (isDark) Color(0xFF0D2330) else Color(0xFFF2F9FD),
-            cardBgStart = neutralSurface,
-            cardBgEnd = neutralSurface,
-            cardBorder = neutralBorder,
-            iconGradStart = Color(0xFF0284C7),
-            iconGradEnd = Color(0xFF0369A1)
-        )
-        "orange" -> CategoryColorStyle(
-            circleBg = if (isDark) Color(0xFF2E1D10) else Color(0xFFFEF1E6),
-            iconTint = if (isDark) Color(0xFFFB923C) else Color(0xFFB4430B),
-            chipBg = if (isDark) Color(0xFF24170D) else Color(0xFFFFF6EE),
-            cardBgStart = neutralSurface,
-            cardBgEnd = neutralSurface,
-            cardBorder = neutralBorder,
-            iconGradStart = Color(0xFFD9531E),
-            iconGradEnd = Color(0xFFB4430B)
-        )
-        "pink", "coral" -> CategoryColorStyle(
-            circleBg = if (isDark) Color(0xFF331823) else Color(0xFFFDEEF3),
-            iconTint = if (isDark) Color(0xFFFB7185) else Color(0xFFA9193A),
-            chipBg = if (isDark) Color(0xFF28131C) else Color(0xFFFEF4F7),
-            cardBgStart = neutralSurface,
-            cardBgEnd = neutralSurface,
-            cardBorder = neutralBorder,
-            iconGradStart = Color(0xFFBE123C),
-            iconGradEnd = Color(0xFF9F1239)
-        )
-        "red" -> CategoryColorStyle(
-            circleBg = if (isDark) Color(0xFF361618) else Color(0xFFFDECEC),
-            iconTint = if (isDark) Color(0xFFF87171) else Color(0xFFB32020),
-            chipBg = if (isDark) Color(0xFF2A1113) else Color(0xFFFEF3F3),
-            cardBgStart = neutralSurface,
-            cardBgEnd = neutralSurface,
-            cardBorder = neutralBorder,
-            iconGradStart = Color(0xFFC62828),
-            iconGradEnd = Color(0xFFB71C1C)
-        )
-        else -> CategoryColorStyle(
-            circleBg = if (isDark) Color(0xFF15294A) else Color(0xFFEDF3FC),
-            iconTint = if (isDark) Color(0xFF60A5FA) else Color(0xFF0F4C9E),
-            chipBg = if (isDark) Color(0xFF11213B) else Color(0xFFF4F8FE),
-            cardBgStart = neutralSurface,
-            cardBgEnd = neutralSurface,
-            cardBorder = neutralBorder,
-            iconGradStart = Color(0xFF1356B8),
-            iconGradEnd = Color(0xFF0A3D91)
-        )
+    return remember(colorKey, isDark, neutralSurface, neutralBorder) {
+        when (colorKey.lowercase()) {
+            "amber" -> CategoryColorStyle(
+                circleBg = if (isDark) Color(0xFF2B2314) else Color(0xFFFEF6E7),
+                iconTint = if (isDark) Color(0xFFFBBF24) else Color(0xFF9A5B08),
+                chipBg = if (isDark) Color(0xFF231C10) else Color(0xFFFDF8EE),
+                cardBgStart = neutralSurface,
+                cardBgEnd = neutralSurface,
+                cardBorder = neutralBorder,
+                iconGradStart = Color(0xFFB45309),
+                iconGradEnd = Color(0xFF9A5006)
+            )
+            "indigo" -> CategoryColorStyle(
+                circleBg = if (isDark) Color(0xFF1B2142) else Color(0xFFEEF1FB),
+                iconTint = if (isDark) Color(0xFFA5B4FC) else Color(0xFF314299),
+                chipBg = if (isDark) Color(0xFF161B36) else Color(0xFFF4F6FC),
+                cardBgStart = neutralSurface,
+                cardBgEnd = neutralSurface,
+                cardBorder = neutralBorder,
+                iconGradStart = Color(0xFF3949AB),
+                iconGradEnd = Color(0xFF283593)
+            )
+            "green" -> CategoryColorStyle(
+                circleBg = if (isDark) Color(0xFF102E22) else Color(0xFFE9F7F1),
+                iconTint = if (isDark) Color(0xFF34D399) else Color(0xFF0A6B4D),
+                chipBg = if (isDark) Color(0xFF0D251B) else Color(0xFFF1FAF6),
+                cardBgStart = neutralSurface,
+                cardBgEnd = neutralSurface,
+                cardBorder = neutralBorder,
+                iconGradStart = Color(0xFF0E7C5B),
+                iconGradEnd = Color(0xFF095D44)
+            )
+            "teal" -> CategoryColorStyle(
+                circleBg = if (isDark) Color(0xFF102E31) else Color(0xFFE8F6F5),
+                iconTint = if (isDark) Color(0xFF2DD4BF) else Color(0xFF0D6962),
+                chipBg = if (isDark) Color(0xFF0D2427) else Color(0xFFF0F9F8),
+                cardBgStart = neutralSurface,
+                cardBgEnd = neutralSurface,
+                cardBorder = neutralBorder,
+                iconGradStart = Color(0xFF0F766E),
+                iconGradEnd = Color(0xFF0B5B55)
+            )
+            "purple" -> CategoryColorStyle(
+                circleBg = if (isDark) Color(0xFF251A3B) else Color(0xFFF3EEFC),
+                iconTint = if (isDark) Color(0xFFC084FC) else Color(0xFF6B21A8),
+                chipBg = if (isDark) Color(0xFF1E1530) else Color(0xFFF7F4FD),
+                cardBgStart = neutralSurface,
+                cardBgEnd = neutralSurface,
+                cardBorder = neutralBorder,
+                iconGradStart = Color(0xFF7E22CE),
+                iconGradEnd = Color(0xFF6319A3)
+            )
+            "cyan" -> CategoryColorStyle(
+                circleBg = if (isDark) Color(0xFF102B3B) else Color(0xFFEAF5FC),
+                iconTint = if (isDark) Color(0xFF38BDF8) else Color(0xFF036094),
+                chipBg = if (isDark) Color(0xFF0D2330) else Color(0xFFF2F9FD),
+                cardBgStart = neutralSurface,
+                cardBgEnd = neutralSurface,
+                cardBorder = neutralBorder,
+                iconGradStart = Color(0xFF0284C7),
+                iconGradEnd = Color(0xFF0369A1)
+            )
+            "orange" -> CategoryColorStyle(
+                circleBg = if (isDark) Color(0xFF2E1D10) else Color(0xFFFEF1E6),
+                iconTint = if (isDark) Color(0xFFFB923C) else Color(0xFFB4430B),
+                chipBg = if (isDark) Color(0xFF24170D) else Color(0xFFFFF6EE),
+                cardBgStart = neutralSurface,
+                cardBgEnd = neutralSurface,
+                cardBorder = neutralBorder,
+                iconGradStart = Color(0xFFD9531E),
+                iconGradEnd = Color(0xFFB4430B)
+            )
+            "pink", "coral" -> CategoryColorStyle(
+                circleBg = if (isDark) Color(0xFF331823) else Color(0xFFFDEEF3),
+                iconTint = if (isDark) Color(0xFFFB7185) else Color(0xFFA9193A),
+                chipBg = if (isDark) Color(0xFF28131C) else Color(0xFFFEF4F7),
+                cardBgStart = neutralSurface,
+                cardBgEnd = neutralSurface,
+                cardBorder = neutralBorder,
+                iconGradStart = Color(0xFFBE123C),
+                iconGradEnd = Color(0xFF9F1239)
+            )
+            "red" -> CategoryColorStyle(
+                circleBg = if (isDark) Color(0xFF361618) else Color(0xFFFDECEC),
+                iconTint = if (isDark) Color(0xFFF87171) else Color(0xFFB32020),
+                chipBg = if (isDark) Color(0xFF2A1113) else Color(0xFFFEF3F3),
+                cardBgStart = neutralSurface,
+                cardBgEnd = neutralSurface,
+                cardBorder = neutralBorder,
+                iconGradStart = Color(0xFFC62828),
+                iconGradEnd = Color(0xFFB71C1C)
+            )
+            else -> CategoryColorStyle(
+                circleBg = if (isDark) Color(0xFF15294A) else Color(0xFFEDF3FC),
+                iconTint = if (isDark) Color(0xFF60A5FA) else Color(0xFF0F4C9E),
+                chipBg = if (isDark) Color(0xFF11213B) else Color(0xFFF4F8FE),
+                cardBgStart = neutralSurface,
+                cardBgEnd = neutralSurface,
+                cardBorder = neutralBorder,
+                iconGradStart = Color(0xFF1356B8),
+                iconGradEnd = Color(0xFF0A3D91)
+            )
+        }
     }
 }
 
@@ -242,6 +247,7 @@ fun categoryIconByKey(iconKey: String): ImageVector = when (iconKey.lowercase())
     "energy" -> Icons.Rounded.Bolt
     "eco" -> Icons.Rounded.Park
     "emergency" -> Icons.Rounded.Emergency
+    "fire" -> Icons.Rounded.LocalFireDepartment
     "security" -> Icons.Rounded.Security
     "shield" -> Icons.Rounded.Shield
     "location" -> Icons.Rounded.LocationOn
@@ -288,20 +294,22 @@ fun BangladeshDirectoryHeroBanner(
 ) {
     val ext = LocalGovBdColors.current
     val isDark = ext.isDark
-    val bannerBg = Brush.horizontalGradient(
-        colors = if (isDark) {
-            listOf(Color(0xFF0A2454), Color(0xFF0D3373), Color(0xFF0D4D4A))
-        } else {
-            listOf(Color(0xFF0A3A84), Color(0xFF1152AD), Color(0xFF0E6251))
-        }
-    )
+    val bannerBg = remember(isDark) {
+        Brush.horizontalGradient(
+            colors = if (isDark) {
+                listOf(Color(0xFF0A2454), Color(0xFF0D3373), Color(0xFF0D4D4A))
+            } else {
+                listOf(Color(0xFF0A3A84), Color(0xFF1152AD), Color(0xFF0E6251))
+            }
+        )
+    }
 
     Card(
         onClick = onExploreAllClick,
         shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(containerColor = Color(0xFF0A3A84)),
         border = BorderStroke(1.dp, Color.White.copy(alpha = 0.14f)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = modifier
             .fillMaxWidth()
             .testTag("home_featured_banner")
@@ -343,7 +351,7 @@ fun BangladeshDirectoryHeroBanner(
                     Text(
                         text = if (isBangla) "সরকারি সেবা ও তথ্য ডিরেক্টরি" else "Bangladesh Govt Service Directory",
                         style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.Normal,
                             fontSize = 15.5.sp
                         ),
                         color = Color.White,
@@ -359,7 +367,8 @@ fun BangladeshDirectoryHeroBanner(
                         style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
                         color = Color.White.copy(alpha = 0.86f),
                         maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Justify
                     )
                 }
 
@@ -383,7 +392,7 @@ fun BangladeshDirectoryHeroBanner(
                                 "$totalPortalsCount+"
                             },
                             style = MaterialTheme.typography.labelMedium.copy(
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.Normal,
                                 fontSize = 11.5.sp
                             ),
                             color = Color(0xFF0A3A84),
@@ -416,6 +425,9 @@ fun HomeSectionHeader(
     modifier: Modifier = Modifier
 ) {
     val style = categoryColorStyle(colorKey)
+    val headerIconBrush = remember(style.iconGradStart, style.iconGradEnd) {
+        Brush.linearGradient(colors = listOf(style.iconGradStart, style.iconGradEnd))
+    }
 
     Row(
         modifier = modifier
@@ -433,11 +445,7 @@ fun HomeSectionHeader(
                 modifier = Modifier
                     .size(34.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(
-                        Brush.linearGradient(
-                            colors = listOf(style.iconGradStart, style.iconGradEnd)
-                        )
-                    ),
+                    .background(headerIconBrush),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -455,7 +463,7 @@ fun HomeSectionHeader(
                     Text(
                         text = title,
                         style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.Normal,
                             fontSize = 15.5.sp
                         ),
                         color = MaterialTheme.colorScheme.onBackground,
@@ -472,7 +480,7 @@ fun HomeSectionHeader(
                             Text(
                                 text = countText,
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = FontWeight.Normal,
                                     fontSize = 10.5.sp
                                 ),
                                 color = style.iconTint,
@@ -512,7 +520,7 @@ fun HomeSectionHeader(
                     Text(
                         text = actionLabel,
                         style = MaterialTheme.typography.labelMedium.copy(
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.Normal,
                             fontSize = 11.5.sp
                         ),
                         color = style.iconTint,
@@ -547,13 +555,19 @@ fun CategoryGridTileCard(
     val style = categoryColorStyle(colorKey)
     val surfaceColor = MaterialTheme.colorScheme.surface
     val cardTint = if (ext.isDark) style.chipBg else style.circleBg.copy(alpha = 0.72f)
+    val cardBgBrush = remember(cardTint, surfaceColor) {
+        Brush.linearGradient(colors = listOf(cardTint, surfaceColor))
+    }
+    val iconBoxBrush = remember(style.iconGradStart, style.iconGradEnd) {
+        Brush.linearGradient(colors = listOf(style.iconGradStart, style.iconGradEnd))
+    }
 
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(15.dp),
         colors = CardDefaults.cardColors(containerColor = surfaceColor),
         border = BorderStroke(1.dp, style.iconTint.copy(alpha = if (ext.isDark) 0.30f else 0.22f)),
-        elevation = CardDefaults.cardElevation(defaultElevation = if (ext.isDark) 0.dp else 1.5.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 70.dp)
@@ -562,11 +576,7 @@ fun CategoryGridTileCard(
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .background(
-                    Brush.linearGradient(
-                        colors = listOf(cardTint, surfaceColor)
-                    )
-                )
+                .background(cardBgBrush)
                 .padding(horizontal = 11.dp, vertical = 11.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -592,11 +602,7 @@ fun CategoryGridTileCard(
                     modifier = Modifier
                         .size(38.dp)
                         .clip(RoundedCornerShape(11.dp))
-                        .background(
-                            Brush.linearGradient(
-                                colors = listOf(style.iconGradStart, style.iconGradEnd)
-                            )
-                        ),
+                        .background(iconBoxBrush),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -617,7 +623,7 @@ fun CategoryGridTileCard(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.labelLarge.copy(
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Normal,
                         fontSize = 12.5.sp,
                         lineHeight = 16.sp
                     ),
@@ -638,7 +644,7 @@ fun CategoryGridTileCard(
                                 Text(
                                     text = countText,
                                     style = MaterialTheme.typography.labelSmall.copy(
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.Normal,
                                         fontSize = 10.sp
                                     ),
                                     color = style.iconTint,
@@ -693,53 +699,88 @@ private val STATUTORY_GOVT_NON_GOV_DOMAINS = listOf(
     "grameenbank-bd.org", "icb.org.bd", "bsec.gov.bd", "mygov.bd"
 )
 
+private val NON_GOVT_ENTITY_CATEGORIES = setOf(
+    "org_federation",
+    "org_edu_institutions",
+    "org_museum"
+)
+
+private val GOVT_ENTITY_CATEGORIES = setOf(
+    "forces",
+    "ministries",
+    "divisions_districts",
+    "city_corporations",
+    "org_education_board",
+    "org_banks_finance",
+    "org_corporation",
+    "org_commission",
+    "org_authority",
+    "org_department",
+    "org_board",
+    "org_bureau",
+    "cat_essential",
+    "cat_land",
+    "cat_education",
+    "cat_finance_tax",
+    "cat_health",
+    "cat_transport_jobs",
+    "cat_ministries"
+)
+
+private val PRIVATE_BANK_CATEGORIES = setOf("private_conventional", "private_islamic")
+
 fun isLikelyGovtEntity(url: String, categoryId: String): Boolean {
     val lowerUrl = url.lowercase()
     val lowerCat = categoryId.lowercase()
     if (lowerUrl.contains(".gov.bd") || lowerUrl.contains(".mil.bd")) return true
     if (STATUTORY_GOVT_NON_GOV_DOMAINS.any { lowerUrl.contains(it) }) return true
-    if (lowerCat in setOf(
-            "org_federation",
-            "org_edu_institutions",
-            "org_museum"
-        )
-    ) {
-        return false
-    }
-    if (lowerCat in setOf(
-            "forces",
-            "ministries",
-            "divisions_districts",
-            "city_corporations",
-            "org_education_board",
-            "org_banks_finance",
-            "org_corporation",
-            "org_commission",
-            "org_authority",
-            "org_department",
-            "org_board",
-            "org_bureau",
-            "cat_essential",
-            "cat_land",
-            "cat_education",
-            "cat_finance_tax",
-            "cat_health",
-            "cat_transport_jobs",
-            "cat_ministries"
-        )
-    ) {
-        return true
-    }
+    if (lowerCat in NON_GOVT_ENTITY_CATEGORIES) return false
+    if (lowerCat in GOVT_ENTITY_CATEGORIES) return true
     return false
 }
 
 fun isLikelyGovtEntity(item: com.example.model.HomeOrgItem): Boolean {
-    if (item.bankCategory in setOf("private_conventional", "private_islamic") ||
-        item.id == "bank_grameen"
-    ) {
+    if (item.bankCategory in PRIVATE_BANK_CATEGORIES || item.id == "bank_grameen") {
         return false
     }
     return isLikelyGovtEntity(item.url, item.categoryId)
+}
+
+@Composable
+private fun OrganizationLogoFallbackBadge(
+    isGovtEntity: Boolean,
+    govtSealPath: String?,
+    contentDescription: String,
+    style: CategoryColorStyle,
+    fallbackIcon: ImageVector,
+    size: Dp
+) {
+    if (isGovtEntity) {
+        com.example.ui.components.CustomOrBundledLogoImage(
+            pathOrUrl = govtSealPath,
+            fallbackRes = R.drawable.ic_bd_govt_seal,
+            contentDescription = contentDescription,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .fillMaxSize()
+                .let { if (!govtSealPath.isNullOrBlank()) it.clip(CircleShape) else it }
+        )
+    } else {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(10.dp))
+                .background(style.circleBg),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = fallbackIcon,
+                contentDescription = contentDescription,
+                tint = style.iconTint,
+                modifier = Modifier.size(size * 0.52f)
+            )
+        }
+    }
 }
 
 @Composable
@@ -755,22 +796,34 @@ fun OrganizationLogoView(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val density = LocalDensity.current
+    val sizePx = remember(density, size) {
+        with(density) { size.toPx().roundToInt().coerceAtLeast(64) }
+    }
     val style = categoryColorStyle(colorKey)
     val govtSealPath = LocalCustomLogos.current.govtSealPath
-    val customSealBitmap = rememberCustomBitmap(govtSealPath)
     val bundledLogoRes = remember(itemId, portalUrl, logoUrl) {
         resolveBundledLogoRes(id = itemId, url = portalUrl, logoUrl = logoUrl)
     }
-    val resolvedLogoUrl = remember(itemId, portalUrl, logoUrl, isGovtEntity) {
-        val official = resolveOfficialLogoUrl(id = itemId, url = portalUrl, logoUrl = logoUrl)
-        if (!official.isNullOrBlank()) {
-            official
+    val resolvedLogoUrl = remember(itemId, portalUrl, logoUrl, isGovtEntity, bundledLogoRes) {
+        if (bundledLogoRes != null) {
+            null
         } else {
-            val normalized = normalizeOfficialLogoUrl(logoUrl)
-            if (normalized.isNotBlank() && !(isGovtEntity && isGenericFaviconUrl(normalized))) {
-                normalized
+            val cachedAsset = resolveCachedAssetLogoUri(id = itemId, url = portalUrl, logoUrl = logoUrl)
+            if (!cachedAsset.isNullOrBlank()) {
+                cachedAsset
             } else {
-                null
+                val official = resolveOfficialLogoUrl(id = itemId, url = portalUrl, logoUrl = logoUrl)
+                if (!official.isNullOrBlank()) {
+                    official
+                } else {
+                    val normalized = normalizeOfficialLogoUrl(logoUrl)
+                    if (normalized.isNotBlank() && !(isGovtEntity && isGenericFaviconUrl(normalized))) {
+                        normalized
+                    } else {
+                        null
+                    }
+                }
             }
         }
     }
@@ -778,7 +831,9 @@ fun OrganizationLogoView(
         val trimmed = resolvedLogoUrl?.trim().orEmpty()
         when {
             trimmed.isBlank() -> null
-            trimmed.startsWith("http://", true) || trimmed.startsWith("https://", true) -> trimmed
+            trimmed.startsWith("http://", true) ||
+                trimmed.startsWith("https://", true) ||
+                trimmed.startsWith("file:///android_asset/", true) -> trimmed
             trimmed.startsWith("data:image", true) && trimmed.contains("base64,") -> {
                 runCatching {
                     android.util.Base64.decode(trimmed.substringAfter("base64,"), android.util.Base64.DEFAULT)
@@ -787,34 +842,25 @@ fun OrganizationLogoView(
             else -> File(trimmed)
         }
     }
-
-    @Composable
-    fun SmartFallbackBadge() {
-        if (isGovtEntity) {
-            com.example.ui.components.CustomOrBundledLogoImage(
-                pathOrUrl = govtSealPath,
-                fallbackRes = R.drawable.ic_bd_govt_seal,
-                contentDescription = contentDescription,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .let { if (!govtSealPath.isNullOrBlank()) it.clip(CircleShape) else it }
-            )
+    val imageRequest = remember(context, modelData, sizePx) {
+        if (modelData == null) {
+            null
         } else {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(style.circleBg),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = fallbackIcon,
-                    contentDescription = contentDescription,
-                    tint = style.iconTint,
-                    modifier = Modifier.size(size * 0.52f)
-                )
-            }
+            ImageRequest.Builder(context)
+                .data(modelData)
+                .size(sizePx, sizePx)
+                .apply {
+                    if (modelData is String &&
+                        (modelData.startsWith("http://", true) || modelData.startsWith("https://", true))
+                    ) {
+                        addHeader(
+                            "User-Agent",
+                            "SmartSebaBD/1.0 (https://bangladesh.gov.bd; Android)"
+                        )
+                    }
+                }
+                .crossfade(false)
+                .build()
         }
     }
 
@@ -849,31 +895,43 @@ fun OrganizationLogoView(
                         modifier = Modifier.fillMaxSize()
                     )
                 }
-                modelData != null -> {
+                imageRequest != null -> {
                     SubcomposeAsyncImage(
-                        model = ImageRequest.Builder(context)
-                            .data(modelData)
-                            .apply {
-                                if (modelData is String &&
-                                    (modelData.startsWith("http://", true) || modelData.startsWith("https://", true))
-                                ) {
-                                    addHeader(
-                                        "User-Agent",
-                                        "SmartSebaBD/1.0 (https://bangladesh.gov.bd; Android)"
-                                    )
-                                }
-                            }
-                            .crossfade(true)
-                            .build(),
+                        model = imageRequest,
                         contentDescription = contentDescription,
                         contentScale = ContentScale.Fit,
-                        loading = { SmartFallbackBadge() },
-                        error = { SmartFallbackBadge() },
+                        loading = {
+                            OrganizationLogoFallbackBadge(
+                                isGovtEntity = isGovtEntity,
+                                govtSealPath = govtSealPath,
+                                contentDescription = contentDescription,
+                                style = style,
+                                fallbackIcon = fallbackIcon,
+                                size = size
+                            )
+                        },
+                        error = {
+                            OrganizationLogoFallbackBadge(
+                                isGovtEntity = isGovtEntity,
+                                govtSealPath = govtSealPath,
+                                contentDescription = contentDescription,
+                                style = style,
+                                fallbackIcon = fallbackIcon,
+                                size = size
+                            )
+                        },
                         modifier = Modifier.fillMaxSize()
                     )
                 }
                 else -> {
-                    SmartFallbackBadge()
+                    OrganizationLogoFallbackBadge(
+                        isGovtEntity = isGovtEntity,
+                        govtSealPath = govtSealPath,
+                        contentDescription = contentDescription,
+                        style = style,
+                        fallbackIcon = fallbackIcon,
+                        size = size
+                    )
                 }
             }
         }
@@ -891,7 +949,8 @@ fun HomeOrgListCard(
     isGovtEntity: Boolean = isLikelyGovtEntity(item),
     onTogglePin: () -> Unit,
     onOpenPortal: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    logoItemIdOverride: String? = null
 ) {
     val ext = LocalGovBdColors.current
     val haptic = LocalHapticFeedback.current
@@ -906,12 +965,18 @@ fun HomeOrgListCard(
     }
     val surfaceColor = MaterialTheme.colorScheme.surface
     val cardWash = if (ext.isDark) style.chipBg.copy(alpha = 0.55f) else style.chipBg
+    val cardWashBrush = remember(cardWash, surfaceColor) {
+        Brush.verticalGradient(colors = listOf(cardWash, surfaceColor))
+    }
+    val accentBarBrush = remember(style.iconGradStart, style.iconGradEnd) {
+        Brush.horizontalGradient(colors = listOf(style.iconGradStart, style.iconGradEnd))
+    }
 
     Surface(
         shape = RoundedCornerShape(15.dp),
         color = surfaceColor,
         border = BorderStroke(if (isPinned) 1.5.dp else 1.dp, borderTint),
-        shadowElevation = if (ext.isDark) 0.dp else 1.5.dp,
+        shadowElevation = 0.dp,
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(15.dp))
@@ -927,21 +992,13 @@ fun HomeOrgListCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(cardWash, surfaceColor)
-                    )
-                )
+                .background(cardWashBrush)
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(2.5.dp)
-                    .background(
-                        Brush.horizontalGradient(
-                            colors = listOf(style.iconGradStart, style.iconGradEnd)
-                        )
-                    )
+                    .background(accentBarBrush)
             )
             Column(
                 modifier = Modifier
@@ -959,8 +1016,8 @@ fun HomeOrgListCard(
                     contentDescription = title,
                     size = 44.dp,
                     isGovtEntity = isGovtEntity,
-                    itemId = item.id,
-                    portalUrl = item.url
+                    itemId = logoItemIdOverride ?: item.id,
+                    portalUrl = if (logoItemIdOverride != null) "" else item.url
                 )
 
                 Spacer(modifier = Modifier.width(12.dp))
@@ -970,7 +1027,7 @@ fun HomeOrgListCard(
                         text = title,
                         style = MaterialTheme.typography.titleSmall.copy(
                             fontSize = 14.5.sp,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Normal
                         ),
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 2,
@@ -993,7 +1050,8 @@ fun HomeOrgListCard(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
+                            textAlign = TextAlign.Justify
                         )
                     }
                 }
@@ -1024,7 +1082,7 @@ fun HomeOrgListCard(
                         Text(
                             text = if (isBangla) "অফিসিয়াল ওয়েবসাইট" else "Official Website",
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = FontWeight.Normal,
                                 fontSize = 10.5.sp
                             ),
                             color = if (isGovtEntity) ext.verifiedText else style.iconTint,
@@ -1042,7 +1100,7 @@ fun HomeOrgListCard(
                         Text(
                             text = if (isBangla) "হটলাইন: ${item.hotline}" else "Hotline: ${item.hotline}",
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.Normal,
                                 fontSize = 10.5.sp
                             ),
                             color = ext.emergencyAccent,
@@ -1066,9 +1124,8 @@ fun HomeOrgListCard(
                 Text(
                     text = item.domainDisplay,
                     style = MaterialTheme.typography.labelSmall.copy(
-                        fontFamily = FontFamily.Monospace,
                         fontSize = 11.5.sp,
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.Normal
                     ),
                     color = ext.verifiedText,
                     maxLines = 1,
@@ -1122,7 +1179,7 @@ fun HomeOrgListCard(
                         ) {
                             Text(
                                 text = if (isBangla) "খুলুন" else "Open",
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                 color = Color.White,
                                 maxLines = 1
                             )
@@ -1158,6 +1215,9 @@ fun BankShowcaseGridCard(
 
     val surfaceColor = MaterialTheme.colorScheme.surface
     val cardWash = if (ext.isDark) style.chipBg.copy(alpha = 0.55f) else style.chipBg
+    val cardBgBrush = remember(cardWash, surfaceColor) {
+        Brush.verticalGradient(colors = listOf(cardWash, surfaceColor))
+    }
 
     Surface(
         shape = RoundedCornerShape(15.dp),
@@ -1166,7 +1226,7 @@ fun BankShowcaseGridCard(
             if (isPinned) 1.5.dp else 1.dp,
             if (isPinned) ext.amberText.copy(alpha = 0.65f) else style.iconTint.copy(alpha = if (ext.isDark) 0.28f else 0.20f)
         ),
-        shadowElevation = if (ext.isDark) 0.dp else 1.5.dp,
+        shadowElevation = 0.dp,
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(15.dp))
@@ -1182,11 +1242,7 @@ fun BankShowcaseGridCard(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(cardWash, surfaceColor)
-                    )
-                )
+                .background(cardBgBrush)
                 .padding(11.dp),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
@@ -1225,7 +1281,7 @@ fun BankShowcaseGridCard(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Normal,
                         fontSize = 12.5.sp,
                         lineHeight = 16.5.sp
                     ),
@@ -1237,7 +1293,6 @@ fun BankShowcaseGridCard(
                 Text(
                     text = item.domainDisplay,
                     style = MaterialTheme.typography.labelSmall.copy(
-                        fontFamily = FontFamily.Monospace,
                         fontSize = 10.5.sp
                     ),
                     color = ext.verifiedText,
@@ -1264,7 +1319,7 @@ fun BankShowcaseGridCard(
                 ) {
                     Text(
                         text = if (isBangla) "ভিজিট করুন" else "Visit",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                         color = ext.brandPrimary,
                         maxLines = 1,
                         softWrap = false
@@ -1303,7 +1358,7 @@ fun PinnedHomeShortcutCard(
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(1.dp, ext.brandPrimary.copy(alpha = 0.25f)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = modifier
             .fillMaxWidth()
             .testTag("pinned_home_card_${entry.id}")
@@ -1348,7 +1403,7 @@ fun PinnedHomeShortcutCard(
             Text(
                 text = title,
                 style = MaterialTheme.typography.labelLarge.copy(
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Normal,
                     fontSize = 12.5.sp,
                     lineHeight = 16.sp
                 ),

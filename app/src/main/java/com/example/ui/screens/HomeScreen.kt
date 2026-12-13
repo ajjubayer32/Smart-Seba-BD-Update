@@ -25,27 +25,35 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.AccountBalance
+import androidx.compose.material.icons.rounded.AccountBalanceWallet
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.Balance
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Business
 import androidx.compose.material.icons.rounded.DirectionsBus
 import androidx.compose.material.icons.rounded.Emergency
+import androidx.compose.material.icons.rounded.Engineering
 import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.LocalHospital
 import androidx.compose.material.icons.rounded.LocalPhone
+import androidx.compose.material.icons.rounded.LocalPolice
+import androidx.compose.material.icons.rounded.LocalPostOffice
 import androidx.compose.material.icons.rounded.LocationCity
 import androidx.compose.material.icons.rounded.LocationOn
+import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.SimCard
 import androidx.compose.material.icons.rounded.Spa
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.VerifiedUser
@@ -76,6 +84,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.data.GovDirectoryRepository
+import com.example.model.RelatedServiceItem
 import com.example.model.SearchSuggestion
 import com.example.ui.GovBdUiState
 import com.example.ui.components.CompactPortalCard
@@ -84,6 +94,7 @@ import com.example.ui.components.HomeSectionHeader
 import com.example.ui.components.OrganizationLogoView
 import com.example.ui.components.QuickAccessServiceGrid
 import com.example.ui.components.RecentSearchesPanel
+import com.example.ui.components.RelatedServicesSectionCard
 import com.example.ui.components.SearchSuggestionsPanel
 import com.example.ui.components.SmartSebaHeroBanner
 import com.example.ui.components.buildDefaultQuickAccessShortcuts
@@ -109,12 +120,14 @@ fun HomeScreen(
     onOpenBangladesh: (divisionId: String?, districtId: String?, upazilaId: String?) -> Unit,
     onOpenHelplines: () -> Unit,
     onDialNumber: (String) -> Unit,
+    onCopyText: (label: String, text: String) -> Unit = { _, _ -> },
     searchFocusRequester: FocusRequester,
     listState: LazyListState = rememberLazyListState(),
     onSearchSubmit: (String) -> Unit = {},
     onSelectRecentSearch: (String) -> Unit = {},
     onRemoveRecentSearch: (String) -> Unit = {},
     onClearRecentSearches: () -> Unit = {},
+    onRelatedClick: (RelatedServiceItem) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val isBangla = uiState.isBangla
@@ -122,9 +135,24 @@ fun HomeScreen(
     var isSearchFocused by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
-    val totalPortalsCount = remember(uiState) {
+    val totalPortalsCount = remember(
+        uiState.allHomeOrgItems.size,
+        uiState.allWebsites.size,
+        uiState.allCitizenServices.size,
+        uiState.forcesAgencies.size,
+        uiState.ministriesDirectory.size,
+        uiState.medicalHospitals.size,
+        uiState.publicUniversityDirectory?.totalCount,
+        uiState.privateInternationalUniversityDirectory?.totalCount,
+        uiState.mfsServices.size,
+        uiState.mobileOperatorsData?.operators?.size
+    ) {
         uiState.allHomeOrgItems.size + uiState.allWebsites.size + uiState.allCitizenServices.size +
-            uiState.forcesAgencies.size + uiState.ministriesDirectory.size + uiState.medicalHospitals.size
+            uiState.forcesAgencies.size + uiState.ministriesDirectory.size + uiState.medicalHospitals.size +
+            (uiState.publicUniversityDirectory?.totalCount ?: 0) +
+            (uiState.privateInternationalUniversityDirectory?.totalCount ?: 0) +
+            uiState.mfsServices.size +
+            (uiState.mobileOperatorsData?.operators?.size ?: 0)
     }
 
     val previewForces = remember(uiState.forcesAgencies) {
@@ -140,10 +168,57 @@ fun HomeScreen(
         HomeSectionDataBuilder.buildCitizenQuickShortcuts().take(6)
     }
     val popularPortalRows = remember { HomeSectionDataBuilder.buildPopularPortalRows() }
+    val nagorikSebaExtras = remember(
+        isSearching,
+        uiState.homeFilteredCitizenServices,
+        uiState.homeFilteredNagorikSeba
+    ) {
+        if (!isSearching) {
+            emptyList()
+        } else {
+            val citizenUrls = uiState.homeFilteredCitizenServices
+                .map { GovDirectoryRepository.normalizeUrlKey(it.url) }
+                .toHashSet()
+            uiState.homeFilteredNagorikSeba.filter {
+                GovDirectoryRepository.normalizeUrlKey(it.url) !in citizenUrls
+            }
+        }
+    }
+    val citizenTiles = remember(citizenShortcuts, uiState.citizenServiceCategories, isBangla) {
+        citizenShortcuts.map { sc ->
+            HomeTileSpec(
+                id = sc.id,
+                titleBn = sc.titleBn,
+                titleEn = sc.titleEn,
+                subtitleBn = sc.subtitleBn,
+                subtitleEn = sc.subtitleEn,
+                portalUrl = sc.url,
+                colorKey = sc.colorKey,
+                iconKey = sc.iconKey
+            ) {
+                val url = sc.url
+                val catId = sc.citizenCategoryId
+                when {
+                    url != null -> onOpenUrl(if (isBangla) sc.titleBn else sc.titleEn, url)
+                    catId != null -> {
+                        val cat = uiState.citizenServiceCategories.firstOrNull { it.id == catId }
+                        if (cat != null) {
+                            onOpenCategoryDetail(CategoryDetailTarget.CitizenCategoryDetail(cat))
+                        } else {
+                            onOpenCitizenServices()
+                        }
+                    }
+                    else -> onOpenCitizenServices()
+                }
+            }
+        }
+    }
 
-    val scrollToHomeItemKey: (String, Int) -> Unit = { key, fallbackIdx ->
-        val idx = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == key }?.index ?: fallbackIdx
-        scope.launch { listState.animateScrollToItem(idx) }
+    val scrollToHomeItemKey: (String, Int) -> Unit = remember(listState, scope) {
+        { key, fallbackIdx ->
+            val idx = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == key }?.index ?: fallbackIdx
+            scope.launch { listState.animateScrollToItem(idx) }
+        }
     }
 
     BoxWithConstraints(
@@ -163,7 +238,7 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             // Full-width, edge-to-edge 16:9 Hero Banner
-            item(key = "sec_0_hero_banner") {
+            item(key = "sec_0_hero_banner", contentType = "hero_banner") {
                 SmartSebaHeroBanner(
                     isBangla = isBangla,
                     isSearching = isSearching,
@@ -182,7 +257,7 @@ fun HomeScreen(
             }
 
             if (isSearchFocused && !isSearching && uiState.recentSearchQueries.isNotEmpty()) {
-                homeItem(key = "sec_0_recent_searches") {
+                homeItem(key = "sec_0_recent_searches", contentType = "recent_searches") {
                     RecentSearchesPanel(
                         recentSearches = uiState.recentSearchQueries,
                         isBangla = isBangla,
@@ -196,12 +271,14 @@ fun HomeScreen(
                 }
             }
 
-            if (isSearching && uiState.homeSearchSuggestions.isNotEmpty()) {
-                homeItem(key = "sec_0_suggestions") {
+            if (isSearching && (uiState.homeSearchSuggestions.isNotEmpty() || uiState.homeRelatedServices.isNotEmpty())) {
+                homeItem(key = "sec_0_suggestions", contentType = "search_suggestions") {
                     SearchSuggestionsPanel(
                         suggestions = uiState.homeSearchSuggestions,
                         isBangla = isBangla,
-                        onSuggestionClick = onSuggestionClick
+                        onSuggestionClick = onSuggestionClick,
+                        relatedServices = uiState.homeRelatedServices,
+                        onRelatedClick = onRelatedClick
                     )
                 }
             }
@@ -209,6 +286,7 @@ fun HomeScreen(
             if (isSearching) {
                 renderGlobalSearchResults(
                     uiState = uiState,
+                    nagorikSebaExtras = nagorikSebaExtras,
                     isBangla = isBangla,
                     onSearchQueryChange = onSearchQueryChange,
                     onSearchSubmit = onSearchSubmit,
@@ -218,15 +296,15 @@ fun HomeScreen(
                     onToggleBookmark = onToggleBookmark,
                     onTogglePin = onTogglePin,
                     onOpenBangladesh = onOpenBangladesh,
-                    onDialNumber = onDialNumber
+                    onDialNumber = onDialNumber,
+                    onCopyText = onCopyText,
+                    onRelatedClick = onRelatedClick
                 )
             } else {
                 // Quick Access unified 8-shortcut table
-                homeItem(key = "sec_0_quick_access_grid") {
-                    QuickAccessServiceGrid(
-                        isBangla = isBangla,
-                        isWideScreen = gridCols >= 3,
-                        shortcuts = buildDefaultQuickAccessShortcuts(
+                homeItem(key = "sec_0_quick_access_grid", contentType = "quick_access_grid") {
+                    val shortcuts = remember(uiState, onOpenUrl, onOpenCategoryDetail) {
+                        buildDefaultQuickAccessShortcuts(
                             onOpenUrl = onOpenUrl,
                             onOpenAllCategories = { onOpenCategoryDetail(CategoryDetailTarget.AllOrgCategories) },
                             onOpenHealth = {
@@ -250,11 +328,16 @@ fun HomeScreen(
                                 )
                             }
                         )
+                    }
+                    QuickAccessServiceGrid(
+                        isBangla = isBangla,
+                        isWideScreen = gridCols >= 3,
+                        shortcuts = shortcuts
                     )
                 }
 
                 // 1. জনপ্রিয় সেবা (Popular Services — Horizontal scrollable strip)
-                homeItem(key = "sec_1_popular_header") {
+                homeItem(key = "sec_1_popular_header", contentType = "home_section_header") {
                     HomeSectionHeader(
                         title = if (isBangla) "জনপ্রিয় সেবা" else "Popular Services",
                         subtitle = if (isBangla) "সর্বাধিক ব্যবহৃত সরকারি পোর্টাল" else "Most frequently used official portals",
@@ -266,7 +349,7 @@ fun HomeScreen(
                         modifier = Modifier.testTag("home_popular_section_header")
                     )
                 }
-                homeItem(key = "sec_1_popular_strip") {
+                homeItem(key = "sec_1_popular_strip", contentType = "popular_strip") {
                     HomePopularHorizontalStrip(
                         portals = popularPortalRows,
                         isBangla = isBangla,
@@ -275,7 +358,7 @@ fun HomeScreen(
                 }
 
                 // 2. নাগরিক সেবা (Citizen Services — Unified 6-item directory table + View All)
-                homeItem(key = "sec_2_citizen_header") {
+                homeItem(key = "sec_2_citizen_header", contentType = "home_section_header") {
                     HomeSectionHeader(
                         title = if (isBangla) "নাগরিক সেবা" else "Citizen Services",
                         subtitle = if (isBangla) "এনআইডি, জন্ম নিবন্ধন, পাসপোর্ট ও ভূমিসেবা" else "Daily essential citizen portals",
@@ -288,34 +371,7 @@ fun HomeScreen(
                         modifier = Modifier.testTag("home_citizen_section_header")
                     )
                 }
-                homeItem(key = "sec_2_citizen_panel") {
-                    val citizenTiles = citizenShortcuts.map { sc ->
-                        HomeTileSpec(
-                            id = sc.id,
-                            titleBn = sc.titleBn,
-                            titleEn = sc.titleEn,
-                            subtitleBn = sc.subtitleBn,
-                            subtitleEn = sc.subtitleEn,
-                            portalUrl = sc.url,
-                            colorKey = sc.colorKey,
-                            iconKey = sc.iconKey
-                        ) {
-                            val url = sc.url
-                            val catId = sc.citizenCategoryId
-                            when {
-                                url != null -> onOpenUrl(if (isBangla) sc.titleBn else sc.titleEn, url)
-                                catId != null -> {
-                                    val cat = uiState.citizenServiceCategories.firstOrNull { it.id == catId }
-                                    if (cat != null) {
-                                        onOpenCategoryDetail(CategoryDetailTarget.CitizenCategoryDetail(cat))
-                                    } else {
-                                        onOpenCitizenServices()
-                                    }
-                                }
-                                else -> onOpenCitizenServices()
-                            }
-                        }
-                    }
+                homeItem(key = "sec_2_citizen_panel", contentType = "citizen_panel") {
                     HomeCitizenCompactPanel(
                         items = citizenTiles,
                         isBangla = isBangla,
@@ -325,7 +381,7 @@ fun HomeScreen(
 
                 // 3. বাহিনী (Forces — [Police] [Army] [Navy] [Air Force] with original logos + View All)
                 if (previewForces.isNotEmpty()) {
-                    homeItem(key = "sec_3_forces_header") {
+                    homeItem(key = "sec_3_forces_header", contentType = "home_section_header") {
                         HomeSectionHeader(
                             title = if (isBangla) "বাহিনী" else "Forces",
                             subtitle = if (isBangla) "প্রতিষ্ঠানের বিস্তারিত পোর্টাল, ইউনিট ও নিয়োগ" else "Official websites, units & recruitment",
@@ -338,7 +394,7 @@ fun HomeScreen(
                             modifier = Modifier.testTag("home_forces_section_header")
                         )
                     }
-                    homeItem(key = "sec_3_forces_preview") {
+                    homeItem(key = "sec_3_forces_preview", contentType = "forces_preview") {
                         HomeForcesPreviewGrid(
                             forces = previewForces,
                             isBangla = isBangla,
@@ -354,7 +410,7 @@ fun HomeScreen(
 
                 // 4. সরকারি ব্যাংক (Government Banks — Unified key-bank list with original logos + View All)
                 if (previewBanks.isNotEmpty()) {
-                    homeItem(key = "sec_4_banks_header") {
+                    homeItem(key = "sec_4_banks_header", contentType = "home_section_header") {
                         HomeSectionHeader(
                             title = if (isBangla) "ব্যাংক ও আর্থিক সেবা" else "Banks & Finance",
                             subtitle = if (isBangla) "কেন্দ্রীয়, রাষ্ট্রায়ত্ত, বিশেষায়িত ও বেসরকারি ব্যাংক" else "Central, state, specialized & private banks",
@@ -367,7 +423,7 @@ fun HomeScreen(
                             modifier = Modifier.testTag("home_banks_section_header")
                         )
                     }
-                    homeItem(key = "sec_4_banks_panel") {
+                    homeItem(key = "sec_4_banks_panel", contentType = "home_list_panel") {
                         val ext = LocalGovBdColors.current
                         val blueAccent = categoryColorStyle("blue").iconTint
                         HomeUnifiedListPanel(
@@ -394,7 +450,7 @@ fun HomeScreen(
 
                 // 5. পুলিশ ও আইনশৃঙ্খলা (Police & Law Enforcement — Compact horizontal official logo chips)
                 if (policeLawUnits.isNotEmpty()) {
-                    homeItem(key = "sec_5_police_law_header") {
+                    homeItem(key = "sec_5_police_law_header", contentType = "home_section_header") {
                         HomeSectionHeader(
                             title = if (isBangla) "পুলিশ ও আইনশৃঙ্খলা" else "Police & Law Enforcement",
                             subtitle = if (isBangla) "হাইওয়ে, ট্যুরিস্ট, সিআইডি, পিবিআই, সিটিটিসি ও র‍্যাব" else "Highway, Tourist, CID, PBI, CTTC & RAB",
@@ -405,7 +461,7 @@ fun HomeScreen(
                             onActionClick = { onOpenCategoryDetail(CategoryDetailTarget.AllForces) }
                         )
                     }
-                    homeItem(key = "sec_5_police_law_chips") {
+                    homeItem(key = "sec_5_police_law_chips", contentType = "police_chips") {
                         HomePoliceUnitsChipsStrip(
                             units = policeLawUnits.take(6),
                             isBangla = isBangla,
@@ -417,7 +473,7 @@ fun HomeScreen(
                 }
 
                 // 6. শিক্ষা (Education — Unified list panel)
-                homeItem(key = "sec_6_edu_header") {
+                homeItem(key = "sec_6_edu_header", contentType = "home_section_header") {
                     HomeSectionHeader(
                         title = if (isBangla) "শিক্ষা" else "Education",
                         icon = Icons.Rounded.School,
@@ -427,7 +483,7 @@ fun HomeScreen(
                         onActionClick = { onOpenCategoryDetail(CategoryDetailTarget.AllEducationBoards) }
                     )
                 }
-                homeItem(key = "sec_6_edu_panel") {
+                homeItem(key = "sec_6_edu_panel", contentType = "home_list_panel") {
                     val ext = LocalGovBdColors.current
                     val purpleAccent = categoryColorStyle("purple").iconTint
                     HomeUnifiedListPanel(
@@ -439,6 +495,9 @@ fun HomeScreen(
                             badgeText = formatStatCount(uiState.educationBoards.size.coerceAtLeast(11), isBangla),
                             icon = Icons.Rounded.School,
                             colorKey = "purple",
+                            itemId = "home_edu_boards_highlight_card",
+                            portalUrl = "https://dhakaeducationboard.gov.bd",
+                            useLogoView = true,
                             testTag = "home_edu_boards_highlight_card",
                             onClick = { onOpenCategoryDetail(CategoryDetailTarget.AllEducationBoards) }
                         )
@@ -488,14 +547,14 @@ fun HomeScreen(
                 }
 
                 // 7. স্বাস্থ্য (Health — Unified list panel)
-                homeItem(key = "sec_7_health_header") {
+                homeItem(key = "sec_7_health_header", contentType = "home_section_header") {
                     HomeSectionHeader(
                         title = if (isBangla) "স্বাস্থ্য" else "Health",
                         icon = Icons.Rounded.LocalHospital,
                         colorKey = "pink"
                     )
                 }
-                homeItem(key = "sec_7_health_panel") {
+                homeItem(key = "sec_7_health_panel", contentType = "home_list_panel") {
                     val ext = LocalGovBdColors.current
                     val pinkAccent = categoryColorStyle("pink").iconTint
                     HomeUnifiedListPanel(
@@ -527,6 +586,9 @@ fun HomeScreen(
                             subtitle = if (isBangla) "সুরক্ষা, স্বাস্থ্য বাতায়ন ও বিশেষায়িত হাসপাতাল" else "Surokkha, 16263 & Medical Portals",
                             icon = Icons.Rounded.LocalHospital,
                             colorKey = "green",
+                            itemId = "home_tile_hlt_vac",
+                            portalUrl = "https://surokkha.gov.bd",
+                            useLogoView = true,
                             testTag = "home_tile_hlt_vac",
                             onClick = {
                                 onOpenCategoryDetail(
@@ -556,14 +618,14 @@ fun HomeScreen(
                 }
 
                 // 8. ভূমি ও কৃষি (Land & Agriculture — Unified list panel)
-                homeItem(key = "sec_8_land_agri_header") {
+                homeItem(key = "sec_8_land_agri_header", contentType = "home_section_header") {
                     HomeSectionHeader(
                         title = if (isBangla) "ভূমি ও কৃষি" else "Land & Agriculture",
                         icon = Icons.Rounded.Spa,
                         colorKey = "green"
                     )
                 }
-                homeItem(key = "sec_8_land_agri_panel") {
+                homeItem(key = "sec_8_land_agri_panel", contentType = "home_list_panel") {
                     val ext = LocalGovBdColors.current
                     val greenAccent = categoryColorStyle("green").iconTint
                     HomeUnifiedListPanel(
@@ -614,14 +676,14 @@ fun HomeScreen(
                 }
 
                 // 9. চাকরি ও নিয়োগ (Jobs & Recruitment — Unified list panel)
-                homeItem(key = "sec_9_jobs_header") {
+                homeItem(key = "sec_9_jobs_header", contentType = "home_section_header") {
                     HomeSectionHeader(
                         title = if (isBangla) "চাকরি ও নিয়োগ" else "Jobs & Recruitment",
                         icon = Icons.Rounded.Business,
                         colorKey = "amber"
                     )
                 }
-                homeItem(key = "sec_9_jobs_panel") {
+                homeItem(key = "sec_9_jobs_panel", contentType = "home_list_panel") {
                     val ext = LocalGovBdColors.current
                     val amberAccent = categoryColorStyle("amber").iconTint
                     HomeUnifiedListPanel(
@@ -660,7 +722,7 @@ fun HomeScreen(
                 }
 
                 // 10. অন্যান্য সরকারি সেবা (Other Govt Services, Admin Directory, Ministries & Emergency Helplines)
-                homeItem(key = "sec_10_other_header") {
+                homeItem(key = "sec_10_other_header", contentType = "home_section_header") {
                     HomeSectionHeader(
                         title = if (isBangla) "অন্যান্য সরকারি সেবা" else "Other Govt Services",
                         subtitle = if (isBangla) "মূল ক্যাটাগরি, মন্ত্রণালয়, ডিরেক্টরি ও হেল্পলাইন" else "Categories, ministries, admin & helplines",
@@ -671,20 +733,23 @@ fun HomeScreen(
                         onActionClick = { onOpenBangladesh(null, null, null) }
                     )
                 }
-                homeItem(key = "sec_10_quick_helplines_strip") {
+                homeItem(key = "sec_10_quick_helplines_strip", contentType = "quick_helplines_strip") {
                     val ext = LocalGovBdColors.current
-                    val hotlines = listOf(
-                        "999" to (if (isBangla) "৯৯৯ জরুরি" else "999 Emergency"),
-                        "333" to (if (isBangla) "৩৩৩ তথ্য" else "333 Info"),
-                        "16263" to (if (isBangla) "১৬২৬৩ স্বাস্থ্য" else "16263 Health"),
-                        "109" to (if (isBangla) "১০৯ নারী-শিশু" else "109 Safety"),
-                        "106" to (if (isBangla) "১০৬ দুদক" else "106 ACC")
-                    )
+                    val hotlines = remember(isBangla) {
+                        listOf(
+                            "999" to (if (isBangla) "৯৯৯ জরুরি" else "999 Emergency"),
+                            "333" to (if (isBangla) "৩৩৩ তথ্য" else "333 Info"),
+                            "16263" to (if (isBangla) "১৬২৬৩ স্বাস্থ্য" else "16263 Health"),
+                            "109" to (if (isBangla) "১০৯ নারী-শিশু" else "109 Safety"),
+                            "106" to (if (isBangla) "১০৬ দুদক" else "106 ACC")
+                        )
+                    }
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         hotlines.forEach { (num, label) ->
                             Surface(
@@ -710,7 +775,7 @@ fun HomeScreen(
                                     Text(
                                         text = label,
                                         style = MaterialTheme.typography.labelMedium.copy(
-                                            fontWeight = FontWeight.Bold,
+                                            fontWeight = FontWeight.Normal,
                                             fontSize = 11.5.sp
                                         ),
                                         color = ext.emergencyAccent,
@@ -722,7 +787,7 @@ fun HomeScreen(
                         }
                     }
                 }
-                homeItem(key = "sec_10_other_panel") {
+                homeItem(key = "sec_10_other_panel", contentType = "home_list_panel") {
                     val ext = LocalGovBdColors.current
                     val tealAccent = categoryColorStyle("teal").iconTint
                     val adminDir = uiState.bdAdminDirectory
@@ -821,7 +886,7 @@ fun HomeScreen(
                 }
 
                 // Minimal Source Attribution Footer
-                homeItem(key = "sec_11_minimal_footer") {
+                homeItem(key = "sec_11_minimal_footer", contentType = "minimal_footer") {
                     HomeMinimalSourceFooter(
                         isBangla = isBangla,
                         onOpenSource = {
@@ -834,13 +899,14 @@ fun HomeScreen(
                 }
             }
 
-            item { Spacer(modifier = Modifier.height(14.dp)) }
+            item(key = "home_bottom_spacer", contentType = "spacer") { Spacer(modifier = Modifier.height(14.dp)) }
         }
     }
 }
 
 private fun androidx.compose.foundation.lazy.LazyListScope.renderGlobalSearchResults(
     uiState: GovBdUiState,
+    nagorikSebaExtras: List<com.example.model.NagorikSebaItem>,
     isBangla: Boolean,
     onSearchQueryChange: (String) -> Unit,
     onSearchSubmit: (String) -> Unit,
@@ -850,7 +916,9 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderGlobalSearchRes
     onToggleBookmark: (String) -> Unit,
     onTogglePin: (String) -> Unit,
     onOpenBangladesh: (String?, String?, String?) -> Unit,
-    onDialNumber: (String) -> Unit
+    onDialNumber: (String) -> Unit,
+    onCopyText: (String, String) -> Unit,
+    onRelatedClick: (RelatedServiceItem) -> Unit = {}
 ) {
     val orgItems = uiState.homeFilteredOrgItems
     val websites = uiState.homeFilteredWebsites
@@ -861,62 +929,186 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderGlobalSearchRes
     val ministries = uiState.homeFilteredMinistries
     val districts = uiState.homeFilteredDistricts
     val adminUnits = uiState.homeFilteredAdminUnits
+    val thanas = uiState.homeFilteredThanas
+    val postOffices = uiState.homeFilteredPostOffices
+    val fireStations = uiState.homeFilteredFireStations
+    val publicUniversities = uiState.homeFilteredPublicUniversities
+    val privIntlUniversities = uiState.homeFilteredPrivIntlUniversities
     val helplines = uiState.homeFilteredHelplines
-    val total = orgItems.size + websites.size + citizenServices.size + hospitals.size + forces.size +
-        deptUnits.size + ministries.size + districts.size + adminUnits.size + helplines.size
+    val mfsServices = uiState.homeFilteredMfsServices
+    val mobileOperators = uiState.homeFilteredMobileOperators
+    val professionalInstitutes = uiState.homeFilteredProfessionalInstitutes
+    val technicalInstitutes = uiState.homeFilteredTechnicalInstitutes
+    val govtTechnicalInstitutes = uiState.homeFilteredGovtTechnicalInstitutes
+    val collegeSchoolInstitutes = uiState.homeFilteredCollegeSchoolInstitutes
+    val madrasahInstitutes = uiState.homeFilteredMadrasahInstitutes
+    val schoolInstitutes = uiState.homeFilteredSchoolInstitutes
+    val total = orgItems.size + websites.size + citizenServices.size + nagorikSebaExtras.size +
+        hospitals.size + forces.size + deptUnits.size + ministries.size + districts.size +
+        adminUnits.size + thanas.size + postOffices.size + fireStations.size + publicUniversities.size +
+        privIntlUniversities.size + helplines.size + mfsServices.size + mobileOperators.size +
+        professionalInstitutes.size + technicalInstitutes.size + govtTechnicalInstitutes.size +
+        collegeSchoolInstitutes.size + madrasahInstitutes.size + schoolInstitutes.size
 
-    homeItem(key = "home_search_summary") {
+    homeItem(key = "home_search_summary", contentType = "search_summary") {
         val ext = LocalGovBdColors.current
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+        Surface(
+            shape = RoundedCornerShape(14.dp),
+            color = ext.softMintBg.copy(alpha = 0.6f),
+            border = BorderStroke(1.dp, ext.brandPrimary.copy(alpha = 0.22f)),
+            modifier = Modifier.fillMaxWidth()
         ) {
-            Text(
-                text = if (isBangla) "সারা অ্যাপে ফলাফল ($total)" else "App-Wide Results ($total)",
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            Text(
-                text = if (isBangla) "মুছুন" else "Clear",
-                style = MaterialTheme.typography.labelLarge,
-                color = ext.brandPrimary,
+            Row(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(8.dp))
-                    .clickable { onSearchQueryChange("") }
-                    .padding(horizontal = 8.dp, vertical = 4.dp)
-            )
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    Text(
+                        text = if (isBangla) {
+                            "সারা অ্যাপে ফলাফল (${formatStatCount(total, true)})"
+                        } else {
+                            "App-Wide Results ($total)"
+                        },
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                    Text(
+                        text = if (isBangla) {
+                            "“${uiState.homeSearchQuery.trim()}” — বাংলা ও ইংরেজি মিলিয়ে প্রাপ্ত সেবা"
+                        } else {
+                            "“${uiState.homeSearchQuery.trim()}” • Bilingual smart search"
+                        },
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+                Surface(
+                    onClick = { onSearchQueryChange("") },
+                    shape = RoundedCornerShape(50),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, ext.cardBorder)
+                ) {
+                    Text(
+                        text = if (isBangla) "মুছুন" else "Clear",
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
+                        color = ext.brandPrimary,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                    )
+                }
+            }
         }
     }
 
     if (total == 0) {
-        homeItem(key = "home_search_empty") {
+        homeItem(key = "home_search_empty", contentType = "search_empty") {
             val ext = LocalGovBdColors.current
             Card(
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 border = BorderStroke(1.dp, ext.cardBorder),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
-                    modifier = Modifier.fillMaxWidth().padding(24.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(22.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Icon(Icons.Rounded.SearchOff, contentDescription = null, tint = ext.textMuted, modifier = Modifier.size(34.dp))
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = ext.softMintBg,
+                        modifier = Modifier.size(52.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                Icons.Rounded.SearchOff,
+                                contentDescription = null,
+                                tint = ext.brandPrimary,
+                                modifier = Modifier.size(26.dp)
+                            )
+                        }
+                    }
                     Text(
-                        text = if (isBangla) "কোনো ফলাফল পাওয়া যায়নি" else "No matching portals found",
-                        style = MaterialTheme.typography.titleSmall
+                        text = if (isBangla) "সরাসরি কোনো ফলাফল পাওয়া যায়নি" else "No direct matching portals found",
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
+                        color = MaterialTheme.colorScheme.onSurface
                     )
+                    Text(
+                        text = if (isBangla) {
+                            "বাংলা বা ইংরেজিতে অন্য শব্দ চেষ্টা করুন অথবা নিচের প্রাসঙ্গিক ও কাছাকাছি সেবাগুলো দেখুন।"
+                        } else {
+                            "Try another Bangla or English keyword, or explore the related services below."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        val quickTry = if (isBangla) {
+                            listOf("পাসপোর্ট", "NID", "হাসপাতাল", "স্কুল", "৯৯৯")
+                        } else {
+                            listOf("Passport", "NID", "Hospital", "School", "999")
+                        }
+                        quickTry.forEach { sample ->
+                            Surface(
+                                onClick = { onSearchQueryChange(sample) },
+                                shape = RoundedCornerShape(50),
+                                color = ext.softMintBg,
+                                border = BorderStroke(1.dp, ext.cardBorder)
+                            ) {
+                                Text(
+                                    text = sample,
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
+                                    color = ext.brandPrimary,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                                )
+                            }
+                        }
+                    }
                 }
+            }
+        }
+        if (uiState.homeSearchSuggestions.isEmpty() && uiState.homeRelatedServices.isNotEmpty()) {
+            homeItem(key = "home_search_empty_related", contentType = "related_services") {
+                RelatedServicesSectionCard(
+                    relatedServices = uiState.homeRelatedServices,
+                    isBangla = isBangla,
+                    onRelatedClick = onRelatedClick
+                )
             }
         }
         return
     }
 
+    if (uiState.homeSearchSuggestions.isEmpty() && uiState.homeRelatedServices.isNotEmpty()) {
+        homeItem(key = "home_search_related_inline", contentType = "related_services") {
+            RelatedServicesSectionCard(
+                relatedServices = uiState.homeRelatedServices,
+                isBangla = isBangla,
+                onRelatedClick = onRelatedClick
+            )
+        }
+    }
+
     if (orgItems.isNotEmpty()) {
-        item { SearchGroupHeader(if (isBangla) "প্রতিষ্ঠান, বোর্ড ও ব্যাংক (${orgItems.size})" else "Organizations, Boards & Banks (${orgItems.size})") }
-        homeItems(orgItems.take(20), key = { "gs_org_${it.id}" }) { item ->
+        item(key = "hdr_gs_orgs", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "প্রতিষ্ঠান, বোর্ড ও ব্যাংক (${orgItems.size})" else "Organizations, Boards & Banks (${orgItems.size})")
+        }
+        homeItems(orgItems.take(20), key = { "gs_org_${it.id}" }, contentType = "search_org_row") { item ->
             HomeOrgListCard(
                 item = item,
                 isBangla = isBangla,
@@ -926,14 +1118,17 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderGlobalSearchRes
                 onOpenPortal = {
                     onSearchSubmit(uiState.homeSearchQuery)
                     onOpenUrl(if (isBangla) item.nameBn else item.nameEn, item.url)
-                }
+                },
+                logoItemIdOverride = if (item.categoryId == "org_education_board") "eb_dhaka" else null
             )
         }
     }
 
     if (websites.isNotEmpty()) {
-        item { SearchGroupHeader(if (isBangla) "সরকারি সেবা ও দপ্তর (${websites.size})" else "Portals & Offices (${websites.size})") }
-        homeItems(websites.take(20), key = { "gs_site_${it.id}" }) { site ->
+        item(key = "hdr_gs_sites", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "সরকারি সেবা ও দপ্তর (${websites.size})" else "Portals & Offices (${websites.size})")
+        }
+        homeItems(websites.take(20), key = { "gs_site_${it.id}" }, contentType = "search_site_card") { site ->
             CompactPortalCard(
                 website = site,
                 isBangla = isBangla,
@@ -950,8 +1145,10 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderGlobalSearchRes
     }
 
     if (citizenServices.isNotEmpty()) {
-        item { SearchGroupHeader(if (isBangla) "নাগরিক সেবা (${citizenServices.size})" else "Citizen Services (${citizenServices.size})") }
-        homeItems(citizenServices.take(15), key = { "gs_cit_${it.id}" }) { svc ->
+        item(key = "hdr_gs_citsvc", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "নাগরিক সেবা (${citizenServices.size})" else "Citizen Services (${citizenServices.size})")
+        }
+        homeItems(citizenServices.take(15), key = { "gs_cit_${it.id}" }, contentType = "search_action_row") { svc ->
             CompactSearchActionRow(
                 title = if (isBangla) svc.nameBn else svc.nameEn,
                 subtitle = if (isBangla) svc.departmentBn else svc.departmentEn,
@@ -971,9 +1168,54 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderGlobalSearchRes
         }
     }
 
+    if (nagorikSebaExtras.isNotEmpty()) {
+        item(key = "hdr_gs_nagorik", contentType = "search_group_header") {
+            SearchGroupHeader(
+                if (isBangla) "নাগরিক সেবা — সরকারি ও বেসরকারি (${nagorikSebaExtras.size})"
+                else "Citizen Services — Govt & Private (${nagorikSebaExtras.size})"
+            )
+        }
+        homeItems(nagorikSebaExtras.take(18), key = { "gs_nagorik_${it.id}" }, contentType = "search_action_row") { svc ->
+            val title = if (isBangla) svc.nameBn else svc.nameEn
+            val scopeTag = if (svc.isPrivate) {
+                if (isBangla) "বেসরকারি" else "Private"
+            } else {
+                if (isBangla) "সরকারি" else "Govt"
+            }
+            val badgeText = buildString {
+                append(scopeTag)
+                append(" • ")
+                append(svc.domainDisplay)
+                if (svc.hotline.isNotBlank()) {
+                    append(" • ")
+                    append(svc.hotline)
+                }
+            }
+            CompactSearchActionRow(
+                title = title,
+                subtitle = "${if (isBangla) svc.providerBn else svc.providerEn} • ${if (isBangla) svc.topic.labelBn else svc.topic.labelEn}",
+                badge = badgeText,
+                logoUrl = svc.logoUrl,
+                itemId = svc.id,
+                portalUrl = svc.url,
+                isGovtEntity = !svc.isPrivate,
+                colorKey = svc.topic.colorKey,
+                fallbackIcon = Icons.Rounded.VerifiedUser,
+                testTag = "search_nagorik_card_${svc.id}",
+                isPinned = svc.id in uiState.pinnedIdsSet,
+                onTogglePin = { onTogglePin(svc.id) }
+            ) {
+                onSearchSubmit(uiState.homeSearchQuery)
+                onOpenUrl(title, svc.url)
+            }
+        }
+    }
+
     if (hospitals.isNotEmpty()) {
-        item { SearchGroupHeader(if (isBangla) "সরকারি হাসপাতাল ও মেডিকেল (${hospitals.size})" else "Govt Hospitals & Medical (${hospitals.size})") }
-        homeItems(hospitals.take(20), key = { "gs_hosp_${it.id}" }) { hosp ->
+        item(key = "hdr_gs_hosp", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "সরকারি হাসপাতাল ও মেডিকেল (${hospitals.size})" else "Govt Hospitals & Medical (${hospitals.size})")
+        }
+        homeItems(hospitals.take(20), key = { "gs_hosp_${it.id}" }, contentType = "search_action_row") { hosp ->
             val title = if (isBangla) hosp.nameBn else hosp.nameEn
             val badgeText = if (hosp.isOfficialWebsite) {
                 if (isBangla) "অফিসিয়াল ওয়েবসাইট • ${hosp.domainDisplay}" else "Official Website • ${hosp.domainDisplay}"
@@ -1001,8 +1243,10 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderGlobalSearchRes
     }
 
     if (forces.isNotEmpty()) {
-        item { SearchGroupHeader(if (isBangla) "বাহিনী ও সংস্থা (${forces.size})" else "Forces & Agencies (${forces.size})") }
-        homeItems(forces, key = { "gs_force_${it.id}" }) { f ->
+        item(key = "hdr_gs_forces", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "বাহিনী ও সংস্থা (${forces.size})" else "Forces & Agencies (${forces.size})")
+        }
+        homeItems(forces, key = { "gs_force_${it.id}" }, contentType = "search_action_row") { f ->
             val forcePinId = "force_${f.id}"
             CompactSearchActionRow(
                 title = if (isBangla) f.nameBn else f.nameEn,
@@ -1025,8 +1269,10 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderGlobalSearchRes
     }
 
     if (deptUnits.isNotEmpty() || ministries.isNotEmpty()) {
-        item { SearchGroupHeader(if (isBangla) "মন্ত্রণালয় ও বিভাগ (${deptUnits.size + ministries.size})" else "Ministries & Divisions (${deptUnits.size + ministries.size})") }
-        homeItems(deptUnits.take(15), key = { "gs_dept_${it.id}" }) { d ->
+        item(key = "hdr_gs_ministries", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "মন্ত্রণালয় ও বিভাগ (${deptUnits.size + ministries.size})" else "Ministries & Divisions (${deptUnits.size + ministries.size})")
+        }
+        homeItems(deptUnits.take(15), key = { "gs_dept_${it.id}" }, contentType = "search_action_row") { d ->
             CompactSearchActionRow(
                 title = if (isBangla) d.nameBn else d.nameEn,
                 subtitle = if (isBangla) d.parentMinistryBn else d.parentMinistryEn,
@@ -1044,7 +1290,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderGlobalSearchRes
                 onOpenUrl(if (isBangla) d.nameBn else d.nameEn, d.url)
             }
         }
-        homeItems(ministries.take(15), key = { "gs_min_${it.id}" }) { m ->
+        homeItems(ministries.take(15), key = { "gs_min_${it.id}" }, contentType = "search_action_row") { m ->
             CompactSearchActionRow(
                 title = if (isBangla) m.nameBn else m.nameEn,
                 subtitle = m.domainDisplay,
@@ -1065,8 +1311,10 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderGlobalSearchRes
     }
 
     if (districts.isNotEmpty() || adminUnits.isNotEmpty()) {
-        item { SearchGroupHeader(if (isBangla) "বিভাগ, জেলা, উপজেলা ও ইউনিয়ন" else "Divisions, Districts & Upazilas") }
-        homeItems(districts.take(15), key = { "gs_dist_${it.id}" }) { dist ->
+        item(key = "hdr_gs_admin", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "বিভাগ, জেলা, উপজেলা ও ইউনিয়ন" else "Divisions, Districts & Upazilas")
+        }
+        homeItems(districts.take(15), key = { "gs_dist_${it.id}" }, contentType = "search_action_row") { dist ->
             CompactSearchActionRow(
                 title = if (isBangla) "${dist.nameBn} জেলা পোর্টাল" else "${dist.nameEn} District Portal",
                 subtitle = if (isBangla) dist.divisionBn else dist.divisionEn,
@@ -1084,7 +1332,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderGlobalSearchRes
                 onOpenUrl(if (isBangla) dist.nameBn else dist.nameEn, dist.url)
             }
         }
-        homeItems(adminUnits.take(20), key = { "gs_adm_${it.id}" }) { match ->
+        homeItems(adminUnits.take(20), key = { "gs_adm_${it.id}" }, contentType = "search_action_row") { match ->
             val adminPinId = match.upazilaId ?: match.districtId?.let { "adm_dist_$it" } ?: "adm_div_${match.divisionId}"
             CompactSearchActionRow(
                 title = if (isBangla) match.titleBn else match.titleEn,
@@ -1110,13 +1358,15 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderGlobalSearchRes
     }
 
     if (helplines.isNotEmpty()) {
-        item { SearchGroupHeader(if (isBangla) "জরুরি হেল্পলাইন (${helplines.size})" else "Helplines (${helplines.size})") }
-        homeItems(helplines, key = { "gs_help_${it.number}" }) { h ->
+        item(key = "hdr_gs_helplines", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "জরুরি হেল্পলাইন (${helplines.size})" else "Helplines (${helplines.size})")
+        }
+        homeItems(helplines, key = { "gs_help_${it.number}" }, contentType = "search_action_row") { h ->
             val numDisplay = if (isBangla) h.displayNumberBn else h.number
             CompactSearchActionRow(
-                title = "$numDisplay — ${if (isBangla) h.titleBn else h.titleEn}",
+                title = if (isBangla) h.titleBn else h.titleEn,
                 subtitle = if (isBangla) h.ministryBn else h.ministryEn,
-                badge = if (isBangla) "কল করুন" else "Call",
+                badge = if (isBangla) "কল করুন: $numDisplay" else "Call: $numDisplay",
                 logoUrl = h.logoUrl,
                 itemId = "helpline_${h.number}",
                 portalUrl = h.websiteUrl,
@@ -1125,6 +1375,344 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderGlobalSearchRes
                 fallbackIcon = Icons.Rounded.LocalPhone,
                 testTag = "search_helpline_card_${h.number}"
             ) { onDialNumber(h.number) }
+        }
+    }
+
+    if (mfsServices.isNotEmpty()) {
+        item(key = "hdr_gs_mfs", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "MFS সেবা (${mfsServices.size})" else "MFS Services (${mfsServices.size})")
+        }
+        homeItems(mfsServices, key = { "gs_mfs_${it.serviceId}" }, contentType = "search_action_row") { mfs ->
+            CompactSearchActionRow(
+                title = if (isBangla) mfs.nameBn else mfs.nameEn,
+                subtitle = "USSD ${mfs.ussdCode} • ${if (isBangla) "হটলাইন" else "Hotline"} ${mfs.contacts.hotline}",
+                badge = "${mfs.domainDisplay} • ${if (isBangla) "${formatStatCount(mfs.quickLinks.size, true)}টি সেবা" else "${mfs.quickLinks.size} links"}",
+                itemId = mfs.serviceId,
+                portalUrl = mfs.contacts.website,
+                isGovtEntity = false,
+                colorKey = "pink",
+                fallbackIcon = Icons.Rounded.AccountBalanceWallet,
+                testTag = "search_mfs_card_${mfs.serviceId}",
+                isPinned = mfs.serviceId in uiState.pinnedIdsSet,
+                onTogglePin = { onTogglePin(mfs.serviceId) }
+            ) {
+                onSearchSubmit(uiState.homeSearchQuery)
+                onOpenCategoryDetail(CategoryDetailTarget.MfsProviderDetail(mfs))
+            }
+        }
+    }
+
+    if (mobileOperators.isNotEmpty()) {
+        item(key = "hdr_gs_telecom", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "মোবাইল অপারেটর ও সিম সেবা (${mobileOperators.size})" else "Mobile Operators (${mobileOperators.size})")
+        }
+        homeItems(mobileOperators, key = { "gs_tel_${it.serviceId}" }, contentType = "search_action_row") { op ->
+            CompactSearchActionRow(
+                title = if (isBangla) op.nameBn else op.nameEn,
+                subtitle = "USSD ${op.primaryUssd} • ${if (isBangla) "হটলাইন" else "Hotline"} ${op.customerCare.hotline}",
+                badge = "${op.domainDisplay} • ${if (isBangla) "${formatStatCount(op.ussdCodesBn.size, true)}টি USSD" else "${op.ussdCodesBn.size} USSD"}",
+                itemId = op.serviceId,
+                portalUrl = op.primaryWebsite,
+                isGovtEntity = false,
+                colorKey = "teal",
+                fallbackIcon = Icons.Rounded.SimCard,
+                testTag = "search_tel_card_${op.serviceId}",
+                isPinned = op.serviceId in uiState.pinnedIdsSet,
+                onTogglePin = { onTogglePin(op.serviceId) }
+            ) {
+                onSearchSubmit(uiState.homeSearchQuery)
+                onOpenCategoryDetail(CategoryDetailTarget.MobileOperatorDetail(op))
+            }
+        }
+    }
+
+    if (publicUniversities.isNotEmpty()) {
+        item(key = "hdr_gs_pub_univ", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "পাবলিক বিশ্ববিদ্যালয় (${publicUniversities.size})" else "Public Universities (${publicUniversities.size})")
+        }
+        homeItems(publicUniversities.take(20), key = { "gs_pub_univ_${it.id}" }, contentType = "search_action_row") { univ ->
+            val title = if (isBangla) univ.nameBn else univ.nameEn
+            CompactSearchActionRow(
+                title = title,
+                subtitle = "${univ.shortName} • ${univ.location}",
+                badge = "${if (isBangla) "পাবলিক বিশ্ববিদ্যালয়" else "Public University"} • ${univ.domainDisplay}",
+                itemId = univ.id,
+                portalUrl = univ.website,
+                isGovtEntity = true,
+                colorKey = "green",
+                fallbackIcon = Icons.Rounded.School,
+                testTag = "search_pub_univ_card_${univ.id}",
+                isPinned = univ.id in uiState.pinnedIdsSet,
+                onTogglePin = { onTogglePin(univ.id) }
+            ) {
+                onSearchSubmit(uiState.homeSearchQuery)
+                onOpenUrl(title, univ.website)
+            }
+        }
+    }
+
+    if (privIntlUniversities.isNotEmpty()) {
+        item(key = "hdr_gs_priv_univ", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "প্রাইভেট ও আন্তর্জাতিক বিশ্ববিদ্যালয় (${privIntlUniversities.size})" else "Private & International Universities (${privIntlUniversities.size})")
+        }
+        homeItems(privIntlUniversities.take(20), key = { "gs_priv_univ_${it.id}" }, contentType = "search_action_row") { univ ->
+            val title = if (isBangla && univ.nameBn.isNotBlank()) univ.nameBn else univ.nameEn
+            CompactSearchActionRow(
+                title = title,
+                subtitle = if (isBangla) univ.categoryBn else univ.categoryEn,
+                badge = univ.domainDisplay,
+                logoUrl = univ.logoUrl,
+                itemId = univ.id,
+                portalUrl = univ.website,
+                isGovtEntity = false,
+                colorKey = "purple",
+                fallbackIcon = Icons.Rounded.School,
+                testTag = "search_priv_univ_card_${univ.id}",
+                isPinned = univ.id in uiState.pinnedIdsSet,
+                onTogglePin = { onTogglePin(univ.id) }
+            ) {
+                onSearchSubmit(uiState.homeSearchQuery)
+                onOpenUrl(title, univ.website)
+            }
+        }
+    }
+
+    if (thanas.isNotEmpty()) {
+        item(key = "hdr_gs_thana", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "থানা ও মেট্রো পুলিশ (${thanas.size})" else "Police Stations & Thanas (${thanas.size})")
+        }
+        homeItems(thanas.take(20), key = { "gs_thana_${it.id}" }, contentType = "search_action_row") { thana ->
+            val title = if (isBangla) thana.nameBn else thana.nameEn
+            CompactSearchActionRow(
+                title = title,
+                subtitle = if (isBangla) thana.subtitleBn else thana.subtitleEn,
+                badge = thana.domainDisplay.ifBlank { if (isBangla) "থানা ডিরেক্টরি" else "Thana Directory" },
+                itemId = thana.id,
+                portalUrl = thana.website,
+                isGovtEntity = true,
+                colorKey = "cyan",
+                fallbackIcon = Icons.Rounded.LocalPolice,
+                testTag = "search_thana_card_${thana.id}"
+            ) {
+                onSearchSubmit(uiState.homeSearchQuery)
+                if (thana.website.isNotBlank()) {
+                    onOpenUrl(title, thana.website)
+                } else {
+                    onOpenCategoryDetail(CategoryDetailTarget.ThanaDirectory)
+                }
+            }
+        }
+    }
+
+    if (postOffices.isNotEmpty()) {
+        item(key = "hdr_gs_post", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "পোস্ট অফিস ও পোস্টকোড (${postOffices.size})" else "Post Offices & Postcodes (${postOffices.size})")
+        }
+        homeItems(postOffices.take(20), key = { "gs_post_${it.id}" }, contentType = "search_action_row") { po ->
+            val title = if (isBangla) "${po.postOfficeBn} (${po.postCode})" else "${po.postOfficeEn} (${po.postCode})"
+            val subtitle = if (isBangla) {
+                "${po.postalThanaBn} • ${po.districtPostalBn} • ${po.divisionBn}"
+            } else {
+                "${po.postalThanaEn} • ${po.districtPostalEn} • ${po.divisionEn}"
+            }
+            CompactSearchActionRow(
+                title = title,
+                subtitle = subtitle,
+                badge = if (isBangla) "পোস্টকোড কপি করুন • ${po.postCode}" else "Copy Postcode • ${po.postCode}",
+                itemId = po.id,
+                portalUrl = "https://bangladeshpost.gov.bd",
+                isGovtEntity = true,
+                colorKey = "red",
+                fallbackIcon = Icons.Rounded.LocalPostOffice,
+                testTag = "search_post_card_${po.id}"
+            ) {
+                onSearchSubmit(uiState.homeSearchQuery)
+                onCopyText("Post Code", po.postCode)
+            }
+        }
+    }
+
+    if (fireStations.isNotEmpty()) {
+        item(key = "hdr_gs_fire", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "ফায়ার স্টেশন ও ফায়ার সার্ভিস (${fireStations.size})" else "Fire Stations (${fireStations.size})")
+        }
+        homeItems(fireStations.take(20), key = { "gs_fire_${it.id}" }, contentType = "search_action_row") { fs ->
+            CompactSearchActionRow(
+                title = fs.stationName,
+                subtitle = if (isBangla) "${fs.districtBn} • ${fs.divisionBn}" else "${fs.districtEn} • ${fs.divisionEn} Division",
+                badge = if (isBangla) "কল করুন: ${fs.phone}" else "Call: ${fs.phone}",
+                itemId = fs.id,
+                portalUrl = "https://fireservice.gov.bd/",
+                isGovtEntity = true,
+                colorKey = "red",
+                fallbackIcon = Icons.Rounded.LocalFireDepartment,
+                testTag = "search_fire_card_${fs.id}"
+            ) {
+                onSearchSubmit(uiState.homeSearchQuery)
+                onDialNumber(fs.phone)
+            }
+        }
+    }
+
+    if (professionalInstitutes.isNotEmpty()) {
+        item(key = "hdr_gs_prof", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "পেশাভিত্তিক শিক্ষা প্রতিষ্ঠান (${professionalInstitutes.size})" else "Professional Institutes (${professionalInstitutes.size})")
+        }
+        homeItems(professionalInstitutes.take(20), key = { "gs_prof_${it.eiinNo}" }, contentType = "search_action_row") { prof ->
+            CompactSearchActionRow(
+                title = prof.instituteName,
+                subtitle = "${prof.thanaName}, ${prof.districtName}, ${prof.divisionName}",
+                badge = "EIIN: ${prof.eiinNo} • ${prof.educationLevelName}",
+                itemId = prof.id,
+                isGovtEntity = prof.managementName.equals("GOVERNMENT", ignoreCase = true),
+                colorKey = "teal",
+                fallbackIcon = Icons.Rounded.School,
+                testTag = "search_prof_card_${prof.eiinNo}",
+                isPinned = prof.id in uiState.pinnedIdsSet,
+                onTogglePin = { onTogglePin(prof.id) }
+            ) {
+                onSearchSubmit(uiState.homeSearchQuery)
+                onOpenCategoryDetail(CategoryDetailTarget.ProfessionalInstituteDetail(prof))
+            }
+        }
+    }
+
+    if (technicalInstitutes.isNotEmpty()) {
+        item(key = "hdr_gs_tech", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "স্বতন্ত্র কারিগরি (${technicalInstitutes.size})" else "Independent Technical (${technicalInstitutes.size})")
+        }
+        itemsIndexed(technicalInstitutes.take(20), key = { _, tech -> "gs_tech_${tech.eiinNo}" }, contentType = { _, _ -> "search_action_row" }) { idx, tech ->
+            HomeContentFrame {
+                CompactSearchActionRow(
+                    title = "${formatStatCount(idx + 1, isBangla)}. ${tech.instituteName}",
+                    subtitle = "${tech.thanaName}, ${tech.districtName}, ${tech.divisionName}",
+                    badge = "EIIN: ${tech.eiinNo} • ${tech.educationLevelName}",
+                    itemId = tech.id,
+                    isGovtEntity = tech.managementName.equals("GOVERNMENT", ignoreCase = true),
+                    colorKey = "indigo",
+                    fallbackIcon = Icons.Rounded.Engineering,
+                    testTag = "search_tech_card_${tech.eiinNo}",
+                    isPinned = tech.id in uiState.pinnedIdsSet,
+                    onTogglePin = { onTogglePin(tech.id) }
+                ) {
+                    onSearchSubmit(uiState.homeSearchQuery)
+                    onOpenCategoryDetail(CategoryDetailTarget.TechnicalInstituteDetail(tech))
+                }
+            }
+        }
+    }
+
+    if (govtTechnicalInstitutes.isNotEmpty()) {
+        item(key = "hdr_gs_govt_tech", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "সরকারি কারিগরি (${govtTechnicalInstitutes.size})" else "Government Technical (${govtTechnicalInstitutes.size})")
+        }
+        itemsIndexed(govtTechnicalInstitutes.take(20), key = { _, gt -> "gs_govt_tech_${gt.eiinNo}" }, contentType = { _, _ -> "search_action_row" }) { idx, gt ->
+            HomeContentFrame {
+                CompactSearchActionRow(
+                    title = "${formatStatCount(idx + 1, isBangla)}. ${gt.instituteName}",
+                    subtitle = "${gt.thanaName}, ${gt.districtName}, ${gt.divisionName}",
+                    badge = "EIIN: ${gt.eiinNo} • ${gt.educationLevelName}",
+                    itemId = gt.id,
+                    isGovtEntity = gt.managementName.equals("GOVERNMENT", ignoreCase = true) ||
+                        gt.managementName.equals("LOCAL GOVERNMENT", ignoreCase = true),
+                    colorKey = "green",
+                    fallbackIcon = Icons.Rounded.Engineering,
+                    testTag = "search_govt_tech_card_${gt.eiinNo}",
+                    isPinned = gt.id in uiState.pinnedIdsSet,
+                    onTogglePin = { onTogglePin(gt.id) }
+                ) {
+                    onSearchSubmit(uiState.homeSearchQuery)
+                    onOpenCategoryDetail(CategoryDetailTarget.GovtTechnicalInstituteDetail(gt))
+                }
+            }
+        }
+    }
+
+    if (collegeSchoolInstitutes.isNotEmpty()) {
+        item(key = "hdr_gs_college_school", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "কলেজ এবং স্কুল এন্ড কলেজ (${collegeSchoolInstitutes.size})" else "Colleges & School-Colleges (${collegeSchoolInstitutes.size})")
+        }
+        itemsIndexed(collegeSchoolInstitutes.take(20), key = { _, cs -> "gs_college_school_${cs.eiinNo}" }, contentType = { _, _ -> "search_action_row" }) { idx, cs ->
+            HomeContentFrame {
+                CompactSearchActionRow(
+                    title = "${formatStatCount(idx + 1, isBangla)}. ${cs.instituteName}",
+                    subtitle = "${cs.thanaName}, ${cs.districtName}, ${cs.divisionName}",
+                    badge = "EIIN: ${cs.eiinNo} • ${cs.educationLevelName}",
+                    itemId = cs.id,
+                    isGovtEntity = cs.managementName.equals("GOVERNMENT", ignoreCase = true) ||
+                        cs.managementName.equals("LOCAL GOVERNMENT", ignoreCase = true),
+                    colorKey = "blue",
+                    fallbackIcon = Icons.Rounded.School,
+                    testTag = "search_college_school_card_${cs.eiinNo}",
+                    isPinned = cs.id in uiState.pinnedIdsSet,
+                    onTogglePin = { onTogglePin(cs.id) }
+                ) {
+                    onSearchSubmit(uiState.homeSearchQuery)
+                    onOpenCategoryDetail(CategoryDetailTarget.CollegeSchoolInstituteDetail(cs))
+                }
+            }
+        }
+    }
+
+    if (madrasahInstitutes.isNotEmpty()) {
+        item(key = "hdr_gs_madrasah", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "মাদ্রাসা (${madrasahInstitutes.size})" else "Madrasahs (${madrasahInstitutes.size})")
+        }
+        itemsIndexed(madrasahInstitutes.take(20), key = { _, mad -> "gs_madrasah_${mad.eiinNo}" }, contentType = { _, _ -> "search_action_row" }) { idx, mad ->
+            HomeContentFrame {
+                CompactSearchActionRow(
+                    title = "${formatStatCount(idx + 1, isBangla)}. ${mad.instituteName}",
+                    subtitle = "${mad.thanaName}, ${mad.districtName}, ${mad.divisionName}",
+                    badge = "EIIN: ${mad.eiinNo} • ${mad.educationLevelName}",
+                    itemId = mad.id,
+                    isGovtEntity = mad.managementName.equals("GOVERNMENT", ignoreCase = true) ||
+                        mad.managementName.equals("LOCAL GOVERNMENT", ignoreCase = true),
+                    colorKey = "amber",
+                    fallbackIcon = Icons.Rounded.MenuBook,
+                    testTag = "search_madrasah_card_${mad.eiinNo}",
+                    isPinned = mad.id in uiState.pinnedIdsSet,
+                    onTogglePin = { onTogglePin(mad.id) }
+                ) {
+                    onSearchSubmit(uiState.homeSearchQuery)
+                    onOpenCategoryDetail(CategoryDetailTarget.MadrasahInstituteDetail(mad))
+                }
+            }
+        }
+    }
+
+    if (schoolInstitutes.isNotEmpty()) {
+        item(key = "hdr_gs_school", contentType = "search_group_header") {
+            SearchGroupHeader(if (isBangla) "স্কুল (${schoolInstitutes.size})" else "Schools (${schoolInstitutes.size})")
+        }
+        itemsIndexed(schoolInstitutes.take(20), key = { _, sch -> "gs_school_${sch.eiinNo}" }, contentType = { _, _ -> "search_action_row" }) { idx, sch ->
+            val mpoLabel = when {
+                sch.isMpo.equals("YES", ignoreCase = true) -> if (isBangla) "MPO ভুক্ত" else "MPO"
+                sch.isMpo.equals("NO", ignoreCase = true) -> if (isBangla) "নন-এমপিও" else "Non-MPO"
+                else -> null
+            }
+            val schoolBadge = listOfNotNull(
+                "EIIN: ${sch.eiinNo}",
+                sch.educationLevelName.takeIf { it.isNotBlank() && !it.equals("None", ignoreCase = true) },
+                mpoLabel
+            ).joinToString(" • ")
+            HomeContentFrame {
+                CompactSearchActionRow(
+                    title = "${formatStatCount(idx + 1, isBangla)}. ${sch.instituteName}",
+                    subtitle = "${sch.thanaName}, ${sch.districtName}, ${sch.divisionName}",
+                    badge = schoolBadge,
+                    itemId = sch.id,
+                    isGovtEntity = sch.managementName.equals("GOVERNMENT", ignoreCase = true) ||
+                        sch.managementName.equals("LOCAL GOVERNMENT", ignoreCase = true),
+                    colorKey = "cyan",
+                    fallbackIcon = Icons.Rounded.School,
+                    testTag = "search_school_card_${sch.eiinNo}",
+                    isPinned = sch.id in uiState.pinnedIdsSet,
+                    onTogglePin = { onTogglePin(sch.id) }
+                ) {
+                    onSearchSubmit(uiState.homeSearchQuery)
+                    onOpenCategoryDetail(CategoryDetailTarget.SchoolInstituteDetail(sch))
+                }
+            }
         }
     }
 }
@@ -1148,9 +1736,10 @@ private fun HomeContentFrame(content: @Composable () -> Unit) {
 
 private fun LazyListScope.homeItem(
     key: Any? = null,
+    contentType: Any? = null,
     content: @Composable () -> Unit
 ) {
-    item(key = key) {
+    item(key = key, contentType = contentType) {
         HomeContentFrame(content)
     }
 }
@@ -1158,9 +1747,10 @@ private fun LazyListScope.homeItem(
 private inline fun <T> LazyListScope.homeItems(
     items: List<T>,
     noinline key: ((T) -> Any)? = null,
+    contentType: Any? = null,
     crossinline itemContent: @Composable (T) -> Unit
 ) {
-    items(items = items, key = key) { item ->
+    items(items = items, key = key, contentType = { contentType }) { item ->
         HomeContentFrame {
             itemContent(item)
         }
@@ -1172,7 +1762,7 @@ private fun SearchGroupHeader(title: String) {
     HomeContentFrame {
         Text(
             text = title,
-            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp)
         )
@@ -1237,9 +1827,9 @@ private fun CompactSearchActionRow(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                     color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
@@ -1251,9 +1841,9 @@ private fun CompactSearchActionRow(
                 )
                 Text(
                     text = badge,
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                     color = if (isGovtEntity) ext.verifiedText else style.iconTint,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
             }

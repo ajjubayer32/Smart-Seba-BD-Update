@@ -1,0 +1,127 @@
+{
+  "service_id": "mfs_rocket_003",
+  "provider": "Rocket (DBBL)",
+  "name_bn": "রকেট (Rocket)",
+  "name_en": "Rocket Mobile Banking (DBBL)",
+  "category": "mobile_banking",
+  "is_24_7": true,
+  "ussd_code": "*322#",
+  "contacts": {
+    "hotline": "16216",
+    "alt_phone": ["+8809666716216", "+880247110465"],
+    "email": "info@dutchbanglabank.com",
+    "website": "https://www.dutchbanglabank.com/rocket/rocket.html"
+  },
+  "quick_links": [
+    {
+      "id": "rk_link_01",
+      "title_bn": "অফিশিয়াল ওয়েবসাইট",
+      "title_en": "Official Rocket Portal",
+      "desc_bn": "রকেট মোবাইল ব্যাংকিংয়ের মূল ওয়েবসাইট ও সেবা পরিচিতি",
+      "icon": "language",
+      "url": "https://www.dutchbanglabank.com/rocket/rocket.html"
+    },
+    {
+      "id": "rk_link_02",
+      "title_bn": "চার্জ ও ফি তালিকা",
+      "title_en": "Charges & Fees",
+      "desc_bn": "ক্যাশ আউট, সেন্ড মানি ও বিল পেমেন্ট চার্জ দেখুন",
+      "icon": "rule",
+      "url": "https://www.dutchbanglabank.com/rocket/charges-and-fees.html"
+    },
+    {
+      "id": "rk_link_03",
+      "title_bn": "ব্রাঞ্চ লোকেটর",
+      "title_en": "Branch Locator",
+      "desc_bn": "নিকটস্থ ডাচ-বাংলা ব্যাংকের শাখা খুঁজুন",
+      "icon": "account_balance",
+      "url": "https://app.dutchbanglabank.com/DBBLWeb/BranchLocation"
+    },
+    {
+      "id": "rk_link_04",
+      "title_bn": "এটিএম ও সিআরএম লোকেটর",
+      "title_en": "ATM & CRM Locator",
+      "desc_bn": "নিকটস্থ এটিএম ও সিআরএম বুথ খুঁজুন",
+      "icon": "atm",
+      "url": "https://app.dutchbanglabank.com/dbblwebapp/crmListCrmViewAction"
+    },
+    {
+      "id": "rk_link_05",
+      "title_bn": "সাব-ব্রাঞ্চ লোকেশন",
+      "title_en": "Sub Branch Locations",
+      "desc_bn": "ডাচ-বাংলা ব্যাংকের উপশাখাগুলোর তালিকা দেখুন",
+      "icon": "storefront",
+      "url": "https://www.dutchbanglabank.com/sub-branch/sub-branch-list.html"
+    },
+    {
+      "id": "rk_link_06",
+      "title_bn": "রকেট এজেন্ট তালিকা",
+      "title_en": "Rocket Agents List",
+      "desc_bn": "অনুমোদিত রকেট এজেন্ট পয়েন্ট খুঁজুন",
+      "icon": "person_pin_circle",
+      "url": "https://app.dutchbanglabank.com/DBBLWeb/MobileAgent"
+    },
+    {
+      "id": "rk_link_07",
+      "title_bn": "রকেট সাব-এজেন্ট তালিকা",
+      "title_en": "Rocket Sub Agent List",
+      "desc_bn": "রকেট সাব-এজেন্ট পয়েন্টের তালিকা দেখুন",
+      "icon": "store",
+      "url": "https://app.dutchbanglabank.com/DBBLAgents/vwparamSubAgentAction"
+    },
+    {
+      "id": "rk_link_08",
+      "title_bn": "কাস্টমার সাপোর্ট ও যোগাযোগ",
+      "title_en": "Customer Support",
+      "desc_bn": "সরাসরি সহায়তা ও অভিযোগ জানানোর তথ্য",
+      "icon": "support_agent",
+      "url": "https://www.dutchbanglabank.com/help-desk/customer-serveice.html"
+    },
+    {
+      "id": "rk_link_09",
+      "title_bn": "সাধারণ জিজ্ঞাসা (FAQ)",
+      "title_en": "Help & FAQ",
+      "desc_bn": "অ্যাকাউন্ট খোলা, পিন ও লেনদেন সংক্রান্ত প্রশ্নোত্তর",
+      "icon": "help_outline",
+      "url": "https://www.dutchbanglabank.com/rocket/faq.html"
+    },
+    {
+      "id": "rk_link_10",
+      "title_bn": "নিরাপত্তা ও সতর্কতা",
+      "title_en": "Security Awareness",
+      "desc_bn": "প্রতারণা প্রতিরোধ ও অ্যাকাউন্ট সুরক্ষার টিপস",
+      "icon": "security",
+      "url": "https://www.dutchbanglabank.com/security-tips/security-tips.html"
+    }
+  ],
+  "charges_summary_bn": {
+    "cash_out_atm_per_1k": "৯.০০ টাকা (ডাচ-বাংলা ব্যাংক এটিএম বা ফাস্ট ট্র্যাক থেকে)",
+    "cash_out_agent_per_1k": "১৬.৭০ টাকা (এজেন্ট পয়েন্ট থেকে)",
+    "send_money_note": "রকেট থেকে রকেটে সেন্ড মানি ও ব্যাংক অ্যাকাউন্ট ট্রান্সফার নীতিমালা অনুযায়ী প্রযোজ্য"
+  },
+  "limits_summary_bn": {
+    "daily_send_money": "বাংলাদেশ ব্যাংক ও ডিবিবিএল নির্ধারিত দৈনিক সীমা",
+    "monthly_send_money": "বাংলাদেশ ব্যাংক ও ডিবিবিএল নির্ধারিত মাসিক সীমা",
+    "daily_cash_out": "এটিএম ও এজেন্ট মিলিয়ে নির্ধারিত দৈনিক ক্যাশ আউট সীমা",
+    "monthly_cash_out": "বাংলাদেশ ব্যাংক ও ডিবিবিএল নির্ধারিত মাসিক ক্যাশ আউট সীমা"
+  },
+  "quick_guides_bn": [
+    {
+      "title": "ভুল নম্বরে টাকা গেলে কী করবেন",
+      "steps": [
+        "লেনদেনের TrxID, প্রাপকের ১২ সংখ্যার রকেট নম্বর, সময় ও টাকার পরিমাণ লিখে রাখুন।",
+        "দ্রুত ১৬২১৬ হেল্পলাইনে কল করে অভিযোগ নোট করান।",
+        "প্রয়োজনে নিকটস্থ থানায় সাধারণ ডায়েরি (GD) করে নিকটস্থ ডিবিবিএল শাখা বা ফাস্ট ট্র্যাকে যোগাযোগ করুন।"
+      ]
+    },
+    {
+      "title": "নিরাপত্তা সতর্কতা",
+      "steps": [
+        "কখনোই কারো সাথে রকেটের ৪ সংখ্যার PIN বা OTP শেয়ার করবেন না।",
+        "রকেট অ্যাকাউন্ট নম্বরের শেষে একটি বাড়তি চেক-ডিজিট (মোট ১২ সংখ্যা) থাকে, লেনদেনের আগে নম্বরটি নিশ্চিত হয়ে নিন।"
+      ]
+    }
+  ],
+  "disclaimer_bn": "চার্জ, লিমিট ও নিয়মাবলি বাংলাদেশ ব্যাংক বা ডাচ-বাংলা ব্যাংকের নীতিমালা অনুযায়ী পরিবর্তিত হতে পারে। লেনদেনের আগে অ্যাপ বা অফিশিয়াল সোর্স যাচাই করুন।",
+  "tags": ["rocket", "রকেট", "dbbl", "mfs", "mobile banking", "16216", "*322#", "cash out", "atm"]
+}

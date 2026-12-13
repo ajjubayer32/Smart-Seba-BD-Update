@@ -51,8 +51,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -91,7 +91,7 @@ fun LazyListScope.renderForceOrganizationDetail(
         uiState.forcesAgencies.firstOrNull { it.id == unitId }
     }
 
-    item(key = "org_detail_hero_${force.id}") {
+    item(key = "org_detail_hero_${force.id}", contentType = "org_detail_hero") {
         OrganizationDetailHeroCard(
             force = force,
             isBangla = isBangla,
@@ -102,7 +102,7 @@ fun LazyListScope.renderForceOrganizationDetail(
         )
     }
 
-    item(key = "org_detail_links_header_${force.id}") {
+    item(key = "org_detail_links_header_${force.id}", contentType = "detail_section_label") {
         DetailSectionLabel(
             title = if (isBangla) {
                 "অফিসিয়াল ওয়েবসাইট ও পোর্টাল (${formatStatCount(displayLinks.size, true)})"
@@ -114,7 +114,8 @@ fun LazyListScope.renderForceOrganizationDetail(
 
     itemsIndexed(
         items = displayLinks,
-        key = { idx, link -> "org_detail_link_${force.id}_${idx}_${link.url}" }
+        key = { idx, link -> "org_detail_link_${force.id}_${idx}_${link.url}" },
+        contentType = { _, _ -> "org_typed_link_card" }
     ) { idx, link ->
         OrganizationTypedLinkCard(
             link = link,
@@ -128,7 +129,7 @@ fun LazyListScope.renderForceOrganizationDetail(
     }
 
     if (relatedUnits.isNotEmpty()) {
-        item(key = "org_detail_units_header_${force.id}") {
+        item(key = "org_detail_units_header_${force.id}", contentType = "detail_section_label") {
             DetailSectionLabel(
                 title = if (isBangla) {
                     "বিশেষায়িত ইউনিট ও অধীনস্থ বিভাগ (${formatStatCount(relatedUnits.size, true)})"
@@ -141,7 +142,8 @@ fun LazyListScope.renderForceOrganizationDetail(
 
         items(
             items = relatedUnits,
-            key = { unit -> "org_detail_unit_${force.id}_${unit.id}" }
+            key = { unit -> "org_detail_unit_${force.id}_${unit.id}" },
+            contentType = { "related_unit_row_card" }
         ) { unit ->
             val unitPinId = "force_${unit.id}"
             RelatedUnitRowCard(
@@ -157,7 +159,7 @@ fun LazyListScope.renderForceOrganizationDetail(
         }
     }
 
-    item(key = "org_detail_source_ref_${force.id}") {
+    item(key = "org_detail_source_ref_${force.id}", contentType = "org_data_source_ref") {
         OrganizationDataSourceRefCard(
             uiState = uiState,
             isBangla = isBangla,
@@ -227,7 +229,7 @@ private fun OrganizationDetailHeroCard(
                         Text(
                             text = categoryLabel,
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = FontWeight.Normal,
                                 fontSize = 10.5.sp
                             ),
                             color = style.iconTint,
@@ -239,7 +241,7 @@ private fun OrganizationDetailHeroCard(
                     Text(
                         text = primaryTitle,
                         style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.Normal,
                             fontSize = 17.sp
                         ),
                         color = MaterialTheme.colorScheme.onSurface
@@ -283,7 +285,8 @@ private fun OrganizationDetailHeroCard(
                 Text(
                     text = summary,
                     style = MaterialTheme.typography.bodySmall.copy(lineHeight = 19.sp),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Justify
                 )
             }
 
@@ -314,7 +317,7 @@ private fun OrganizationDetailHeroCard(
                             } else {
                                 "$linkCount Official Links"
                             },
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                             color = ext.verifiedText,
                             maxLines = 1,
                             softWrap = false
@@ -333,7 +336,7 @@ private fun OrganizationDetailHeroCard(
                             } else {
                                 "$unitCount Specialized Units"
                             },
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                             color = style.iconTint,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                             maxLines = 1,
@@ -354,7 +357,7 @@ private fun DetailSectionLabel(
     Text(
         text = title,
         style = MaterialTheme.typography.titleSmall.copy(
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.Normal,
             fontSize = 14.sp
         ),
         color = MaterialTheme.colorScheme.onBackground,
@@ -425,7 +428,7 @@ private fun OrganizationTypedLinkCard(
                     Text(
                         text = typeLabel,
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.Normal,
                             fontSize = 10.sp
                         ),
                         color = style.iconTint,
@@ -437,7 +440,7 @@ private fun OrganizationTypedLinkCard(
                 Text(
                     text = linkTitle,
                     style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Normal,
                         fontSize = 14.sp
                     ),
                     color = MaterialTheme.colorScheme.onSurface,
@@ -447,7 +450,6 @@ private fun OrganizationTypedLinkCard(
                 Text(
                     text = link.domainDisplay,
                     style = MaterialTheme.typography.labelSmall.copy(
-                        fontFamily = FontFamily.Monospace,
                         fontSize = 11.sp
                     ),
                     color = ext.verifiedText,
@@ -471,7 +473,7 @@ private fun OrganizationTypedLinkCard(
                 ) {
                     Text(
                         text = if (isBangla) "ভিজিট" else "Visit",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                         color = Color.White,
                         maxLines = 1,
                         softWrap = false
@@ -543,7 +545,7 @@ private fun RelatedUnitRowCard(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Normal,
                         fontSize = 14.sp
                     ),
                     color = MaterialTheme.colorScheme.onSurface,
@@ -554,12 +556,13 @@ private fun RelatedUnitRowCard(
                     text = summary,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Justify,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = unit.domainDisplay,
-                    style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
+                    style = MaterialTheme.typography.labelSmall,
                     color = ext.verifiedText,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -631,7 +634,7 @@ private fun OrganizationDataSourceRefCard(
             ) {
                 Text(
                     text = if (isBangla) "তথ্যসূত্র ও যাচাই রেফারেন্স" else "Data Source & Verification Reference",
-                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal),
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Icon(
@@ -649,7 +652,8 @@ private fun OrganizationDataSourceRefCard(
                     Text(
                         text = refText,
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Justify
                     )
                     Surface(
                         onClick = onOpenSource,
@@ -666,8 +670,7 @@ private fun OrganizationDataSourceRefCard(
                             Text(
                                 text = "bangladesh.gov.bd",
                                 style = MaterialTheme.typography.labelMedium.copy(
-                                    fontFamily = FontFamily.Monospace,
-                                    fontWeight = FontWeight.Bold
+                                    fontWeight = FontWeight.Normal
                                 ),
                                 color = ext.verifiedText
                             )

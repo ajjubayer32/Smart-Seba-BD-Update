@@ -41,6 +41,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,8 +51,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -63,6 +65,7 @@ import com.example.ui.theme.LocalGovBdColors
 private const val DGHS_OFFICIAL_LOGO_URL =
     "https://commons.wikimedia.org/wiki/Special:FilePath/Directorate_General_of_Health_Services(DGHS).svg?width=300"
 
+@Immutable
 data class HospitalCategoryGroupSpec(
     val key: String,
     val chipBn: String,
@@ -117,11 +120,88 @@ val HOSPITAL_CATEGORY_GROUPS: List<HospitalCategoryGroupSpec> = listOf(
     )
 )
 
+@Immutable
 data class HospitalDivisionSpec(
     val key: String,
     val labelBn: String,
     val labelEn: String
 )
+
+@Immutable
+data class HospitalsDirectoryMemo(
+    val officialCount: Int,
+    val categoryCounts: Map<String, Int>,
+    val divisionCounts: Map<String, Int>,
+    val scopeTotalCount: Int,
+    val showDivisionFilter: Boolean,
+    val visibleHospitals: List<MedicalHospitalItem>,
+    val grouped: List<Pair<HospitalCategoryGroupSpec, List<MedicalHospitalItem>>>
+)
+
+@Composable
+fun rememberHospitalsDirectoryMemo(
+    allHospitals: List<MedicalHospitalItem>,
+    filteredHospitals: List<MedicalHospitalItem>,
+    selectedCategoryKey: String,
+    selectedDivisionKey: String
+): HospitalsDirectoryMemo {
+    val officialCount = remember(allHospitals) {
+        allHospitals.count { it.isOfficialWebsite }
+    }
+    val categoryCounts = remember(allHospitals) {
+        allHospitals.groupingBy { it.category }.eachCount()
+    }
+    val showDivisionFilter = selectedCategoryKey == "all" ||
+        selectedCategoryKey == "medical_college" ||
+        selectedCategoryKey == "general_hospital"
+
+    val scopeHospitals = remember(filteredHospitals, selectedCategoryKey) {
+        if (selectedCategoryKey == "all") {
+            filteredHospitals
+        } else {
+            filteredHospitals.filter { it.category == selectedCategoryKey }
+        }
+    }
+    val divisionCounts = remember(scopeHospitals) {
+        scopeHospitals.groupingBy { it.division.lowercase() }.eachCount()
+    }
+    val visibleHospitals = remember(scopeHospitals, showDivisionFilter, selectedDivisionKey) {
+        if (!showDivisionFilter || selectedDivisionKey == "all") {
+            scopeHospitals
+        } else {
+            scopeHospitals.filter { it.division.equals(selectedDivisionKey, ignoreCase = true) }
+        }
+    }
+    val grouped = remember(visibleHospitals, selectedCategoryKey) {
+        if (selectedCategoryKey != "all" || visibleHospitals.isEmpty()) {
+            emptyList()
+        } else {
+            HOSPITAL_CATEGORY_GROUPS.mapNotNull { spec ->
+                val itemsInGroup = visibleHospitals.filter { it.category == spec.key }
+                if (itemsInGroup.isEmpty()) null else spec to itemsInGroup
+            }
+        }
+    }
+    return remember(
+        officialCount,
+        categoryCounts,
+        divisionCounts,
+        scopeHospitals.size,
+        showDivisionFilter,
+        visibleHospitals,
+        grouped
+    ) {
+        HospitalsDirectoryMemo(
+            officialCount = officialCount,
+            categoryCounts = categoryCounts,
+            divisionCounts = divisionCounts,
+            scopeTotalCount = scopeHospitals.size,
+            showDivisionFilter = showDivisionFilter,
+            visibleHospitals = visibleHospitals,
+            grouped = grouped
+        )
+    }
+}
 
 val HOSPITAL_DIVISIONS: List<HospitalDivisionSpec> = listOf(
     HospitalDivisionSpec("all", "সব বিভাগ", "All Divisions"),
@@ -150,6 +230,7 @@ fun hospitalCategoryColorKey(categoryKey: String): String =
 fun LazyListScope.renderMedicalHospitalsDirectory(
     allHospitals: List<MedicalHospitalItem>,
     filteredHospitals: List<MedicalHospitalItem>,
+    precomputedMemo: HospitalsDirectoryMemo? = null,
     selectedCategoryKey: String,
     onSelectCategoryKey: (String) -> Unit,
     selectedDivisionKey: String,
@@ -160,36 +241,60 @@ fun LazyListScope.renderMedicalHospitalsDirectory(
     onOpenInAppUrl: (title: String, url: String) -> Unit,
     onDialNumber: (String) -> Unit
 ) {
-    item(key = "hosp_overview_banner") {
+    val memo = precomputedMemo ?: run {
+        val showDiv = selectedCategoryKey == "all" ||
+            selectedCategoryKey == "medical_college" ||
+            selectedCategoryKey == "general_hospital"
+        val scope = if (selectedCategoryKey == "all") {
+            filteredHospitals
+        } else {
+            filteredHospitals.filter { it.category == selectedCategoryKey }
+        }
+        val visible = if (!showDiv || selectedDivisionKey == "all") {
+            scope
+        } else {
+            scope.filter { it.division.equals(selectedDivisionKey, ignoreCase = true) }
+        }
+        val grp = if (selectedCategoryKey == "all" && visible.isNotEmpty()) {
+            HOSPITAL_CATEGORY_GROUPS.mapNotNull { spec ->
+                val itemsInGroup = visible.filter { it.category == spec.key }
+                if (itemsInGroup.isEmpty()) null else spec to itemsInGroup
+            }
+        } else emptyList()
+        HospitalsDirectoryMemo(
+            officialCount = allHospitals.count { it.isOfficialWebsite },
+            categoryCounts = allHospitals.groupingBy { it.category }.eachCount(),
+            divisionCounts = scope.groupingBy { it.division.lowercase() }.eachCount(),
+            scopeTotalCount = scope.size,
+            showDivisionFilter = showDiv,
+            visibleHospitals = visible,
+            grouped = grp
+        )
+    }
+
+    item(key = "hosp_overview_banner", contentType = "hosp_overview_banner") {
         HospitalsDirectoryOverviewCard(
             totalCount = allHospitals.size,
-            officialCount = allHospitals.count { it.isOfficialWebsite },
+            officialCount = memo.officialCount,
             isBangla = isBangla
         )
     }
 
-    item(key = "hosp_category_filter_row") {
+    item(key = "hosp_category_filter_row", contentType = "hosp_category_filter_row") {
         HospitalCategoryFilterRow(
-            allHospitals = allHospitals,
+            allHospitalsCount = allHospitals.size,
+            categoryCounts = memo.categoryCounts,
             selectedCategoryKey = selectedCategoryKey,
             onSelectCategoryKey = onSelectCategoryKey,
             isBangla = isBangla
         )
     }
 
-    val showDivisionFilter = selectedCategoryKey == "all" ||
-        selectedCategoryKey == "medical_college" ||
-        selectedCategoryKey == "general_hospital"
-
-    if (showDivisionFilter) {
-        item(key = "hosp_division_filter_row") {
-            val scopeHospitals = if (selectedCategoryKey == "all") {
-                filteredHospitals
-            } else {
-                filteredHospitals.filter { it.category == selectedCategoryKey }
-            }
+    if (memo.showDivisionFilter) {
+        item(key = "hosp_division_filter_row", contentType = "hosp_division_filter_row") {
             HospitalDivisionFilterRow(
-                scopeHospitals = scopeHospitals,
+                scopeTotalCount = memo.scopeTotalCount,
+                divisionCounts = memo.divisionCounts,
                 selectedDivisionKey = selectedDivisionKey,
                 onSelectDivisionKey = onSelectDivisionKey,
                 isBangla = isBangla
@@ -197,16 +302,10 @@ fun LazyListScope.renderMedicalHospitalsDirectory(
         }
     }
 
-    val visibleHospitals = filteredHospitals.filter { item ->
-        val matchesCategory = selectedCategoryKey == "all" || item.category == selectedCategoryKey
-        val matchesDivision = !showDivisionFilter ||
-            selectedDivisionKey == "all" ||
-            item.division.equals(selectedDivisionKey, ignoreCase = true)
-        matchesCategory && matchesDivision
-    }
+    val visibleHospitals = memo.visibleHospitals
 
     if (visibleHospitals.isEmpty()) {
-        item(key = "hosp_empty_state") {
+        item(key = "hosp_empty_state", contentType = "hosp_empty_state") {
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -237,19 +336,19 @@ fun LazyListScope.renderMedicalHospitalsDirectory(
     }
 
     if (selectedCategoryKey == "all") {
-        val grouped = HOSPITAL_CATEGORY_GROUPS.mapNotNull { spec ->
-            val itemsInGroup = visibleHospitals.filter { it.category == spec.key }
-            if (itemsInGroup.isEmpty()) null else spec to itemsInGroup
-        }
-        grouped.forEach { (spec, groupItems) ->
-            item(key = "hosp_grp_hdr_${spec.key}") {
+        memo.grouped.forEach { (spec, groupItems) ->
+            item(key = "hosp_grp_hdr_${spec.key}", contentType = "hosp_section_header") {
                 HospitalSectionHeaderCard(
                     spec = spec,
                     count = groupItems.size,
                     isBangla = isBangla
                 )
             }
-            items(groupItems, key = { "hosp_item_${it.id}" }) { hosp ->
+            items(
+                items = groupItems,
+                key = { "hosp_item_${it.id}" },
+                contentType = { "hospital_card" }
+            ) { hosp ->
                 HospitalCard(
                     item = hosp,
                     colorKey = spec.colorKey,
@@ -266,7 +365,7 @@ fun LazyListScope.renderMedicalHospitalsDirectory(
     } else {
         val activeSpec = HOSPITAL_CATEGORY_GROUPS.firstOrNull { it.key == selectedCategoryKey }
         if (activeSpec != null) {
-            item(key = "hosp_grp_hdr_${activeSpec.key}") {
+            item(key = "hosp_grp_hdr_${activeSpec.key}", contentType = "hosp_section_header") {
                 HospitalSectionHeaderCard(
                     spec = activeSpec,
                     count = visibleHospitals.size,
@@ -274,7 +373,11 @@ fun LazyListScope.renderMedicalHospitalsDirectory(
                 )
             }
         }
-        items(visibleHospitals, key = { "hosp_item_${it.id}" }) { hosp ->
+        items(
+            items = visibleHospitals,
+            key = { "hosp_item_${it.id}" },
+            contentType = { "hospital_card" }
+        ) { hosp ->
             HospitalCard(
                 item = hosp,
                 colorKey = hospitalCategoryColorKey(hosp.category),
@@ -298,6 +401,9 @@ private fun HospitalsDirectoryOverviewCard(
 ) {
     val ext = LocalGovBdColors.current
     val pinkStyle = categoryColorStyle("pink")
+    val bgBrush = remember(pinkStyle.cardBgStart, pinkStyle.cardBgEnd) {
+        Brush.linearGradient(colors = listOf(pinkStyle.cardBgStart, pinkStyle.cardBgEnd))
+    }
     Card(
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = Color.Transparent),
@@ -309,11 +415,7 @@ private fun HospitalsDirectoryOverviewCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.linearGradient(
-                        colors = listOf(pinkStyle.cardBgStart, pinkStyle.cardBgEnd)
-                    )
-                )
+                .background(bgBrush)
                 .padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -335,7 +437,7 @@ private fun HospitalsDirectoryOverviewCard(
                     } else {
                         "$totalCount Public Medical Institutions"
                     },
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold),
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
@@ -345,7 +447,8 @@ private fun HospitalsDirectoryOverviewCard(
                         "$officialCount official websites & national portals — opens inside In-App WebView"
                     },
                     style = MaterialTheme.typography.bodySmall,
-                    color = if (ext.isDark) MaterialTheme.colorScheme.onSurfaceVariant else pinkStyle.iconTint
+                    color = if (ext.isDark) MaterialTheme.colorScheme.onSurfaceVariant else pinkStyle.iconTint,
+                    textAlign = TextAlign.Justify
                 )
             }
         }
@@ -354,7 +457,8 @@ private fun HospitalsDirectoryOverviewCard(
 
 @Composable
 private fun HospitalCategoryFilterRow(
-    allHospitals: List<MedicalHospitalItem>,
+    allHospitalsCount: Int,
+    categoryCounts: Map<String, Int>,
     selectedCategoryKey: String,
     onSelectCategoryKey: (String) -> Unit,
     isBangla: Boolean
@@ -379,11 +483,11 @@ private fun HospitalCategoryFilterRow(
         ) {
             Text(
                 text = if (isBangla) {
-                    "সব (${formatStatCount(allHospitals.size, true)})"
+                    "সব (${formatStatCount(allHospitalsCount, true)})"
                 } else {
-                    "All (${allHospitals.size})"
+                    "All ($allHospitalsCount)"
                 },
-                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                 color = if (allSelected) Color.White else MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
                 maxLines = 1,
@@ -392,7 +496,7 @@ private fun HospitalCategoryFilterRow(
         }
 
         HOSPITAL_CATEGORY_GROUPS.forEach { spec ->
-            val count = allHospitals.count { it.category == spec.key }
+            val count = categoryCounts[spec.key] ?: 0
             val selected = selectedCategoryKey == spec.key
             val style = categoryColorStyle(spec.colorKey)
             Surface(
@@ -410,7 +514,7 @@ private fun HospitalCategoryFilterRow(
                     } else {
                         "${spec.chipEn} ($count)"
                     },
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                     color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
                     maxLines = 1,
@@ -423,7 +527,8 @@ private fun HospitalCategoryFilterRow(
 
 @Composable
 private fun HospitalDivisionFilterRow(
-    scopeHospitals: List<MedicalHospitalItem>,
+    scopeTotalCount: Int,
+    divisionCounts: Map<String, Int>,
     selectedDivisionKey: String,
     onSelectDivisionKey: (String) -> Unit,
     isBangla: Boolean
@@ -433,7 +538,7 @@ private fun HospitalDivisionFilterRow(
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             text = if (isBangla) "বিভাগ অনুযায়ী ফিল্টার (৮ বিভাগ):" else "Filter by Division (8 Divisions):",
-            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Row(
@@ -445,9 +550,9 @@ private fun HospitalDivisionFilterRow(
         ) {
             HOSPITAL_DIVISIONS.forEach { div ->
                 val count = if (div.key == "all") {
-                    scopeHospitals.size
+                    scopeTotalCount
                 } else {
-                    scopeHospitals.count { it.division.equals(div.key, ignoreCase = true) }
+                    divisionCounts[div.key.lowercase()] ?: 0
                 }
                 val selected = selectedDivisionKey == div.key
                 Surface(
@@ -468,7 +573,7 @@ private fun HospitalDivisionFilterRow(
                         } else {
                             "${div.labelEn} ($count)"
                         },
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                         color = if (selected) Color.White else if (ext.isDark) MaterialTheme.colorScheme.onSurface else tealStyle.iconTint,
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
                         maxLines = 1,
@@ -487,6 +592,12 @@ private fun HospitalSectionHeaderCard(
     isBangla: Boolean
 ) {
     val style = categoryColorStyle(spec.colorKey)
+    val bgBrush = remember(style.cardBgStart, style.cardBgEnd) {
+        Brush.linearGradient(listOf(style.cardBgStart, style.cardBgEnd))
+    }
+    val iconBrush = remember(style.iconGradStart, style.iconGradEnd) {
+        Brush.linearGradient(listOf(style.iconGradStart, style.iconGradEnd))
+    }
     Surface(
         shape = RoundedCornerShape(14.dp),
         color = Color.Transparent,
@@ -498,7 +609,7 @@ private fun HospitalSectionHeaderCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Brush.linearGradient(listOf(style.cardBgStart, style.cardBgEnd)))
+                .background(bgBrush)
                 .padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -507,7 +618,7 @@ private fun HospitalSectionHeaderCard(
                 modifier = Modifier
                     .size(34.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Brush.linearGradient(listOf(style.iconGradStart, style.iconGradEnd))),
+                    .background(iconBrush),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -520,7 +631,7 @@ private fun HospitalSectionHeaderCard(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = if (isBangla) spec.titleBn else spec.titleEn,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold),
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
@@ -528,7 +639,8 @@ private fun HospitalSectionHeaderCard(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Justify
                 )
             }
             Surface(
@@ -538,7 +650,7 @@ private fun HospitalSectionHeaderCard(
             ) {
                 Text(
                     text = if (isBangla) "${formatStatCount(count, true)}টি" else "$count",
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                     color = style.iconTint,
                     modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
                 )
@@ -616,7 +728,7 @@ private fun HospitalCard(
                     Text(
                         text = primaryName,
                         style = MaterialTheme.typography.titleSmall.copy(
-                            fontWeight = FontWeight.ExtraBold,
+                            fontWeight = FontWeight.Normal,
                             fontSize = 14.5.sp
                         ),
                         color = MaterialTheme.colorScheme.onSurface,
@@ -625,7 +737,7 @@ private fun HospitalCard(
                     )
                     Text(
                         text = secondaryName,
-                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
+                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Normal),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
@@ -670,7 +782,7 @@ private fun HospitalCard(
                             )
                             Text(
                                 text = "$areaText • ${if (isBangla) "$divisionText বিভাগ" else "$divisionText Div."}",
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                 color = if (ext.isDark) MaterialTheme.colorScheme.onSurface else style.iconTint
                             )
                         }
@@ -703,8 +815,7 @@ private fun HospitalCard(
                                 if (isBangla) "কেন্দ্রীয় পোর্টাল • ${item.domainDisplay}" else "Govt Portal • ${item.domainDisplay}"
                             },
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.SemiBold,
-                                fontFamily = FontFamily.Monospace,
+                                fontWeight = FontWeight.Normal,
                                 fontSize = 10.5.sp
                             ),
                             color = if (isOfficial) ext.verifiedText else ext.softMintText
@@ -732,7 +843,7 @@ private fun HospitalCard(
                             )
                             Text(
                                 text = item.hotline,
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                 color = ext.emergencyAccent
                             )
                         }
@@ -762,7 +873,7 @@ private fun HospitalCard(
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = if (isBangla) "সেবায় যান" else "Go to Service",
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal)
                     )
                 }
             } else {
@@ -786,7 +897,7 @@ private fun HospitalCard(
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = if (isBangla) "পোর্টাল ভিজিট করুন" else "Visit Portal",
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal)
                     )
                 }
             }

@@ -15,7 +15,7 @@
           "desc_bn": "মৎস্য অবতরণ কেন্দ্র ও মৎস্য সম্পদ উন্নয়ন",
           "desc_en": "Fisheries development & landing centers",
           "url": "https://bfdc.gov.bd",
-          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Film_Development_Corporation_Seal.svg?width=300",
+          "logo_url": "",
           "keywords": [
             "bfdc",
             "fisheries",
@@ -142,7 +142,7 @@
           "desc_bn": "রাবার বাগান ও বনজ শিল্প প্রতিষ্ঠান",
           "desc_en": "Forest industries & rubber plantation",
           "url": "https://bfidc.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=bfidc.gov.bd&sz=128",
+          "logo_url": "https://bfidc.teletalk.com.bd/images/bfidc_logo.png",
           "keywords": [
             "bfidc",
             "forest",
@@ -205,7 +205,7 @@
           "desc_bn": "পাটকল ও পাটজাত পণ্য ব্যবস্থাপনা",
           "desc_en": "State-owned jute mills & jute products",
           "url": "https://bjmc.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=bjmc.gov.bd&sz=128",
+          "logo_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8jaupXWPbECJZW5ztgmLNjvtBIUOMfQ_O4p2rtbtMqcYQ5zuflZSEPQvM&s=10",
           "keywords": [
             "bjmc",
             "jute",
@@ -229,7 +229,7 @@
           "desc_bn": "তেল, প্রাকৃতিক গ্যাস ও খনিজ সম্পদ অনুসন্ধান ও সরবরাহ",
           "desc_en": "Oil, gas and mineral resources management",
           "url": "https://petrobangla.org.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=petrobangla.org.bd&sz=128",
+          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/Seal_of_Petrobangla.svg?width=300",
           "keywords": [
             "petrobangla",
             "gas",
@@ -367,7 +367,7 @@
           "desc_bn": "জ্বালানি তেল আমদানি, পরিশোধন ও বিপণন",
           "desc_en": "Petroleum import, refining & distribution",
           "url": "https://bpc.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=bpc.gov.bd&sz=128",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Bangladesh_Petroleum_Corporation.svg?width=300",
           "keywords": [
             "bpc",
             "petroleum",
@@ -435,7 +435,7 @@
           "desc_bn": "সরকারি কর্পোরেশন",
           "desc_en": "Official portal • bsc.portal.gov.bd",
           "url": "https://bsc.portal.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=bsc.portal.gov.bd&sz=128",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Bangladesh_Shipping_Corporation_logo.svg?width=300",
           "keywords": [
             "bsc.portal.gov.bd",
             "bsc",
@@ -473,7 +473,7 @@
           "desc_bn": "সরকারি প্রকৌশল ও ইস্পাত শিল্প পরিচালনা",
           "desc_en": "Steel and engineering industries",
           "url": "https://bsec.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=bsec.gov.bd&sz=128",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Bangladesh_Steel_and_Engineering_Corporation_logo.png?width=300",
           "keywords": [
             "bsec",
             "steel",
@@ -537,7 +537,7 @@
           "desc_bn": "সরকারি চিনিকল ও খাদ্য শিল্প পরিচালনা",
           "desc_en": "Sugar & food industries corporation",
           "url": "https://bsfic.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=bsfic.gov.bd&sz=128",
+          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%9A%E0%A6%BF%E0%A6%A8%E0%A6%BF_%E0%A6%93_%E0%A6%96%E0%A6%BE%E0%A6%A6%E0%A7%8D%E0%A6%AF_%E0%A6%B6%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%AA_%E0%A6%95%E0%A6%B0%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%87%E0%A6%B6%E0%A6%A8%E0%A7%87%E0%A6%B0_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.png?width=300",
           "keywords": [
             "bsfic",
             "sugar",
@@ -801,7 +801,7 @@
           "desc_bn": "বিদ্যুৎ ও গ্যাসের মূল্য নির্ধারণ ও নিয়ন্ত্রণ",
           "desc_en": "Electricity & gas tariff regulation",
           "url": "https://berc.org.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=berc.org.bd&sz=128",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Bangladesh_Energy_Regulatory_Commission_logo.png?width=300",
           "keywords": [
             "berc",
             "energy",
@@ -1009,7 +1009,7 @@
           "desc_bn": "সরকারি বিদ্যুৎ উৎপাদন কেন্দ্র",
           "desc_en": "Ashuganj power generation company",
           "url": "https://apscl.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=apscl.gov.bd&sz=128",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Ashuganj_Power_Station_Company_Limited_logo.jpg?width=300",
           "keywords": [
             "apscl",
             "power",
@@ -1219,7 +1219,7 @@
           "desc_bn": "দেশে তেল ও গ্যাস অনুসন্ধান ও উত্তোলন",
           "desc_en": "Oil & gas exploration company",
           "url": "https://bapex.com.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=bapex.com.bd&sz=128",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Bangladesh_Petroleum_Exploration_and_Production_Company_(logo).png?width=300",
           "keywords": [
             "bapex",
             "gas",
@@ -1310,7 +1310,7 @@
           "desc_bn": "সরকারি কোম্পানি ও সংস্থা",
           "desc_en": "Official portal • bscplc.gov.bd",
           "url": "https://bscplc.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=bscplc.gov.bd&sz=128",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/BSCCL_-Logo.png?width=300",
           "keywords": [
             "bscplc.gov.bd",
             "bscplc",
@@ -2583,7 +2583,7 @@
           "desc_bn": "কর্তৃপক্ষ ও অথরিটি",
           "desc_en": "Official portal • beza.portal.gov.bd",
           "url": "https://beza.portal.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=beza.portal.gov.bd&sz=128",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Logo_of_Bangladesh_Economic_Zones_Authority.svg?width=300",
           "keywords": [
             "beza.portal.gov.bd",
             "beza",
@@ -2598,7 +2598,7 @@
           "desc_bn": "কর্তৃপক্ষ ও অথরিটি",
           "desc_en": "Official portal • bfsa.gov.bd",
           "url": "https://bfsa.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=bfsa.gov.bd&sz=128",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Bangladesh_Food_Safety_Authority_logo.jpg?width=300",
           "keywords": [
             "bfsa.gov.bd",
             "bfsa",
@@ -2647,7 +2647,7 @@
           "desc_bn": "কর্তৃপক্ষ ও অথরিটি",
           "desc_en": "Official portal • blpa.gov.bd",
           "url": "https://blpa.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=blpa.gov.bd&sz=128",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Bangladesh_Land_Port_Authority_logo.jpeg?width=300",
           "keywords": [
             "blpa.gov.bd",
             "blpa",
@@ -2662,7 +2662,7 @@
           "desc_bn": "কর্তৃপক্ষ ও অথরিটি",
           "desc_en": "Official portal • bppa.gov.bd",
           "url": "https://bppa.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=bppa.gov.bd&sz=128",
+          "logo_url": "https://bppa.gov.bd/upload/logo/logo_bppa.png",
           "keywords": [
             "bppa.gov.bd",
             "bppa",
@@ -2754,7 +2754,7 @@
           "desc_bn": "দেশের প্রধান সমুদ্র বন্দর পরিচালনা ও কার্গো সেবা",
           "desc_en": "Premier maritime port operations",
           "url": "https://cpa.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=cpa.gov.bd&sz=128",
+          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE_%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0_%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A7%83%E0%A6%AA%E0%A6%95%E0%A7%8D%E0%A6%B7_%E0%A6%AE%E0%A6%A8%E0%A7%8B%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE.jpg?width=300",
           "keywords": [
             "cpa",
             "port",
@@ -2863,7 +2863,7 @@
           "desc_bn": "কর্তৃপক্ষ ও অথরিটি",
           "desc_en": "Official portal • idra.portal.gov.bd",
           "url": "https://idra.portal.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=idra.portal.gov.bd&sz=128",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/IDRA_logo.jpeg?width=300",
           "keywords": [
             "idra.portal.gov.bd",
             "idra",
@@ -2938,7 +2938,7 @@
           "desc_bn": "কর্তৃপক্ষ ও অথরিটি",
           "desc_en": "Official portal • mra.gov.bd",
           "url": "https://mra.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=mra.gov.bd&sz=128",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Microcredit_Regulatory_Authority_logo.jpeg?width=300",
           "keywords": [
             "mra.gov.bd",
             "mra",
@@ -2953,7 +2953,7 @@
           "desc_bn": "কর্তৃপক্ষ ও অথরিটি",
           "desc_en": "Official portal • mpa.gov.bd",
           "url": "https://mpa.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=mpa.gov.bd&sz=128",
+          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%AE%E0%A7%8B%E0%A6%82%E0%A6%B2%E0%A6%BE_%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0_%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A7%83%E0%A6%AA%E0%A6%95%E0%A7%8D%E0%A6%B7_%E0%A6%8F%E0%A6%B0_%E0%A6%AE%E0%A6%A8%E0%A7%8B%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE.png?width=300",
           "keywords": [
             "mpa.gov.bd",
             "mpa",
@@ -2983,7 +2983,7 @@
           "desc_bn": "সরকারি আবাসন প্লট ও ফ্ল্যাট উন্নয়ন",
           "desc_en": "Public housing plots & apartment authority",
           "url": "https://nha.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=nha.gov.bd&sz=128",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/Logo_of_National_Housing_Authority_(Bangladesh).svg?width=300",
           "keywords": [
             "nha",
             "housing",
@@ -3076,7 +3076,7 @@
           "desc_bn": "কর্তৃপক্ষ ও অথরিটি",
           "desc_en": "Official portal • rdarajshahi.gov.bd",
           "url": "https://rdarajshahi.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=rdarajshahi.gov.bd&sz=128",
+          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%20%E0%A6%89%E0%A6%A8%E0%A7%8D%E0%A6%A8%E0%A6%AF%E0%A6%BC%E0%A6%A8%20%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A7%83%E0%A6%AA%E0%A6%95%E0%A7%8D%E0%A6%B7-%E0%A6%8F%E0%A6%B0%20%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.svg?width=300",
           "keywords": [
             "rdarajshahi.gov.bd",
             "rdarajshahi",
@@ -3811,7 +3811,7 @@
           "desc_bn": "বিজ্ঞান প্রদর্শনী, মানমন্দির ও নবীন বিজ্ঞানী সহায়তা",
           "desc_en": "Science exhibits & planetarium",
           "url": "https://nmst.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=nmst.gov.bd&sz=128",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/National_Museum_of_Science_and_Technology_(Bangladesh)_logo.svg?width=300",
           "keywords": [
             "nmst",
             "science museum",
@@ -4539,7 +4539,7 @@
           "desc_bn": "সরকারি দপ্তর ও সংস্থা",
           "desc_en": "Official portal • fhs.bfdc.gov.bd",
           "url": "https://fhs.bfdc.gov.bd",
-          "logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Film_Development_Corporation_Seal.svg?width=300",
+          "logo_url": "",
           "keywords": [
             "fhs.bfdc.gov.bd",
             "fhs",
@@ -6442,7 +6442,7 @@
           "desc_bn": "বিজ্ঞান, খাদ্য ও শিল্প পরীক্ষাগার গবেষণা",
           "desc_en": "Scientific & industrial research council",
           "url": "https://bcsir.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=bcsir.gov.bd&sz=128",
+          "logo_url": "https://en.wikipedia.org/wiki/Special:FilePath/BCSIR_Logo.gif?width=300",
           "keywords": [
             "bcsir",
             "science",
@@ -6805,7 +6805,7 @@
           "desc_bn": "ব্রি ধান জাত উদ্ভাবন ও ধান চাষ প্রযুক্তি",
           "desc_en": "Rice research & high-yield varieties",
           "url": "https://brri.gov.bd",
-          "logo_url": "https://www.google.com/s2/favicons?domain=brri.gov.bd&sz=128",
+          "logo_url": "https://bn.wikipedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%A7%E0%A6%BE%E0%A6%A8_%E0%A6%97%E0%A6%AC%E0%A7%87%E0%A6%B7%E0%A6%A3%E0%A6%BE_%E0%A6%87%E0%A6%A8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%9F%E0%A6%BF%E0%A6%89%E0%A6%9F%E0%A7%87%E0%A6%B0_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.jpg?width=300",
           "keywords": [
             "brri",
             "rice",
@@ -9311,7 +9311,7 @@
       "name_en": "Rupali Bank PLC",
       "desc_bn": "রাষ্ট্রায়ত্ত বাণিজ্যিক ব্যাংক ও ডিজিটাল ব্যাংকিং",
       "desc_en": "State-owned commercial bank & retail services",
-      "url": "https://www.rupalibank.org",
+      "url": "https://rupalibank.com.bd/",
       "logo_url": "",
       "badge_bn": "রাষ্ট্রায়ত্ত বাণিজ্যিক",
       "badge_en": "State Commercial",

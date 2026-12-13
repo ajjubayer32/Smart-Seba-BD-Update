@@ -1,5 +1,8 @@
 package com.example.model
 
+import androidx.compose.runtime.Immutable
+
+@Immutable
 data class AdminUnitPatch(
     val addedDivisions: List<BdDivisionAdmin> = emptyList(),
     val addedDistricts: Map<String, List<BdDistrictAdmin>> = emptyMap(),
@@ -8,6 +11,7 @@ data class AdminUnitPatch(
     val upazilaOverrides: Map<String, BdUpazilaAdmin> = emptyMap()
 )
 
+@Immutable
 data class AdminOrderPatch(
     val categoryOrder: List<String> = emptyList(),
     val websiteOrder: List<String> = emptyList(),
@@ -17,6 +21,7 @@ data class AdminOrderPatch(
     val ministryOrder: List<String> = emptyList()
 )
 
+@Immutable
 data class CustomSearchSuggestion(
     val id: String,
     val keyword: String,
@@ -29,6 +34,7 @@ data class CustomSearchSuggestion(
     val badgeBn: String = "সাজেশন"
 )
 
+@Immutable
 data class AppBrandingPatch(
     val appNameEn: String? = null,
     val appNameBn: String? = null,
@@ -47,7 +53,9 @@ data class AppBrandingPatch(
     val englishFontKey: String? = null
 )
 
+@Immutable
 sealed interface SearchSuggestionTarget {
+    @Immutable
     data class OpenPortal(
         val title: String,
         val url: String,
@@ -56,20 +64,44 @@ sealed interface SearchSuggestionTarget {
         val subtitle: String? = null
     ) : SearchSuggestionTarget
 
+    @Immutable
     data class ApplyQuery(val query: String) : SearchSuggestionTarget
+
+    @Immutable
     data class OpenHelpline(val number: String) : SearchSuggestionTarget
+
+    @Immutable
     data class OpenAdminLocation(
         val divisionId: String,
         val districtId: String? = null,
         val upazilaId: String? = null
     ) : SearchSuggestionTarget
+
+    @Immutable
+    data class OpenCategory(
+        val categoryKey: String,
+        val initialQuery: String? = null
+    ) : SearchSuggestionTarget
 }
 
+@Immutable
 data class SearchSuggestion(
     val id: String,
     val title: String,
     val subtitle: String,
     val badge: String,
+    val target: SearchSuggestionTarget
+)
+
+@Immutable
+data class RelatedServiceItem(
+    val id: String,
+    val title: String,
+    val subtitle: String,
+    val badge: String,
+    val iconKey: String,
+    val colorKey: String,
+    val isNearbyLocation: Boolean = false,
     val target: SearchSuggestionTarget
 )
 

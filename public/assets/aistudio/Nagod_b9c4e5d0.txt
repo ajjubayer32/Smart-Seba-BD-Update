@@ -1,0 +1,135 @@
+{
+  "service_id": "mfs_nagad_002",
+  "provider": "Nagad",
+  "name_bn": "নগদ (Nagad)",
+  "name_en": "Nagad Mobile Financial Service",
+  "category": "mobile_banking",
+  "is_24_7": true,
+  "ussd_code": "*167#",
+  "contacts": {
+    "hotline": "16167",
+    "alt_phone": ["09609616167"],
+    "email": "info@nagad.com.bd",
+    "website": "https://nagad.com.bd"
+  },
+  "quick_links": [
+    {
+      "id": "ng_link_01",
+      "title_bn": "অফিশিয়াল ওয়েবসাইট",
+      "title_en": "Official Website",
+      "desc_bn": "নগদের মূল ওয়েবসাইট ও সেবা পরিচিতি",
+      "icon": "language",
+      "url": "https://nagad.com.bd"
+    },
+    {
+      "id": "ng_link_02",
+      "title_bn": "চার্জ ও লিমিট তথ্য",
+      "title_en": "Charges & Limits",
+      "desc_bn": "ক্যাশ আউট, সেন্ড মানি ও লেনদেনের সীমা দেখুন",
+      "icon": "rule",
+      "url": "https://nagad.com.bd/en/limit-charges/"
+    },
+    {
+      "id": "ng_link_03",
+      "title_bn": "কাস্টমার কেয়ার ও লোকেশন",
+      "title_en": "Customer Care & Locator",
+      "desc_bn": "নিকটস্থ নগদ সেবা কেন্দ্র ও যোগাযোগের তথ্য",
+      "icon": "location_on",
+      "url": "https://nagad.com.bd/en/customer-care"
+    },
+    {
+      "id": "ng_link_04",
+      "title_bn": "মার্চেন্ট লোকেটর",
+      "title_en": "Merchant Locator",
+      "desc_bn": "নিকটস্থ নগদ মার্চেন্ট পয়েন্ট খুঁজুন",
+      "icon": "storefront",
+      "url": "https://nagad.com.bd/en/merchant-locator"
+    },
+    {
+      "id": "ng_link_05",
+      "title_bn": "নগদ সেবা",
+      "title_en": "Nagad Seba",
+      "desc_bn": "নগদ সেবা কেন্দ্রের তথ্য দেখুন",
+      "icon": "support_agent",
+      "url": "https://nagad.com.bd/en/nagad-sheba"
+    },
+    {
+      "id": "ng_link_06",
+      "title_bn": "উদ্যোক্তা লোকেটর",
+      "title_en": "Uddokta Locator",
+      "desc_bn": "নিকটস্থ নগদ উদ্যোক্তা পয়েন্ট খুঁজুন",
+      "icon": "person_pin_circle",
+      "url": "https://nagad.com.bd/en/uddokta-locator"
+    },
+    {
+      "id": "ng_link_07",
+      "title_bn": "ডিস্ট্রিবিউটর লোকেটর",
+      "title_en": "Distributor Locator",
+      "desc_bn": "নগদ ডিস্ট্রিবিউটর পয়েন্টের তথ্য খুঁজুন",
+      "icon": "local_shipping",
+      "url": "https://nagad.com.bd/en/distributor-locator"
+    },
+    {
+      "id": "ng_link_08",
+      "title_bn": "নিরাপত্তা ও সতর্কতা",
+      "title_en": "Security & Awareness",
+      "desc_bn": "প্রতারণা প্রতিরোধ ও অ্যাকাউন্ট সুরক্ষার টিপস",
+      "icon": "security",
+      "url": "https://nagad.com.bd/en/pg/?n=aml-cft-awareness"
+    },
+    {
+      "id": "ng_link_09",
+      "title_bn": "হেল্প ও সহায়তা",
+      "title_en": "Help Center",
+      "desc_bn": "অ্যাকাউন্ট, পিন ও সেবা সংক্রান্ত সহায়তা",
+      "icon": "help_outline",
+      "url": "https://nagad.com.bd/bn/help/"
+    },
+    {
+      "id": "ng_link_10",
+      "title_bn": "সাধারণ জিজ্ঞাসা (FAQ)",
+      "title_en": "Frequently Asked Questions",
+      "desc_bn": "সচরাচর জিজ্ঞাসিত প্রশ্নোত্তর দেখুন",
+      "icon": "quiz",
+      "url": "https://nagad.com.bd/bn/faq/"
+    },
+    {
+      "id": "ng_link_11",
+      "title_bn": "চলমান অফার ও ক্যাম্পেইন",
+      "title_en": "Offers & Campaigns",
+      "desc_bn": "নগদের সর্বশেষ অফার ও আপডেট দেখুন",
+      "icon": "local_offer",
+      "url": "https://nagad.com.bd/bn/campaigns/"
+    }
+  ],
+  "charges_summary_bn": {
+    "cash_out_priyo_uddookta_per_1k": "প্রিয় উদ্যোক্তা নম্বরে নির্ধারিত সীমা পর্যন্ত কম চার্জ (অ্যাপ ও নীতিমালা অনুযায়ী যাচাই করুন)",
+    "cash_out_normal_per_1k": "উদ্যোক্তা পয়েন্ট বা অ্যাপের মাধ্যমে ক্যাশ আউটের নির্ধারিত হার",
+    "send_money_note": "নির্ধারিত সীমা বা ফ্রি/স্ল্যাব সুবিধা নগদের বর্তমান নীতিমালা অনুযায়ী প্রযোজ্য"
+  },
+  "limits_summary_bn": {
+    "daily_send_money": "বাংলাদেশ ব্যাংক ও নগদের নির্ধারিত দৈনিক সীমা",
+    "monthly_send_money": "বাংলাদেশ ব্যাংক ও নগদের নির্ধারিত মাসিক সীমা",
+    "daily_cash_out": "বাংলাদেশ ব্যাংক ও নগদের নির্ধারিত দৈনিক ক্যাশ আউট সীমা",
+    "monthly_cash_out": "বাংলাদেশ ব্যাংক ও নগদের নির্ধারিত মাসিক ক্যাশ আউট সীমা"
+  },
+  "quick_guides_bn": [
+    {
+      "title": "ভুল নম্বরে টাকা গেলে কী করবেন",
+      "steps": [
+        "লেনদেনের TrxID, প্রাপকের নম্বর, সময় ও টাকার পরিমাণ লিখে রাখুন।",
+        "দ্রুত ১৬১৬৭ হেল্পলাইনে কল করে অভিযোগ নোট করান।",
+        "প্রয়োজনে নিকটস্থ থানায় সাধারণ ডায়েরি (GD) করে সাপোর্টে জমা দিন।"
+      ]
+    },
+    {
+      "title": "নিরাপত্তা সতর্কতা",
+      "steps": [
+        "কখনোই কারো সাথে PIN বা OTP শেয়ার করবেন না।",
+        "নগদ কাস্টমার কেয়ারের নামে আসা সন্দেহজনক নম্বর থেকে লেনদেন নির্দেশনা মানবেন না।"
+      ]
+    }
+  ],
+  "disclaimer_bn": "চার্জ, লিমিট ও নিয়মাবলি বাংলাদেশ ব্যাংক বা নগদের নীতিমালা অনুযায়ী পরিবর্তিত হতে পারে। লেনদেনের আগে অ্যাপ বা অফিশিয়াল সোর্স যাচাই করুন।",
+  "tags": ["nagad", "নগদ", "mfs", "mobile banking", "16167", "*167#", "cash out", "send money"]
+}

@@ -79,7 +79,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -191,7 +190,7 @@ fun WebViewScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = pageTitle,
-                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                                 color = MaterialTheme.colorScheme.onSurface,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
@@ -207,7 +206,6 @@ fun WebViewScreen(
                                 Text(
                                     text = hostLabel,
                                     style = MaterialTheme.typography.labelSmall.copy(
-                                        fontFamily = FontFamily.Monospace,
                                         fontSize = 11.sp
                                     ),
                                     color = if (isHttps) ext.verifiedText else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -338,7 +336,7 @@ fun WebViewScreen(
                             Spacer(modifier = Modifier.width(5.dp))
                             Text(
                                 text = if (isBangla) "ব্রাউজার" else "Browser",
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                                 color = ext.softMintText
                             )
                         }
@@ -572,7 +570,7 @@ fun WebViewScreen(
                                 isBangla -> "পোর্টালটি লোড করা যায়নি"
                                 else -> "Unable to Load Portal"
                             },
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal),
                             color = MaterialTheme.colorScheme.onBackground,
                             textAlign = TextAlign.Center
                         )

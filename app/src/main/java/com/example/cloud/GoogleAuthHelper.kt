@@ -223,7 +223,7 @@ fun GoogleSignInButton(
         }
         Text(
             text = label,
-            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal)
         )
     }
 }

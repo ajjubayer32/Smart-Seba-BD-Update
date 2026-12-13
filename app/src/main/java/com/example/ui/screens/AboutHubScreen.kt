@@ -43,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.GovBdUiState
@@ -80,7 +81,7 @@ fun AboutHubScreen(
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            item(key = "about_app_overview_card") {
+            item(key = "about_app_overview_card", contentType = "about_overview_card") {
                 Card(
                     shape = RoundedCornerShape(20.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -100,7 +101,7 @@ fun AboutHubScreen(
                                 Text(
                                     text = appName,
                                     style = MaterialTheme.typography.titleLarge.copy(
-                                        fontWeight = FontWeight.ExtraBold,
+                                        fontWeight = FontWeight.Normal,
                                         fontSize = 19.sp
                                     ),
                                     color = MaterialTheme.colorScheme.onSurface
@@ -126,7 +127,8 @@ fun AboutHubScreen(
                                 "About & Disclaimer: Smart Seba BD is an independent public portal directory—NOT an official government app or endorsed by any government authority."
                             },
                             style = MaterialTheme.typography.bodySmall.copy(lineHeight = 19.sp),
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = MaterialTheme.colorScheme.onSurface,
+                            textAlign = TextAlign.Justify
                         )
 
                         Surface(
@@ -152,7 +154,8 @@ fun AboutHubScreen(
                                         "Primary Source: Bangladesh National Portal (bangladesh.gov.bd) and public .gov.bd portals."
                                     },
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = ext.softMintText
+                                    color = ext.softMintText,
+                                    textAlign = TextAlign.Justify
                                 )
                             }
                         }
@@ -268,7 +271,7 @@ fun AboutHubScreen(
                 }
             }
 
-            item(key = "about_developer_card") {
+            item(key = "about_developer_card", contentType = "developer_showcase_card") {
                 DeveloperShowcaseCard(
                     isBangla = isBangla,
                     onOpenWebsite = {
@@ -278,7 +281,7 @@ fun AboutHubScreen(
                 )
             }
 
-            item { Spacer(modifier = Modifier.height(16.dp)) }
+            item(key = "about_bottom_spacer", contentType = "bottom_spacer") { Spacer(modifier = Modifier.height(16.dp)) }
         }
     }
 }

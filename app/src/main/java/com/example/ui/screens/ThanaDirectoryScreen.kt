@@ -46,6 +46,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -53,10 +55,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.model.DistrictPoliceGroup
+import com.example.model.DivisionPoliceGroup
 import com.example.model.MetropolitanPoliceUnit
 import com.example.model.ThanaDirectoryData
 import com.example.model.ThanaStationItem
@@ -65,8 +69,84 @@ import com.example.ui.components.categoryColorStyle
 import com.example.ui.components.formatStatCount
 import com.example.ui.theme.LocalGovBdColors
 
+@Immutable
+data class ThanaDirectoryMemo(
+    val visibleMetros: List<MetropolitanPoliceUnit>,
+    val filteredMetroThanasById: Map<String, List<ThanaStationItem>>,
+    val visibleDivisions: List<DivisionPoliceGroup>,
+    val totalDistCount: Int,
+    val totalUpzThanaCount: Int
+)
+
+@Composable
+fun rememberThanaDirectoryMemo(
+    thanaDirectory: ThanaDirectoryData?,
+    query: String,
+    selectedScopeKey: String,
+    selectedDivisionKey: String
+): ThanaDirectoryMemo? {
+    val cleanQuery = remember(query) { query.trim() }
+    return remember(thanaDirectory, cleanQuery, selectedScopeKey, selectedDivisionKey) {
+        thanaDirectory?.let { dir ->
+            val hasQuery = cleanQuery.isNotBlank()
+            val showMetroSection = selectedScopeKey == "all" || selectedScopeKey == "metro"
+            val showDistrictSection = selectedScopeKey == "all" || selectedScopeKey == "district"
+            val divisionMatches: (String) -> Boolean = { divEn ->
+                selectedDivisionKey == "all" || divEn.equals(selectedDivisionKey, ignoreCase = true)
+            }
+
+            val visibleMetros = if (!showMetroSection) {
+                emptyList()
+            } else {
+                dir.metropolitanUnits.filter { unit ->
+                    divisionMatches(unit.divisionEn) && matchesMetroQuery(unit, cleanQuery)
+                }
+            }
+
+            val filteredMetroThanasById = buildMap(visibleMetros.size) {
+                for (unit in visibleMetros) {
+                    val thanas = if (!hasQuery ||
+                        unit.nameBn.contains(cleanQuery, true) ||
+                        unit.nameEn.contains(cleanQuery, true) ||
+                        unit.code.contains(cleanQuery, true) ||
+                        unit.districtBn.contains(cleanQuery, true) ||
+                        unit.districtEn.contains(cleanQuery, true)
+                    ) {
+                        unit.thanas
+                    } else {
+                        unit.thanas.filter { matchesSingleThana(it, cleanQuery) }
+                    }
+                    put(unit.id, thanas)
+                }
+            }
+
+            val visibleDivisions = if (!showDistrictSection) {
+                emptyList()
+            } else {
+                dir.divisions
+                    .filter { divisionMatches(it.divisionEn) }
+                    .mapNotNull { div ->
+                        val filteredDistricts = div.districts.mapNotNull { dist ->
+                            filterDistrictByQuery(dist, cleanQuery)
+                        }
+                        if (filteredDistricts.isEmpty()) null else div.copy(districts = filteredDistricts)
+                    }
+            }
+
+            ThanaDirectoryMemo(
+                visibleMetros = visibleMetros,
+                filteredMetroThanasById = filteredMetroThanasById,
+                visibleDivisions = visibleDivisions,
+                totalDistCount = visibleDivisions.sumOf { it.districts.size },
+                totalUpzThanaCount = visibleDivisions.sumOf { d -> d.districts.sumOf { it.upazilaThanas.size } }
+            )
+        }
+    }
+}
+
 fun LazyListScope.renderThanaDirectory(
     thanaDirectory: ThanaDirectoryData?,
+    precomputedMemo: ThanaDirectoryMemo? = null,
     query: String,
     selectedScopeKey: String,
     onSelectScopeKey: (String) -> Unit,
@@ -81,7 +161,7 @@ fun LazyListScope.renderThanaDirectory(
     onSendEmail: (String) -> Unit
 ) {
     if (thanaDirectory == null) {
-        item(key = "thana_loading_empty") {
+        item(key = "thana_loading_empty", contentType = "thana_loading_empty") {
             Surface(
                 shape = RoundedCornerShape(16.dp),
                 color = MaterialTheme.colorScheme.surface,
@@ -102,14 +182,14 @@ fun LazyListScope.renderThanaDirectory(
     val cleanQuery = query.trim()
     val hasQuery = cleanQuery.isNotBlank()
 
-    item(key = "thana_overview_banner") {
+    item(key = "thana_overview_banner", contentType = "thana_overview_banner") {
         ThanaOverviewHeroCard(
             data = thanaDirectory,
             isBangla = isBangla
         )
     }
 
-    item(key = "thana_missing_warning_card") {
+    item(key = "thana_missing_warning_card", contentType = "thana_missing_warning_card") {
         ThanaMissingWarningCard(
             reportEmail = thanaDirectory.reportEmail,
             isBangla = isBangla,
@@ -117,7 +197,7 @@ fun LazyListScope.renderThanaDirectory(
         )
     }
 
-    item(key = "thana_scope_filters") {
+    item(key = "thana_scope_filters", contentType = "thana_scope_filters") {
         ThanaScopeFilterRow(
             data = thanaDirectory,
             selectedScopeKey = selectedScopeKey,
@@ -126,7 +206,7 @@ fun LazyListScope.renderThanaDirectory(
         )
     }
 
-    item(key = "thana_division_filters") {
+    item(key = "thana_division_filters", contentType = "thana_division_filters") {
         ThanaDivisionFilterRow(
             data = thanaDirectory,
             selectedDivisionKey = selectedDivisionKey,
@@ -135,36 +215,36 @@ fun LazyListScope.renderThanaDirectory(
         )
     }
 
-    val divisionMatches: (String) -> Boolean = { divEn ->
-        selectedDivisionKey == "all" || divEn.equals(selectedDivisionKey, ignoreCase = true)
-    }
-
-    val showMetroSection = selectedScopeKey == "all" || selectedScopeKey == "metro"
-    val showDistrictSection = selectedScopeKey == "all" || selectedScopeKey == "district"
-
-    val visibleMetros = if (!showMetroSection) {
-        emptyList()
-    } else {
-        thanaDirectory.metropolitanUnits.filter { unit ->
-            divisionMatches(unit.divisionEn) && matchesMetroQuery(unit, cleanQuery)
+    val visibleMetros = precomputedMemo?.visibleMetros ?: run {
+        val showMetroSection = selectedScopeKey == "all" || selectedScopeKey == "metro"
+        if (!showMetroSection) {
+            emptyList()
+        } else {
+            thanaDirectory.metropolitanUnits.filter { unit ->
+                (selectedDivisionKey == "all" || unit.divisionEn.equals(selectedDivisionKey, ignoreCase = true)) &&
+                    matchesMetroQuery(unit, cleanQuery)
+            }
         }
     }
 
-    val visibleDivisions = if (!showDistrictSection) {
-        emptyList()
-    } else {
-        thanaDirectory.divisions
-            .filter { divisionMatches(it.divisionEn) }
-            .mapNotNull { div ->
-                val filteredDistricts = div.districts.mapNotNull { dist ->
-                    filterDistrictByQuery(dist, cleanQuery)
+    val visibleDivisions = precomputedMemo?.visibleDivisions ?: run {
+        val showDistrictSection = selectedScopeKey == "all" || selectedScopeKey == "district"
+        if (!showDistrictSection) {
+            emptyList()
+        } else {
+            thanaDirectory.divisions
+                .filter { selectedDivisionKey == "all" || it.divisionEn.equals(selectedDivisionKey, ignoreCase = true) }
+                .mapNotNull { div ->
+                    val filteredDistricts = div.districts.mapNotNull { dist ->
+                        filterDistrictByQuery(dist, cleanQuery)
+                    }
+                    if (filteredDistricts.isEmpty()) null else div.copy(districts = filteredDistricts)
                 }
-                if (filteredDistricts.isEmpty()) null else div.copy(districts = filteredDistricts)
-            }
+        }
     }
 
     if (visibleMetros.isEmpty() && visibleDivisions.isEmpty()) {
-        item(key = "thana_empty_result") {
+        item(key = "thana_empty_result", contentType = "thana_empty_result") {
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -195,7 +275,7 @@ fun LazyListScope.renderThanaDirectory(
     }
 
     if (visibleMetros.isNotEmpty()) {
-        item(key = "thana_metro_section_hdr") {
+        item(key = "thana_metro_section_hdr", contentType = "thana_section_hdr") {
             ThanaSectionHeader(
                 title = if (isBangla) "সকল মেট্রোপলিটন পুলিশ" else "All Metropolitan Police",
                 subtitle = if (isBangla) {
@@ -213,8 +293,12 @@ fun LazyListScope.renderThanaDirectory(
             )
         }
 
-        items(visibleMetros, key = { "thana_metro_${it.id}" }) { unit ->
-            val filteredThanas = if (!hasQuery ||
+        items(
+            items = visibleMetros,
+            key = { "thana_metro_${it.id}" },
+            contentType = { "thana_metro_card" }
+        ) { unit ->
+            val filteredThanas = precomputedMemo?.filteredMetroThanasById?.get(unit.id) ?: if (!hasQuery ||
                 unit.nameBn.contains(cleanQuery, true) ||
                 unit.nameEn.contains(cleanQuery, true) ||
                 unit.code.contains(cleanQuery, true) ||
@@ -240,9 +324,9 @@ fun LazyListScope.renderThanaDirectory(
     }
 
     if (visibleDivisions.isNotEmpty()) {
-        val totalDistCount = visibleDivisions.sumOf { it.districts.size }
-        val totalUpzThanaCount = visibleDivisions.sumOf { d -> d.districts.sumOf { it.upazilaThanas.size } }
-        item(key = "thana_district_section_hdr") {
+        val totalDistCount = precomputedMemo?.totalDistCount ?: visibleDivisions.sumOf { it.districts.size }
+        val totalUpzThanaCount = precomputedMemo?.totalUpzThanaCount ?: visibleDivisions.sumOf { d -> d.districts.sumOf { it.upazilaThanas.size } }
+        item(key = "thana_district_section_hdr", contentType = "thana_section_hdr") {
             ThanaSectionHeader(
                 title = if (isBangla) "জেলা পুলিশ ও উপজেলা থানা" else "District Police & Upazila Thanas",
                 subtitle = if (isBangla) {
@@ -261,7 +345,7 @@ fun LazyListScope.renderThanaDirectory(
         }
 
         visibleDivisions.forEach { division ->
-            item(key = "thana_div_hdr_${division.divisionEn}") {
+            item(key = "thana_div_hdr_${division.divisionEn}", contentType = "thana_div_hdr") {
                 DivisionDividerHeader(
                     divisionBn = division.divisionBn,
                     divisionEn = division.divisionEn,
@@ -271,7 +355,11 @@ fun LazyListScope.renderThanaDirectory(
                 )
             }
 
-            items(division.districts, key = { "thana_dist_${it.id}" }) { dist ->
+            items(
+                items = division.districts,
+                key = { "thana_dist_${it.id}" },
+                contentType = { "thana_district_card" }
+            ) { dist ->
                 val expanded = hasQuery || dist.id in expandedDistrictIds
                 DistrictPoliceCard(
                     district = dist,
@@ -327,6 +415,15 @@ private fun ThanaOverviewHeroCard(
 ) {
     val ext = LocalGovBdColors.current
     val cyanStyle = categoryColorStyle("cyan")
+    val heroBrush = remember(ext.isDark) {
+        Brush.linearGradient(
+            colors = if (ext.isDark) {
+                listOf(Color(0xFF0A2143), Color(0xFF0B3B48), Color(0xFF0D4A3A))
+            } else {
+                listOf(Color(0xFF0B2F6B), Color(0xFF0B5D6B), Color(0xFF006A4E))
+            }
+        )
+    }
 
     Card(
         shape = RoundedCornerShape(20.dp),
@@ -339,15 +436,7 @@ private fun ThanaOverviewHeroCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.linearGradient(
-                        colors = if (ext.isDark) {
-                            listOf(Color(0xFF0A2143), Color(0xFF0B3B48), Color(0xFF0D4A3A))
-                        } else {
-                            listOf(Color(0xFF0B2F6B), Color(0xFF0B5D6B), Color(0xFF006A4E))
-                        }
-                    )
-                )
+                .background(heroBrush)
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
@@ -373,7 +462,7 @@ private fun ThanaOverviewHeroCard(
                             "Bangladesh Police & Thana Directory"
                         },
                         style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.ExtraBold,
+                            fontWeight = FontWeight.Normal,
                             fontSize = 16.5.sp
                         ),
                         color = Color.White
@@ -385,7 +474,8 @@ private fun ThanaOverviewHeroCard(
                             "8 Metropolitan Police units with emblems, portals & 64 districts' police stations"
                         },
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color.White.copy(alpha = 0.88f)
+                        color = Color.White.copy(alpha = 0.88f),
+                        textAlign = TextAlign.Justify
                     )
                 }
             }
@@ -407,7 +497,7 @@ private fun ThanaOverviewHeroCard(
                     ) {
                         Text(
                             text = badge,
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                             color = Color.White,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                         )
@@ -456,7 +546,7 @@ private fun ThanaMissingWarningCard(
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
                         text = if (isBangla) "গুরুত্বপূর্ণ তথ্য ও সতর্কবার্তা" else "Important Notice",
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold),
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
@@ -466,7 +556,8 @@ private fun ThanaMissingWarningCard(
                             "Some police stations across Bangladesh may not be listed here yet. If any thana is missing or needs correction, please notify us via email. Because individual thanas lack standalone websites, only verified Metropolitan and District Police portals are linked."
                         },
                         style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp),
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f)
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f),
+                        textAlign = TextAlign.Justify
                     )
                 }
             }
@@ -496,7 +587,7 @@ private fun ThanaMissingWarningCard(
                     } else {
                         "Report Missing Thana ($reportEmail)"
                     },
-                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -545,7 +636,7 @@ private fun ThanaScopeFilterRow(
                 ) {
                     Text(
                         text = label,
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal),
                         color = if (selected) ext.brandOnPrimary else MaterialTheme.colorScheme.onSurface
                     )
                 }
@@ -592,7 +683,7 @@ private fun ThanaDivisionFilterRow(
                     Text(
                         text = label,
                         style = MaterialTheme.typography.labelMedium.copy(
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                            fontWeight = FontWeight.Normal
                         ),
                         color = if (selected) ext.brandPrimary else MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -611,6 +702,9 @@ private fun ThanaSectionHeader(
     isMetro: Boolean
 ) {
     val style = categoryColorStyle(colorKey)
+    val badgeBrush = remember(style.iconGradStart, style.iconGradEnd) {
+        Brush.linearGradient(listOf(style.iconGradStart, style.iconGradEnd))
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -622,7 +716,7 @@ private fun ThanaSectionHeader(
             modifier = Modifier
                 .size(38.dp)
                 .clip(RoundedCornerShape(10.dp))
-                .background(Brush.linearGradient(listOf(style.iconGradStart, style.iconGradEnd))),
+                .background(badgeBrush),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -635,7 +729,7 @@ private fun ThanaSectionHeader(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal),
                 color = MaterialTheme.colorScheme.onBackground
             )
             Text(
@@ -651,7 +745,7 @@ private fun ThanaSectionHeader(
         ) {
             Text(
                 text = countText,
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                 color = style.iconTint,
                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
             )
@@ -703,7 +797,7 @@ private fun MetropolitanPoliceCard(
                     Text(
                         text = if (isBangla) unit.nameBn else unit.nameEn,
                         style = MaterialTheme.typography.titleSmall.copy(
-                            fontWeight = FontWeight.ExtraBold,
+                            fontWeight = FontWeight.Normal,
                             fontSize = 15.sp
                         ),
                         color = MaterialTheme.colorScheme.onSurface
@@ -727,7 +821,7 @@ private fun MetropolitanPoliceCard(
                         ) {
                             Text(
                                 text = unit.code,
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                 color = indigoStyle.iconTint,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                             )
@@ -742,7 +836,7 @@ private fun MetropolitanPoliceCard(
                                 } else {
                                     "${unit.thanas.size} Thanas"
                                 },
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                 color = ext.brandPrimary,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                             )
@@ -777,7 +871,7 @@ private fun MetropolitanPoliceCard(
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = if (isBangla) "পোর্টাল ভিজিট করুন" else "Visit Portal",
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -798,7 +892,7 @@ private fun MetropolitanPoliceCard(
                         } else {
                             if (expanded) "Hide" else "Thanas (${visibleThanas.size})"
                         },
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                         color = ext.brandPrimary,
                         maxLines = 1
                     )
@@ -824,7 +918,7 @@ private fun MetropolitanPoliceCard(
                         } else {
                             "${unit.code} Police Stations (No separate station websites)"
                         },
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 2.dp)
                     )
@@ -876,7 +970,7 @@ private fun DivisionDividerHeader(
                 )
                 Text(
                     text = if (isBangla) "$divisionBn বিভাগ" else "$divisionEn Division",
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                     color = ext.brandPrimary
                 )
             }
@@ -886,7 +980,7 @@ private fun DivisionDividerHeader(
                 } else {
                     "$districtCount Districts • $thanaCount Thanas"
                 },
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                 color = ext.softMintText
             )
         }
@@ -938,7 +1032,7 @@ private fun DistrictPoliceCard(
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
                         text = if (isBangla) "${district.districtBn} জেলা পুলিশ" else "${district.districtEn} District Police",
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
@@ -991,7 +1085,7 @@ private fun DistrictPoliceCard(
                         } else {
                             "Visit Portal (${district.districtPortalDomain})"
                         },
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                         color = ext.brandPrimary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -1050,7 +1144,7 @@ private fun ThanaStationRow(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = if (isBangla) "${thana.thanaBn} থানা" else "${thana.thanaEn} Police Station",
-                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Normal),
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
@@ -1089,7 +1183,7 @@ private fun ThanaStationRow(
                         } else {
                             if (isBangla) "থানা" else "Station"
                         },
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                         color = if (thana.isMetropolitan) {
                             indigoStyle.iconTint
                         } else {

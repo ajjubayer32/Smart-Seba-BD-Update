@@ -47,13 +47,13 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -93,19 +93,28 @@ fun SavedScreen(
     val ext = LocalGovBdColors.current
     val isBangla = uiState.isBangla
     val query = uiState.savedSearchQuery.trim()
-    val pinnedEntries = uiState.pinnedServiceEntries.filter { entry ->
-        query.isBlank() ||
-            entry.titleBn.contains(query, true) ||
-            entry.titleEn.contains(query, true) ||
-            entry.url.contains(query, true)
+    val pinnedEntries = remember(uiState.pinnedServiceEntries, query) {
+        if (query.isBlank()) {
+            uiState.pinnedServiceEntries
+        } else {
+            uiState.pinnedServiceEntries.filter { entry ->
+                entry.titleBn.contains(query, true) ||
+                    entry.titleEn.contains(query, true) ||
+                    entry.url.contains(query, true)
+            }
+        }
     }
-    val savedWebsites = when (uiState.selectedSavedFilter) {
-        SavedFilter.DISTRICTS -> emptyList()
-        else -> uiState.savedWebsites
+    val savedWebsites = remember(uiState.selectedSavedFilter, uiState.savedWebsites) {
+        when (uiState.selectedSavedFilter) {
+            SavedFilter.DISTRICTS -> emptyList()
+            else -> uiState.savedWebsites
+        }
     }
-    val savedDistricts = when (uiState.selectedSavedFilter) {
-        SavedFilter.PORTALS -> emptyList()
-        else -> uiState.savedDistricts
+    val savedDistricts = remember(uiState.selectedSavedFilter, uiState.savedDistricts) {
+        when (uiState.selectedSavedFilter) {
+            SavedFilter.PORTALS -> emptyList()
+            else -> uiState.savedDistricts
+        }
     }
     val totalAll = uiState.totalPinnedAndSavedCount
 
@@ -125,8 +134,11 @@ fun SavedScreen(
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            item {
+            item(key = "saved_header", contentType = "saved_header") {
                 val amberStyle = categoryColorStyle("amber")
+                val iconBrush = remember(amberStyle.iconGradStart, amberStyle.iconGradEnd) {
+                    Brush.linearGradient(colors = listOf(amberStyle.iconGradStart, amberStyle.iconGradEnd))
+                }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -161,11 +173,7 @@ fun SavedScreen(
                                 modifier = Modifier
                                     .size(40.dp)
                                     .clip(RoundedCornerShape(12.dp))
-                                    .background(
-                                        Brush.linearGradient(
-                                            colors = listOf(amberStyle.iconGradStart, amberStyle.iconGradEnd)
-                                        )
-                                    ),
+                                    .background(iconBrush),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
@@ -179,7 +187,7 @@ fun SavedScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = if (isBangla) "পিন করা ও সংরক্ষিত পোর্টাল" else "Pinned & Saved Portals",
-                                style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp, fontWeight = FontWeight.ExtraBold),
+                                style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp, fontWeight = FontWeight.Normal),
                                 color = MaterialTheme.colorScheme.onBackground,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
@@ -207,7 +215,7 @@ fun SavedScreen(
                     ) {
                         Text(
                             text = "${totalAll}${if (isBangla) "টি" else " Items"}",
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                             color = amberStyle.iconTint,
                             maxLines = 1,
                             softWrap = false,
@@ -217,7 +225,7 @@ fun SavedScreen(
                 }
             }
 
-            item {
+            item(key = "saved_search", contentType = "search_bar") {
                 SearchPillBar(
                     query = uiState.savedSearchQuery,
                     onQueryChange = onSearchQueryChange,
@@ -230,7 +238,7 @@ fun SavedScreen(
                 )
             }
 
-            item {
+            item(key = "saved_filters", contentType = "filter_chips") {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -259,7 +267,7 @@ fun SavedScreen(
             }
 
             if (totalAll == 0) {
-                item {
+                item(key = "saved_empty", contentType = "empty_card") {
                     EmptySavedStateCard(
                         isBangla = isBangla,
                         suggestedWebsites = uiState.popularWebsites.take(5),
@@ -269,7 +277,7 @@ fun SavedScreen(
                 }
             } else {
                 if (pinnedEntries.isNotEmpty() && uiState.selectedSavedFilter == SavedFilter.ALL) {
-                    item(key = "pinned_section_title") {
+                    item(key = "pinned_section_title", contentType = "section_header") {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
@@ -291,14 +299,18 @@ fun SavedScreen(
                                     } else {
                                         "My Pinned Services (${pinnedEntries.size})"
                                     },
-                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                             }
                         }
                     }
 
-                    itemsIndexed(pinnedEntries, key = { _, e -> "pinned_tab_${e.id}" }) { index, entry ->
+                    itemsIndexed(
+                        items = pinnedEntries,
+                        key = { _, e -> "pinned_tab_${e.id}" },
+                        contentType = { _, _ -> "pinned_reorder_card" }
+                    ) { index, entry ->
                         PinnedReorderListCard(
                             entry = entry,
                             index = index,
@@ -313,7 +325,7 @@ fun SavedScreen(
                 }
 
                 if (savedWebsites.isNotEmpty()) {
-                    item {
+                    item(key = "saved_websites_header", contentType = "section_header") {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
@@ -350,7 +362,11 @@ fun SavedScreen(
                         }
                     }
 
-                    items(savedWebsites, key = { "saved_site_${it.id}" }) { site ->
+                    items(
+                        items = savedWebsites,
+                        key = { "saved_site_${it.id}" },
+                        contentType = { "saved_website_card" }
+                    ) { site ->
                         CompactPortalCard(
                             website = site,
                             isBangla = isBangla,
@@ -364,7 +380,7 @@ fun SavedScreen(
                 }
 
                 if (savedDistricts.isNotEmpty()) {
-                    item {
+                    item(key = "saved_districts_header", contentType = "section_header") {
                         Text(
                             text = if (isBangla) {
                                 "সংরক্ষিত জেলা পোর্টাল (${savedDistricts.size})"
@@ -377,7 +393,11 @@ fun SavedScreen(
                         )
                     }
 
-                    items(savedDistricts, key = { "saved_dist_${it.id}" }) { dist ->
+                    items(
+                        items = savedDistricts,
+                        key = { "saved_dist_${it.id}" },
+                        contentType = { "saved_district_card" }
+                    ) { dist ->
                         SavedDistrictCard(
                             district = dist,
                             isBangla = isBangla,
@@ -393,7 +413,7 @@ fun SavedScreen(
                 }
 
                 if (pinnedEntries.isEmpty() && savedWebsites.isEmpty() && savedDistricts.isEmpty()) {
-                    item {
+                    item(key = "saved_filter_empty", contentType = "empty_card") {
                         Card(
                             shape = RoundedCornerShape(16.dp),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -417,7 +437,7 @@ fun SavedScreen(
                 }
             }
 
-            item { Spacer(modifier = Modifier.height(16.dp)) }
+            item(key = "saved_bottom_spacer", contentType = "spacer") { Spacer(modifier = Modifier.height(16.dp)) }
         }
     }
 }
@@ -435,11 +455,23 @@ private fun PinnedReorderListCard(
 ) {
     val ext = LocalGovBdColors.current
     val style = categoryColorStyle(entry.colorKey)
+    val surfaceColor = MaterialTheme.colorScheme.surface
+    val cardBgBrush = remember(style.chipBg, ext.isDark, surfaceColor) {
+        Brush.verticalGradient(
+            colors = listOf(
+                style.chipBg.copy(alpha = if (ext.isDark) 0.35f else 0.4f),
+                surfaceColor
+            )
+        )
+    }
+    val barBrush = remember(style.iconGradStart, style.iconGradEnd) {
+        Brush.horizontalGradient(listOf(style.iconGradStart, style.iconGradEnd))
+    }
     val title = if (isBangla) entry.titleBn else entry.titleEn
     Card(
         onClick = onOpen,
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        colors = CardDefaults.cardColors(containerColor = surfaceColor),
         border = BorderStroke(1.dp, style.iconTint.copy(alpha = if (ext.isDark) 0.30f else 0.24f)),
         modifier = Modifier
             .fillMaxWidth()
@@ -448,20 +480,13 @@ private fun PinnedReorderListCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            style.chipBg.copy(alpha = if (ext.isDark) 0.35f else 0.4f),
-                            MaterialTheme.colorScheme.surface
-                        )
-                    )
-                )
+                .background(cardBgBrush)
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(2.5.dp)
-                    .background(Brush.horizontalGradient(listOf(style.iconGradStart, style.iconGradEnd)))
+                    .background(barBrush)
             )
             Column(
                 modifier = Modifier
@@ -487,7 +512,7 @@ private fun PinnedReorderListCard(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = title,
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
@@ -588,7 +613,7 @@ private fun SavedFilterChip(
         Text(
             text = label,
             style = MaterialTheme.typography.labelMedium.copy(
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold
+                fontWeight = FontWeight.Normal
             ),
             color = if (selected) Color.White else style.iconTint,
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
@@ -605,24 +630,26 @@ private fun SavedDistrictCard(
 ) {
     val ext = LocalGovBdColors.current
     val style = categoryColorStyle("teal")
+    val surfaceColor = MaterialTheme.colorScheme.surface
+    val cardBgBrush = remember(style.chipBg, ext.isDark, surfaceColor) {
+        Brush.verticalGradient(
+            colors = listOf(
+                style.chipBg.copy(alpha = if (ext.isDark) 0.35f else 0.4f),
+                surfaceColor
+            )
+        )
+    }
     Card(
         onClick = onOpenPortal,
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        colors = CardDefaults.cardColors(containerColor = surfaceColor),
         border = BorderStroke(1.dp, style.iconTint.copy(alpha = if (ext.isDark) 0.28f else 0.22f)),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            style.chipBg.copy(alpha = if (ext.isDark) 0.35f else 0.4f),
-                            MaterialTheme.colorScheme.surface
-                        )
-                    )
-                )
+                .background(cardBgBrush)
                 .padding(horizontal = 14.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -647,7 +674,7 @@ private fun SavedDistrictCard(
                 )
                 Text(
                     text = district.domainDisplay,
-                    style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
+                    style = MaterialTheme.typography.labelSmall,
                     color = ext.verifiedText
                 )
             }
@@ -687,9 +714,21 @@ private fun EmptySavedStateCard(
 ) {
     val ext = LocalGovBdColors.current
     val greenStyle = categoryColorStyle("green")
+    val surfaceColor = MaterialTheme.colorScheme.surface
+    val cardBgBrush = remember(greenStyle.chipBg, ext.isDark, surfaceColor) {
+        Brush.verticalGradient(
+            colors = listOf(
+                greenStyle.chipBg.copy(alpha = if (ext.isDark) 0.35f else 0.45f),
+                surfaceColor
+            )
+        )
+    }
+    val circleBrush = remember(greenStyle.iconGradStart, greenStyle.iconGradEnd) {
+        Brush.linearGradient(colors = listOf(greenStyle.iconGradStart, greenStyle.iconGradEnd))
+    }
     Card(
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        colors = CardDefaults.cardColors(containerColor = surfaceColor),
         border = BorderStroke(1.dp, greenStyle.iconTint.copy(alpha = 0.25f)),
         modifier = Modifier
             .fillMaxWidth()
@@ -698,14 +737,7 @@ private fun EmptySavedStateCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            greenStyle.chipBg.copy(alpha = if (ext.isDark) 0.35f else 0.45f),
-                            MaterialTheme.colorScheme.surface
-                        )
-                    )
-                )
+                .background(cardBgBrush)
                 .padding(22.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -713,11 +745,7 @@ private fun EmptySavedStateCard(
                 modifier = Modifier
                     .size(64.dp)
                     .clip(CircleShape)
-                    .background(
-                        Brush.linearGradient(
-                            colors = listOf(greenStyle.iconGradStart, greenStyle.iconGradEnd)
-                        )
-                    ),
+                    .background(circleBrush),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -730,7 +758,7 @@ private fun EmptySavedStateCard(
             Spacer(modifier = Modifier.height(14.dp))
             Text(
                 text = if (isBangla) "এখনো কোনো সেবা পিন বা সেভ করা হয়নি" else "No Pinned or Saved Portals Yet",
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal),
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center
             )
@@ -750,7 +778,7 @@ private fun EmptySavedStateCard(
                 Spacer(modifier = Modifier.height(18.dp))
                 Text(
                     text = if (isBangla) "দ্রুত পিন করুন:" else "Quick Pin Popular Portals:",
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                     color = ext.brandPrimary
                 )
                 Spacer(modifier = Modifier.height(10.dp))

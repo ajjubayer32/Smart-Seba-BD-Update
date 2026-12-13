@@ -1,0 +1,113 @@
+{
+  "service_id": "mfs_bkash_001",
+  "provider": "bKash",
+  "name_bn": "বিকাশ (bKash)",
+  "name_en": "bKash Mobile Financial Service",
+  "category": "mobile_banking",
+  "is_24_7": true,
+  "ussd_code": "*247#",
+  "contacts": {
+    "hotline": "16247",
+    "alt_phone": ["+880255663001"],
+    "email": "support@bkash.com",
+    "website": "https://www.bkash.com"
+  },
+  "quick_links": [
+    {
+      "id": "bk_link_01",
+      "title_bn": "চার্জ ক্যালকুলেটর",
+      "title_en": "Charge Calculator",
+      "desc_bn": "ক্যাশ আউট ও সেন্ড মানি চার্জ হিসাব করুন",
+      "icon": "calculate",
+      "url": "https://www.bkash.com/en/customer-service/charge-calculator"
+    },
+    {
+      "id": "bk_link_02",
+      "title_bn": "চার্জ ও লেনদেন লিমিট",
+      "title_en": "Charge & Limit",
+      "desc_bn": "দৈনিক ও মাসিক লেনদেনের সীমা দেখুন",
+      "icon": "rule",
+      "url": "https://www.bkash.com/en/customer-service/limits"
+    },
+    {
+      "id": "bk_link_03",
+      "title_bn": "কাস্টমার কেয়ার লোকেটর",
+      "title_en": "Customer Care Locator",
+      "desc_bn": "নিকটস্থ কাস্টমার কেয়ার পয়েন্ট খুঁজুন",
+      "icon": "location_on",
+      "url": "https://www.bkash.com/customer-service/locator/customer-care-points"
+    },
+    {
+      "id": "bk_link_04",
+      "title_bn": "এজেন্ট পয়েন্ট লোকেটর",
+      "title_en": "Agent Point Locator",
+      "desc_bn": "নিকটস্থ বিকাশ এজেন্ট পয়েন্ট খুঁজুন",
+      "icon": "store",
+      "url": "https://www.bkash.com/en/customer-service/locator/agent-point"
+    },
+    {
+      "id": "bk_link_05",
+      "title_bn": "কাস্টমার সার্ভিস ও সাপোর্ট",
+      "title_en": "Customer Service",
+      "desc_bn": "সরাসরি সহায়তা ও অভিযোগ জানান",
+      "icon": "support_agent",
+      "url": "https://www.bkash.com/en/customer-service"
+    },
+    {
+      "id": "bk_link_06",
+      "title_bn": "নিরাপত্তা টিপস",
+      "title_en": "Security Tips",
+      "desc_bn": "প্রতারণা থেকে অ্যাকাউন্ট সুরক্ষিত রাখুন",
+      "icon": "security",
+      "url": "https://www.bkash.com/en/page/security-tips"
+    },
+    {
+      "id": "bk_link_07",
+      "title_bn": "সাধারণ জিজ্ঞাসা (FAQ)",
+      "title_en": "Help & FAQ",
+      "desc_bn": "পিন রিসেট ও অ্যাকাউন্ট সংক্রান্ত প্রশ্নোত্তর",
+      "icon": "help_outline",
+      "url": "https://www.bkash.com/customer-service/faq"
+    },
+    {
+      "id": "bk_link_08",
+      "title_bn": "চলমান অফার",
+      "title_en": "Campaigns & Offers",
+      "desc_bn": "ক্যাশব্যাক ও ডিসকাউন্ট অফার দেখুন",
+      "icon": "local_offer",
+      "url": "https://www.bkash.com/campaign"
+    }
+  ],
+  "charges_summary_bn": {
+    "cash_out_priyo_agent_per_1k": "১৩.৯৫ টাকা (মাসে ৫০,০০০ টাকা পর্যন্ত, ২টি প্রিয় এজেন্টে)",
+    "cash_out_normal_per_1k": "১৮.৫০ টাকা (এজেন্ট বা অ্যাপে)",
+    "cash_out_atm_per_1k": "১৪.৯০ টাকা",
+    "send_money_note": "৫টি প্রিয় নম্বরে মাসে ২৫,০০০ টাকা পর্যন্ত ফ্রি; সীমা ছাড়ালে ৫ বা ১০ টাকা"
+  },
+  "limits_summary_bn": {
+    "daily_send_money": "৫০,০০০ টাকা",
+    "monthly_send_money": "৩,০০,০০০ টাকা",
+    "daily_cash_out": "৩০,০০০ টাকা",
+    "monthly_cash_out": "২,০০,০০০ টাকা",
+    "max_balance": "৫,০০,০০০ টাকা"
+  },
+  "quick_guides_bn": [
+    {
+      "title": "ভুল নম্বরে টাকা গেলে কী করবেন",
+      "steps": [
+        "লেনদেনের TrxID, প্রাপকের নম্বর ও টাকার পরিমাণ লিখে রাখুন।",
+        "দ্রুত ১৬২৪৭ হেল্পলাইনে কল করে অভিযোগ নোট করান।",
+        "প্রয়োজনে নিকটস্থ থানায় সাধারণ ডায়েরি (GD) করে সাপোর্টে জমা দিন।"
+      ]
+    },
+    {
+      "title": "নিরাপত্তা সতর্কতা",
+      "steps": [
+        "কখনোই কারো সাথে PIN বা OTP শেয়ার করবেন না।",
+        "বিকাশ কাস্টমার কেয়ারের নামে আসা সন্দেহজনক নম্বর থেকে লেনদেন নির্দেশনা মানবেন না।"
+      ]
+    }
+  ],
+  "disclaimer_bn": "চার্জ, লিমিট ও নিয়মাবলি বাংলাদেশ ব্যাংক বা বিকাশের নীতিমালা অনুযায়ী পরিবর্তিত হতে পারে। লেনদেনের আগে অ্যাপ বা অফিশিয়াল সোর্স যাচাই করুন।",
+  "tags": ["bkash", "বিকাশ", "mfs", "mobile banking", "16247", "*247#", "cash out", "send money"]
+}

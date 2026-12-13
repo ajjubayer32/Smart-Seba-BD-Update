@@ -1,0 +1,477 @@
+{
+  "category_id": "mfs_seba",
+  "category_bn": "MFS সেবা",
+  "category_en": "MFS Services",
+  "services": [
+    {
+      "service_id": "mfs_bkash_001",
+      "provider": "bKash",
+      "name_bn": "বিকাশ (bKash)",
+      "name_en": "bKash Mobile Financial Service",
+      "category": "mobile_banking",
+      "is_24_7": true,
+      "ussd_code": "*247#",
+      "contacts": {
+        "hotline": "16247",
+        "alt_phone": ["+880255663001"],
+        "email": "support@bkash.com",
+        "website": "https://www.bkash.com"
+      },
+      "quick_links": [
+        {
+          "id": "bk_link_01",
+          "title_bn": "চার্জ ক্যালকুলেটর",
+          "title_en": "Charge Calculator",
+          "desc_bn": "ক্যাশ আউট ও সেন্ড মানি চার্জ হিসাব করুন",
+          "icon": "calculate",
+          "url": "https://www.bkash.com/en/customer-service/charge-calculator"
+        },
+        {
+          "id": "bk_link_02",
+          "title_bn": "চার্জ ও লেনদেন লিমিট",
+          "title_en": "Charge & Limit",
+          "desc_bn": "দৈনিক ও মাসিক লেনদেনের সীমা দেখুন",
+          "icon": "rule",
+          "url": "https://www.bkash.com/en/customer-service/limits"
+        },
+        {
+          "id": "bk_link_03",
+          "title_bn": "কাস্টমার কেয়ার লোকেটর",
+          "title_en": "Customer Care Locator",
+          "desc_bn": "নিকটস্থ কাস্টমার কেয়ার পয়েন্ট খুঁজুন",
+          "icon": "location_on",
+          "url": "https://www.bkash.com/customer-service/locator/customer-care-points"
+        },
+        {
+          "id": "bk_link_04",
+          "title_bn": "এজেন্ট পয়েন্ট লোকেটর",
+          "title_en": "Agent Point Locator",
+          "desc_bn": "নিকটস্থ বিকাশ এজেন্ট পয়েন্ট খুঁজুন",
+          "icon": "store",
+          "url": "https://www.bkash.com/en/customer-service/locator/agent-point"
+        },
+        {
+          "id": "bk_link_05",
+          "title_bn": "কাস্টমার সার্ভিস ও সাপোর্ট",
+          "title_en": "Customer Service",
+          "desc_bn": "সরাসরি সহায়তা ও অভিযোগ জানান",
+          "icon": "support_agent",
+          "url": "https://www.bkash.com/en/customer-service"
+        },
+        {
+          "id": "bk_link_06",
+          "title_bn": "নিরাপত্তা টিপস",
+          "title_en": "Security Tips",
+          "desc_bn": "প্রতারণা থেকে অ্যাকাউন্ট সুরক্ষিত রাখুন",
+          "icon": "security",
+          "url": "https://www.bkash.com/en/page/security-tips"
+        },
+        {
+          "id": "bk_link_07",
+          "title_bn": "সাধারণ জিজ্ঞাসা (FAQ)",
+          "title_en": "Help & FAQ",
+          "desc_bn": "পিন রিসেট ও অ্যাকাউন্ট সংক্রান্ত প্রশ্নোত্তর",
+          "icon": "help_outline",
+          "url": "https://www.bkash.com/customer-service/faq"
+        },
+        {
+          "id": "bk_link_08",
+          "title_bn": "চলমান অফার",
+          "title_en": "Campaigns & Offers",
+          "desc_bn": "ক্যাশব্যাক ও ডিসকাউন্ট অফার দেখুন",
+          "icon": "local_offer",
+          "url": "https://www.bkash.com/campaign"
+        }
+      ],
+      "charges_summary_bn": {
+        "cash_out_priyo_agent_per_1k": "১৩.৯৫ টাকা (মাসে ৫০,০০০ টাকা পর্যন্ত, ২টি প্রিয় এজেন্টে)",
+        "cash_out_normal_per_1k": "১৮.৫০ টাকা (এজেন্ট বা অ্যাপে)",
+        "cash_out_atm_per_1k": "১৪.৯০ টাকা",
+        "send_money_note": "৫টি প্রিয় নম্বরে মাসে ২৫,০০০ টাকা পর্যন্ত ফ্রি; সীমা ছাড়ালে ৫ বা ১০ টাকা"
+      },
+      "limits_summary_bn": {
+        "daily_send_money": "৫০,০০০ টাকা",
+        "monthly_send_money": "৩,০০,০০০ টাকা",
+        "daily_cash_out": "৩০,০০০ টাকা",
+        "monthly_cash_out": "২,০০,০০০ টাকা",
+        "max_balance": "৫,০০,০০০ টাকা"
+      },
+      "quick_guides_bn": [
+        {
+          "title": "ভুল নম্বরে টাকা গেলে কী করবেন",
+          "steps": [
+            "লেনদেনের TrxID, প্রাপকের নম্বর ও টাকার পরিমাণ লিখে রাখুন।",
+            "দ্রুত ১৬২৪৭ হেল্পলাইনে কল করে অভিযোগ নোট করান।",
+            "প্রয়োজনে নিকটস্থ থানায় সাধারণ ডায়েরি (GD) করে সাপোর্টে জমা দিন।"
+          ]
+        },
+        {
+          "title": "নিরাপত্তা সতর্কতা",
+          "steps": [
+            "কখনোই কারো সাথে PIN বা OTP শেয়ার করবেন না।",
+            "বিকাশ কাস্টমার কেয়ারের নামে আসা সন্দেহজনক নম্বর থেকে লেনদেন নির্দেশনা মানবেন না।"
+          ]
+        }
+      ],
+      "disclaimer_bn": "চার্জ, লিমিট ও নিয়মাবলি বাংলাদেশ ব্যাংক বা বিকাশের নীতিমালা অনুযায়ী পরিবর্তিত হতে পারে। লেনদেনের আগে অ্যাপ বা অফিশিয়াল সোর্স যাচাই করুন।",
+      "tags": ["bkash", "বিকাশ", "mfs", "mobile banking", "16247", "*247#", "cash out", "send money"]
+    },
+    {
+      "service_id": "mfs_nagad_002",
+      "provider": "Nagad",
+      "name_bn": "নগদ (Nagad)",
+      "name_en": "Nagad Mobile Financial Service",
+      "category": "mobile_banking",
+      "is_24_7": true,
+      "ussd_code": "*167#",
+      "contacts": {
+        "hotline": "16167",
+        "alt_phone": ["09609616167"],
+        "email": "info@nagad.com.bd",
+        "website": "https://nagad.com.bd"
+      },
+      "quick_links": [
+        {
+          "id": "ng_link_01",
+          "title_bn": "অফিশিয়াল ওয়েবসাইট",
+          "title_en": "Official Website",
+          "desc_bn": "নগদের মূল ওয়েবসাইট ও সেবা পরিচিতি",
+          "icon": "language",
+          "url": "https://nagad.com.bd"
+        },
+        {
+          "id": "ng_link_02",
+          "title_bn": "চার্জ ও লিমিট তথ্য",
+          "title_en": "Charges & Limits",
+          "desc_bn": "ক্যাশ আউট, সেন্ড মানি ও লেনদেনের সীমা দেখুন",
+          "icon": "rule",
+          "url": "https://nagad.com.bd/en/limit-charges/"
+        },
+        {
+          "id": "ng_link_03",
+          "title_bn": "কাস্টমার কেয়ার ও লোকেশন",
+          "title_en": "Customer Care & Locator",
+          "desc_bn": "নিকটস্থ নগদ সেবা কেন্দ্র ও যোগাযোগের তথ্য",
+          "icon": "location_on",
+          "url": "https://nagad.com.bd/en/customer-care"
+        },
+        {
+          "id": "ng_link_04",
+          "title_bn": "মার্চেন্ট লোকেটর",
+          "title_en": "Merchant Locator",
+          "desc_bn": "নিকটস্থ নগদ মার্চেন্ট পয়েন্ট খুঁজুন",
+          "icon": "storefront",
+          "url": "https://nagad.com.bd/en/merchant-locator"
+        },
+        {
+          "id": "ng_link_05",
+          "title_bn": "নগদ সেবা",
+          "title_en": "Nagad Seba",
+          "desc_bn": "নগদ সেবা কেন্দ্রের তথ্য দেখুন",
+          "icon": "support_agent",
+          "url": "https://nagad.com.bd/en/nagad-sheba"
+        },
+        {
+          "id": "ng_link_06",
+          "title_bn": "উদ্যোক্তা লোকেটর",
+          "title_en": "Uddokta Locator",
+          "desc_bn": "নিকটস্থ নগদ উদ্যোক্তা পয়েন্ট খুঁজুন",
+          "icon": "person_pin_circle",
+          "url": "https://nagad.com.bd/en/uddokta-locator"
+        },
+        {
+          "id": "ng_link_07",
+          "title_bn": "ডিস্ট্রিবিউটর লোকেটর",
+          "title_en": "Distributor Locator",
+          "desc_bn": "নগদ ডিস্ট্রিবিউটর পয়েন্টের তথ্য খুঁজুন",
+          "icon": "local_shipping",
+          "url": "https://nagad.com.bd/en/distributor-locator"
+        },
+        {
+          "id": "ng_link_08",
+          "title_bn": "নিরাপত্তা ও সতর্কতা",
+          "title_en": "Security & Awareness",
+          "desc_bn": "প্রতারণা প্রতিরোধ ও অ্যাকাউন্ট সুরক্ষার টিপস",
+          "icon": "security",
+          "url": "https://nagad.com.bd/en/pg/?n=aml-cft-awareness"
+        },
+        {
+          "id": "ng_link_09",
+          "title_bn": "হেল্প ও সহায়তা",
+          "title_en": "Help Center",
+          "desc_bn": "অ্যাকাউন্ট, পিন ও সেবা সংক্রান্ত সহায়তা",
+          "icon": "help_outline",
+          "url": "https://nagad.com.bd/bn/help/"
+        },
+        {
+          "id": "ng_link_10",
+          "title_bn": "সাধারণ জিজ্ঞাসা (FAQ)",
+          "title_en": "Frequently Asked Questions",
+          "desc_bn": "সচরাচর জিজ্ঞাসিত প্রশ্নোত্তর দেখুন",
+          "icon": "quiz",
+          "url": "https://nagad.com.bd/bn/faq/"
+        },
+        {
+          "id": "ng_link_11",
+          "title_bn": "চলমান অফার ও ক্যাম্পেইন",
+          "title_en": "Offers & Campaigns",
+          "desc_bn": "নগদের সর্বশেষ অফার ও আপডেট দেখুন",
+          "icon": "local_offer",
+          "url": "https://nagad.com.bd/bn/campaigns/"
+        }
+      ],
+      "charges_summary_bn": {
+        "cash_out_priyo_uddookta_per_1k": "প্রিয় উদ্যোক্তা নম্বরে নির্ধারিত সীমা পর্যন্ত কম চার্জ (অ্যাপ ও নীতিমালা অনুযায়ী যাচাই করুন)",
+        "cash_out_normal_per_1k": "উদ্যোক্তা পয়েন্ট বা অ্যাপের মাধ্যমে ক্যাশ আউটের নির্ধারিত হার",
+        "send_money_note": "নির্ধারিত সীমা বা ফ্রি/স্ল্যাব সুবিধা নগদের বর্তমান নীতিমালা অনুযায়ী প্রযোজ্য"
+      },
+      "limits_summary_bn": {
+        "daily_send_money": "বাংলাদেশ ব্যাংক ও নগদের নির্ধারিত দৈনিক সীমা",
+        "monthly_send_money": "বাংলাদেশ ব্যাংক ও নগদের নির্ধারিত মাসিক সীমা",
+        "daily_cash_out": "বাংলাদেশ ব্যাংক ও নগদের নির্ধারিত দৈনিক ক্যাশ আউট সীমা",
+        "monthly_cash_out": "বাংলাদেশ ব্যাংক ও নগদের নির্ধারিত মাসিক ক্যাশ আউট সীমা"
+      },
+      "quick_guides_bn": [
+        {
+          "title": "ভুল নম্বরে টাকা গেলে কী করবেন",
+          "steps": [
+            "লেনদেনের TrxID, প্রাপকের নম্বর, সময় ও টাকার পরিমাণ লিখে রাখুন।",
+            "দ্রুত ১৬১৬৭ হেল্পলাইনে কল করে অভিযোগ নোট করান।",
+            "প্রয়োজনে নিকটস্থ থানায় সাধারণ ডায়েরি (GD) করে সাপোর্টে জমা দিন।"
+          ]
+        },
+        {
+          "title": "নিরাপত্তা সতর্কতা",
+          "steps": [
+            "কখনোই কারো সাথে PIN বা OTP শেয়ার করবেন না।",
+            "নগদ কাস্টমার কেয়ারের নামে আসা সন্দেহজনক নম্বর থেকে লেনদেন নির্দেশনা মানবেন না।"
+          ]
+        }
+      ],
+      "disclaimer_bn": "চার্জ, লিমিট ও নিয়মাবলি বাংলাদেশ ব্যাংক বা নগদের নীতিমালা অনুযায়ী পরিবর্তিত হতে পারে। লেনদেনের আগে অ্যাপ বা অফিশিয়াল সোর্স যাচাই করুন।",
+      "tags": ["nagad", "নগদ", "mfs", "mobile banking", "16167", "*167#", "cash out", "send money"]
+    },
+    {
+      "service_id": "mfs_rocket_003",
+      "provider": "Rocket (DBBL)",
+      "name_bn": "রকেট (Rocket)",
+      "name_en": "Rocket Mobile Banking (DBBL)",
+      "category": "mobile_banking",
+      "is_24_7": true,
+      "ussd_code": "*322#",
+      "contacts": {
+        "hotline": "16216",
+        "alt_phone": ["+8809666716216", "+880247110465"],
+        "email": "info@dutchbanglabank.com",
+        "website": "https://www.dutchbanglabank.com/rocket/rocket.html"
+      },
+      "quick_links": [
+        {
+          "id": "rk_link_01",
+          "title_bn": "অফিশিয়াল ওয়েবসাইট",
+          "title_en": "Official Rocket Portal",
+          "desc_bn": "রকেট মোবাইল ব্যাংকিংয়ের মূল ওয়েবসাইট ও সেবা পরিচিতি",
+          "icon": "language",
+          "url": "https://www.dutchbanglabank.com/rocket/rocket.html"
+        },
+        {
+          "id": "rk_link_02",
+          "title_bn": "চার্জ ও ফি তালিকা",
+          "title_en": "Charges & Fees",
+          "desc_bn": "ক্যাশ আউট, সেন্ড মানি ও বিল পেমেন্ট চার্জ দেখুন",
+          "icon": "rule",
+          "url": "https://www.dutchbanglabank.com/rocket/charges-and-fees.html"
+        },
+        {
+          "id": "rk_link_03",
+          "title_bn": "ব্রাঞ্চ লোকেটর",
+          "title_en": "Branch Locator",
+          "desc_bn": "নিকটস্থ ডাচ-বাংলা ব্যাংকের শাখা খুঁজুন",
+          "icon": "account_balance",
+          "url": "https://app.dutchbanglabank.com/DBBLWeb/BranchLocation"
+        },
+        {
+          "id": "rk_link_04",
+          "title_bn": "এটিএম ও সিআরএম লোকেটর",
+          "title_en": "ATM & CRM Locator",
+          "desc_bn": "নিকটস্থ এটিএম ও সিআরএম বুথ খুঁজুন",
+          "icon": "atm",
+          "url": "https://app.dutchbanglabank.com/dbblwebapp/crmListCrmViewAction"
+        },
+        {
+          "id": "rk_link_05",
+          "title_bn": "সাব-ব্রাঞ্চ লোকেশন",
+          "title_en": "Sub Branch Locations",
+          "desc_bn": "ডাচ-বাংলা ব্যাংকের উপশাখাগুলোর তালিকা দেখুন",
+          "icon": "storefront",
+          "url": "https://www.dutchbanglabank.com/sub-branch/sub-branch-list.html"
+        },
+        {
+          "id": "rk_link_06",
+          "title_bn": "রকেট এজেন্ট তালিকা",
+          "title_en": "Rocket Agents List",
+          "desc_bn": "অনুমোদিত রকেট এজেন্ট পয়েন্ট খুঁজুন",
+          "icon": "person_pin_circle",
+          "url": "https://app.dutchbanglabank.com/DBBLWeb/MobileAgent"
+        },
+        {
+          "id": "rk_link_07",
+          "title_bn": "রকেট সাব-এজেন্ট তালিকা",
+          "title_en": "Rocket Sub Agent List",
+          "desc_bn": "রকেট সাব-এজেন্ট পয়েন্টের তালিকা দেখুন",
+          "icon": "store",
+          "url": "https://app.dutchbanglabank.com/DBBLAgents/vwparamSubAgentAction"
+        },
+        {
+          "id": "rk_link_08",
+          "title_bn": "কাস্টমার সাপোর্ট ও যোগাযোগ",
+          "title_en": "Customer Support",
+          "desc_bn": "সরাসরি সহায়তা ও অভিযোগ জানানোর তথ্য",
+          "icon": "support_agent",
+          "url": "https://www.dutchbanglabank.com/help-desk/customer-serveice.html"
+        },
+        {
+          "id": "rk_link_09",
+          "title_bn": "সাধারণ জিজ্ঞাসা (FAQ)",
+          "title_en": "Help & FAQ",
+          "desc_bn": "অ্যাকাউন্ট খোলা, পিন ও লেনদেন সংক্রান্ত প্রশ্নোত্তর",
+          "icon": "help_outline",
+          "url": "https://www.dutchbanglabank.com/rocket/faq.html"
+        },
+        {
+          "id": "rk_link_10",
+          "title_bn": "নিরাপত্তা ও সতর্কতা",
+          "title_en": "Security Awareness",
+          "desc_bn": "প্রতারণা প্রতিরোধ ও অ্যাকাউন্ট সুরক্ষার টিপস",
+          "icon": "security",
+          "url": "https://www.dutchbanglabank.com/security-tips/security-tips.html"
+        }
+      ],
+      "charges_summary_bn": {
+        "cash_out_atm_per_1k": "৯.০০ টাকা (ডাচ-বাংলা ব্যাংক এটিএম বা ফাস্ট ট্র্যাক থেকে)",
+        "cash_out_agent_per_1k": "১৬.৭০ টাকা (এজেন্ট পয়েন্ট থেকে)",
+        "send_money_note": "রকেট থেকে রকেটে সেন্ড মানি ও ব্যাংক অ্যাকাউন্ট ট্রান্সফার নীতিমালা অনুযায়ী প্রযোজ্য"
+      },
+      "limits_summary_bn": {
+        "daily_send_money": "বাংলাদেশ ব্যাংক ও ডিবিবিএল নির্ধারিত দৈনিক সীমা",
+        "monthly_send_money": "বাংলাদেশ ব্যাংক ও ডিবিবিএল নির্ধারিত মাসিক সীমা",
+        "daily_cash_out": "এটিএম ও এজেন্ট মিলিয়ে নির্ধারিত দৈনিক ক্যাশ আউট সীমা",
+        "monthly_cash_out": "বাংলাদেশ ব্যাংক ও ডিবিবিএল নির্ধারিত মাসিক ক্যাশ আউট সীমা"
+      },
+      "quick_guides_bn": [
+        {
+          "title": "ভুল নম্বরে টাকা গেলে কী করবেন",
+          "steps": [
+            "লেনদেনের TrxID, প্রাপকের ১২ সংখ্যার রকেট নম্বর, সময় ও টাকার পরিমাণ লিখে রাখুন।",
+            "দ্রুত ১৬২১৬ হেল্পলাইনে কল করে অভিযোগ নোট করান।",
+            "প্রয়োজনে নিকটস্থ থানায় সাধারণ ডায়েরি (GD) করে নিকটস্থ ডিবিবিএল শাখা বা ফাস্ট ট্র্যাকে যোগাযোগ করুন।"
+          ]
+        },
+        {
+          "title": "নিরাপত্তা সতর্কতা",
+          "steps": [
+            "কখনোই কারো সাথে রকেটের ৪ সংখ্যার PIN বা OTP শেয়ার করবেন না।",
+            "রকেট অ্যাকাউন্ট নম্বরের শেষে একটি বাড়তি চেক-ডিজিট (মোট ১২ সংখ্যা) থাকে, লেনদেনের আগে নম্বরটি নিশ্চিত হয়ে নিন।"
+          ]
+        }
+      ],
+      "disclaimer_bn": "চার্জ, লিমিট ও নিয়মাবলি বাংলাদেশ ব্যাংক বা ডাচ-বাংলা ব্যাংকের নীতিমালা অনুযায়ী পরিবর্তিত হতে পারে। লেনদেনের আগে অ্যাপ বা অফিশিয়াল সোর্স যাচাই করুন।",
+      "tags": ["rocket", "রকেট", "dbbl", "mfs", "mobile banking", "16216", "*322#", "cash out", "atm"]
+    },
+    {
+      "service_id": "mfs_upay_004",
+      "provider": "Upay (UCB Fintech)",
+      "name_bn": "উপায় (upay)",
+      "name_en": "upay Mobile Financial Service",
+      "category": "mobile_banking",
+      "is_24_7": true,
+      "ussd_code": "*268#",
+      "contacts": {
+        "hotline": "16268",
+        "alt_phone": ["+8809612316268"],
+        "email": "info@upaybd.com",
+        "website": "https://www.upaybd.com"
+      },
+      "quick_links": [
+        {
+          "id": "up_link_01",
+          "title_bn": "অফিশিয়াল ওয়েবসাইট",
+          "title_en": "Official Website",
+          "desc_bn": "উপায়ের মূল ওয়েবসাইট ও সেবা পরিচিতি",
+          "icon": "language",
+          "url": "https://www.upaybd.com"
+        },
+        {
+          "id": "up_link_02",
+          "title_bn": "চার্জ ও লিমিট তথ্য",
+          "title_en": "Charges & Limits",
+          "desc_bn": "ক্যাশ আউট, সেন্ড মানি ও লেনদেনের সীমা দেখুন",
+          "icon": "rule",
+          "url": "https://www.upaybd.com/limits-and-charges"
+        },
+        {
+          "id": "up_link_03",
+          "title_bn": "কাস্টমার কেয়ার ও লোকেশন",
+          "title_en": "Customer Care & Locator",
+          "desc_bn": "নিকটস্থ উপায় সেবা কেন্দ্র ও এজেন্ট পয়েন্ট খুঁজুন",
+          "icon": "location_on",
+          "url": "https://www.upaybd.com/locator"
+        },
+        {
+          "id": "up_link_04",
+          "title_bn": "কাস্টমার সাপোর্ট ও যোগাযোগ",
+          "title_en": "Customer Support",
+          "desc_bn": "সরাসরি সহায়তা ও অভিযোগ জানানোর তথ্য",
+          "icon": "support_agent",
+          "url": "https://www.upaybd.com/service-location"
+        },
+        {
+          "id": "up_link_05",
+          "title_bn": "সাধারণ জিজ্ঞাসা (FAQ)",
+          "title_en": "Help & FAQ",
+          "desc_bn": "অ্যাকাউন্ট খোলা, পিন ও সেবা সংক্রান্ত প্রশ্নোত্তর",
+          "icon": "help_outline",
+          "url": "https://www.upaybd.com/need-help"
+        },
+        {
+          "id": "up_link_06",
+          "title_bn": "চলমান অফার ও ক্যাম্পেইন",
+          "title_en": "Offers & Campaigns",
+          "desc_bn": "উপায়ের সর্বশেষ ক্যাশব্যাক ও অফার দেখুন",
+          "icon": "local_offer",
+          "url": "https://www.upaybd.com/card-campaign"
+        }
+      ],
+      "charges_summary_bn": {
+        "cash_out_atm_per_1k": "৮.০০ টাকা (ইউসিবি এটিএম বুথ থেকে, নীতিমালা অনুযায়ী)",
+        "cash_out_agent_per_1k": "১৪.০০ টাকা (উপায় এজেন্ট পয়েন্ট থেকে, অ্যাপ/ইউএসএসডি অনুযায়ী যাচাই করুন)",
+        "send_money_note": "উপায় থেকে উপায়ে সেন্ড মানি সাধারণত ফ্রি বা নির্ধারিত নীতিমালা অনুযায়ী প্রযোজ্য"
+      },
+      "limits_summary_bn": {
+        "daily_send_money": "বাংলাদেশ ব্যাংক ও উপায়ের নির্ধারিত দৈনিক সীমা",
+        "monthly_send_money": "বাংলাদেশ ব্যাংক ও উপায়ের নির্ধারিত মাসিক সীমা",
+        "daily_cash_out": "এটিএম ও এজেন্ট মিলিয়ে নির্ধারিত দৈনিক ক্যাশ আউট সীমা",
+        "monthly_cash_out": "বাংলাদেশ ব্যাংক ও উপায়ের নির্ধারিত মাসিক ক্যাশ আউট সীমা"
+      },
+      "quick_guides_bn": [
+        {
+          "title": "ভুল নম্বরে টাকা গেলে কী করবেন",
+          "steps": [
+            "লেনদেনের TrxID, প্রাপকের নম্বর, সময় ও টাকার পরিমাণ লিখে রাখুন।",
+            "দ্রুত ১৬২৬৮ হেল্পলাইনে কল করে অভিযোগ নোট করান।",
+            "প্রয়োজনে নিকটস্থ থানায় সাধারণ ডায়েরি (GD) করে কাস্টমার কেয়ারে যোগাযোগ করুন।"
+          ]
+        },
+        {
+          "title": "নিরাপত্তা সতর্কতা",
+          "steps": [
+            "কখনোই কারো সাথে উপায়ের PIN বা OTP শেয়ার করবেন না।",
+            "কাস্টমার কেয়ারের নামে আসা সন্দেহজনক নম্বর থেকে লেনদেন নির্দেশনা মানবেন না।"
+          ]
+        }
+      ],
+      "disclaimer_bn": "চার্জ, লিমিট ও নিয়মাবলি বাংলাদেশ ব্যাংক বা উপায়ের নীতিমালা অনুযায়ী পরিবর্তিত হতে পারে। লেনদেনের আগে অ্যাপ বা অফিশিয়াল সোর্স যাচাই করুন।",
+      "tags": ["upay", "উপায়", "ucb", "mfs", "mobile banking", "16268", "*268#", "cash out", "atm"]
+    }
+  ]
+}

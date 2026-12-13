@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -69,8 +70,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -79,6 +80,7 @@ import com.example.model.DistrictPortal
 import com.example.model.DivisionGroup
 import com.example.model.MinistryDepartmentGroup
 import com.example.model.MinistryDirectoryItem
+import com.example.model.RelatedServiceItem
 import com.example.model.SearchSuggestion
 import com.example.ui.GovBdUiState
 import com.example.ui.PortalSortOrder
@@ -110,7 +112,8 @@ fun CategoriesScreen(
     onSearchSubmit: (String) -> Unit = {},
     onSelectRecentSearch: (String) -> Unit = {},
     onRemoveRecentSearch: (String) -> Unit = {},
-    onClearRecentSearches: () -> Unit = {}
+    onClearRecentSearches: () -> Unit = {},
+    onRelatedClick: (RelatedServiceItem) -> Unit = {}
 ) {
     val ext = LocalGovBdColors.current
     val isBangla = uiState.isBangla
@@ -120,9 +123,15 @@ fun CategoriesScreen(
     val filteredDivisions = uiState.directoryFilteredDivisions
     val filteredDepartmentGroups = uiState.directoryFilteredDepartmentGroups
     val filteredMinistries = uiState.directoryFilteredMinistries
-    val districtCountInResults = filteredDivisions.sumOf { it.districts.size }
-    val ministrySubDeptCount = filteredDepartmentGroups.sumOf { it.departments.size } + filteredMinistries.size
+    val districtCountInResults = remember(filteredDivisions) {
+        filteredDivisions.sumOf { it.districts.size }
+    }
+    val ministrySubDeptCount = remember(filteredDepartmentGroups, filteredMinistries) {
+        filteredDepartmentGroups.sumOf { it.departments.size } + filteredMinistries.size
+    }
     val totalShowing = filteredWebsites.size + districtCountInResults + ministrySubDeptCount
+    val minRows = remember(filteredMinistries) { filteredMinistries.chunked(2) }
+    val websiteRows = remember(filteredWebsites) { filteredWebsites.chunked(2) }
 
     BoxWithConstraints(
         modifier = modifier
@@ -145,8 +154,13 @@ fun CategoriesScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 // Header Row
-                item {
+                item(key = "cat_header", contentType = "cat_header") {
                     val headerStyle = categoryColorStyle("blue")
+                    val headerIconBrush = remember(headerStyle.iconGradStart, headerStyle.iconGradEnd) {
+                        Brush.linearGradient(
+                            colors = listOf(headerStyle.iconGradStart, headerStyle.iconGradEnd)
+                        )
+                    }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -161,11 +175,7 @@ fun CategoriesScreen(
                                 modifier = Modifier
                                     .size(42.dp)
                                     .clip(RoundedCornerShape(13.dp))
-                                    .background(
-                                        Brush.linearGradient(
-                                            colors = listOf(headerStyle.iconGradStart, headerStyle.iconGradEnd)
-                                        )
-                                    ),
+                                    .background(headerIconBrush),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
@@ -178,7 +188,7 @@ fun CategoriesScreen(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = if (isBangla) "দপ্তরসমূহ ও সেবাসমূহ" else "দপ্তরসমূহ • Offices & Portals",
-                                    style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp, fontWeight = FontWeight.ExtraBold),
+                                    style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp, fontWeight = FontWeight.Normal),
                                     color = MaterialTheme.colorScheme.onBackground
                                 )
                                 Text(
@@ -217,7 +227,7 @@ fun CategoriesScreen(
                                         PortalSortOrder.POPULAR_FIRST -> if (isBangla) "জনপ্রিয়" else "Popular"
                                         PortalSortOrder.ALPHABETICAL -> "A–Z"
                                     },
-                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                                     color = ext.brandPrimary
                                 )
                             }
@@ -226,7 +236,7 @@ fun CategoriesScreen(
                 }
 
                 // Search bar + Recent Searches / Instant Suggestions
-                item {
+                item(key = "cat_search", contentType = "cat_search") {
                     SearchPillBar(
                         query = uiState.directorySearchQuery,
                         onQueryChange = onSearchQueryChange,
@@ -242,7 +252,7 @@ fun CategoriesScreen(
                 }
 
                 if (isSearchFocused && uiState.directorySearchQuery.isBlank() && uiState.recentSearchQueries.isNotEmpty()) {
-                    item(key = "directory_recent_searches") {
+                    item(key = "directory_recent_searches", contentType = "recent_searches") {
                         RecentSearchesPanel(
                             recentSearches = uiState.recentSearchQueries,
                             isBangla = isBangla,
@@ -256,18 +266,22 @@ fun CategoriesScreen(
                     }
                 }
 
-                if (uiState.directorySearchQuery.isNotBlank() && uiState.directorySearchSuggestions.isNotEmpty()) {
-                    item(key = "directory_suggestions_panel") {
+                if (uiState.directorySearchQuery.isNotBlank() &&
+                    (uiState.directorySearchSuggestions.isNotEmpty() || uiState.directoryRelatedServices.isNotEmpty())
+                ) {
+                    item(key = "directory_suggestions_panel", contentType = "suggestions_panel") {
                         SearchSuggestionsPanel(
                             suggestions = uiState.directorySearchSuggestions,
                             isBangla = isBangla,
-                            onSuggestionClick = onSuggestionClick
+                            onSuggestionClick = onSuggestionClick,
+                            relatedServices = uiState.directoryRelatedServices,
+                            onRelatedClick = onRelatedClick
                         )
                     }
                 }
 
                 // Category Chips
-                item {
+                item(key = "cat_filter_chips", contentType = "cat_filter_chips") {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -333,7 +347,7 @@ fun CategoriesScreen(
                 }
 
                 // Count & Official SSL bar
-                item {
+                item(key = "cat_count_bar", contentType = "cat_count_bar") {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -356,7 +370,7 @@ fun CategoriesScreen(
                                 } else {
                                     "Showing $totalShowing Verified Portals (.gov.bd)"
                                 },
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                                 color = MaterialTheme.colorScheme.onSurface,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
@@ -382,7 +396,7 @@ fun CategoriesScreen(
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
                                     text = if (isBangla) "অফিশিয়াল SSL" else "Official SSL",
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                     color = ext.amberText,
                                     maxLines = 1,
                                     softWrap = false
@@ -394,7 +408,7 @@ fun CategoriesScreen(
 
                 // Structured Ministries with Nested Sub-Departments (মন্ত্রণালয় ও অধীন বিভাগসমূহ)
                 if (filteredDepartmentGroups.isNotEmpty()) {
-                    item(key = "ministry_dept_groups_header") {
+                    item(key = "ministry_dept_groups_header", contentType = "section_header") {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -409,7 +423,7 @@ fun CategoriesScreen(
                                     } else {
                                         "Ministries & Nested Sub-Divisions"
                                     },
-                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal),
                                     color = MaterialTheme.colorScheme.onBackground
                                 )
                                 Text(
@@ -432,7 +446,7 @@ fun CategoriesScreen(
                                     } else {
                                         "${filteredDepartmentGroups.size} Ministries"
                                     },
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                     color = ext.softMintText,
                                     modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
                                 )
@@ -440,7 +454,11 @@ fun CategoriesScreen(
                         }
                     }
 
-                    items(filteredDepartmentGroups, key = { it.id }) { group ->
+                    items(
+                        items = filteredDepartmentGroups,
+                        key = { it.id },
+                        contentType = { "ministry_dept_group" }
+                    ) { group ->
                         MinistryWithDepartmentsCard(
                             group = group,
                             isBangla = isBangla,
@@ -458,7 +476,7 @@ fun CategoriesScreen(
 
                 // All 43 Ministries & Divisions Directory
                 if (filteredMinistries.isNotEmpty()) {
-                    item(key = "all_ministries_header") {
+                    item(key = "all_ministries_header", contentType = "section_header") {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -473,7 +491,7 @@ fun CategoriesScreen(
                                     } else {
                                         "All Ministries & Independent Divisions"
                                     },
-                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal),
                                     color = MaterialTheme.colorScheme.onBackground
                                 )
                                 Text(
@@ -492,7 +510,7 @@ fun CategoriesScreen(
                             ) {
                                 Text(
                                     text = if (isBangla) "${filteredMinistries.size}টি" else "${filteredMinistries.size}",
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                     color = ext.amberText,
                                     modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
                                 )
@@ -501,15 +519,17 @@ fun CategoriesScreen(
                     }
 
                     if (wide) {
-                        val minRows = filteredMinistries.chunked(2)
-                        items(minRows.size, key = { idx -> "min_row_$idx" }) { idx ->
-                            val rowItems = minRows[idx]
+                        itemsIndexed(
+                            items = minRows,
+                            key = { _, rowItems -> "min_row_${rowItems.first().id}" },
+                            contentType = { _, _ -> "ministry_row" }
+                        ) { idx, rowItems ->
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
-                                rowItems.forEach { min ->
-                                    val serial = filteredMinistries.indexOf(min) + 1
+                                rowItems.forEachIndexed { colIdx, min ->
+                                    val serial = idx * 2 + colIdx + 1
                                     val minTitle = if (isBangla) min.nameBn else min.nameEn
                                     MinistryPortalCard(
                                         indexNumber = serial,
@@ -529,8 +549,11 @@ fun CategoriesScreen(
                             }
                         }
                     } else {
-                        items(filteredMinistries.size, key = { idx -> filteredMinistries[idx].id }) { idx ->
-                            val min = filteredMinistries[idx]
+                        itemsIndexed(
+                            items = filteredMinistries,
+                            key = { _, min -> min.id },
+                            contentType = { _, _ -> "ministry_card" }
+                        ) { idx, min ->
                             val minTitle = if (isBangla) min.nameBn else min.nameEn
                             MinistryPortalCard(
                                 indexNumber = idx + 1,
@@ -549,23 +572,25 @@ fun CategoriesScreen(
                 // Websites List
                 if (filteredWebsites.isNotEmpty()) {
                     if (filteredMinistries.isNotEmpty() || filteredDepartmentGroups.isNotEmpty()) {
-                        item(key = "citizen_portals_offices_header") {
+                        item(key = "citizen_portals_offices_header", contentType = "section_header") {
                             Text(
                                 text = if (isBangla) {
                                     "সরকারি দপ্তর ও নাগরিক সেবা পোর্টাল (${filteredWebsites.size})"
                                 } else {
                                     "Government Offices & Service Portals (${filteredWebsites.size})"
                                 },
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal),
                                 color = MaterialTheme.colorScheme.onBackground,
                                 modifier = Modifier.padding(top = 6.dp)
                             )
                         }
                     }
                     if (wide) {
-                        val rows = filteredWebsites.chunked(2)
-                        items(rows.size) { idx ->
-                            val rowSites = rows[idx]
+                        items(
+                            items = websiteRows,
+                            key = { rowSites -> "site_row_${rowSites.first().id}" },
+                            contentType = { "website_row" }
+                        ) { rowSites ->
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -591,7 +616,11 @@ fun CategoriesScreen(
                             }
                         }
                     } else {
-                        items(filteredWebsites, key = { "dir_${it.id}" }) { site ->
+                        items(
+                            items = filteredWebsites,
+                            key = { "dir_${it.id}" },
+                            contentType = { "website_card" }
+                        ) { site ->
                             val siteTitle = if (isBangla) site.titleBn else site.titleEn
                             CompactPortalCard(
                                 website = site,
@@ -610,7 +639,11 @@ fun CategoriesScreen(
 
                 // Divisions & Districts Section
                 if (filteredDivisions.isNotEmpty()) {
-                    items(filteredDivisions, key = { "div_${it.id}" }) { division ->
+                    items(
+                        items = filteredDivisions,
+                        key = { "div_${it.id}" },
+                        contentType = { "division_card" }
+                    ) { division ->
                         DivisionExpandableCard(
                             division = division,
                             isBangla = isBangla,
@@ -638,7 +671,7 @@ fun CategoriesScreen(
                 }
 
                 if (totalShowing == 0) {
-                    item {
+                    item(key = "cat_empty", contentType = "cat_empty") {
                         Card(
                             shape = RoundedCornerShape(16.dp),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -668,7 +701,7 @@ fun CategoriesScreen(
                 }
 
                 // Directory Disclaimer Card
-                item {
+                item(key = "cat_disclaimer", contentType = "cat_disclaimer") {
                     Surface(
                         shape = RoundedCornerShape(16.dp),
                         color = ext.softMintBg,
@@ -707,7 +740,8 @@ fun CategoriesScreen(
                                         "All links open verified public .gov.bd portals directly. Independent free utility."
                                     },
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    textAlign = TextAlign.Justify
                                 )
                             }
                         }
@@ -737,7 +771,7 @@ fun CategoriesScreen(
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = if (isBangla) "৩৩৩ তথ্য সেবা" else "333 Gov Info",
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal)
                     )
                 }
             }
@@ -787,7 +821,7 @@ private fun CategoryFilterChip(
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelMedium.copy(
-                    fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold
+                    fontWeight = FontWeight.Normal
                 ),
                 color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface,
                 maxLines = 1
@@ -813,9 +847,21 @@ private fun DivisionExpandableCard(
     val ext = LocalGovBdColors.current
     val style = categoryColorStyle("teal")
     val haptic = LocalHapticFeedback.current
+    val surfaceColor = MaterialTheme.colorScheme.surface
+    val cardWashBrush = remember(style.chipBg, ext.isDark, surfaceColor) {
+        Brush.verticalGradient(
+            colors = listOf(
+                style.chipBg.copy(alpha = if (ext.isDark) 0.35f else 0.4f),
+                surfaceColor
+            )
+        )
+    }
+    val topBarBrush = remember(style.iconGradStart, style.iconGradEnd) {
+        Brush.horizontalGradient(listOf(style.iconGradStart, style.iconGradEnd))
+    }
     Card(
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        colors = CardDefaults.cardColors(containerColor = surfaceColor),
         border = BorderStroke(1.dp, style.iconTint.copy(alpha = if (ext.isDark) 0.28f else 0.22f)),
         modifier = Modifier
             .fillMaxWidth()
@@ -824,20 +870,13 @@ private fun DivisionExpandableCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            style.chipBg.copy(alpha = if (ext.isDark) 0.35f else 0.4f),
-                            MaterialTheme.colorScheme.surface
-                        )
-                    )
-                )
+                .background(cardWashBrush)
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(2.5.dp)
-                    .background(Brush.horizontalGradient(listOf(style.iconGradStart, style.iconGradEnd)))
+                    .background(topBarBrush)
             )
             Row(
                 modifier = Modifier
@@ -863,12 +902,12 @@ private fun DivisionExpandableCard(
                         } else {
                             "${division.divisionEn} (${division.districts.size} Districts)"
                         },
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
                         text = division.domainDisplay,
-                        style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
+                        style = MaterialTheme.typography.labelSmall,
                         color = ext.verifiedText
                     )
                 }
@@ -884,7 +923,7 @@ private fun DivisionExpandableCard(
                     ) {
                         Text(
                             text = if (isBangla) "বিভাগ" else "Portal",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                             color = ext.softMintText
                         )
                         Spacer(modifier = Modifier.width(3.dp))
@@ -962,8 +1001,7 @@ private fun DivisionExpandableCard(
                                         Text(
                                             text = district.domainDisplay,
                                             style = MaterialTheme.typography.labelSmall.copy(
-                                                fontSize = 10.sp,
-                                                fontFamily = FontFamily.Monospace
+                                                fontSize = 10.sp
                                             ),
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             maxLines = 1,
@@ -1024,9 +1062,21 @@ private fun MinistryWithDepartmentsCard(
     val style = categoryColorStyle("indigo")
     val haptic = LocalHapticFeedback.current
     val isMinistryPinned = group.id in pinnedIds
+    val surfaceColor = MaterialTheme.colorScheme.surface
+    val cardWashBrush = remember(style.chipBg, ext.isDark, surfaceColor) {
+        Brush.verticalGradient(
+            colors = listOf(
+                style.chipBg.copy(alpha = if (ext.isDark) 0.35f else 0.38f),
+                surfaceColor
+            )
+        )
+    }
+    val topBarBrush = remember(style.iconGradStart, style.iconGradEnd) {
+        Brush.horizontalGradient(listOf(style.iconGradStart, style.iconGradEnd))
+    }
     Card(
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        colors = CardDefaults.cardColors(containerColor = surfaceColor),
         border = BorderStroke(
             if (isMinistryPinned) 1.5.dp else 1.dp,
             if (isMinistryPinned) ext.amberText.copy(alpha = 0.65f) else style.iconTint.copy(alpha = if (ext.isDark) 0.28f else 0.22f)
@@ -1039,20 +1089,13 @@ private fun MinistryWithDepartmentsCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            style.chipBg.copy(alpha = if (ext.isDark) 0.35f else 0.38f),
-                            MaterialTheme.colorScheme.surface
-                        )
-                    )
-                )
+                .background(cardWashBrush)
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(2.5.dp)
-                    .background(Brush.horizontalGradient(listOf(style.iconGradStart, style.iconGradEnd)))
+                    .background(topBarBrush)
             )
             // Parent Ministry Header
             Row(
@@ -1087,7 +1130,7 @@ private fun MinistryWithDepartmentsCard(
                         Text(
                             text = if (isBangla) "মন্ত্রণালয়" else "MINISTRY",
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.Normal,
                                 fontSize = 9.5.sp
                             ),
                             color = ext.softMintText,
@@ -1098,7 +1141,7 @@ private fun MinistryWithDepartmentsCard(
                     Text(
                         text = if (isBangla) group.ministryBn else group.ministryEn,
                         style = MaterialTheme.typography.titleSmall.copy(
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.Normal,
                             fontSize = 15.sp
                         ),
                         color = MaterialTheme.colorScheme.onSurface,
@@ -1127,7 +1170,7 @@ private fun MinistryWithDepartmentsCard(
                     ) {
                         Text(
                             text = if (isBangla) "ভিজিট" else "Open",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                             color = ext.brandOnPrimary,
                             maxLines = 1
                         )
@@ -1157,7 +1200,7 @@ private fun MinistryWithDepartmentsCard(
                     } else {
                         "Subordinate Divisions (${group.departments.size})"
                     },
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 4.dp)
                 )
@@ -1200,7 +1243,7 @@ private fun MinistryWithDepartmentsCard(
                                 Text(
                                     text = if (isBangla) dept.nameBn else dept.nameEn,
                                     style = MaterialTheme.typography.bodyMedium.copy(
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.Normal,
                                         fontSize = 13.5.sp
                                     ),
                                     color = MaterialTheme.colorScheme.onSurface,
@@ -1227,7 +1270,7 @@ private fun MinistryWithDepartmentsCard(
                                 ) {
                                     Text(
                                         text = if (isBangla) "ভিজিট" else "Visit",
-                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                                         color = ext.softMintText
                                     )
                                     Icon(
@@ -1260,9 +1303,18 @@ private fun MinistryPortalCard(
     val ext = LocalGovBdColors.current
     val style = categoryColorStyle("blue")
     val haptic = LocalHapticFeedback.current
+    val surfaceColor = MaterialTheme.colorScheme.surface
+    val cardWashBrush = remember(style.chipBg, ext.isDark, surfaceColor) {
+        Brush.verticalGradient(
+            colors = listOf(
+                style.chipBg.copy(alpha = if (ext.isDark) 0.3f else 0.35f),
+                surfaceColor
+            )
+        )
+    }
     Surface(
         shape = RoundedCornerShape(15.dp),
-        color = MaterialTheme.colorScheme.surface,
+        color = surfaceColor,
         border = BorderStroke(
             if (isPinned) 1.5.dp else 1.dp,
             if (isPinned) ext.amberText.copy(alpha = 0.65f) else style.iconTint.copy(alpha = if (ext.isDark) 0.26f else 0.20f)
@@ -1283,14 +1335,7 @@ private fun MinistryPortalCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            style.chipBg.copy(alpha = if (ext.isDark) 0.3f else 0.35f),
-                            MaterialTheme.colorScheme.surface
-                        )
-                    )
-                )
+                .background(cardWashBrush)
                 .padding(horizontal = 13.dp, vertical = 11.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -1309,7 +1354,7 @@ private fun MinistryPortalCard(
                 Text(
                     text = if (isBangla) ministry.nameBn else ministry.nameEn,
                     style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Normal,
                         fontSize = 14.sp
                     ),
                     color = MaterialTheme.colorScheme.onSurface,
@@ -1336,7 +1381,7 @@ private fun MinistryPortalCard(
                     )
                     Text(
                         text = "#$indexNumber • ${ministry.domainDisplay}",
-                        style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
+                        style = MaterialTheme.typography.labelSmall,
                         color = ext.verifiedText,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -1365,7 +1410,7 @@ private fun MinistryPortalCard(
                 ) {
                     Text(
                         text = if (isBangla) "খুলুন" else "Open",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
                         color = ext.brandOnPrimary,
                         maxLines = 1
                     )

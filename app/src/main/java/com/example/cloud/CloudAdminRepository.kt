@@ -129,8 +129,8 @@ class CloudAdminRepository(
                 userId = uid,
                 email = email?.take(256),
                 displayName = displayName?.take(120),
-                banglaFontKey = banglaFontKey?.takeIf { it in VALID_BANGLA_FONTS },
-                englishFontKey = englishFontKey?.takeIf { it in VALID_ENGLISH_FONTS },
+                banglaFontKey = "hind_siliguri",
+                englishFontKey = "poppins",
                 pinnedIds = pinnedIds.take(100),
                 bookmarkedIds = bookmarkedIds.take(300)
             )
@@ -171,8 +171,8 @@ class CloudAdminRepository(
             val existingCreatedAt = existingConfigSnap.getDate("createdAt")
             val nextVersion = (existingConfigSnap.getLong("version") ?: 0L) + 1L
 
-            val banglaKey = branding.banglaFontKey?.takeIf { it in VALID_BANGLA_FONTS } ?: "noto_sans_bengali"
-            val englishKey = branding.englishFontKey?.takeIf { it in VALID_ENGLISH_FONTS } ?: "plus_jakarta_sans"
+            val banglaKey = "hind_siliguri"
+            val englishKey = "poppins"
 
             val logoForCloud = branding.customAppLogoPath?.takeIf {
                 (it.startsWith("http://", true) || it.startsWith("https://", true) || it.startsWith("data:image", true)) &&
@@ -464,18 +464,8 @@ class CloudAdminRepository(
         const val COLLECTION_ADMINS = "admins"
         const val COLLECTION_USERS = "users"
 
-        val VALID_BANGLA_FONTS = setOf(
-            "noto_sans_bengali",
-            "hind_siliguri",
-            "baloo_da_2",
-            "tiro_bangla"
-        )
-        val VALID_ENGLISH_FONTS = setOf(
-            "plus_jakarta_sans",
-            "roboto",
-            "inter",
-            "poppins"
-        )
+        val VALID_BANGLA_FONTS = setOf("hind_siliguri")
+        val VALID_ENGLISH_FONTS = setOf("poppins")
 
         fun createFirestoreOrNull(context: Context): FirebaseFirestore? = runCatching {
             val appCtx = context.applicationContext

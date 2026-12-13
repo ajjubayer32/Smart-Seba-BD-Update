@@ -444,8 +444,6 @@ class AdminWebServer(
 
     private fun handleSaveBranding(o: JSONObject) {
         fun clean(key: String): String? = o.optString(key, "").trim().takeIf { it.isNotBlank() }
-        val newBnFont = clean("banglaFontKey")
-        val newEnFont = clean("englishFontKey")
         runBlocking {
             preferencesRepository.updateAppBrandingPatch { cur ->
                 cur.copy(
@@ -460,12 +458,10 @@ class AdminWebServer(
                     sourceDataDescEn = clean("sourceDataDescEn") ?: cur.sourceDataDescEn,
                     sourceDataRefBn = clean("sourceDataRefBn") ?: cur.sourceDataRefBn,
                     sourceDataRefEn = clean("sourceDataRefEn") ?: cur.sourceDataRefEn,
-                    banglaFontKey = newBnFont ?: cur.banglaFontKey,
-                    englishFontKey = newEnFont ?: cur.englishFontKey
+                    banglaFontKey = "hind_siliguri",
+                    englishFontKey = "poppins"
                 )
             }
-            if (newBnFont != null) preferencesRepository.setSelectedBanglaFont(newBnFont)
-            if (newEnFont != null) preferencesRepository.setSelectedEnglishFont(newEnFont)
         }
     }
 
@@ -1122,14 +1118,14 @@ class AdminWebServer(
 <link rel="icon" type="image/png" href="/assets/app-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700&family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;700&family=Poppins:wght@500;700&family=Roboto:wght@400;500;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f1f5fb;--card:#ffffff;--ink:#0f172a;--muted:#5b6b82;
   --brand:#0b4a9f;--brand2:#006A4E;--red:#dc2626;--border:#dde5f0;--soft:#eef4ff;
   --shadow:0 10px 30px rgba(11,59,140,.08)
 }
-*{box-sizing:border-box;font-family:"Noto Sans Bengali","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;font-family:"Poppins","Hind Siliguri",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body{margin:0;background:radial-gradient(circle at top right,#e3edff 0%,var(--bg) 42%,#edf7f3 100%);min-height:100vh;color:var(--ink)}
 header{
   background:linear-gradient(125deg,#092c6b 0%,#0b4a9f 55%,#006A4E 100%);
@@ -1142,16 +1138,16 @@ header{
   background:#fff;padding:3px;border:1.5px solid rgba(255,255,255,.45);
   box-shadow:0 4px 12px rgba(0,0,0,.18)
 }
-header h1{margin:0;font-size:19px;letter-spacing:-.2px}
+header h1{margin:0;font-size:19px;letter-spacing:-.2px;font-weight:400}
 header small{opacity:.9;display:block;font-size:12px;margin-top:2px}
 .livePill{
   display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
-  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.26);font-size:11.5px;font-weight:600
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.26);font-size:11.5px;font-weight:400
 }
 .liveDot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
 .hdrBtn{
   display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;
-  background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-size:12px;font-weight:600;
+  background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-size:12px;font-weight:400;
   border:1px solid rgba(255,255,255,.28);transition:background .15s
 }
 .hdrBtn:hover{background:rgba(255,255,255,.26)}
@@ -1166,7 +1162,7 @@ header small{opacity:.9;display:block;font-size:12px;margin-top:2px}
   background:#fff;padding:5px;border:2px solid rgba(255,255,255,.45);
   box-shadow:0 8px 20px rgba(0,0,0,.22);object-fit:contain;display:block
 }
-.loginHero h2{margin:0;font-size:20px}
+.loginHero h2{margin:0;font-size:20px;font-weight:400}
 .loginHero p{margin:6px 0 0;font-size:12.5px;opacity:.92}
 .loginBody{padding:22px 24px 24px}
 .passWrap{position:relative}
@@ -1181,11 +1177,11 @@ header small{opacity:.9;display:block;font-size:12px;margin-top:2px}
   border-radius:14px;padding:14px;box-shadow:0 4px 14px rgba(15,23,42,.04);font-size:12.5px;color:var(--muted)
 }
 .stat:nth-child(even){border-top-color:var(--brand2)}
-.stat b{font-size:24px;color:var(--brand);display:block;margin-bottom:2px}
+.stat b{font-size:24px;color:var(--brand);display:block;margin-bottom:2px;font-weight:400}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .tab{
   border:1px solid var(--border);background:#fff;color:var(--ink);
-  padding:9px 15px;border-radius:999px;cursor:pointer;font-weight:600;font-size:13px;transition:all .15s ease
+  padding:9px 15px;border-radius:999px;cursor:pointer;font-weight:400;font-size:13px;transition:all .15s ease
 }
 .tab:hover{border-color:var(--brand);color:var(--brand)}
 .tab.active{background:linear-gradient(135deg,#0b4a9f,#006A4E);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(11,74,159,.22)}
@@ -1194,10 +1190,10 @@ input,select,textarea{
   font-size:13.5px;background:#fafcff;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s
 }
 input:focus,select:focus,textarea:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(11,74,159,.12)}
-label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:10px 0 5px}
+label{display:block;font-size:12px;font-weight:400;color:var(--muted);margin:10px 0 5px}
 button{
   background:linear-gradient(135deg,#0b4a9f,#0d5cc7);color:#fff;border:none;border-radius:11px;
-  padding:10px 16px;font-weight:600;cursor:pointer;font-size:13px;transition:opacity .15s,transform .1s
+  padding:10px 16px;font-weight:400;cursor:pointer;font-size:13px;transition:opacity .15s,transform .1s
 }
 button:hover{opacity:.94}
 button:active{transform:scale(.99)}
@@ -1206,7 +1202,8 @@ button.danger{background:#fef2f2;color:var(--red);border:1px solid #fecaca}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--border);vertical-align:middle}
-th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;background:#f8fafd}
+th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;background:#f8fafd;font-weight:400}
+h1,h2,h3,b,strong{font-weight:400}
 tbody tr:hover{background:#f8fbff}
 img.thumb{width:38px;height:38px;object-fit:contain;border-radius:9px;background:#fff;border:1px solid var(--border);padding:2px}
 .logoPreviewCard{
@@ -1220,10 +1217,10 @@ img.thumb{width:38px;height:38px;object-fit:contain;border-radius:9px;background
   margin-top:10px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#eef4ff,#edf9f4);
   border:1px solid #d4e3f8
 }
-.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;background:var(--soft);color:var(--brand);font-weight:600}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;background:var(--soft);color:var(--brand);font-weight:400}
 .toast{
   position:fixed;right:18px;bottom:18px;background:#0b2447;color:#fff;padding:12px 18px;
-  border-radius:12px;display:none;z-index:99;box-shadow:0 12px 28px rgba(0,0,0,.22);font-size:13px;font-weight:600
+  border-radius:12px;display:none;z-index:99;box-shadow:0 12px 28px rgba(0,0,0,.22);font-size:13px;font-weight:400
 }
 .hidden{display:none!important}
 </style>
@@ -1268,7 +1265,7 @@ img.thumb{width:38px;height:38px;object-fit:contain;border-radius:9px;background
         <button style="width:100%;padding:12px" onclick="login()">অ্যাডমিন প্যানেলে প্রবেশ করুন</button>
       </div>
       <div style="margin-top:12px;text-align:center;font-size:12px;color:var(--muted)">
-        যেকোনো জায়গা থেকে ক্লাউড সিংক করতে <a href="/cloud" target="_blank" style="color:var(--brand);font-weight:600">Cloud Web Admin Portal</a> খুলুন
+        যেকোনো জায়গা থেকে ক্লাউড সিংক করতে <a href="/cloud" target="_blank" style="color:var(--brand);font-weight:400">Cloud Web Admin Portal</a> খুলুন
       </div>
     </div>
   </div>
@@ -1276,7 +1273,7 @@ img.thumb{width:38px;height:38px;object-fit:contain;border-radius:9px;background
   <div id="dashBox" class="hidden">
     <div class="stats" id="statsBar"></div>
     <div class="tabs" id="tabBar">
-      <button class="tab active" onclick="showTab('branding',this)">ব্র্যান্ডিং, লোগো ও ফন্ট</button>
+      <button class="tab active" onclick="showTab('branding',this)">ব্র্যান্ডিং ও লোগো</button>
       <button class="tab" onclick="showTab('citizen',this)">নাগরিক সেবা</button>
       <button class="tab" onclick="showTab('forces',this)">বাহিনী ও সংস্থা</button>
       <button class="tab" onclick="showTab('portals',this)">দপ্তর ও পোর্টাল</button>
@@ -1287,7 +1284,7 @@ img.thumb{width:38px;height:38px;object-fit:contain;border-radius:9px;background
     </div>
 
     <div id="tab_branding" class="tabPane card">
-      <h3>অ্যাপ ব্র্যান্ডিং, ফন্ট ও কাস্টম লোগো</h3>
+      <h3>অ্যাপ ব্র্যান্ডিং ও কাস্টম লোগো</h3>
       <div class="grid">
         <div><label>অ্যাপের নাম (বাংলা)</label><input id="b_appNameBn"></div>
         <div><label>App Name (English)</label><input id="b_appNameEn"></div>
@@ -1296,35 +1293,11 @@ img.thumb{width:38px;height:38px;object-fit:contain;border-radius:9px;background
         <div><label>মূল সরকারি সোর্স URL</label><input id="b_primarySource"></div>
       </div>
       <div class="grid" style="margin-top:8px">
-        <div>
-          <label>বাংলা ফন্ট (App Bangla Font)</label>
-          <select id="b_banglaFont" onchange="updateFontPreview()">
-            <option value="noto_sans_bengali">Noto Sans Bengali (নোটো স্যান্স বাংলা)</option>
-            <option value="hind_siliguri">Hind Siliguri (হিন্দ শিলিগুড়ি)</option>
-            <option value="baloo_da_2">Baloo Da 2 (বালু দা ২ — আধুনিক)</option>
-            <option value="tiro_bangla">Tiro Bangla (তিরো বাংলা — ক্লাসিক)</option>
-          </select>
-        </div>
-        <div>
-          <label>ইংরেজি ফন্ট (App English Font)</label>
-          <select id="b_englishFont" onchange="updateFontPreview()">
-            <option value="plus_jakarta_sans">Plus Jakarta Sans (Default Modern)</option>
-            <option value="roboto">Roboto (Material Classic)</option>
-            <option value="inter">Inter (Clean UI)</option>
-            <option value="poppins">Poppins (Geometric)</option>
-          </select>
-        </div>
-      </div>
-      <div class="fontPreviewBox">
-        <div id="fontPreviewBn" style="font-size:16px;font-weight:700;color:#0b4a9f">স্মার্ট সেবা বিডি — সকল সরকারি সেবা হাতের মুঠোয়</div>
-        <div id="fontPreviewEn" style="font-size:13.5px;color:#006A4E;margin-top:4px;font-weight:600">Smart Seba BD — All Bangladesh Government Portals in One Place</div>
-      </div>
-      <div class="grid" style="margin-top:6px">
         <div><label>Disclaimer (বাংলা)</label><textarea id="b_discBn" rows="2"></textarea></div>
         <div><label>Disclaimer (English)</label><textarea id="b_discEn" rows="2"></textarea></div>
       </div>
       <div class="row" style="margin-top:12px">
-        <button onclick="saveBranding()">ব্র্যান্ডিং ও ফন্ট সেভ করুন</button>
+        <button onclick="saveBranding()">ব্র্যান্ডিং সেভ করুন</button>
       </div>
       <hr style="border:none;border-top:1px solid var(--border);margin:18px 0">
       <div class="grid">
@@ -1517,25 +1490,6 @@ img.thumb{width:38px;height:38px;object-fit:contain;border-radius:9px;background
 <script>
 let TOKEN = sessionStorage.getItem('ssbd_token') || '';
 let STATE = null;
-const BN_FONT_CSS = {
-  noto_sans_bengali: '"Noto Sans Bengali",sans-serif',
-  hind_siliguri: '"Hind Siliguri",sans-serif',
-  baloo_da_2: '"Baloo Da 2",sans-serif',
-  tiro_bangla: '"Tiro Bangla",serif'
-};
-const EN_FONT_CSS = {
-  plus_jakarta_sans: '"Plus Jakarta Sans",sans-serif',
-  roboto: '"Roboto",sans-serif',
-  inter: '"Inter",sans-serif',
-  poppins: '"Poppins",sans-serif'
-};
-
-function updateFontPreview(){
-  const bn = document.getElementById('b_banglaFont').value;
-  const en = document.getElementById('b_englishFont').value;
-  document.getElementById('fontPreviewBn').style.fontFamily = BN_FONT_CSS[bn] || BN_FONT_CSS.noto_sans_bengali;
-  document.getElementById('fontPreviewEn').style.fontFamily = EN_FONT_CSS[en] || EN_FONT_CSS.plus_jakarta_sans;
-}
 function toast(msg){
   const el=document.getElementById('toast');
   el.textContent=msg;el.style.display='block';
@@ -1607,9 +1561,6 @@ function renderAll(){
   b_taglineBn.value=b.taglineBn||''; b_taglineEn.value=b.taglineEn||'';
   b_primarySource.value=b.primarySourceUrl||'';
   b_discBn.value=b.disclaimerBn||''; b_discEn.value=b.disclaimerEn||'';
-  if(b.banglaFontKey) b_banglaFont.value=b.banglaFontKey;
-  if(b.englishFontKey) b_englishFont.value=b.englishFontKey;
-  updateFontPreview();
   const stamp = Date.now();
   document.getElementById('hdrAppLogo').src = '/assets/app-logo.png?t=' + stamp;
   document.getElementById('previewAppLogo').src = '/assets/app-logo.png?t=' + stamp;
@@ -1685,10 +1636,9 @@ async function saveBranding(){
     appNameBn:b_appNameBn.value, appNameEn:b_appNameEn.value,
     taglineBn:b_taglineBn.value, taglineEn:b_taglineEn.value,
     primarySourceUrl:b_primarySource.value,
-    disclaimerBn:b_discBn.value, disclaimerEn:b_discEn.value,
-    banglaFontKey:b_banglaFont.value, englishFontKey:b_englishFont.value
+    disclaimerBn:b_discBn.value, disclaimerEn:b_discEn.value
   })});
-  toast('ব্র্যান্ডিং ও ফন্ট আপডেট হয়েছে'); await loadState();
+  toast('ব্র্যান্ডিং আপডেট হয়েছে'); await loadState();
 }
 function uploadImage(input, targetType, forceId){
   const file=input.files[0]; if(!file) return;

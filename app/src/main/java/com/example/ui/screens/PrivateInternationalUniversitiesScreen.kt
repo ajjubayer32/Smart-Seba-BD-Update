@@ -40,6 +40,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,8 +51,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -63,12 +65,49 @@ import com.example.ui.components.categoryColorStyle
 import com.example.ui.components.formatStatCount
 import com.example.ui.theme.LocalGovBdColors
 
+@Immutable
 internal data class PrivIntlCategoryVisual(
     val colorKey: String,
     val icon: ImageVector,
     val badgeBn: String,
     val badgeEn: String
 )
+
+@Immutable
+data class PrivIntlUniversityDirectoryMemo(
+    val visibleCategories: List<PrivateInternationalUniversityCategoryGroup>
+)
+
+@Composable
+fun rememberPrivIntlUniversityDirectoryMemo(
+    directory: PrivateInternationalUniversityDirectoryData?,
+    query: String,
+    selectedCategoryKey: String,
+    enableTypoTolerantSearch: Boolean
+): PrivIntlUniversityDirectoryMemo {
+    val visibleCategories = remember(directory, query, selectedCategoryKey, enableTypoTolerantSearch) {
+        directory?.categories?.mapNotNull { cat ->
+            if (selectedCategoryKey != "all" && cat.categoryId != selectedCategoryKey) {
+                return@mapNotNull null
+            }
+            val filteredItems = if (query.isBlank()) {
+                cat.items
+            } else {
+                cat.items.filter { item ->
+                    GovDirectoryRepository.matchesPrivateInternationalUniversitySearch(
+                        item = item,
+                        rawQuery = query,
+                        enableTypoTolerance = enableTypoTolerantSearch
+                    )
+                }
+            }
+            if (filteredItems.isEmpty()) null else cat.copy(items = filteredItems)
+        }.orEmpty()
+    }
+    return remember(visibleCategories) {
+        PrivIntlUniversityDirectoryMemo(visibleCategories = visibleCategories)
+    }
+}
 
 internal fun privIntlCategoryVisual(categoryId: String): PrivIntlCategoryVisual = when (categoryId) {
     "international_universities" -> PrivIntlCategoryVisual(
@@ -87,6 +126,7 @@ internal fun privIntlCategoryVisual(categoryId: String): PrivIntlCategoryVisual 
 
 fun LazyListScope.renderPrivateInternationalUniversitiesDirectory(
     directory: PrivateInternationalUniversityDirectoryData?,
+    precomputedMemo: PrivIntlUniversityDirectoryMemo? = null,
     query: String,
     selectedCategoryKey: String,
     onSelectCategoryKey: (String) -> Unit,
@@ -97,7 +137,7 @@ fun LazyListScope.renderPrivateInternationalUniversitiesDirectory(
     onOpenUrl: (title: String, url: String) -> Unit
 ) {
     if (directory == null) {
-        item(key = "priv_intl_univ_loading") {
+        item(key = "priv_intl_univ_loading", contentType = "priv_intl_univ_loading") {
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -125,11 +165,11 @@ fun LazyListScope.renderPrivateInternationalUniversitiesDirectory(
         return
     }
 
-    item(key = "priv_intl_univ_overview_banner") {
+    item(key = "priv_intl_univ_overview_banner", contentType = "priv_intl_univ_overview_banner") {
         PrivIntlUniversitiesOverviewBanner(directory = directory, isBangla = isBangla)
     }
 
-    item(key = "priv_intl_univ_category_filter_row") {
+    item(key = "priv_intl_univ_category_filter_row", contentType = "priv_intl_univ_category_filter_row") {
         PrivIntlCategoryFilterRow(
             directory = directory,
             selectedCategoryKey = selectedCategoryKey,
@@ -138,26 +178,27 @@ fun LazyListScope.renderPrivateInternationalUniversitiesDirectory(
         )
     }
 
-    val visibleCategories = directory.categories.mapNotNull { cat ->
-        if (selectedCategoryKey != "all" && cat.categoryId != selectedCategoryKey) {
-            return@mapNotNull null
-        }
-        val filteredItems = if (query.isBlank()) {
-            cat.items
-        } else {
-            cat.items.filter { item ->
-                GovDirectoryRepository.matchesPrivateInternationalUniversitySearch(
-                    item = item,
-                    rawQuery = query,
-                    enableTypoTolerance = enableTypoTolerantSearch
-                )
+    val visibleCategories = precomputedMemo?.visibleCategories
+        ?: directory.categories.mapNotNull { cat ->
+            if (selectedCategoryKey != "all" && cat.categoryId != selectedCategoryKey) {
+                return@mapNotNull null
             }
+            val filteredItems = if (query.isBlank()) {
+                cat.items
+            } else {
+                cat.items.filter { item ->
+                    GovDirectoryRepository.matchesPrivateInternationalUniversitySearch(
+                        item = item,
+                        rawQuery = query,
+                        enableTypoTolerance = enableTypoTolerantSearch
+                    )
+                }
+            }
+            if (filteredItems.isEmpty()) null else cat.copy(items = filteredItems)
         }
-        if (filteredItems.isEmpty()) null else cat.copy(items = filteredItems)
-    }
 
     if (visibleCategories.isEmpty()) {
-        item(key = "priv_intl_univ_empty_state") {
+        item(key = "priv_intl_univ_empty_state", contentType = "priv_intl_univ_empty_state") {
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -189,14 +230,18 @@ fun LazyListScope.renderPrivateInternationalUniversitiesDirectory(
 
     visibleCategories.forEach { categoryGroup ->
         val visual = privIntlCategoryVisual(categoryGroup.categoryId)
-        item(key = "priv_intl_univ_grp_hdr_${categoryGroup.categoryId}") {
+        item(key = "priv_intl_univ_grp_hdr_${categoryGroup.categoryId}", contentType = "priv_intl_section_header") {
             PrivIntlCategoryHeaderCard(
                 group = categoryGroup,
                 visual = visual,
                 isBangla = isBangla
             )
         }
-        items(categoryGroup.items, key = { "priv_intl_${it.id}" }) { univ ->
+        items(
+            items = categoryGroup.items,
+            key = { "priv_intl_${it.id}" },
+            contentType = { "priv_intl_university_card" }
+        ) { univ ->
             PrivateInternationalUniversityCard(
                 item = univ,
                 visual = visual,
@@ -219,10 +264,13 @@ private fun PrivIntlUniversitiesOverviewBanner(
     isBangla: Boolean
 ) {
     val ext = LocalGovBdColors.current
-    val gradientColors = if (ext.isDark) {
-        listOf(Color(0xFF23174E), Color(0xFF34216B), Color(0xFF472B8A))
-    } else {
-        listOf(Color(0xFF3B1F7E), Color(0xFF532FA5), Color(0xFF6A42C2))
+    val bannerBrush = remember(ext.isDark) {
+        val gradientColors = if (ext.isDark) {
+            listOf(Color(0xFF23174E), Color(0xFF34216B), Color(0xFF472B8A))
+        } else {
+            listOf(Color(0xFF3B1F7E), Color(0xFF532FA5), Color(0xFF6A42C2))
+        }
+        Brush.linearGradient(colors = gradientColors)
     }
 
     Card(
@@ -237,7 +285,7 @@ private fun PrivIntlUniversitiesOverviewBanner(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Brush.linearGradient(colors = gradientColors))
+                .background(bannerBrush)
                 .padding(16.dp)
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -269,7 +317,7 @@ private fun PrivIntlUniversitiesOverviewBanner(
                                 "Private & International Universities"
                             },
                             style = MaterialTheme.typography.titleMedium.copy(
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Normal,
                                 fontSize = 16.sp
                             ),
                             color = Color.White
@@ -281,7 +329,8 @@ private fun PrivIntlUniversitiesOverviewBanner(
                                 "${directory.totalCount} Universities organized across ${directory.categories.size} categories"
                             },
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color.White.copy(alpha = 0.90f)
+                            color = Color.White.copy(alpha = 0.90f),
+                            textAlign = TextAlign.Justify
                         )
                     }
                 }
@@ -303,7 +352,7 @@ private fun PrivIntlUniversitiesOverviewBanner(
                                     "${cat.categoryEn} (${cat.count})"
                                 },
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = FontWeight.Normal,
                                     fontSize = 11.sp
                                 ),
                                 color = Color.White,
@@ -348,7 +397,7 @@ private fun PrivIntlCategoryFilterRow(
                 } else {
                     "All (${directory.totalCount})"
                 },
-                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                 color = if (allSelected) Color.White else MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
                 softWrap = false,
@@ -377,7 +426,7 @@ private fun PrivIntlCategoryFilterRow(
                     } else {
                         "${cat.categoryEn} (${cat.count})"
                     },
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                     color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     softWrap = false,
@@ -396,6 +445,9 @@ private fun PrivIntlCategoryHeaderCard(
 ) {
     val ext = LocalGovBdColors.current
     val style = categoryColorStyle(visual.colorKey)
+    val iconBrush = remember(style.iconGradStart, style.iconGradEnd) {
+        Brush.linearGradient(colors = listOf(style.iconGradStart, style.iconGradEnd))
+    }
     Surface(
         shape = RoundedCornerShape(14.dp),
         color = if (ext.isDark) style.chipBg else style.circleBg.copy(alpha = 0.72f),
@@ -416,11 +468,7 @@ private fun PrivIntlCategoryHeaderCard(
                 modifier = Modifier
                     .size(34.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(
-                        Brush.linearGradient(
-                            colors = listOf(style.iconGradStart, style.iconGradEnd)
-                        )
-                    ),
+                    .background(iconBrush),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -434,7 +482,7 @@ private fun PrivIntlCategoryHeaderCard(
                 Text(
                     text = if (isBangla) group.categoryBn else group.categoryEn,
                     style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.ExtraBold,
+                        fontWeight = FontWeight.Normal,
                         fontSize = 14.5.sp
                     ),
                     color = MaterialTheme.colorScheme.onSurface
@@ -460,7 +508,7 @@ private fun PrivIntlCategoryHeaderCard(
             ) {
                 Text(
                     text = if (isBangla) "${formatStatCount(group.items.size, true)}টি" else "${group.items.size}",
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal),
                     color = style.iconTint,
                     modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
                 )
@@ -492,6 +540,12 @@ internal fun PrivateInternationalUniversityCard(
     }
     val surfaceColor = MaterialTheme.colorScheme.surface
     val cardWash = style.chipBg.copy(alpha = if (ext.isDark) 0.45f else 0.50f)
+    val cardBgBrush = remember(cardWash, surfaceColor) {
+        Brush.verticalGradient(colors = listOf(cardWash, surfaceColor))
+    }
+    val topBarBrush = remember(style.iconGradStart, style.iconGradEnd) {
+        Brush.horizontalGradient(colors = listOf(style.iconGradStart, style.iconGradEnd))
+    }
 
     Surface(
         shape = RoundedCornerShape(15.dp),
@@ -513,17 +567,13 @@ internal fun PrivateInternationalUniversityCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Brush.verticalGradient(colors = listOf(cardWash, surfaceColor)))
+                .background(cardBgBrush)
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(2.5.dp)
-                    .background(
-                        Brush.horizontalGradient(
-                            colors = listOf(style.iconGradStart, style.iconGradEnd)
-                        )
-                    )
+                    .background(topBarBrush)
             )
             Column(
                 modifier = Modifier
@@ -552,7 +602,7 @@ internal fun PrivateInternationalUniversityCard(
                             text = title,
                             style = MaterialTheme.typography.titleSmall.copy(
                                 fontSize = 14.5.sp,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Normal
                             ),
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 2,
@@ -597,7 +647,7 @@ internal fun PrivateInternationalUniversityCard(
                         Text(
                             text = "#${formatStatCount(item.serial, isBangla)}",
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Normal,
                                 fontSize = 10.5.sp
                             ),
                             color = style.iconTint,
@@ -614,7 +664,7 @@ internal fun PrivateInternationalUniversityCard(
                         Text(
                             text = if (isBangla) visual.badgeBn else visual.badgeEn,
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = FontWeight.Normal,
                                 fontSize = 10.5.sp
                             ),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -642,8 +692,7 @@ internal fun PrivateInternationalUniversityCard(
                             Text(
                                 text = item.domainDisplay,
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontFamily = FontFamily.Monospace,
-                                    fontWeight = FontWeight.SemiBold,
+                                    fontWeight = FontWeight.Normal,
                                     fontSize = 10.sp
                                 ),
                                 color = ext.verifiedText,
@@ -675,7 +724,7 @@ internal fun PrivateInternationalUniversityCard(
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = if (isBangla) "পোর্টাল ভিজিট করুন" else "Visit Portal",
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Normal)
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Icon(
